@@ -12,3 +12,5 @@ V0.3: screenshot-led visual iteration. See docs/references/ring-of-pain/README.m
 V0.4: viewport-filling visual mode with persistent bottom HUD and inventory, native fullscreen toggle, settings and detailed actions as in-view overlays. Core engine and ring perspective unchanged.
 
 V0.5: reference-led HUD, 13 equipment positions, longer floating damage, separate movement strip, clarity, dodge, stealth, crit, parry and souls. Rules version 2 uses a separate save key; old saves remain untouched. Full reference mechanics parity is not claimed.
+
+V0.6: screenshot-led HUD composition, compact corner currency and controls, bottom-left health/stat stack, original SVG artifact silhouettes and larger spellbook/scroll frames. Desktop navigation wings use a conservative projected foreground clearance; narrow displays reserve a separate control strip. No engine rule or save changes. Active spellbook/scroll use remains unimplemented.

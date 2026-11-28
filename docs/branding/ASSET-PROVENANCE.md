@@ -4,3 +4,5 @@ Third-party runtime packages: React, React DOM, Three.js and React Three Fiber; 
 
 
 Card illustrations are original procedural vector silhouettes drawn in Canvas 2D; React Spring (MIT) supplies animation, not assets.
+
+V0.6: original hand-authored SVG equipment silhouettes and gradients in apps/web/ArtifactArt.tsx. The supplied reference screenshot informs layout only; no pixels or assets from it are distributed.

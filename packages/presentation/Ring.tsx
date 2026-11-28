@@ -57,14 +57,14 @@ function VanishingCard({impact,reduced}:{impact:Impact;reduced:boolean}){
 }
 function ImpactSlash({impact,reduced}:{impact:Impact;reduced:boolean}){
  const spring=useSpring({from:{opacity:.95,scale:.4},to:{opacity:0,scale:0},config:{duration:reduced?0:310}});
- return <animated.group position={impact.from} rotation-z={-.55} scale={spring.scale}>
- {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.075,1.95-i*.28]}/><meshBasicMaterial color="#ffce9b" transparent opacity={.7} depthWrite={false} toneMapped={false}/></mesh>)}
+ return <animated.group position={impact.from} rotation-z={-.78} scale={spring.scale}>
+ {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial color="#fff3d9" transparent opacity={.92} depthWrite={false} toneMapped={false}/></mesh>)}
  </animated.group>
 }
 function Dungeon({room}:{room:number}){
- const colors=['#3a3432','#3b5039','#3b394b','#542d39'];const stone=colors[room]??colors[0];
+ const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=colors[room]??colors[0];
  return <>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#13151c" roughness={1}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#0b100c" roughness={1}/></mesh>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
  {Array.from({length:19},(_,i)=>{const a=i*2.399963;const r=1.5+((i*7)%13)/3;return <mesh key={'stone'+i} position={[Math.sin(a)*r,-.14,Math.cos(a)*r]} rotation={[-Math.PI/2,0,a]} scale={[.8+(i%4)*.17,.52+(i%3)*.1,1]}><circleGeometry args={[.28+(i%5)*.05,5]}/><meshStandardMaterial color={i%3===0?"#777164":"#282b32"} roughness={1}/></mesh>})}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
@@ -93,7 +93,7 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
 }
 export function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/><color attach="background" args={['#0b0d14']}/><fog attach="fog" args={['#0b0d14',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ <FitCamera/><color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
  <Dungeon room={state.room}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {impact?.removed&&<VanishingCard key={"gone-"+impact.turn} impact={impact} reduced={reduced}/>}
