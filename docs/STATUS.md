@@ -4,3 +4,5 @@ A runnable four-room browser vertical slice, deterministic engine, original proc
 Supplementary Linux tests: engine suite passed, TypeScript checked, production bundle built; Chromium gameplay, offline reload, automated axe and browser benchmark ran successfully before final balance adjustment. Balance adjustment: 119 wins / 381 losses for 500 deterministic policy runs (not human playtesting).
 Hosted CI matrix and performance comparison added; required hosted evidence, physical device testing, VoiceOver/NVDA/JAWS validation and final acceptance remain pending. Do not archive or merge until gates pass. No project license; public during development.
 
+
+V0.2 interaction iteration: direct Three.js mesh activation and hover previews, right-click pass and visible left/right controls, camera-facing illustrated cards, React Spring movement/hover/turn animation. Verification in progress; native device and accessibility evidence still pending.
