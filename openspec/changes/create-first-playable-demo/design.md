@@ -12,7 +12,7 @@ Goals: complete reproducible run, spatial decisions, polished responsive 3D, acc
 5. R3F card meshes, circular layout, perspective camera, light/depth, interpolated rotations. DOM HUD and raycast dispatch identical commands. No gameplay logic in rendering. Prevent duplicate turns; support reduced motion and WebGL fallback.
 6. Arrows, Enter/Space, Escape, live announcements, focus restoration, scalable high-contrast text, 44px touch targets, portrait/landscape, forecast before commitment.
 7. Versioned save at resolved action boundaries; seed/content/schema versions and command log; validate recovery. PWA cached app/content; offline after initial load.
-8. Tests: engine/property, seeded simulation, Chromium/Firefox/WebKit, narrow screens and keyboard/touch. Measure targets in QUALITY.md; record device/AT coverage.
+8. GitHub CI: implement the matrix and gates in docs/engineering/CI-BENCHMARKS.md. Linux/macOS/Windows engine correctness, Chromium/Firefox/WebKit browser acceptance and mobile viewport/touch scenarios, paired baseline/candidate benchmarks, seeded simulations, production bundle and memory/interaction measurements. Upload JSON, reports and failure traces. Hard-fail correctness and reproducible regressions; flag noisy measurements and rerun. Require successful hosted evidence before merge/archive. Physical-device GPU and assistive technology validation supplements CI.
 
 ## Risks / Trade-offs
 WebGL readability and device variance: scalable DOM HUD, adaptive quality and fallback. Unfair generation: seed fixtures and simulation. Art scope: original stylized assets, provenance. Manual device coverage may require owner involvement; no claims without evidence.

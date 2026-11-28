@@ -5,5 +5,7 @@
 - Accessible semantic DOM controls independent of WebGL; keyboard and touch parity, readable text, focus, announcements, high contrast, reduced motion. Design for low vision from day one.
 - Local-first web/PWA, no account/backend for demo. Defer native packaging.
 - Original art, audio, text and content; never copy proprietary source or extracted assets. Record licenses/provenance. No proprietary fixtures in CI.
-- Pin dependencies, commit lockfiles, minimize complexity. Public repo uses GitHub Actions; run strict OpenSpec validation and all applicable checks, record evidence and limitations.
+- Public during development only; no project license is granted. Never add a LICENSE file, open-source claim, or project license identifier without explicit owner approval. Preserve third-party notices and choose dependencies compatible with possible proprietary distribution.
+- GitHub-hosted Actions is the mandatory automated test and benchmark environment during public development. Every implementation change must include relevant regression tests and benchmarks, run the full applicable CI matrix, publish machine-readable evidence, and pass required gates before merge/release/archive. Local testing is supplementary; never substitute aiserver results for GitHub CI or silently skip jobs.
+- Pin dependencies, commit lockfiles, minimize complexity. Follow docs/engineering/CI-BENCHMARKS.md for CI matrices, benchmark baselines, artifacts, failure handling and future private transition.
 - Update docs/STATUS.md after milestones. No unsupported claims of performance, accessibility or completion.

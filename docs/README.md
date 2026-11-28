@@ -8,3 +8,5 @@
 - [Technical architecture](architecture/ARCHITECTURE.md)
 - [Quality](engineering/QUALITY.md)
 - [OpenSpec](../openspec/)
+
+- [CI and benchmarks](engineering/CI-BENCHMARKS.md)

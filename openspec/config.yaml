@@ -18,11 +18,13 @@ rules:
     - Reference ADRs, dependency licenses, performance and accessibility
   tasks:
     - Include independently verifiable tasks and final checks
+    - Require GitHub-hosted tests and benchmarks with reproducible evidence
 operations:
   apply:
     guidance:
       - Prefix commits with change ID in brackets
-      - Run strict validation, typecheck, unit tests, build and browser checks
+      - Run strict validation, typecheck, unit tests, build, browser checks and benchmarks in GitHub Actions
+      - Do not add a project license or open-source claims; retain third-party notices
   archive:
     guidance:
       - Update status and roadmap, record evidence and limitations

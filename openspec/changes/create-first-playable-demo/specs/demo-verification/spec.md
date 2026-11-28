@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Reproducible checks
-Repository SHALL provide strict spec validation, typecheck, lint, unit/property tests, production build, simulations and browser acceptance integrated in public CI as applicable.
+Repository SHALL execute all automated tests and benchmarks in GitHub-hosted Actions during public development. Required checks SHALL cover strict spec validation, lint, typecheck, production build, unit/property/integration tests, seeded simulation and browser acceptance. Local results SHALL NOT substitute for required CI evidence.
 
 #### Scenario: Verification
 - **GIVEN** clean checkout with pinned deps
@@ -23,3 +23,26 @@ Distributed content SHALL be original or redistributable with recorded permissio
 - **GIVEN** asset proposed
 - **WHEN** add to repository
 - **THEN** ledger records origin, rights and attribution before acceptance
+
+### Requirement: Cross-platform CI and benchmark gates
+GitHub Actions SHALL run correctness checks on Linux, macOS and Windows; browser tests SHALL cover Chromium, Firefox and WebKit, including mobile viewport/touch profiles. Every PR and main push SHALL execute the applicable benchmark suite, including engine transitions, forecasts, generation, complete seeded runs, serialization, production bundle size, startup, interaction/rotation timing and repeated-run resource retention. Baseline and candidate comparison SHALL use matching runner/browser/toolchain and workload settings, repeated samples and explicit noise tolerance. Correctness failures and confirmed performance regressions SHALL block acceptance. Initial baseline creation SHALL NOT be reported as an improvement.
+
+#### Scenario: Regression on a pull request
+- **GIVEN** a comparable baseline and candidate benchmark run
+- **WHEN** a reproducible regression exceeds the documented threshold
+- **THEN** the CI gate fails and publishes evidence identifying the workload and metric
+
+#### Scenario: No baseline exists
+- **GIVEN** the first successful benchmark run
+- **WHEN** the CI job completes
+- **THEN** it establishes a documented baseline with raw measurements and does not claim a performance improvement
+
+#### Scenario: Hosted evidence
+- **GIVEN** a completed PR or main workflow
+- **WHEN** results are collected
+- **THEN** coverage, test reports, benchmark JSON, environment metadata and failure traces are retained as GitHub artifacts and the workflow summary links them
+
+#### Scenario: Unsupported hardware measurement
+- **GIVEN** hosted browser timing uses software rendering or a virtual GPU
+- **WHEN** mobile readiness is evaluated
+- **THEN** the report labels that limitation and does not substitute hosted timings for physical-device GPU measurements

@@ -6,7 +6,7 @@ Prove Mordrix's circular dungeon experience through a polished complete playable
 - Adjacent action, animated ring traversal, combat forecasts, evade, equipment, hazards and statuses.
 - Three regular rooms plus boss, seeded generation, win/loss, restart, local saves, offline PWA.
 - Original art direction, audio cues, responsive accessible DOM controls, touch and keyboard parity.
-- Tests, simulation, browser verification, performance budgets and GitHub CI.
+- Mandatory comprehensive GitHub-hosted CI: multi-OS/browser tests, simulations, deterministic and browser performance benchmarks, regression gates and retained evidence.
 
 Non-goals: exact clone, copied assets, full content catalog, accounts, backend, multiplayer, native stores, monetization.
 

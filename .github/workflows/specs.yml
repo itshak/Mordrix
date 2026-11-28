@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -14,4 +15,5 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --global @fission-ai/openspec@1.13.0
+      - run: node scripts/check-foundation.mjs
       - run: openspec validate --all --strict
