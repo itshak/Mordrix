@@ -10,3 +10,5 @@ V0.2 interaction iteration: direct Three.js mesh activation and hover previews, 
 V0.3: screenshot-led visual iteration. See docs/references/ring-of-pain/README.md for provenance and visual criteria. Two fixed foreground slots, lower perspective, bottom HUD, original dungeon geometry, hit/slash and removal animations, compact visual controls. Hosted and real-device verification remain pending.
 
 V0.4: viewport-filling visual mode with persistent bottom HUD and inventory, native fullscreen toggle, settings and detailed actions as in-view overlays. Core engine and ring perspective unchanged.
+
+V0.5: reference-led HUD, 13 equipment positions, longer floating damage, separate movement strip, clarity, dodge, stealth, crit, parry and souls. Rules version 2 uses a separate save key; old saves remain untouched. Full reference mechanics parity is not claimed.

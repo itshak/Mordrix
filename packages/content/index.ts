@@ -1,5 +1,7 @@
-export type Slot = 'weapon'|'armor'|'charm'|'boots';
-export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number};
+export const slots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','spellbook','scroll'] as const;
+export type Slot=typeof slots[number];
+export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',spellbook:'Spellbook',scroll:'Scroll'};
+export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number; clarity:number; crit:number; dodge:number; health:number; stealth:number};
 export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string};
 export const enemies: Enemy[] = [
 {id:'husk',name:'Grave Husk',hp:4,attack:2,armor:0,speed:1,poison:0,blast:0,symbol:'☠'},
@@ -17,16 +19,25 @@ export const items:Item[]=[
 {id:'hide',name:'Worn Hide',slot:'armor',stats:{armor:1}},
 {id:'plate',name:'Crypt Plate',slot:'armor',stats:{armor:2,speed:-1}},
 {id:'mail',name:'Ember Mail',slot:'armor',stats:{armor:1,shield:1}},
-{id:'eye',name:'Blind Eye',slot:'charm',stats:{evade:20}},
+{id:'eye',name:'Blind Eye',slot:'charm',stats:{clarity:3,evade:20}},
 {id:'bone',name:'Bone Seal',slot:'charm',stats:{shield:2}},
 {id:'fang',name:'Night Fang',slot:'charm',stats:{attack:1}},
-{id:'treads',name:'Silent Treads',slot:'boots',stats:{evade:25}},
+{id:'treads',name:'Silent Treads',slot:'boots',stats:{evade:25,dodge:8}},
 {id:'spurs',name:'Silver Spurs',slot:'boots',stats:{speed:2}},
-{id:'greaves',name:'Stone Greaves',slot:'boots',stats:{armor:1,speed:1}}
+{id:'greaves',name:'Stone Greaves',slot:'boots',stats:{armor:1,speed:1}},
+{id:'emberlight',name:'Ember Lantern',slot:'light',stats:{clarity:1}},
+{id:'hood',name:'Ashen Hood',slot:'head',stats:{clarity:2,speed:1}},
+{id:'gauntlets',name:'Iron Grasp',slot:'hands',stats:{attack:1,armor:1}},
+{id:'leggings',name:'Mire Wrap',slot:'legs',stats:{health:3,speed:1}},
+{id:'buckler',name:'Grave Ward',slot:'offhand',stats:{armor:1,shield:1}},
+{id:'veil',name:'Moon Veil',slot:'mask',stats:{clarity:2,dodge:5}},
+{id:'pendant',name:'Sable Pendant',slot:'necklace',stats:{stealth:10,health:2}},
+{id:'tome',name:'Tome of Embers',slot:'spellbook',stats:{clarity:1,crit:5}},
+{id:'sigil',name:'Ward Sigil',slot:'scroll',stats:{armor:1}}
 ];
-export const contentVersion=1;
+export const contentVersion=2;
 export function validateContent(es=enemies,gear=items){
  const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0)throw Error('Invalid enemy '+e.id);ids.add(e.id)}
- for(const i of gear){if(ids.has(i.id)||!['weapon','armor','charm','boots'].includes(i.slot)||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
+ for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
 }
 validateContent();

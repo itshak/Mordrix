@@ -20,3 +20,5 @@ Source pages: [Steam](https://store.steampowered.com/app/998740/Ring_of_Pain/) Â
 - Make hits, damage numbers, healing, equipment acquisition, card removal and rotation visually legible. Use React Spring and Three.js, with reduced-motion support.
 - Retain accessible semantic controls as an alternative, not the dominant visual mode.
 - Compare screenshots at desktop and portrait sizes. Verify a full mouse-only winning run and touch controls before acceptance. Manual visual quality and real-device testing remain necessary.
+
+Additional reference URLs: [combat effects](https://media.hrkgame.com/screens/ring-of-pain_20201015174702/.thumbnails/ss_e4c77ae69099fb26d9ad56239bbceb7c6601f144.600x338.jpg/ss_e4c77ae69099fb26d9ad56239bbceb7c6601f144.600x338-800x500.jpg), [equipment reward](https://cdn.mobygames.com/screenshots/18522911-ring-of-pain-windows-finders-keepers-a-guaranteed-room-where-owl.jpg), [stat bar](https://blog-uploads.eneba.games/uploads/2024/12/image-9.jpeg). See MECHANICS.md.
