@@ -1,0 +1,2 @@
+# Contributing
+Read AGENTS.md. Use Node.js 24 LTS and OpenSpec 1.13.0 (npm install -g @fission-ai/openspec@1.13.0). Run openspec validate --all --strict. The initial scaffold contains plans rather than executable gameplay; the demo change introduces npm workspaces, lockfile and build/test commands. Add regression tests for every rule and verify keyboard/touch parity for UI. Document external asset licenses before adding them.

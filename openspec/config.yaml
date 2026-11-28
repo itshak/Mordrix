@@ -1,0 +1,28 @@
+schema: spec-driven
+context: |
+  Language: English. All artifacts and SHALL/MUST headings in English.
+  Mordrix is an original dark-fantasy circular card dungeon roguelike.
+  Pure deterministic TypeScript engine, React + Three.js / React Three Fiber,
+  web and mobile PWA, local-first. Real 3D ring, semantic DOM controls,
+  keyboard/touch parity and original content. See AGENTS.md and docs/.
+githubCopilot:
+  cloudAgent: false
+rules:
+  proposal:
+    - Define focused scope, non-goals, accessibility and provenance
+  specs:
+    - Use SHALL/MUST with Given/When/Then scenarios
+    - Cover deterministic behavior, input parity and failure paths
+  design:
+    - Separate authoritative engine and presentation
+    - Reference ADRs, dependency licenses, performance and accessibility
+  tasks:
+    - Include independently verifiable tasks and final checks
+operations:
+  apply:
+    guidance:
+      - Prefix commits with change ID in brackets
+      - Run strict validation, typecheck, unit tests, build and browser checks
+  archive:
+    guidance:
+      - Update status and roadmap, record evidence and limitations

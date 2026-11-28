@@ -1,0 +1,2 @@
+# Asset provenance
+No third-party game assets yet. For each new asset record path, creator/source, license/version, modifications, attribution, redistribution rights and restrictions. For generated assets record tool, date, inputs and applicable terms. Verify font/audio licenses independently. Preserve notices in THIRD_PARTY_NOTICES.md. No extracted proprietary game assets or copied content tables.
