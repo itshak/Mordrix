@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import * as THREE from 'three';
-import {start,transition,neighbors} from '../../packages/engine/index.ts';
-import {cameraFov,cardPosition} from '../../packages/presentation/Ring.tsx';
+import {start,transition,neighbors,simulate,policy} from '../../packages/engine/index.ts';
+import {cameraFov,cardPosition,cameraPosition,cameraTarget} from '../../packages/presentation/Ring.tsx';
 test('actual 3D card raycasts equip, attack and traverse without text action panel',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL raycast gate uses Chromium desktop and touch profiles');
  await page.goto('/');await page.getByLabel('Reduced motion').check();
@@ -10,7 +10,7 @@ test('actual 3D card raycasts equip, attack and traverse without text action pan
  let s=start(42);
  async function hit(id:string,button:'left'|'right'='left'){
   const b=await canvas.boundingBox();if(!b)throw Error('Missing canvas');
-  const camera=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);camera.position.set(0,12,12);camera.lookAt(0,1,0);camera.updateMatrixWorld();
+  const camera=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);camera.position.set(...cameraPosition);camera.lookAt(...cameraTarget);camera.updateMatrixWorld();
   const i=s.ring.findIndex(c=>c.id===id);const v=new THREE.Vector3(...cardPosition(i,s.gap,s.ring.length)).project(camera);
   const x=b.x+(v.x+1)*b.width/2,y=b.y+(1-v.y)*b.height/2;
   if(info.project.name==='mobile')await page.touchscreen.tap(x,y);
@@ -21,4 +21,30 @@ test('actual 3D card raycasts equip, attack and traverse without text action pan
  await page.getByRole('button',{name:'Move right'}).click();s=transition(s,{id:neighbors(s).at(-1)!.id,action:'pass'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 3');await expect(page.locator('.event')).toContainText('Passed');
  await page.getByRole('button',{name:'Move left'}).click();await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 4');
  if(info.project.name==='chromium'){await page.getByRole('button',{name:'New run'}).click();s=start(42);await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');await page.waitForTimeout(250);await hit(s.ring[0].id,'right');await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');await expect(page.locator('.event')).toContainText('Passed Grave Knife')}
+});
+
+test('full mouse-only victory through actual mesh interactions',async({page},info)=>{
+ test.skip(info.project.name!=='chromium','Full 3D campaign on Chromium; separate touch raycast gate');
+ test.setTimeout(180000);
+ await page.goto('/');await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('0');await page.getByRole('button',{name:'New run'}).click();
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
+ let s=start(0);expect(simulate(0).status).toBe('won');
+ while(s.status==='playing'&&s.turn<60){
+  const cmd=policy(s),near=neighbors(s);
+  if(cmd.action==='pass'||cmd.action==='decline'){
+   await page.getByRole('button',{name:near[0].id===cmd.id?'Move left':'Move right'}).click();
+  }else{
+   const b=await canvas.boundingBox();if(!b)throw Error('Missing canvas');
+   const camera=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);camera.position.set(...cameraPosition);camera.lookAt(...cameraTarget);camera.updateMatrixWorld();
+   const i=s.ring.findIndex(c=>c.id===cmd.id);const v=new THREE.Vector3(...cardPosition(i,s.gap,s.ring.length)).project(camera);
+   await page.mouse.move(b.x+5,b.y+5);
+   await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
+   const verb={attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend'}[cmd.action];
+   await expect(page.locator('.arena-preview b')).toContainText(verb);
+   await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
+  }
+  s=transition(s,cmd).state;
+  await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn);
+ }
+ expect(s.status).toBe('won');await expect(page.getByRole('heading',{name:'ESCAPED'})).toBeVisible();
 });

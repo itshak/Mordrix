@@ -29,40 +29,75 @@ function art(card:Card){
  }else if(card.kind==='heal'){shape([[-35,-123],[35,-123],[35,-58],[87,-8],[87,95],[56,131],[-56,131],[-87,95],[-87,-8],[-35,-58]],'#1c5549');shape([[-65,31],[65,31],[65,87],[45,110],[-45,110],[-65,87]],'#79c6a9');x.fillStyle=light;x.fillRect(-12,36,24,60);x.fillRect(-30,54,60,24)}
  else if(card.kind==='exit'){shape([[-120,135],[-120,-35],[-86,-102],[0,-149],[86,-102],[120,-35],[120,135]],'#1a243c');shape([[-65,135],[-65,-30],[0,-88],[65,-30],[65,135]],'#718fa9');for(let i=0;i<4;i++){x.fillStyle='#202a40';x.fillRect(-60,20+i*29,120,10)}}
  else{for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[0,0],[-33,-62],[0,-156],[33,-62]],'#773b37')}circle(0,0,37,light)}
- x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.kind.toUpperCase(),256,77);x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.kind==='gear'?'EQUIPMENT':card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
+ x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.kind.toUpperCase(),256,77);
+ if(card.kind==='enemy'){const e=enemies.find(e=>e.id===card.ref)!;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
+x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 export const radius=4.25;
-export function cameraFov(aspect:number){return Math.max(42,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(42/2))*1.24/aspect)))}
-function FitCamera(){const {camera,size}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(0,1,0);camera.updateProjectionMatrix()}},[camera,size.width,size.height]);return null}
-function TurnCrystal({turn,reduced}:{turn:number;reduced:boolean}){const [spring,api]=useSpring(()=>({scale:1,rotation:0}));useEffect(()=>{if(turn===0||reduced){api.set({scale:1,rotation:0});return}void api.start({from:{scale:1.3,rotation:Math.PI/4},to:{scale:1,rotation:0},config:{tension:160,friction:14}})},[turn,reduced,api]);return <animated.mesh position={[0,.6,0]} scale={spring.scale} rotation-y={spring.rotation}><octahedronGeometry args={[.58]}/><meshStandardMaterial color="#e8c18a" emissive="#985f30" emissiveIntensity={.8}/></animated.mesh>}
-
-export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=(i-gap+.5)*Math.PI*2/count;return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
-function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void}){
+export const cameraPosition:[number,number,number]=[0,3.7,10.8];
+export const cameraTarget:[number,number,number]=[0,1.05,0];
+// Keep the two encounters at the player's gap in fixed foreground slots, even
+// as cards are consumed. Other encounters occupy the arc behind them.
+export function ringAngle(i:number,gap:number,count:number){
+ if(count<=1)return 0;
+ const offset=((i-gap)%count+count)%count;
+ return .31+offset*(Math.PI*2-.62)/(count-1);
+}
+export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
+function FitCamera(){const {camera,size}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix()}},[camera,size.width,size.height]);return null}
+export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
+export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
+function VanishingCard({impact,reduced}:{impact:Impact;reduced:boolean}){
+ const card=impact.removed!;const texture=useMemo(()=>art(card),[card]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const spring=useSpring({from:{scale:1,opacity:1,y:impact.from[1]},to:{scale:0,opacity:0,y:impact.from[1]+1.15},config:{duration:reduced?0:300}});
+ return <animated.group position-x={impact.from[0]} position-y={spring.y} position-z={impact.from[2]+.06} scale={spring.scale} rotation-x={-.12}>
+ <mesh><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial map={texture} transparent opacity={.65} depthWrite={false} toneMapped={false}/></mesh>
+ </animated.group>
+}
+function ImpactSlash({impact,reduced}:{impact:Impact;reduced:boolean}){
+ const spring=useSpring({from:{opacity:.95,scale:.4},to:{opacity:0,scale:0},config:{duration:reduced?0:310}});
+ return <animated.group position={impact.from} rotation-z={-.55} scale={spring.scale}>
+ {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.075,1.95-i*.28]}/><meshBasicMaterial color="#ffce9b" transparent opacity={.7} depthWrite={false} toneMapped={false}/></mesh>)}
+ </animated.group>
+}
+function Dungeon({room}:{room:number}){
+ const colors=['#3a3432','#3b5039','#3b394b','#542d39'];const stone=colors[room]??colors[0];
+ return <>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#13151c" roughness={1}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
+ {Array.from({length:19},(_,i)=>{const a=i*2.399963;const r=1.5+((i*7)%13)/3;return <mesh key={'stone'+i} position={[Math.sin(a)*r,-.14,Math.cos(a)*r]} rotation={[-Math.PI/2,0,a]} scale={[.8+(i%4)*.17,.52+(i%3)*.1,1]}><circleGeometry args={[.28+(i%5)*.05,5]}/><meshStandardMaterial color={i%3===0?"#777164":"#282b32"} roughness={1}/></mesh>})}
+ {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
+ {Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return <mesh key={i} position={[Math.sin(a)*5.3,-.12,Math.cos(a)*5.3]} rotation={[0,a,0]}><boxGeometry args={[.08,.06,.32]}/><meshStandardMaterial color="#79614e"/></mesh>})}
+ {Array.from({length:13},(_,i)=>{const a=Math.PI*.34+i*Math.PI*1.32/12;const x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;return <group key={i} position={[x,0,z]} rotation={[0,a,0]}><mesh position={[0,1.35,0]}><cylinderGeometry args={[.45,.66,2.9+(i%3)*.3,5]}/><meshStandardMaterial color={stone} roughness={1}/></mesh><mesh position={[0,2.9,0]} rotation={[.15,0,.2]}><dodecahedronGeometry args={[.65,0]}/><meshStandardMaterial color="#282630" roughness={1}/></mesh></group>})}
+ {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={room===1?'#58a99a':'#d08045'} intensity={12} distance={5}/></group>)}
+ </>;
+}
+function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
  const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp]);useEffect(()=>()=>texture.dispose(),[texture]);
- const a=(i-state.gap+.5)*Math.PI*2/state.ring.length;const previousAngle=useRef(a);
+ const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
- const spring=useSpring({angle:target,lift:hover?.22:0,tilt:Math.sin(a)*.11,scale:hover?1.12:active?1.06:.87,config:{mass:.8,tension:210,friction:27},immediate:reduced});
- const position=to([spring.angle,spring.lift],(angle,lift)=>[Math.sin(angle)*radius,1.5+lift,Math.cos(angle)*radius] as [number,number,number]);
- return <animated.group position={position} rotation-x={-.58} rotation-y={spring.tilt} scale={spring.scale}
+ const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});
+ const [hit,hitApi]=useSpring(()=>({jolt:0,flash:0}));
+ useEffect(()=>{if(impact?.id===card.id&&impact.action==='attack'&&!reduced){void hitApi.start({from:{jolt:.23,flash:1},to:{jolt:0,flash:0},config:{tension:280,friction:18}})}},[impact,card.id,reduced,hitApi]);
+ const position=to([spring.angle,spring.lift,hit.jolt],(angle,lift,jolt)=>[Math.sin(angle)*radius,1.5+lift,Math.cos(angle)*radius-jolt] as [number,number,number]);
+ return <animated.group position={position} rotation-x={-.12} rotation-y={spring.tilt} scale={spring.scale}
  onPointerOver={e=>{e.stopPropagation();setHover(true);onHover(card.id);document.body.style.cursor=active?'pointer':'help'}}
  onPointerOut={()=>{setHover(false);document.body.style.cursor=''}}
  onClick={e=>{e.stopPropagation();onActivate(card.id)}}
  onContextMenu={e=>{e.stopPropagation();e.nativeEvent.preventDefault();onPass(card.id)}}>
- <mesh><boxGeometry args={[1.86,2.55,.13]}/><meshStandardMaterial color={selected?'#f9dc9f':active?'#bfa275':'#6e6058'} emissive={selected?'#805323':'#201914'} emissiveIntensity={.7}/></mesh>
- <mesh position={[0,0,.075]}><planeGeometry args={[1.76,2.42]}/><meshBasicMaterial map={texture} toneMapped={false}/></mesh>
- {active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
+ <mesh><boxGeometry args={[1.95,2.68,.13]}/><meshStandardMaterial color={selected?'#f9dc9f':active?'#bfa275':'#6e6058'} emissive={selected?'#805323':'#201914'} emissiveIntensity={.7}/></mesh>
+ <mesh position={[0,0,.075]}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial map={texture} color={active?"#ffffff":Math.cos(a)<0?"#706979":"#9b8c9b"} toneMapped={false}/></mesh>
+ {impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
  </animated.group>
 }
-export function Ring({state,selected,onHover,onActivate,onPass,reduced}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean}){
- const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas camera={{position:[0,12,12],fov:42,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(0,1,0);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/><color attach="background" args={['#10101a']}/><fog attach="fog" args={['#10101a',22,40]}/><ambientLight intensity={1.6}/><directionalLight position={[2,9,5]} intensity={2.4} color="#ffd5a3"/><pointLight position={[0,2,0]} intensity={22} color="#bf7958"/>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.18,0]}><circleGeometry args={[6.2,96]}/><meshStandardMaterial color="#302731" roughness={.9}/></mesh>
- {[2.65,3.15,5.35,5.8].map((r,i)=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.15+i*.002,0]}><ringGeometry args={[r,r+.045,96]}/><meshBasicMaterial color={i%2?'#745441':'#ac8054'} side={THREE.DoubleSide}/></mesh>)}
- {Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return <mesh key={i} position={[Math.sin(a)*5.57,-.08,Math.cos(a)*5.57]} rotation={[0,a,0]}><boxGeometry args={[.085,.06,.28]}/><meshBasicMaterial color="#b38b5d"/></mesh>})}
- <mesh position={[0,.25,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.85,1.02,48]}/><meshBasicMaterial color="#ddb479" side={THREE.DoubleSide}/></mesh>
- <TurnCrystal turn={state.turn} reduced={reduced}/>
- {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass}/>)}
+export function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
+ const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ <FitCamera/><color attach="background" args={['#0b0d14']}/><fog attach="fog" args={['#0b0d14',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ <Dungeon room={state.room}/>
+ {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
+ {impact?.removed&&<VanishingCard key={"gone-"+impact.turn} impact={impact} reduced={reduced}/>}
+ {impact?.action==="attack"&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} reduced={reduced}/>}
  </Canvas>
 }
 
