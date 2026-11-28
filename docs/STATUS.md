@@ -1,2 +1,6 @@
 # Status
-M0 foundation prepared. M1 proposed: [create-first-playable-demo](../openspec/changes/create-first-playable-demo/proposal.md). No runnable game, final artwork, deployment or device tests yet. Next: apply the change and verify all tasks. Owner decision: no project license; public during development, possible later private transition. Mandatory GitHub-hosted testing and benchmarks during public development. Pending: trademark/domain clearance, content tuning and native packaging.
+M0 foundation complete. M1 [create-first-playable-demo](../openspec/changes/create-first-playable-demo/proposal.md) is in implementation and verification.
+A runnable four-room browser vertical slice, deterministic engine, original procedural card presentation, equipment, combat, saves and offline service worker exist on the implementation branch. Run `npm ci && npm run dev` with Node 24; production build via `npm run build` and `npm run preview`.
+Supplementary Linux tests: engine suite passed, TypeScript checked, production bundle built; Chromium gameplay, offline reload, automated axe and browser benchmark ran successfully before final balance adjustment. Balance adjustment: 119 wins / 381 losses for 500 deterministic policy runs (not human playtesting).
+Hosted CI matrix and performance comparison added; required hosted evidence, physical device testing, VoiceOver/NVDA/JAWS validation and final acceptance remain pending. Do not archive or merge until gates pass. No project license; public during development.
+
