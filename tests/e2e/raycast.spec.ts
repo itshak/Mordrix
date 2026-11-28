@@ -1,11 +1,13 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Page} from '@playwright/test';
+async function openSettings(page:Page){const toggle=page.getByRole('button',{name:'Settings',exact:false}).filter({hasNotText:'Close'});if(await page.locator('#game-settings').count()===0)await toggle.first().click()}
+
 import * as THREE from 'three';
 import {start,transition,neighbors,simulate,policy} from '../../packages/engine/index.ts';
 import {cameraFov,cardPosition,cameraPosition,cameraTarget} from '../../packages/presentation/Ring.tsx';
 test('actual 3D card raycasts equip, attack and traverse without text action panel',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL raycast gate uses Chromium desktop and touch profiles');
- await page.goto('/');await page.getByLabel('Reduced motion').check();
- await page.getByLabel('Run seed').fill('42');await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();
+ await openSettings(page);await page.getByLabel('Run seed').fill('42');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  let s=start(42);
  async function hit(id:string,button:'left'|'right'='left'){
@@ -20,13 +22,13 @@ test('actual 3D card raycasts equip, attack and traverse without text action pan
  id=s.ring[0].id;await hit(id);s=transition(s,{id,action:'attack'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 2');await expect(page.locator('.event')).toContainText('Struck');
  await page.getByRole('button',{name:'Move right'}).click();s=transition(s,{id:neighbors(s).at(-1)!.id,action:'pass'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 3');await expect(page.locator('.event')).toContainText('Passed');
  await page.getByRole('button',{name:'Move left'}).click();await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 4');
- if(info.project.name==='chromium'){await page.getByRole('button',{name:'New run'}).click();s=start(42);await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');await page.waitForTimeout(250);await hit(s.ring[0].id,'right');await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');await expect(page.locator('.event')).toContainText('Passed Grave Knife')}
+ if(info.project.name==='chromium'){await openSettings(page);await page.getByRole('button',{name:'New run'}).click();s=start(42);await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');await page.waitForTimeout(250);await hit(s.ring[0].id,'right');await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');await expect(page.locator('.event')).toContainText('Passed Grave Knife')}
 });
 
 test('full mouse-only victory through actual mesh interactions',async({page},info)=>{
  test.skip(info.project.name!=='chromium','Full 3D campaign on Chromium; separate touch raycast gate');
  test.setTimeout(180000);
- await page.goto('/');await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('0');await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();await openSettings(page);await page.getByLabel('Run seed').fill('0');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  let s=start(0);expect(simulate(0).status).toBe('won');
  while(s.status==='playing'&&s.turn<60){

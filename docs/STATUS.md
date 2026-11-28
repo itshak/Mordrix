@@ -8,3 +8,5 @@ Hosted CI matrix and performance comparison added; required hosted evidence, phy
 V0.2 interaction iteration: direct Three.js mesh activation and hover previews, right-click pass and visible left/right controls, camera-facing illustrated cards, React Spring movement/hover/turn animation. Verification in progress; native device and accessibility evidence still pending.
 
 V0.3: screenshot-led visual iteration. See docs/references/ring-of-pain/README.md for provenance and visual criteria. Two fixed foreground slots, lower perspective, bottom HUD, original dungeon geometry, hit/slash and removal animations, compact visual controls. Hosted and real-device verification remain pending.
+
+V0.4: viewport-filling visual mode with persistent bottom HUD and inventory, native fullscreen toggle, settings and detailed actions as in-view overlays. Core engine and ring perspective unchanged.
