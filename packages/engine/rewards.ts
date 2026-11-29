@@ -17,6 +17,14 @@ export const demoEconomy:EconomyProfile={
  epic:{opening:12,firstReroll:4,increment:3,shop:12},
  legendary:{opening:20,firstReroll:8,increment:5,shop:18}
 };
+// Initial live 16-depth calibration, distinct from reference-inspired anchors.
+export const liveCampaignEconomy:EconomyProfile={
+ common:{opening:9,firstReroll:0,increment:2,shop:9},
+ rare:{opening:16,firstReroll:2,increment:3,shop:15},
+ epic:{opening:28,firstReroll:5,increment:4,shop:25},
+ legendary:{opening:48,firstReroll:10,increment:8,shop:40}
+};
+export const economyForRules=(rules:number)=>rules>=14?liveCampaignEconomy:demoEconomy;
 export type Offer={id:string;item:string;price:number};
 export type RewardSession={id:string;source:string;kind:RewardKind;rarity:RewardRarity;revision:number;rerollCount:number;openingPaid:number;offers:Offer[];consumed:string[];closed:boolean};
 export type RewardLedger={souls:number;rng:number;session?:RewardSession;opened?:Array<{id:string;source:string}>};

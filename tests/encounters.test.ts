@@ -50,11 +50,11 @@ test('new profile replay and distributed policies terminate; previous rules rema
  for(const rule of [6,7,8,9,10] as const){const s=simulate(42,rule);assert.deepEqual(restore(JSON.stringify(s)),s)}
 });
 
-import {enemies,advancedEnemies,dynamicSoulYields,validateContent} from '../packages/content/index.ts';
+import {enemies,finaleEnemies,advancedEnemies,dynamicSoulYields,validateContent} from '../packages/content/index.ts';
 import {artifactActions,neighbors} from '../packages/engine/index.ts';
 const advanced=(ring:Card[],extra:Partial<State>={}):State=>({...start(42,12),ring,gap:0,...extra});
 test('20 authored creature definitions, unique IDs and complete advanced soul values',()=>{
- validateContent();assert.equal(enemies.length,20);assert.equal(new Set(enemies.map(e=>e.id)).size,20);
+ validateContent();assert.equal(enemies.length-finaleEnemies.length,20);assert.equal(new Set(enemies.map(e=>e.id)).size,enemies.length);
  assert.ok(advancedEnemies.every(e=>Number.isInteger(dynamicSoulYields[e.id])));
 });
 test('defensive stance alternates, reflects only while guarded, and freeze suppresses defense',()=>{

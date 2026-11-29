@@ -2,6 +2,7 @@ import {enemies,items,rarityOf,type Slot} from '../content/index.ts';
 import type {Card,State,Command} from './index.ts';
 import type {RewardRarity} from './rewards.ts';
 export const campaignContentVersion=9;
+export const enrichedCampaignContentVersion=10;
 export const coreDepths=16;
 export const optionalTemplates=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'] as const;
 export type OptionalTemplate=typeof optionalTemplates[number];
@@ -18,8 +19,8 @@ export const visitNames:Record<VisitType,string>={core:'Core dungeon',merchant:'
 const risk:Record<OptionalTemplate,string>={rest:'Safe · restorative flasks',crucible:'Danger · defeat the guardians for an epic reward',pilgrim:'Safe · neutral blessing',altar:'Safe · permanent stat choice',curse:'Risk · cursed chalices',ambush:'Danger · defeat the ambush for a reward',hoard:'Safe · rare free reward',forge:'Safe · specialist choice and equipment'};
 export function campaignName(s:State){const v=s.campaign!.visit;return v.type==='core'?v.depth===15?'The Last Decision':regions[Math.floor(v.depth/4)].name:visitNames[v.type]}
 export function gateText(ref?:string){if(ref==='dawn'||ref==='dusk')return visitNames[ref];if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return visitNames[ref as OptionalTemplate];return 'Descending Gate'}
-export function gateDescription(ref?:string){if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
-export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;return ['crucible','ambush','dawn','dusk'].includes(v)&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')}
+export function gateDescription(ref?:string,advanced=false){if(advanced&&ref==='dawn')return 'Dawn finale · defeat the Regent; avoid its charged radiance';if(advanced&&ref==='dusk')return 'Dusk finale · defeat the Oracle and its summoned court';if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
+export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;return (['crucible','ambush','dawn','dusk'].includes(v)||s.rules>=14&&v==='core'&&[3,7,11,14].includes(s.room))&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')}
 export function createCampaign():Campaign{const visit:Visit={id:0,depth:0,type:'core'};return {visit,history:[visit]}}
 export function generateCampaign(s:State){
  const visit=s.campaign!.visit,depth=visit.depth;let index=0;
@@ -44,6 +45,16 @@ export function generateCampaign(s:State){
    if(depth%3===0)ring.splice(1,0,altar(depth<6?'standard':'compromise'));
    if(depth===1)ring.splice(1,0,card('gear','tome'));if(depth===6)ring.splice(1,0,card('gear','sigil'));
    if(depth%2===0)ring.splice(ring.length-1,0,exit(optionalTemplates[depth/2]));
+   if(s.rules>=14&&depth>0){
+    const pool=regions[Math.floor(depth/4)].pool;
+    // Keep opening equipment and exit locations stable. Shuffle interior only.
+    const end=ring.findIndex(c=>c.kind==='exit');
+    ring.splice(end,0,foe(pick(pool)));
+    if(depth>=8)ring.splice(3,0,foe(pick(pool)));
+    if(depth>=4)ring.splice(3,0,card(depth%2?'curse':'hazard'));
+    const last=ring.findIndex(c=>c.kind==='exit');
+    for(let i=last-1;i>1;i--){const j=1+Math.floor(random()*i);[ring[i],ring[j]]=[ring[j],ring[i]]}
+   }
    break;
   case 'merchant':ring=[card('heal'),reward(tier,false,true),exit()];break;
   case 'reward':ring=[reward(tier,true),card('heal'),exit()];break;
@@ -55,8 +66,8 @@ export function generateCampaign(s:State){
   case 'ambush':ring=[foe('grave-hound'),foe('twin-fang'),reward('epic',true),card('heal'),exit()];break;
   case 'hoard':ring=[reward('rare',true),reward('epic',true),exit()];break;
   case 'forge':ring=[altar('specialist'),reward('epic',true),exit()];break;
-  case 'dawn':ring=[foe('warden'),card('heal'),foe('sentinel'),card('heal'),exit()];break;
-  case 'dusk':ring=[foe('mirror-mantle'),card('heal'),foe('twin-fang'),foe('hollow-caller'),card('heal'),exit()];break;
+  case 'dawn':ring=s.rules>=14?[foe('dawn-regent'),card('heal'),foe('sentinel'),card('heal'),exit()]:[foe('warden'),card('heal'),foe('sentinel'),card('heal'),exit()];break;
+  case 'dusk':ring=s.rules>=14?[foe('dusk-oracle'),card('heal'),foe('twin-fang'),card('heal'),exit()]:[foe('mirror-mantle'),card('heal'),foe('twin-fang'),foe('hollow-caller'),card('heal'),exit()];break;
  }
  s.ring=ring;s.gap=0;
 }
@@ -91,6 +102,10 @@ export function advanceCampaign(s:State,c:Card,forecast:boolean){
 // indefinitely circling the same boundary. No lookahead into saved RNG.
 export function campaignPolicy(s:State,opts:Command[],detours=false,ending:'dawn'|'dusk'='dawn'):Command{
  const find=(id:string,action:Command['action'])=>opts.find(c=>c.id===id&&c.action===action);
+ if(s.rules>=14){
+  const choices=opts.filter(c=>c.action==='reward-choose');
+  if(choices.length){const score=(c:Command)=>{const item=items.find(i=>i.id===c.item)!;const old=items.find(i=>i.id===s.gear[item.slot]);const val=(i:typeof item|undefined)=>i?(i.stats.attack??0)*3+(i.stats.armor??0)*3+(i.stats.health??0)*1.5+(i.stats.speed??0)*2+(i.stats.clarity??0)*.6+(i.stats.shield??0)*.7+(i.effects?.length??0)*3:0;return val(item)-val(old)};const best=[...choices].sort((a,b)=>score(b)-score(a))[0];if(score(best)>=0)return best;return opts.find(c=>c.action==='reward-abandon')??best}
+ }
  const pending=opts.find(c=>c.action==='reward-choose')??opts.find(c=>c.action==='reward-abandon');
  if(pending)return pending;
  const v=s.campaign!.visit.type;

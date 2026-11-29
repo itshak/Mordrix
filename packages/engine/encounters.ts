@@ -1,6 +1,6 @@
 import {enemies} from '../content/index.ts';
 import type {Card,State} from './index.ts';
-export type EnemyIntent={source:string;kind:'move'|'arm'|'countdown'|'detonate'|'ranged'|'escape'|'wait'|'block'|'stance'|'summon'|'neutral'|'multi-hit';reason:string;to?:number;countdown?:number;amount?:number;guarded?:boolean};
+export type EnemyIntent={source:string;kind:'move'|'arm'|'countdown'|'detonate'|'ranged'|'escape'|'wait'|'block'|'stance'|'summon'|'neutral'|'multi-hit'|'boss-charge'|'boss-release'|'boss-summon';reason:string;to?:number;countdown?:number;amount?:number;guarded?:boolean;stage?:number};
 // Linearize at the player gap. Never cross either end or swap another creature.
 export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefined{
  if(c.kind!=='enemy'||(c.hp??0)<=0)return;
@@ -18,6 +18,17 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   if(!['gear','heal','hazard','curse'].includes(other.kind)||other.options||other.shop)return intent('wait','Path blocked');
   return intent('move',reason,{to});
  };
+ if(behavior==='dawn-boss'){
+  const stage=c.hp!<=21?2:1;
+  if((c.bossCharge??0)>0)return intent('boss-release','Radiance · '+(stage===2?7:4)+' piercing',{amount:stage===2?7:4,stage});
+  return intent('boss-charge',stage===2?'Enraged · charging radiance':'Charging radiance',{stage});
+ }
+ if(behavior==='dusk-boss'){
+  const stage=c.hp!<=18?2:1;
+  if((c.bossStage??0)<stage&&s.ring.length<16)return intent('boss-summon',stage===1?'Veil court · summon guardian':'Blood court · summon two guardians',{stage});
+  const guards=s.ring.filter(x=>x.id.startsWith(c.id+':court-')&&(x.hp??0)>0).length;
+  return intent('wait',(stage===2?'Blood court · two melee strikes':'Veil court · poison strike')+(guards?' · guardian defense +'+Math.min(6,guards*2):''),{stage});
+ }
  if(behavior==='neutral')return intent('neutral','Offer: heal 3 HP, cleanse poison');
  if(behavior==='multi-hit')return intent('multi-hit','Two melee strikes');
  if(behavior==='split')return intent('wait','Splits on defeat');
@@ -42,4 +53,4 @@ export function intentText(i:EnemyIntent){
 }
 
 export function isNeutral(s:State,c:Card){return s.rules>=12&&c.kind==='enemy'&&enemies.find(e=>e.id===c.ref)?.behavior==='neutral'}
-export function enemyDefense(s:State,c:Card){const e=enemies.find(x=>x.id===c.ref);return (e?.armor??0)+(s.rules>=12&&e?.behavior==='stance'&&c.guarded&&!c.frozen?2:0)}
+export function enemyDefense(s:State,c:Card){const e=enemies.find(x=>x.id===c.ref);return (e?.armor??0)+(s.rules>=12&&e?.behavior==='stance'&&c.guarded&&!c.frozen?2:0)+(s.rules>=14&&e?.behavior==='dusk-boss'&&!c.frozen?Math.min(6,s.ring.filter(x=>x.id.startsWith(c.id+':court-')&&(x.hp??0)>0).length*2):0)}
