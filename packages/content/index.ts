@@ -3,7 +3,7 @@ export const slots=['light','head','armor','hands','legs','boots','offhand','wea
 export type Slot=typeof slots[number];
 export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',jar:'Jar',gem:'Gem',spellbook:'Spellbook',scroll:'Scroll'};
 export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number; clarity:number; crit:number; dodge:number; health:number; stealth:number};
-export type Behavior="pursuit"|"bomber"|"ranged"|"blocker"|"flee"|"stance"|"split"|"teleport"|"summon"|"neutral"|"multi-hit";
+export type Behavior="pursuit"|"bomber"|"ranged"|"blocker"|"flee"|"stance"|"split"|"teleport"|"summon"|"neutral"|"multi-hit"|"dawn-boss"|"dusk-boss";
 export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string;thorns?:number;piercing?:number;drain?:number;behavior?:Behavior;};
 export const legacyEnemies: Enemy[] = [
 {id:'husk',name:'Grave Husk',hp:4,attack:2,armor:0,speed:1,poison:0,blast:0,symbol:'☠'},
@@ -31,8 +31,12 @@ export const advancedEnemies:Enemy[]=[
  {id:'pale-pilgrim',name:'Pale Pilgrim',hp:4,attack:0,armor:0,speed:1,poison:0,blast:0,symbol:'✧',behavior:'neutral'},
  {id:'twin-fang',name:'Twin Fang',hp:7,attack:2,armor:0,speed:4,poison:0,blast:0,symbol:'⋈',behavior:'multi-hit'}
 ];
-export const enemies:Enemy[]=[...legacyEnemies,...dynamicEnemies,...advancedEnemies];
-export const dynamicSoulYields:Readonly<Record<string,number>>={'grave-hound':7,'fuse-moth':6,'dusk-archer':6,'stone-latch':8,'coin-wraith':12,'mirror-mantle':9,'fractured-shell':8,'veil-stepper':7,'hollow-caller':8,'pale-pilgrim':0,'twin-fang':8};
+export const finaleEnemies:Enemy[]=[
+ {id:'dawn-regent',name:'The Dawn Regent',hp:42,attack:8,armor:3,speed:4,poison:0,blast:0,piercing:3,symbol:'☀',behavior:'dawn-boss'},
+ {id:'dusk-oracle',name:'The Dusk Oracle',hp:36,attack:6,armor:2,speed:6,poison:1,blast:0,piercing:2,symbol:'☾',behavior:'dusk-boss'}
+];
+export const enemies:Enemy[]=[...legacyEnemies,...dynamicEnemies,...advancedEnemies,...finaleEnemies];
+export const dynamicSoulYields:Readonly<Record<string,number>>={'grave-hound':7,'fuse-moth':6,'dusk-archer':6,'stone-latch':8,'coin-wraith':12,'mirror-mantle':9,'fractured-shell':8,'veil-stepper':7,'hollow-caller':8,'pale-pilgrim':0,'twin-fang':8,'dawn-regent':30,'dusk-oracle':30};
 export const dynamicContentVersion=7;
 export const advancedContentVersion=8;
 export type Rarity="common"|"rare"|"epic"|"legendary";
@@ -112,7 +116,7 @@ export const expandedContentVersion=6;
 export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};
 export const contentVersion=5;
 export function validateContent(es=enemies,gear=items){
- const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.behavior!==undefined&&!["pursuit","bomber","ranged","blocker","flee","stance","split","teleport","summon","neutral","multi-hit"].includes(e.behavior)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
+ const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.behavior!==undefined&&!["pursuit","bomber","ranged","blocker","flee","stance","split","teleport","summon","neutral","multi-hit","dawn-boss","dusk-boss"].includes(e.behavior)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
  for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);for(const effect of i.effects??[]){if(!Number.isSafeInteger(effect.amount)||effect.amount<=0||!(effect.trigger==='hit'&&effect.kind==='poison'||effect.trigger==='kill'&&['heal','shield','cleanse','freeze'].includes(effect.kind)))throw Error('Invalid item effect '+i.id)}ids.add(i.id)}
 }
 validateContent();
