@@ -1,4 +1,4 @@
-import {assetUrl,useAssetImage,artEnabled} from '../../packages/presentation/assets.ts';
+import {useAssetImage,artEnabled} from '../../packages/presentation/assets.ts';
 import type {Slot} from '../../packages/content/index.ts';
 import {useId} from 'react';
 const silhouettes:Record<Slot,string>={
@@ -26,7 +26,7 @@ export function ArtifactArt({slot,itemId}:{slot:Slot;itemId?:string}){
  const rule=Number(new URLSearchParams(location.search).get('rules')??16);
  const file=itemId&&artEnabled(rule)?'relics/'+itemId+'.svg':undefined;
  const image=useAssetImage(file);
- if(image&&file)return <img src={assetUrl(file)} className="artifact-art" alt="" aria-hidden="true" draggable={false} data-relic-art={itemId}/>;
+ if(image&&file)return <img src={image.src} className="artifact-art" alt="" aria-hidden="true" draggable={false} data-relic-art={itemId}/>;
 
  return <svg aria-hidden="true" viewBox="0 0 64 64" className="artifact-art">
  <defs><linearGradient id={id+'metal'} x1="0" y1="0" x2=".85" y2="1"><stop stopColor={equipped?'#fff4ce':'#263341'}/><stop offset=".38" stopColor={equipped?color:'#141d29'}/><stop offset="1" stopColor={equipped?'#14202d':'#080d15'}/></linearGradient><radialGradient id={id+'halo'}><stop stopColor={color} stopOpacity={equipped?.6:0}/><stop offset="1" stopColor={color} stopOpacity="0"/></radialGradient></defs>

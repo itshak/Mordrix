@@ -32,6 +32,6 @@ test('asset-backed campaign production measurements',async({page,browser},info)=
  const assetBytes=Object.values(manifest.entries).reduce((n,e)=>n+statSync('dist/'+e.path).size,0);
  const report={version:2,workload:'asset-backed-browser-v1',rules:16,commit:process.env.GITHUB_SHA??'local',os:process.platform,cpu:os.cpus()[0]?.model,browser:browser.version(),profile:info.project.name,seed:42,startup:quant(startup),interaction:quant(interaction),frames:quant(frames),textures,geometries,canvases,calls,assets:{count:Object.keys(manifest.entries).length,bytes:assetBytes},bundle:{raw:bundle.reduce((s,b)=>s+b.length,0),gzip:bundle.reduce((s,b)=>s+gzipSync(b).length,0)},rendering:'virtual/software GPU; not physical certification'};
  mkdirSync('reports',{recursive:true});writeFileSync('reports/asset-browser-'+info.project.name+'.json',JSON.stringify(report,null,2));
- expect(Math.max(...canvases)).toBe(1);expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThan(3000000);
+ expect(Math.max(...canvases)).toBe(1);expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThan(6000000);
  expect(textures.at(-1)!).toBeLessThanOrEqual(Math.max(...textures.slice(0,3))+4);expect(geometries.at(-1)!).toBeLessThanOrEqual(Math.max(...geometries.slice(0,3))+4);
 });

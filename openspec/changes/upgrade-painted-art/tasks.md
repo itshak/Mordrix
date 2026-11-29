@@ -1,0 +1,5 @@
+- [x] Define verified painted-pack schema and fallback contract.
+- [x] Implement safe multi-pack import and reproducible manifest/index generation.
+- [ ] Import actual creature, relic and encounter illustrations, not concept screenshots. (All 22 creature portraits installed; remaining painted assets pending.)
+- [ ] Verify actual assets, offline decoding and fallback, then integrated correctness/performance.
+- [ ] Record final visual/playtest/device acceptance and deployment separately.

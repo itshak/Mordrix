@@ -1,0 +1,342 @@
+{
+  "batches": {
+    "bestiary-01": {
+      "provenance": "Original AI-generated Mordrix creature artwork; no reference assets supplied. Generated in ChatGPT, 2026-11-29.",
+      "source": {
+        "height": 1247,
+        "path": "assets/painted-source/bestiary-01.png",
+        "sha256": "0606778f622fddeb12537b9b8781f495ca31d5c7f9fc48d185e91606eef726c2",
+        "width": 1261
+      }
+    },
+    "bestiary-02": {
+      "provenance": "Original AI-generated Mordrix creature atlas, generated in ChatGPT on November 29, 2026. No copied game artwork.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/bestiary-02.png",
+        "sha256": "31aa70e68f11056fecc61a420b3a60b02ff03f282a47018585eafc47509dc778",
+        "width": 1254
+      }
+    },
+    "bestiary-03": {
+      "provenance": "Original AI-generated Mordrix creature atlas, generated in ChatGPT November 29, 2026.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/bestiary-03.png",
+        "sha256": "302a3607af66eac7e4e6973c71e95fbaf1b5497ccdae7ac660b477f2049cc6ae",
+        "width": 1254
+      }
+    }
+  },
+  "entries": {
+    "enemy:cinder": {
+      "batch": "bestiary-01",
+      "bytes": 30594,
+      "height": 384,
+      "path": "art/painted/enemies/cinder.webp",
+      "sha256": "95a7311db9a1ab78d4aba067c816228ae2920c8c50cea99ae365e35df3df40c0",
+      "sourceCrop": [
+        422,
+        401,
+        839,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:coin-wraith": {
+      "batch": "bestiary-02",
+      "bytes": 34590,
+      "height": 384,
+      "path": "art/painted/enemies/coin-wraith.webp",
+      "sha256": "17cbae23301e2c93ba1abceaf743444df382855cdf0c59c9c7236dc8637df518",
+      "sourceCrop": [
+        421,
+        421,
+        833,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:dawn-regent": {
+      "batch": "bestiary-03",
+      "bytes": 53236,
+      "height": 384,
+      "path": "art/painted/enemies/dawn-regent.webp",
+      "sha256": "8baf8db9c7267218888959ca3489874825ca3c625c1bc16f3bee4eacdcf011fa",
+      "sourceCrop": [
+        4,
+        631,
+        623,
+        1250
+      ],
+      "width": 384
+    },
+    "enemy:dusk-archer": {
+      "batch": "bestiary-02",
+      "bytes": 35500,
+      "height": 384,
+      "path": "art/painted/enemies/dusk-archer.webp",
+      "sha256": "01775b834a94f16eabb0d3d79e8c1df04330f209148cd679146350e4dacdcfdf",
+      "sourceCrop": [
+        839,
+        3,
+        1251,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:dusk-oracle": {
+      "batch": "bestiary-03",
+      "bytes": 43994,
+      "height": 384,
+      "path": "art/painted/enemies/dusk-oracle.webp",
+      "sha256": "5d9bd1cd24f80720d1e17eeddec15dbe65f199e921c2de1108fe6f715bc8e9ae",
+      "sourceCrop": [
+        631,
+        631,
+        1250,
+        1250
+      ],
+      "width": 384
+    },
+    "enemy:fractured-shell": {
+      "batch": "bestiary-02",
+      "bytes": 38022,
+      "height": 384,
+      "path": "art/painted/enemies/fractured-shell.webp",
+      "sha256": "b02b0f5b8817d1f4c134d2d57ce23e2b1899a846168d3a3b035d1a18fef6f6e0",
+      "sourceCrop": [
+        3,
+        839,
+        415,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:fuse-moth": {
+      "batch": "bestiary-02",
+      "bytes": 37496,
+      "height": 384,
+      "path": "art/painted/enemies/fuse-moth.webp",
+      "sha256": "edeea151a44ef757c5e1dca4da333064982d8ca3f731565efe40ae11a5208b96",
+      "sourceCrop": [
+        421,
+        3,
+        833,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:grave-hound": {
+      "batch": "bestiary-02",
+      "bytes": 33206,
+      "height": 384,
+      "path": "art/painted/enemies/grave-hound.webp",
+      "sha256": "983307914316b756395d5cdfcb4ea95b47602fe0bf47e38d7b31a885fcd35830",
+      "sourceCrop": [
+        3,
+        3,
+        415,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:hollow-caller": {
+      "batch": "bestiary-02",
+      "bytes": 41324,
+      "height": 384,
+      "path": "art/painted/enemies/hollow-caller.webp",
+      "sha256": "1826db8f01d56d2710af0db9534f7545f8e1e78f8d01f0e1546badf39718c8d3",
+      "sourceCrop": [
+        839,
+        839,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:husk": {
+      "batch": "bestiary-01",
+      "bytes": 27864,
+      "height": 384,
+      "path": "art/painted/enemies/husk.webp",
+      "sha256": "e07e0e81a593ea2266d4c6c4275fd07431109d06723b1bc34e559db80a16ab36",
+      "sourceCrop": [
+        2,
+        2,
+        418,
+        397
+      ],
+      "width": 384
+    },
+    "enemy:lancer": {
+      "batch": "bestiary-01",
+      "bytes": 28158,
+      "height": 384,
+      "path": "art/painted/enemies/lancer.webp",
+      "sha256": "48e748beadfe2a577b92622e8dc9bf821b127060581bd6025693fc75f83db12b",
+      "sourceCrop": [
+        843,
+        805,
+        1259,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:leech": {
+      "batch": "bestiary-01",
+      "bytes": 25746,
+      "height": 384,
+      "path": "art/painted/enemies/leech.webp",
+      "sha256": "bbaddcb7e7f2f64702ed336964fd00dffeba250aedbc23cb57da0fee02f3428a",
+      "sourceCrop": [
+        422,
+        805,
+        839,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:mire": {
+      "batch": "bestiary-01",
+      "bytes": 27686,
+      "height": 384,
+      "path": "art/painted/enemies/mire.webp",
+      "sha256": "26efb5d58a3fba5596257b49ca4736b8f885b0f3fd92c8f8e7ab4c57d5c51b55",
+      "sourceCrop": [
+        2,
+        401,
+        418,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:mirror-mantle": {
+      "batch": "bestiary-02",
+      "bytes": 39244,
+      "height": 384,
+      "path": "art/painted/enemies/mirror-mantle.webp",
+      "sha256": "7b4859b0cb4dba6ef13a04f8adc6c14c57480149d96874412523973aee57895f",
+      "sourceCrop": [
+        839,
+        421,
+        1251,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:pale-pilgrim": {
+      "batch": "bestiary-03",
+      "bytes": 45222,
+      "height": 384,
+      "path": "art/painted/enemies/pale-pilgrim.webp",
+      "sha256": "6d2faa1eb75c607d6091e172db125f7838dff51735a95b3d5ed3aabb0ea6dc27",
+      "sourceCrop": [
+        4,
+        4,
+        623,
+        623
+      ],
+      "width": 384
+    },
+    "enemy:sentinel": {
+      "batch": "bestiary-01",
+      "bytes": 30602,
+      "height": 384,
+      "path": "art/painted/enemies/sentinel.webp",
+      "sha256": "d3d68db90918741a3990d02f480144a5c1a2d09894440cdf763fb3261f183969",
+      "sourceCrop": [
+        843,
+        2,
+        1259,
+        397
+      ],
+      "width": 384
+    },
+    "enemy:stone-latch": {
+      "batch": "bestiary-02",
+      "bytes": 43416,
+      "height": 384,
+      "path": "art/painted/enemies/stone-latch.webp",
+      "sha256": "90250c880f1729a7f8731521c82d7f4f6ebfb58d4be8681ec732d36d79499a2c",
+      "sourceCrop": [
+        3,
+        421,
+        415,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:thorn": {
+      "batch": "bestiary-01",
+      "bytes": 26256,
+      "height": 384,
+      "path": "art/painted/enemies/thorn.webp",
+      "sha256": "ffc24c9cae510c6cda47904634dbf0683a5b8f30de28ee85714776a9a22dcbe2",
+      "sourceCrop": [
+        2,
+        805,
+        418,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:twin-fang": {
+      "batch": "bestiary-03",
+      "bytes": 40140,
+      "height": 384,
+      "path": "art/painted/enemies/twin-fang.webp",
+      "sha256": "3f728d657c42a3e89f2b2fa6e4aead99c69aba4a9dcc63ec42c1e465029fd32e",
+      "sourceCrop": [
+        631,
+        4,
+        1250,
+        623
+      ],
+      "width": 384
+    },
+    "enemy:veil-stepper": {
+      "batch": "bestiary-02",
+      "bytes": 31798,
+      "height": 384,
+      "path": "art/painted/enemies/veil-stepper.webp",
+      "sha256": "def5e59a3c42472e1066d924aaf85c9c989572947fd654c3f4cb4e75753f6957",
+      "sourceCrop": [
+        421,
+        839,
+        833,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:warden": {
+      "batch": "bestiary-01",
+      "bytes": 31684,
+      "height": 384,
+      "path": "art/painted/enemies/warden.webp",
+      "sha256": "61fcfe91f06b9da4b83df81776903ff0b65c4e8da3b32076880afcf5e3106605",
+      "sourceCrop": [
+        843,
+        401,
+        1259,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:wisp": {
+      "batch": "bestiary-01",
+      "bytes": 18534,
+      "height": 384,
+      "path": "art/painted/enemies/wisp.webp",
+      "sha256": "7717085639c9dc840444a581bd38ef74a1a73bc846e7af3b10bc2f353d835fb7",
+      "sourceCrop": [
+        422,
+        2,
+        839,
+        397
+      ],
+      "width": 384
+    }
+  },
+  "version": 2
+}
