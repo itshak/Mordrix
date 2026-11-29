@@ -16,3 +16,21 @@ test('static dungeon draw-call budget in the real WebGL renderer',async({page},i
  mkdirSync('reports',{recursive:true});
  writeFileSync('reports/draw-calls-'+info.project.name+'.json',JSON.stringify({commit:process.env.GITHUB_SHA??'local',profile:info.project.name,calls,triangles,viewport:page.viewportSize()},null,2));
 });
+
+test('stationary dungeon stops drawing and interaction wakes the renderer',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Actual WebGL renderer gate on required Chromium profiles');
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toBeVisible();
+ const count=async()=>Number(await canvas.getAttribute('data-render-frames')??0);
+ await expect.poll(count).toBeGreaterThan(0);
+ // Wait for initial springs to settle, then require a genuinely idle interval.
+ await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
+ const idle=await count();
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ await page.getByRole('button',{name:/^equip /i}).click();
+ await expect(page.getByText('THE RING · TURN 1',{exact:true})).toBeVisible();
+ await expect.poll(count).toBeGreaterThan(idle);
+ await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
+ mkdirSync('reports',{recursive:true});writeFileSync('reports/demand-rendering-'+info.project.name+'.json',JSON.stringify({profile:info.project.name,idleFramesPer1100ms:0,initialFrames:idle,afterInteraction:await count()},null,2));
+});
