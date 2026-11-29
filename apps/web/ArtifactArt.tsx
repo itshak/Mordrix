@@ -12,10 +12,12 @@ const silhouettes:Record<Slot,string>={
  mask:'M9 13Q32 3 55 13L52 33 43 51 32 58 21 51 12 33z M17 23l11 3-8 9z M47 23l-11 3 8 9z',
  necklace:'M12 7Q9 31 32 43Q55 31 52 7L47 7Q50 29 32 37Q14 29 17 7z M32 34l12 13-12 12-12-12z',
  charm:'M32 5l7 17 18 3-13 12 3 19-15-9-15 9 3-19L7 25l18-3z',
+ jar:'M22 5h20v9l8 8v25Q50 56 32 58Q14 56 14 47V22l8-8z M19 29h26v14H19z',
+ gem:'M32 4l21 18-8 25-13 13-13-13-8-25z M11 22h42 M32 4l-9 18 9 38 9-38z',
  spellbook:'M8 10L29 6 32 12 35 6 56 10v43l-21-3-3 5-3-5-21 3z M32 12v40',
  scroll:'M12 11Q5 17 13 22h6v28q0 8 8 8h23q-7-6-7-13V15q0-9-9-9H13z M19 22h24 M26 29h11 M26 36h11'
 };
-const colors=['#f5c45b','#55b6e6','#8ed0d7','#f0b68a','#9a8bdc','#65b5da','#a0ccd2','#60c9ff','#b7a7f3','#e0a76f','#a9d58d','#d38bdc','#ead1a0'];
+const colors=['#f5c45b','#55b6e6','#8ed0d7','#f0b68a','#9a8bdc','#65b5da','#a0ccd2','#60c9ff','#b7a7f3','#e0a76f','#a9d58d','#93c8ae','#d6b3f8','#d38bdc','#ead1a0'];
 const order=Object.keys(silhouettes);
 export function ArtifactArt({slot,itemId}:{slot:Slot;itemId?:string}){
  const id=useId(),color=colors[order.indexOf(slot)],equipped=!!itemId;

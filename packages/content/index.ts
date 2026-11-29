@@ -1,6 +1,7 @@
-export const slots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','spellbook','scroll'] as const;
+export const legacySlots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','spellbook','scroll'] as const;
+export const slots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','jar','gem','spellbook','scroll'] as const;
 export type Slot=typeof slots[number];
-export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',spellbook:'Spellbook',scroll:'Scroll'};
+export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',jar:'Jar',gem:'Gem',spellbook:'Spellbook',scroll:'Scroll'};
 export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number; clarity:number; crit:number; dodge:number; health:number; stealth:number};
 export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string;thorns?:number;piercing?:number;drain?:number};
 export const enemies: Enemy[] = [
@@ -14,10 +15,11 @@ export const enemies: Enemy[] = [
 {id:'leech',name:'Vein Leech',hp:6,attack:3,armor:0,speed:4,poison:0,blast:0,drain:2,symbol:'◉'},
 {id:'lancer',name:'Ash Lancer',hp:5,attack:2,armor:0,speed:3,poison:0,blast:0,piercing:2,symbol:'†'}
 ];
-export type Rarity="common"|"rare"|"epic";
-export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity};
-export const itemPrice=(item:Item)=>item.rarity==="epic"?12:item.rarity==="rare"?8:5;
-export const items:Item[]=[
+export type Rarity="common"|"rare"|"epic"|"legendary";
+export type BuildRole="offense-guard"|"vitality-control"|"clarity-resources"|"agility-status"|"shared";
+export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity;role?:BuildRole};
+export const itemPrice=(item:Item)=>item.rarity==="legendary"?18:item.rarity==="epic"?12:item.rarity==="rare"?8:5;
+export const legacyItems:Item[]=[
 {id:'knife',name:'Grave Knife',slot:'weapon',stats:{attack:2}},
 {id:'axe',name:'Ash Cleaver',slot:'weapon',stats:{attack:3,speed:-1}},
 {id:'rapier',name:'Thorn Rapier',slot:'weapon',stats:{attack:1,speed:2}},
@@ -48,9 +50,48 @@ export const items:Item[]=[
 {id:'silverthread',name:'Silver Thread',slot:'necklace',rarity:'rare',stats:{stealth:15,dodge:5}},
 {id:'nightglove',name:'Nightweave Gloves',slot:'hands',rarity:'common',stats:{attack:1,speed:2}}
 ];
+// Authored original expansion. Legacy registry and ordering stay immutable.
+const expansion:Item[]=[
+ {id:'duskbrand',name:'Duskbrand',slot:'weapon',rarity:'rare',role:'offense-guard',stats:{attack:4,speed:-1}},
+ {id:'glass-needle',name:'Glass Needle',slot:'weapon',rarity:'epic',role:'agility-status',stats:{attack:3,speed:3,health:-2}},
+ {id:'last-oath',name:'Last Oath',slot:'weapon',rarity:'legendary',role:'offense-guard',stats:{attack:7,armor:1,health:-4}},
+ {id:'wax-coat',name:'Waxen Coat',slot:'armor',rarity:'common',role:'vitality-control',stats:{health:3,armor:1}},
+ {id:'iron-vow',name:'Iron Vow',slot:'armor',rarity:'epic',role:'offense-guard',stats:{armor:4,shield:2,speed:-2}},
+ {id:'sundown-mail',name:'Sundown Mail',slot:'armor',rarity:'legendary',role:'vitality-control',stats:{armor:4,health:6,speed:-2}},
+ {id:'moth-lantern',name:'Moth Lantern',slot:'light',rarity:'common',role:'clarity-resources',stats:{clarity:2}},
+ {id:'pale-beacon',name:'Pale Beacon',slot:'light',rarity:'rare',role:'clarity-resources',stats:{clarity:4,health:-1}},
+ {id:'eclipse-lamp',name:'Eclipse Lamp',slot:'light',rarity:'legendary',role:'clarity-resources',stats:{clarity:7,crit:8,health:-3}},
+ {id:'bramble-cowl',name:'Bramble Cowl',slot:'head',rarity:'common',role:'offense-guard',stats:{armor:1,health:1}},
+ {id:'oracle-crown',name:'Oracle Crown',slot:'head',rarity:'epic',role:'clarity-resources',stats:{clarity:5,dodge:5}},
+ {id:'moth-wraps',name:'Moth Wraps',slot:'hands',rarity:'rare',role:'agility-status',stats:{speed:2,crit:5}},
+ {id:'basalt-fists',name:'Basalt Fists',slot:'hands',rarity:'epic',role:'offense-guard',stats:{attack:3,armor:1,speed:-1}},
+ {id:'cinder-greaves',name:'Cinder Greaves',slot:'legs',rarity:'rare',role:'offense-guard',stats:{armor:2,health:2}},
+ {id:'mist-cloth',name:'Mist Cloth',slot:'legs',rarity:'epic',role:'agility-status',stats:{speed:3,stealth:10}},
+ {id:'frost-soles',name:'Frost Soles',slot:'boots',rarity:'epic',role:'agility-status',stats:{speed:4,dodge:8,armor:-1}},
+ {id:'pilgrim-shoes',name:'Pilgrim Shoes',slot:'boots',rarity:'common',role:'vitality-control',stats:{health:2,speed:1}},
+ {id:'mirror-buckler',name:'Mirror Buckler',slot:'offhand',rarity:'epic',role:'offense-guard',stats:{shield:5,armor:2,speed:-1}},
+ {id:'moth-mask',name:'Moth Mask',slot:'mask',rarity:'common',role:'agility-status',stats:{stealth:12,dodge:4}},
+ {id:'ivory-visage',name:'Ivory Visage',slot:'mask',rarity:'epic',role:'clarity-resources',stats:{clarity:4,crit:10}},
+ {id:'mire-chain',name:'Mire Chain',slot:'necklace',rarity:'common',role:'vitality-control',stats:{health:3}},
+ {id:'oath-thread',name:'Oath Thread',slot:'necklace',rarity:'epic',role:'offense-guard',stats:{attack:2,shield:2}},
+ {id:'quiet-idol',name:'Quiet Idol',slot:'charm',rarity:'rare',role:'agility-status',stats:{stealth:18,speed:1}},
+ {id:'salt-jar',name:'Salt Jar',slot:'jar',rarity:'common',role:'vitality-control',stats:{health:2}},
+ {id:'ash-jar',name:'Ash Jar',slot:'jar',rarity:'rare',role:'clarity-resources',stats:{clarity:3,shield:1}},
+ {id:'deep-vessel',name:'Deep Vessel',slot:'jar',rarity:'epic',role:'vitality-control',stats:{health:6,armor:1}},
+ {id:'sealed-night',name:'Sealed Night',slot:'jar',rarity:'legendary',role:'vitality-control',stats:{health:9,shield:3,speed:-1}},
+ {id:'smoke-quartz',name:'Smoke Quartz',slot:'gem',rarity:'common',role:'shared',stats:{clarity:1,crit:3}},
+ {id:'blood-prism',name:'Blood Prism',slot:'gem',rarity:'rare',role:'offense-guard',stats:{attack:2,health:-1}},
+ {id:'lunar-splinter',name:'Lunar Splinter',slot:'gem',rarity:'epic',role:'agility-status',stats:{speed:2,dodge:8,clarity:1}},
+ {id:'starless-diamond',name:'Starless Diamond',slot:'gem',rarity:'legendary',role:'clarity-resources',stats:{clarity:6,crit:12,armor:-1}}
+];
+const legacyRole=(i:Item):BuildRole=>i.slot==='weapon'||i.slot==='offhand'||i.slot==='armor'?'offense-guard':i.slot==='light'||i.slot==='spellbook'||i.slot==='mask'?'clarity-resources':i.slot==='boots'||i.slot==='hands'?'agility-status':'vitality-control';
+export const items:Item[]=[...legacyItems.map(i=>({...i,role:legacyRole(i)})),...expansion];
+export const rarityOf=(i:Item):Rarity=>i.rarity??'common';
+export const expandedContentVersion=6;
+export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};
 export const contentVersion=5;
 export function validateContent(es=enemies,gear=items){
  const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
- for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
+ for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
 }
 validateContent();

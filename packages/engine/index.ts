@@ -1,5 +1,5 @@
 import {openReward,applyReward,rerollCost,demoEconomy,type RewardSession,type RewardLedger,type RewardOutcome,type RewardAction,type RewardRarity} from './rewards.ts';
-import {enemies,items,itemPrice,contentVersion,type Slot,type Stats} from '../content/index.ts';
+import {enemies,items,legacyItems,itemPrice,contentVersion,expandedContentVersion,rarityOf,soulYields,type Slot,type Stats} from '../content/index.ts';
 export type Card={id:string;kind:'enemy'|'gear'|'heal'|'hazard'|'exit'|'curse'|'shrine';ref?:string;hp?:number;poison?:number;poisonSource?:string;frozen?:boolean;options?:string[];shop?:boolean};
 export type Command={id:string;action:'attack'|'pass'|'equip'|'decline'|'take'|'exit'|'reroll'|'cast'|'read'|'reward-open'|'reward-choose'|'reward-reroll'|'reward-abandon';item?:string;session?:string;revision?:number;offer?:string};
 export type DamageKind='physical'|'piercing'|'curse'|'poison'|'explosion'|'reflect'|'hazard';
@@ -10,7 +10,7 @@ export type Intent={source:string;target:string;kind:'strike'|'pass'|'explosion'
 export type Preview={legal:boolean;action:Command;summary:string;intents:Intent[];outgoing?:{min:number;max:number;criticalChance:number};incoming?:{min:number;max:number};chances?:{stealth?:number;dodge?:number;parry?:number;curseResist?:number};poisonTick:number;lethalRisk:boolean|null;projectedHp?:{min:number;max:number};certainOutcomes?:OutcomeEvent[]};
 export const ruleProfile={version:6,curseBase:50,curseCap:90,cursePerClarity:1,speedTie:'player-first'} as const;
 export type Region="normal"|"sanctuary"|"trial";
-export type State={version:2;rules:6|7;content:number;reward?:RewardSession;openedRewards?:RewardLedger['opened'];seed:number;rng:number;room:number;region:Region;route:Region[];boons:{attack:number;armor:number;clarity:number};turn:number;hp:number;maxHp:number;souls:number;spellReady:number;poison:number;poisonSource?:string;shield:number;gear:Partial<Record<Slot,string>>;ring:Card[];gap:number;status:'playing'|'won'|'lost';log:Command[];message:string};
+export type State={version:2;rules:6|7|8;content:number;reward?:RewardSession;openedRewards?:RewardLedger['opened'];seed:number;rng:number;room:number;region:Region;route:Region[];boons:{attack:number;armor:number;clarity:number};turn:number;hp:number;maxHp:number;souls:number;spellReady:number;poison:number;poisonSource?:string;shield:number;gear:Partial<Record<Slot,string>>;ring:Card[];gap:number;status:'playing'|'won'|'lost';log:Command[];message:string};
 export const roomNames=['The Ashen Gate','The Mire Below','The Ossuary','The Hollow Crown'];
 export function roomName(s:State){return s.region==='sanctuary'?'The Silent Sanctuary':s.region==='trial'?'The Thorn Crucible':roomNames[s.room]}
 export function stats(s:State):Stats{const out:Stats={attack:4+s.boons.attack,armor:s.boons.armor,speed:3,evade:34,shield:0,clarity:s.boons.clarity,crit:0,dodge:0,health:0,stealth:0};for(const id of Object.values(s.gear)){const item=items.find(i=>i.id===id);if(item)for(const k of Object.keys(item.stats) as (keyof Stats)[])out[k]+=item.stats[k]??0}out.stealth=clamp(out.evade+out.stealth+Math.floor(out.speed/2),80);out.evade=out.stealth;out.dodge=clamp(out.dodge+Math.floor(out.speed/2),80);out.crit=clamp(out.crit+Math.floor(out.clarity/1.5),80);return out}
@@ -40,30 +40,43 @@ export function potionEffect(target:PotionTarget,source:string,kind:'normal'|'cu
 function random(s:State){s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296}
 function choose<T>(s:State,a:T[]):T{return a[Math.floor(random(s)*a.length)]!}
 function generate(s:State){let n=0;const card=(kind:Card['kind'],ref?:string,hp?:number):Card=>({id:s.room+'-'+n++,kind,ref,hp});const foe=(id:string)=>card('enemy',id,enemies.find(e=>e.id===id)!.hp);
+ const catalogue=s.rules===8?items:legacyItems;
  const slot:Slot[]=['weapon','armor','charm','boots'];
- const gear=(sl:Slot)=>card('gear',choose(s,items.filter(i=>i.slot===sl&&!i.rarity)).id);
+ const gear=(sl:Slot)=>card('gear',choose(s,catalogue.filter(i=>i.slot===sl&&(s.rules===8?rarityOf(i)==='common':!i.rarity))).id);
  s.ring=s.room===3?[gear('weapon'),foe('warden'),card('heal'),gear('armor'),card('exit')]:[gear(slot[s.room]),foe(choose(s,enemies.slice(0,Math.min(5,3+s.room))).id),card('heal'),gear(slot[s.room+1]),foe(choose(s,enemies.slice(0,5)).id),card('hazard'),card('exit')];
  if(s.room>0&&s.room<3){const extra:Slot[]=['head','hands','legs','offhand','mask','necklace'];const reward=gear(extra[Math.floor(random(s)*extra.length)]);reward.options=[reward.ref!,s.room===1?'tome':'sigil',items.find(i=>i.slot===extra[(extra.indexOf(items.find(i=>i.id===reward.ref)!.slot)+1)%extra.length])!.id];s.ring.splice(s.ring.length-1,0,reward)}
  if(s.room===1)s.ring.splice(5,0,card('curse'));
- if(s.room===2){const merchant=card('gear');merchant.shop=true;const pool=items.filter(i=>i.rarity);merchant.options=[];while(merchant.options.length<3){const n=Math.floor(random(s)*pool.length);merchant.options.push(pool.splice(n,1)[0].id)}merchant.ref=merchant.options[0];s.ring.splice(5,0,merchant)}
+ if(s.room===2){const merchant=card('gear');merchant.shop=true;const pool=catalogue.filter(i=>i.rarity);merchant.options=[];while(merchant.options.length<3){const n=Math.floor(random(s)*pool.length);merchant.options.push(pool.splice(n,1)[0].id)}merchant.ref=merchant.options[0];s.ring.splice(5,0,merchant)}
  if(s.region==='sanctuary'){
   s.ring=[card('heal'),card('shrine','attack'),card('shrine','armor'),card('shrine','clarity'),card('exit','trial'),card('exit')];
  }else if(s.region==='trial'){
   const reward=card('gear','bloodsteel');reward.options=['bloodsteel','hollowheart','moonward'];
   s.ring=[foe('thorn'),foe('leech'),card('heal'),foe('lancer'),reward,card('heal'),card('exit')];
  }else if(s.room<2){const gate=card('exit',s.room===0?'sanctuary':'trial');s.ring.splice(s.ring.findIndex(c=>c.kind==='hazard'),1,gate)}
+ if(s.rules===8){
+  for(const c of s.ring.filter(c=>c.options)){
+   if(c.shop){c.options=catalogue.filter(i=>rarityOf(i)!=='common').map(i=>i.id);c.ref=c.options[0]}
+   else{const rarity=s.region==='trial'?'epic':s.room===1?'common':'rare';c.options=catalogue.filter(i=>rarityOf(i)===rarity).map(i=>i.id);c.ref=c.options[0]}
+  }
+  if(s.region==='normal'&&(s.room===1||s.room===2)){
+   // Dedicated active relics are discoverable independently of the large treasure pool.
+   s.ring.splice(s.ring.length-1,0,card('gear',s.room===1?'tome':'sigil'));
+  }
+  if(s.room===2&&s.region==='normal'){const chest=card('gear','last-oath');chest.options=catalogue.filter(i=>rarityOf(i)==='legendary').map(i=>i.id);s.ring.splice(s.ring.length-1,0,chest)}
+ }
  s.gap=0;
 }
-export function start(seed:number,rules:6|7=6):State{const s:State={version:2,rules,content:contentVersion,seed:seed>>>0,rng:seed>>>0,room:0,region:"normal",route:["normal"],boons:{attack:0,armor:0,clarity:0},turn:0,hp:16,maxHp:16,souls:0,spellReady:0,poison:0,shield:0,gear:{light:"emberlight"},ring:[],gap:0,status:'playing',log:[],message:'The gate opens.'};generate(s);return s}
+export function start(seed:number,rules:6|7|8=6):State{const s:State={version:2,rules,content:rules===8?expandedContentVersion:contentVersion,seed:seed>>>0,rng:seed>>>0,room:0,region:"normal",route:["normal"],boons:{attack:0,armor:0,clarity:0},turn:0,hp:16,maxHp:16,souls:0,spellReady:0,poison:0,shield:0,gear:{light:"emberlight"},ring:[],gap:0,status:'playing',log:[],message:'The gate opens.'};generate(s);return s}
 export function neighbors(s:State):Card[]{const n=s.ring.length;return n?[s.ring[(s.gap+n-1)%n],s.ring[s.gap%n]].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i):[]}
 export function rewardInfo(s:State,c:Card){
  const kind=c.shop?'shop':s.region==='trial'?'corpse':'treasure';
- const rarity:RewardRarity=c.shop?'rare':s.region==='trial'?'epic':'common';
+ const rarity:RewardRarity=c.shop?'rare':s.rules===8&&c.options?.every(id=>rarityOf(items.find(i=>i.id===id)!)==='legendary')?'legendary':s.region==='trial'?'epic':s.rules===8&&s.room===2?'rare':'common';
  return {kind:kind as 'shop'|'corpse'|'treasure',rarity,opening:kind==='treasure'?demoEconomy[rarity].opening:0};
 }
-const pendingReward=(s:State)=>s.rules===7&&s.reward&&!s.reward.closed?s.reward:undefined;
+const pendingReward=(s:State)=>s.rules>=7&&s.reward&&!s.reward.closed?s.reward:undefined;
 function rewardPool(s:State,c:Card,reroll=false){
- const pool=reroll?items.filter(i=>!c.shop||i.rarity).map(i=>i.id):(c.options??[]);
+ const catalogue=s.rules===8?items:legacyItems;
+ const pool=reroll?catalogue.filter(i=>s.rules===8&&!c.shop?rarityOf(i)===rewardInfo(s,c).rarity:!c.shop||i.rarity).map(i=>i.id):(c.options??[]);
  return pool.filter(id=>{const i=items.find(x=>x.id===id);return i&&s.gear[i.slot]!==id});
 }
 export function legal(s:State):Command[]{
@@ -77,12 +90,12 @@ export function legal(s:State):Command[]{
    ...(session.kind!=='shop'&&session.kind!=='stray'&&s.souls>=rerollCost(session,demoEconomy)&&rewardPool(s,c,true).some(i=>!session.offers.some(o=>o.item===i))?[{...base,action:'reward-reroll' as const}]:[]),{...base,action:'reward-abandon'}];
  }
  return legacyLegal(s).flatMap(c=>{
-  if(s.rules!==7)return [c];
+  if(s.rules<7)return [c];
   const card=s.ring.find(x=>x.id===c.id);
   if(!card?.options)return [c];
   if(c.action==='pass'||c.action==='decline')return [c];
   return [];
- }).concat(s.rules===7?neighbors(s).filter(c=>c.options&&!s.openedRewards?.some(x=>x.source===c.id)&&s.souls>=rewardInfo(s,c).opening&&rewardPool(s,c).length>0).map(c=>({id:c.id,action:'reward-open' as const})):[]);
+ }).concat(s.rules>=7?neighbors(s).filter(c=>c.options&&!s.openedRewards?.some(x=>x.source===c.id)&&s.souls>=rewardInfo(s,c).opening&&rewardPool(s,c).length>0).map(c=>({id:c.id,action:'reward-open' as const})):[]);
 }
 function legacyLegal(s:State):Command[]{if(s.status!=='playing')return [];return neighbors(s).flatMap(c=>{const actions:Command['action'][]=c.kind==='enemy'?['attack','pass']:c.kind==='gear'?['equip','decline','pass']:c.kind==='exit'?((s.room===3||s.region==='trial')&&s.ring.some(x=>x.kind==='enemy')?['pass']:['exit','pass']):['take','pass'];if(c.options){const choices:Command[]=c.options.filter(item=>!c.shop||s.souls>=itemPrice(items.find(i=>i.id===item)!)).map(item=>({id:c.id,action:'equip',item}));return [...choices,{id:c.id,action:'decline'},{id:c.id,action:'pass'},...(!c.shop&&s.souls>=4?[{id:c.id,action:'reroll' as const}]:[])]}return actions.map(action=>({id:c.id,action}))})}
 export function artifactActions(s:State):Command[]{if(s.status!=='playing'||pendingReward(s))return [];const out:Command[]=[];if(s.gear.spellbook==='tome'&&s.turn>=s.spellReady&&neighbors(s).some(c=>c.kind==='enemy'))out.push({id:'spellbook',action:'cast'});if(s.gear.scroll==='sigil')out.push({id:'scroll',action:'read'});return out}
@@ -127,11 +140,11 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,intern
   if(e.poison&&s.hp>0)poison(target.id,'player',s.poison+e.poison);
  };
  // Resolve one death at a time in ring order. Capture adjacency before removal.
- const deaths=()=>{while(true){const dead=s.ring.find(x=>x.kind==='enemy'&&x.hp!<=0);if(!dead)break;const e=enemies.find(x=>x.id===dead.ref)!;const idx=s.ring.indexOf(dead);const adjacent=[s.ring[(idx+s.ring.length-1)%s.ring.length],s.ring[(idx+1)%s.ring.length]];const nearPlayer=neighbors(s).some(x=>x.id===dead.id);const cause=lethal.get(dead.id)??{source:'environment',credit:'environment'};remove(s,dead.id);const reward=Math.max(1,Math.round(e.hp*(1+Math.max(0,p.clarity)*.035)));s.souls+=reward;outcomes.push({type:'death',source:cause.source,target:dead.id,credit:cause.credit,reward});events.push(e.name+' falls','+'+reward+' souls');if(e.blast&&!dead.frozen){events.push('Explosion');if(nearPlayer)damage(dead.id,'player','explosion',e.blast,cause.credit);for(const x of new Set(adjacent))if(x!==dead&&x.kind==='enemy'&&x.hp!>0)damage(dead.id,x,'explosion',e.blast,cause.credit)}}};
+ const deaths=()=>{while(true){const dead=s.ring.find(x=>x.kind==='enemy'&&x.hp!<=0);if(!dead)break;const e=enemies.find(x=>x.id===dead.ref)!;const idx=s.ring.indexOf(dead);const adjacent=[s.ring[(idx+s.ring.length-1)%s.ring.length],s.ring[(idx+1)%s.ring.length]];const nearPlayer=neighbors(s).some(x=>x.id===dead.id);const cause=lethal.get(dead.id)??{source:'environment',credit:'environment'};remove(s,dead.id);const reward=Math.max(1,Math.round((s.rules===8?soulYields[e.id]:e.hp)*(1+Math.max(0,p.clarity)*.035)));s.souls+=reward;outcomes.push({type:'death',source:cause.source,target:dead.id,credit:cause.credit,reward});events.push(e.name+' falls','+'+reward+' souls');if(e.blast&&!dead.frozen){events.push('Explosion');if(nearPlayer)damage(dead.id,'player','explosion',e.blast,cause.credit);for(const x of new Set(adjacent))if(x!==dead&&x.kind==='enemy'&&x.hp!>0)damage(dead.id,x,'explosion',e.blast,cause.credit)}}};
  let pendingExit=false;
  if(cmd.action==='cast'){s.spellReady=s.turn+3;for(const foe of neighbors(s).filter(x=>x.kind==='enemy')){damage('spellbook',foe,'piercing',3,'player');events.push('Embers hit '+label(foe)+' for 3')}deaths()}
  else if(cmd.action==='read'){delete s.gear.scroll;outcomes.push({type:'status',source:'scroll',target:'player',kind:'shield',before:s.shield,after:s.shield+4});s.shield+=4;poison('scroll','player',0);events.push('Ward Sigil: +4 shield, poison cleansed')}
- else if(cmd.action==='reroll'){s.souls-=4;if(!decide){const pool=items.filter(i=>!c.options!.includes(i.id)&&s.gear[i.slot]!==i.id);c.options=[];while(c.options.length<3&&pool.length){const index=Math.floor(random(s)*pool.length);c.options.push(pool.splice(index,1)[0].id)}c.ref=c.options[0];}events.push('Cache rerolled for 4 souls')}
+ else if(cmd.action==='reroll'){s.souls-=4;if(!decide){const pool=legacyItems.filter(i=>!c.options!.includes(i.id)&&s.gear[i.slot]!==i.id);c.options=[];while(c.options.length<3&&pool.length){const index=Math.floor(random(s)*pool.length);c.options.push(pool.splice(index,1)[0].id)}c.ref=c.options[0];}events.push('Cache rerolled for 4 souls')}
  else if(c.kind==='enemy'){const e=enemies.find(x=>x.id===c.ref)!;
  if(cmd.action==='pass'){if(c.frozen||roll(p.stealth)){events.push('Sneaked past '+e.name);react('player',c.id,'stealth')}else strike(e,c);pass(s,i)}
  else {const deal=(n:number,critical:boolean)=>damage('player',c,'physical',n,'player',critical);const hit=()=>{const raw=p.attack-e.armor;const critical=raw>0&&roll(p.crit);const dealt=Math.max(1,raw)*(critical?2:1);deal(dealt,critical);if(c.frozen&&c.hp!>0){delete c.frozen;outcomes.push({type:'status',source:'player',target:c.id,kind:'freeze',before:1,after:0})}events.push('Struck '+e.name+' for '+dealt+(critical?' (critical)':''));if(e.thorns){damage(c.id,'player','reflect',e.thorns);events.push('Thorns '+e.thorns)}};if(p.speed>=e.speed){hit();if(c.hp!>0&&s.hp>0)strike(e,c)}else{strike(e,c);if(s.hp>0)hit()}deaths()}
@@ -157,7 +170,7 @@ function resolveCommand(state:State,cmd:Command,decide?:(chance:number)=>boolean
  // Opening and rerolling are never simulated by forecasts: they would expose hidden RNG.
  if(decide&&(cmd.action==='reward-open'||cmd.action==='reward-reroll'))return {state,events:[],outcomes:[],accepted:true};
  const info=rewardInfo(state,c);
- const r=cmd.action==='reward-open'?openReward(ledger,{id:'reward:'+c.id,source:c.id,kind:info.kind,rarity:info.rarity,pool:rewardPool(state,c)},demoEconomy):
+ const r=cmd.action==='reward-open'?openReward(ledger,{id:'reward:'+c.id,source:c.id,kind:info.kind,rarity:info.rarity,pool:rewardPool(state,c),...(state.rules===8&&c.shop?{prices:Object.fromEntries(items.map(i=>[i.id,demoEconomy[rarityOf(i)].shop]))}:{})},demoEconomy):
  applyReward(ledger,{session:cmd.session!,revision:cmd.revision!,action:cmd.action==='reward-choose'?'choose':cmd.action==='reward-reroll'?'reroll':'abandon',...(cmd.offer?{offer:cmd.offer}:{})} as RewardAction,demoEconomy,rewardPool(state,c,true));
  if(!r.accepted)return invalid;
  const next:State={...state,souls:r.state.souls,rng:r.state.rng,reward:r.state.session,openedRewards:r.state.opened,log:decide?state.log:[...state.log,{...cmd}]};
@@ -252,9 +265,9 @@ export function preview(s:State,cmd:Command):Preview{
  return result;
 }
 export function forecast(s:State,cmd:Command):string{return preview(s,cmd).summary}
-export function restore(raw:string):State{const parsed=JSON.parse(raw) as State;if(parsed.version!==2||(parsed.rules!==6&&parsed.rules!==7)||parsed.content!==contentVersion||!Number.isInteger(parsed.seed)||!Array.isArray(parsed.log)||parsed.log.length>100000)throw Error('Incompatible save');let s=start(parsed.seed,parsed.rules);for(const c of parsed.log){const r=transition(s,c);if(!r.accepted)throw Error('Invalid replay');s=r.state}if(JSON.stringify(s)!==JSON.stringify(parsed))throw Error('Save state does not match replay');return s}
+export function restore(raw:string):State{const parsed=JSON.parse(raw) as State;if(parsed.version!==2||(![6,7,8].includes(parsed.rules))||parsed.content!==(parsed.rules===8?expandedContentVersion:contentVersion)||!Number.isInteger(parsed.seed)||!Array.isArray(parsed.log)||parsed.log.length>100000)throw Error('Incompatible save');let s=start(parsed.seed,parsed.rules);for(const c of parsed.log){const r=transition(s,c);if(!r.accepted)throw Error('Invalid replay');s=r.state}if(JSON.stringify(s)!==JSON.stringify(parsed))throw Error('Save state does not match replay');return s}
 export function policy(s:State):Command{const opts=legal(s);return opts.find(x=>x.action==='reward-choose')??opts.find(x=>x.action==='reward-abandon')??opts.find(x=>x.action==='equip')??opts.find(x=>x.action==='reward-open')??opts.find(x=>x.action==='take'&&s.ring.find(c=>c.id===x.id)?.kind==='heal')??opts.find(x=>x.action==='attack')??opts.find(x=>x.action==='exit'&&!s.ring.find(c=>c.id===x.id)?.ref)??opts.find(x=>x.action==='take'&&s.ring.find(c=>c.id===x.id)?.kind==='shrine')??opts.find(x=>x.action==='exit')??opts.find(x=>x.action==='pass'&&x.id===s.ring[s.gap]?.id)??opts[0]!}
-export function simulate(seed:number,rules:6|7=6){let s=start(seed,rules);while(s.status==='playing'&&s.turn<200&&s.log.length<400)s=transition(s,policy(s)).state;return s}
+export function simulate(seed:number,rules:6|7|8=6){let s=start(seed,rules);while(s.status==='playing'&&s.turn<200&&s.log.length<400)s=transition(s,policy(s)).state;return s}
 
 
 export function branchPolicy(s:State):Command{
@@ -269,4 +282,4 @@ export function branchPolicy(s:State):Command{
  if(s.room===3&&!s.gear.armor){const armor=opts.find(c=>c.action==='equip'&&items.find(i=>i.id===(c.item??s.ring.find(x=>x.id===c.id)?.ref))?.slot==='armor');return armor??opts.find(c=>c.action==='pass'&&c.id===neighbors(s)[0]?.id)??policy(s)}
  return gear??opts.find(x=>x.action==='reward-open')??(s.hp<s.maxHp?heal:undefined)??opts.find(c=>c.action==='attack')??opts.find(c=>c.action==='exit')??opts.find(c=>c.action==='pass'&&c.id===neighbors(s).at(-1)?.id)??policy(s)
 }
-export function simulateBranch(seed:number,rules:6|7=6){let s=start(seed,rules);while(s.status==='playing'&&s.turn<200&&s.log.length<400)s=transition(s,branchPolicy(s)).state;return s}
+export function simulateBranch(seed:number,rules:6|7|8=6){let s=start(seed,rules);while(s.status==='playing'&&s.turn<200&&s.log.length<400)s=transition(s,branchPolicy(s)).state;return s}

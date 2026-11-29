@@ -30,3 +30,17 @@ test('v7 paid treasure persists across reload and stale choice cannot double-equ
  expect(saved).toEqual(JSON.parse(JSON.stringify(transition(rerolled,chosen).state)));
  expect(await page.evaluate(()=>localStorage.getItem('mordrix-save-v6'))).toBe('preserved-v6');
 });
+
+test('v8 15-slot equipment HUD fits the viewport',async({page})=>{
+ await page.goto('/?rules=8');
+ await expect(page.getByText('V0.12 PREVIEW',{exact:true})).toBeVisible();
+ const slots=page.locator('.expanded-inventory .artifact-slot');
+ await expect(slots).toHaveCount(15);
+ await expect(page.getByRole('button',{name:'Jar: Empty'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Gem: Empty'})).toBeVisible();
+ for(const size of [{width:1440,height:900},{width:1024,height:768},{width:390,height:844},{width:844,height:390}]){
+  await page.setViewportSize(size);
+  const boxes=await slots.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
+  for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(size.width+1);expect(b.top).toBeGreaterThanOrEqual(-1);expect(b.bottom).toBeLessThanOrEqual(size.height+1)}
+ }
+});

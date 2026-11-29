@@ -97,3 +97,48 @@ test('v6 saves remain compatible; v7 seeded policies terminate and replay',()=>{
   const s=policy(i,7);assert.notEqual(s.status,'playing');assert.equal(s.rules,7);assert.deepEqual(restore(JSON.stringify(s)),s);assert.ok(Number.isFinite(stats(s).attack));
  }
 });
+
+import {slots,rarityOf,soulYields,enemies,validateContent} from '../packages/content/index.ts';
+test('expanded registry covers all 15 slots, four rarity tiers and original build roles',()=>{
+ assert.equal(slots.length,15);assert.ok(items.length>=50);validateContent();
+ for(const slot of slots)assert.ok(items.some(i=>i.slot===slot),slot);
+ for(const r of ['common','rare','epic','legendary'])assert.ok(items.some(i=>rarityOf(i)===r),r);
+ for(const role of ['offense-guard','vitality-control','clarity-resources','agility-status'])assert.ok(items.some(i=>i.role===role),role);
+ assert.ok(items.every(i=>i.role));assert.ok(enemies.every(e=>Number.isSafeInteger(soulYields[e.id])&&soulYields[e.id]>0));
+});
+test('v8 merchant prices derive from actual item rarity and preserve old profiles',()=>{
+ const {state,command}=reachableReward('shop',8);
+ const opened=transition(state,command);assert.ok(opened.accepted);assert.equal(opened.state.content,6);
+ for(const o of opened.state.reward!.offers)assert.equal(o.price,demoEconomy[rarityOf(items.find(i=>i.id===o.item)!)].shop);
+ assert.deepEqual(restore(JSON.stringify(opened.state)),opened.state);
+ for(const rules of [6,7] as const){const old=simulate(42,rules);assert.equal(old.content,5);assert.deepEqual(restore(JSON.stringify(old)),old)}
+});
+test('v8 reward rarity pools, rerolls and replacement apply exactly',()=>{
+ const {state,command}=reachableReward('treasure',8);
+ const opened=transition(state,command).state;
+ assert.equal(opened.reward!.rarity,'common');
+ for(const o of opened.reward!.offers)assert.equal(rarityOf(items.find(i=>i.id===o.item)!),'common');
+ const rerolled=transition(opened,legal(opened).find(c=>c.action==='reward-reroll')!).state;
+ assert.equal(rerolled.reward!.revision,1);
+ for(const o of rerolled.reward!.offers)assert.equal(rarityOf(items.find(i=>i.id===o.item)!),'common');
+ const choice=legal(rerolled).find(c=>c.action==='reward-choose')!,item=items.find(i=>i.id===choice.item)!;
+ const expected=stats({...rerolled,gear:{...rerolled.gear,[item.slot]:item.id}});
+ const result=transition(rerolled,choice).state;
+ assert.deepEqual(stats(result),expected);assert.equal(result.gear[item.slot],item.id);
+ assert.deepEqual(restore(JSON.stringify(result)),result);
+});
+test('v8 negative health and shield replacement do not refill spent shields',()=>{
+ const base={...start(42,8),gear:{weapon:'last-oath',jar:'sealed-night',offhand:'mirror-buckler'} as const,maxHp:21,hp:10,shield:1,ring:[{id:'swap',kind:'gear' as const,ref:'salt-jar'},{id:'exit',kind:'exit' as const}],gap:0};
+ const r=transition(base,{id:'swap',action:'equip'});
+ assert.equal(r.state.maxHp,14);assert.equal(r.state.hp,3);assert.equal(r.state.shield,0);assert.equal(r.state.gear.weapon,'last-oath');
+ const gem={...base,ring:[{id:'swap',kind:'gear' as const,ref:'smoke-quartz'},{id:'exit',kind:'exit' as const}]};
+ const g=transition(gem,{id:'swap',action:'equip'});assert.equal(g.state.shield,1);
+});
+test('v8 distributed seeds terminate, acquire original gear and replay',()=>{
+ const acquired=new Set<string>();
+ for(const run of [simulate,simulateBranch])for(let i=0;i<100;i++){
+  const s=run(Math.imul(i+1,2654435761)>>>0,8);assert.notEqual(s.status,'playing');assert.ok(s.souls>=0);Object.values(s.gear).forEach(x=>acquired.add(x));assert.deepEqual(restore(JSON.stringify(s)),s);
+ }
+ assert.ok([...acquired].some(id=>items.find(i=>i.id===id)?.slot==='jar'));
+ assert.ok([...acquired].some(id=>items.find(i=>i.id===id)?.slot==='gem'));
+});

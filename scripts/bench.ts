@@ -13,11 +13,13 @@ const results=seeds.map(seed=>simulate(seed));const outcomes={won:results.filter
 if(process.env.VERIFY_ONLY==='1'){
  const v7seeds=Array.from({length:count},(_,i)=>Math.imul(i+1,2654435761)>>>0);
  const policies=[['normal',simulate],['branch',simulateBranch]] as const;
- const v7=Object.fromEntries(policies.map(([name,run])=>{
-  const states=v7seeds.map(seed=>run(seed,7));
-  const summary={won:states.filter(s=>s.status==='won').length,lost:states.filter(s=>s.status==='lost').length,unfinished:states.filter(s=>s.status==='playing').length,rewardRuns:states.filter(s=>s.reward).length};
-  if(summary.unfinished||!summary.won)throw Error('v7 '+name+' '+JSON.stringify(summary));
-  return [name,summary];
- }));
- writeFileSync('reports/reward-simulation.json',JSON.stringify({rules:7,seedCount:count,seedCorpus:'multiplicative-u32-v1',policies:v7},null,2));console.log(JSON.stringify({rules:7,v7}));
+ for(const rules of [7,8] as const){
+  const results=Object.fromEntries(policies.map(([name,run])=>{
+   const states=v7seeds.map(seed=>run(seed,rules));
+   const summary={won:states.filter(s=>s.status==='won').length,lost:states.filter(s=>s.status==='lost').length,unfinished:states.filter(s=>s.status==='playing').length,rewardRuns:states.filter(s=>s.reward).length,uniqueEquippedItems:[...new Set(states.flatMap(s=>Object.values(s.gear)))].sort(),minSouls:Math.min(...states.map(s=>s.souls))};
+   if(summary.unfinished||!summary.won)throw Error('v'+rules+' '+name+' '+JSON.stringify(summary));
+   return [name,summary];
+  }));
+  writeFileSync('reports/reward-simulation-v'+rules+'.json',JSON.stringify({rules,seedCount:count,seedCorpus:'multiplicative-u32-v1',policies:results},null,2));console.log(JSON.stringify({rules,results}));
+ }
 }

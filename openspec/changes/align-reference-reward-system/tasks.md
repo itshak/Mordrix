@@ -4,10 +4,10 @@
 - [x] Implement isolated pure reward-session reducer, explicit economy profiles and transaction tests (run-journal/equipment/UI integration below remains open).
 - [x] Add versioned session state, actions and typed economic outcomes; save/replay pending sessions; retain v6 saves. (v7 opt-in preview; v6 remains default.)
 - [ ] Finish atomic paid/free/stray/shop opening, two offers, revision-bound choice, abandonment and tiered rerolls. (Paid/free/shop sessions integrated; direct stray gear still uses legacy equip, rarity pools and final shop pricing pending.)
-- [ ] Add independent soul yields and short/experimental economy profiles with source-linked decisions.
+- [x] Add independent soul yields and short/experimental economy profiles with source-linked decisions (calibration harness still pending).
 ## 2. Builds
-- [ ] Add jar/gem and 50 original items; four rarity tiers, roles, shared pool and validated effect schema.
-- [ ] Implement atomic stat/effect replacement with health/shield edge-case fixtures.
+- [ ] Add jar/gem and 50 original items; four rarity tiers, roles, shared pool and validated effect schema. (60 items, 15 slots, four roles plus shared, rarity pools implemented; declarative triggered effects pending.)
+- [ ] Implement atomic stat/effect replacement with health/shield edge-case fixtures. (Stat replacement and negative HP/shield fixtures pass; triggered effect replacement pending.)
 - [ ] Implement standard/compromise/specialist stat choices and exact previews.
 - [ ] Implement explicit active target validation, event recharge and scroll consumption.
 ## 3. UI

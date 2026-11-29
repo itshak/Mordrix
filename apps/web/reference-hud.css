@@ -88,3 +88,10 @@ main.visual-mode{background:#030507}
 @media(max-height:500px) and (min-width:600px){.visual-mode .hud .health-stat{min-height:22px;padding:2px 7px}.visual-mode .health-stat strong{font-size:1rem}.visual-mode .health-stat progress{height:10px}.visual-mode .hud .stat-strip{padding:2px 4px}.visual-mode .hud .stat-token{padding:1px 3px;gap:3px}.visual-mode .stat-token span,.visual-mode .stat-token strong{font-size:1rem}}
 
 .relic-choice.rarity-rare{border-color:#6ba8d8;background:linear-gradient(#304f70,#111a2b 65%)}.relic-choice.rarity-epic{border-color:#b888df;background:linear-gradient(#543369,#20162c 65%)}.rarity-label{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#d1c6b0}.rarity-rare .rarity-label{color:#acd9ff}.rarity-epic .rarity-label{color:#e3b9ff}.relic-choice:disabled{opacity:.55;cursor:not-allowed}.relic-choice:disabled:hover{filter:none}
+
+/* Expanded inventory retains the same two active slots at the right. */
+.visual-mode .expanded-inventory{grid-template-columns:repeat(13,minmax(0,1fr)) repeat(2,minmax(58px,1.35fr))}
+@media(max-width:760px){.visual-mode .expanded-inventory{grid-template-columns:repeat(8,minmax(0,1fr))}.visual-mode .expanded-inventory .artifact-slot>small{font-size:.48rem}}
+@media(max-height:500px) and (min-width:761px){.visual-mode .expanded-inventory{grid-template-columns:repeat(13,minmax(0,1fr)) repeat(2,minmax(40px,1.3fr))}}
+.relic-choice.rarity-legendary{border-color:#e6bd68;background:linear-gradient(#594525,#21170e 65%)}
+.rarity-legendary .rarity-label{color:#ffdb8d}

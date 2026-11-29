@@ -22,7 +22,7 @@ export type RewardSession={id:string;source:string;kind:RewardKind;rarity:Reward
 export type RewardLedger={souls:number;rng:number;session?:RewardSession;opened?:Array<{id:string;source:string}>};
 export type RewardOutcome={type:'debit';amount:number}|{type:'offer';revision:number;offers:Offer[]}|{type:'acquire';item:string;offerId:string}|{type:'close';reason:'chosen'|'abandoned'|'sold-out'};
 export type RewardResult={accepted:boolean;state:RewardLedger;outcomes:RewardOutcome[];reason?:string;commitsTurn:boolean};
-export type OpenReward={source:string;id:string;kind:RewardKind;rarity:RewardRarity;pool:readonly string[]};
+export type OpenReward={source:string;id:string;kind:RewardKind;rarity:RewardRarity;pool:readonly string[];prices?:Readonly<Record<string,number>>};
 export type RewardAction={session:string;revision:number;action:'choose';offer:string}|{session:string;revision:number;action:'reroll'|'abandon'};
 const reject=(state:RewardLedger,reason:string):RewardResult=>({accepted:false,state,outcomes:[],reason,commitsTurn:false});
 const validMoney=(n:number)=>Number.isSafeInteger(n)&&n>=0;
@@ -42,7 +42,8 @@ export function openReward(state:RewardLedger,request:OpenReward,profile:Economy
  if(!validMoney(cost)||state.souls<cost)return reject(state,'insufficient souls');
  const picked=sample(request.pool,state.rng,request.kind==='stray'?1:2);
  if(!picked.chosen.length)return reject(state,'empty pool');
- const offers=makeOffers(request.id,0,picked.chosen,request.kind==='shop'?tier.shop:0);
+ const offers=makeOffers(request.id,0,picked.chosen,request.kind==='shop'?tier.shop:0).map(o=>request.kind==='shop'&&request.prices?{...o,price:request.prices[o.item]??o.price}:o);
+ if(offers.some(o=>!validMoney(o.price)))return reject(state,'invalid offer price');
  const session:RewardSession={id:request.id,source:request.source,kind:request.kind,rarity:request.rarity,revision:0,rerollCount:0,openingPaid:cost,offers,consumed:[],closed:false};
  return {accepted:true,state:{...state,souls:state.souls-cost,rng:picked.rng,session,opened:[...(state.opened??[]),{id:request.id,source:request.source}]},outcomes:[...(cost?[{type:'debit' as const,amount:cost}]:[]),{type:'offer',revision:0,offers}],commitsTurn:false};
 }
