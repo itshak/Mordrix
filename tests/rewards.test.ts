@@ -142,3 +142,49 @@ test('v8 distributed seeds terminate, acquire original gear and replay',()=>{
  assert.ok([...acquired].some(id=>items.find(i=>i.id===id)?.slot==='jar'));
  assert.ok([...acquired].some(id=>items.find(i=>i.id===id)?.slot==='gem'));
 });
+
+import {statChoices} from '../packages/engine/builds.ts';
+import {artifactActions,type State} from '../packages/engine/index.ts';
+test('v9 standard, compromise and specialist deltas apply once with exact HP preview',()=>{
+ for(const kind of ['standard','compromise','specialist'] as const){
+  for(const option of statChoices(kind)){
+   const state:State={...start(42,9),ring:[{id:'altar',kind:'shrine',statChoice:kind},{id:'exit',kind:'exit'}],gap:0};
+   const command=legal(state).find(c=>c.action==='stat-choose'&&c.item===option.id)!;
+   const prediction=preview(state,command),r=transition(state,command);
+   assert.ok(r.accepted);assert.deepEqual(r.state.permanent,option.delta);
+   assert.equal(r.state.turn,1);assert.equal(r.state.maxHp,16+(option.delta.health??0));
+   assert.deepEqual(prediction.projectedHp,{min:r.state.hp,max:r.state.hp});
+   assert.equal(transition(r.state,command).state,r.state);
+  }
+ }
+});
+test('v9 spell targeting is explicit, stale targets are rejected and recharge requires three executed attacks',()=>{
+ let s:State={...start(42,9),gear:{spellbook:'tome',scroll:'sigil',weapon:'knife'},spellCharge:3,ring:[{id:'a',kind:'enemy',ref:'husk',hp:20},{id:'b',kind:'enemy',ref:'husk',hp:20},{id:'c',kind:'enemy',ref:'husk',hp:20},{id:'e',kind:'enemy',ref:'husk',hp:20}],gap:0};
+ const cast=artifactActions(s).find(c=>c.action==='cast'&&c.target==='a')!;
+ assert.ok(cast);assert.equal(transition(s,{...cast,target:'b'}).state,s);assert.equal(transition(s,{...cast,atTurn:-1}).state,s);
+ const r=transition(s,cast);assert.ok(r.accepted);assert.equal(r.state.spellCharge,0);
+ assert.equal(r.state.ring.find(c=>c.id==='a')!.hp,15);assert.equal(r.state.ring.find(c=>c.id==='e')!.hp,20);
+ assert.equal(transition(r.state,cast).state,r.state);s=r.state;
+ const read=artifactActions(s).find(c=>c.action==='read')!;
+ s=transition(s,read).state;assert.equal(s.gear.scroll,undefined);assert.equal(s.spellCharge,0);
+ s=transition(s,{id:'a',action:'pass'}).state;assert.equal(s.spellCharge,0);
+ for(let i=0;i<3;i++){const attack=legal(s).find(c=>c.action==='attack')!;s=transition(s,attack).state;assert.equal(s.spellCharge,i+1)}
+ assert.ok(artifactActions(s).some(c=>c.action==='cast'));
+});
+test('v9 equipped triggered effects apply deterministically, disappear on replacement and do not affect v8',()=>{
+ const state:State={...start(42,9),gear:{weapon:'glass-needle',jar:'deep-vessel',offhand:'mirror-buckler'},shield:0,hp:8,maxHp:22,ring:[{id:'a',kind:'enemy',ref:'husk',hp:8},{id:'b',kind:'enemy',ref:'husk',hp:1},{id:'e',kind:'exit'}],gap:0};
+ const hit=transition(state,{id:'a',action:'attack'});assert.ok(hit.outcomes.some(e=>e.type==='status'&&e.kind==='poison'&&e.target==='a'&&e.after===2));
+ const kill=transition({...state,ring:[{id:'a',kind:'enemy',ref:'husk',hp:1},{id:'e',kind:'exit'}]},{id:'a',action:'attack'});
+ assert.equal(kill.state.hp,10);assert.equal(kill.state.shield,1);
+ const old=transition({...state,rules:8},{id:'a',action:'attack'});assert.ok(!old.outcomes.some(e=>e.type==='status'&&e.kind==='poison'));
+ const replacement=transition({...state,ring:[{id:'swap',kind:'gear',ref:'salt-jar'},{id:'e',kind:'exit'}]},{id:'swap',action:'equip'}).state;
+ const replaced={...replacement,ring:[{id:'a',kind:'enemy' as const,ref:'husk',hp:1},{id:'e',kind:'exit' as const}],gap:0};
+ assert.ok(!transition(replaced,{id:'a',action:'attack'}).outcomes.some(e=>e.type==='heal'&&e.source==='deep-vessel'));
+});
+test('v9 distributed replay retains permanent changes and all earlier profiles',()=>{
+ let count=0;
+ for(const run of [simulate,simulateBranch])for(let i=0;i<100;i++){
+  const s=run(Math.imul(i+1,2654435761)>>>0,9);assert.notEqual(s.status,'playing');assert.deepEqual(restore(JSON.stringify(s)),s);if(Object.keys(s.permanent??{}).length)count++;
+ }
+ assert.ok(count>0);
+});

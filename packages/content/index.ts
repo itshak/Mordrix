@@ -17,7 +17,8 @@ export const enemies: Enemy[] = [
 ];
 export type Rarity="common"|"rare"|"epic"|"legendary";
 export type BuildRole="offense-guard"|"vitality-control"|"clarity-resources"|"agility-status"|"shared";
-export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity;role?:BuildRole};
+export type ItemEffect={trigger:"hit";kind:"poison";amount:number}|{trigger:"kill";kind:"heal"|"shield"|"cleanse";amount:number};
+export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity;role?:BuildRole;effects?:readonly ItemEffect[]};
 export const itemPrice=(item:Item)=>item.rarity==="legendary"?18:item.rarity==="epic"?12:item.rarity==="rare"?8:5;
 export const legacyItems:Item[]=[
 {id:'knife',name:'Grave Knife',slot:'weapon',stats:{attack:2}},
@@ -53,7 +54,7 @@ export const legacyItems:Item[]=[
 // Authored original expansion. Legacy registry and ordering stay immutable.
 const expansion:Item[]=[
  {id:'duskbrand',name:'Duskbrand',slot:'weapon',rarity:'rare',role:'offense-guard',stats:{attack:4,speed:-1}},
- {id:'glass-needle',name:'Glass Needle',slot:'weapon',rarity:'epic',role:'agility-status',stats:{attack:3,speed:3,health:-2}},
+ {id:'glass-needle',name:'Glass Needle',slot:'weapon',rarity:'epic',role:'agility-status',effects:[{trigger:'hit',kind:'poison',amount:2}],stats:{attack:3,speed:3,health:-2}},
  {id:'last-oath',name:'Last Oath',slot:'weapon',rarity:'legendary',role:'offense-guard',stats:{attack:7,armor:1,health:-4}},
  {id:'wax-coat',name:'Waxen Coat',slot:'armor',rarity:'common',role:'vitality-control',stats:{health:3,armor:1}},
  {id:'iron-vow',name:'Iron Vow',slot:'armor',rarity:'epic',role:'offense-guard',stats:{armor:4,shield:2,speed:-2}},
@@ -69,7 +70,7 @@ const expansion:Item[]=[
  {id:'mist-cloth',name:'Mist Cloth',slot:'legs',rarity:'epic',role:'agility-status',stats:{speed:3,stealth:10}},
  {id:'frost-soles',name:'Frost Soles',slot:'boots',rarity:'epic',role:'agility-status',stats:{speed:4,dodge:8,armor:-1}},
  {id:'pilgrim-shoes',name:'Pilgrim Shoes',slot:'boots',rarity:'common',role:'vitality-control',stats:{health:2,speed:1}},
- {id:'mirror-buckler',name:'Mirror Buckler',slot:'offhand',rarity:'epic',role:'offense-guard',stats:{shield:5,armor:2,speed:-1}},
+ {id:'mirror-buckler',name:'Mirror Buckler',slot:'offhand',rarity:'epic',role:'offense-guard',effects:[{trigger:'kill',kind:'shield',amount:1}],stats:{shield:5,armor:2,speed:-1}},
  {id:'moth-mask',name:'Moth Mask',slot:'mask',rarity:'common',role:'agility-status',stats:{stealth:12,dodge:4}},
  {id:'ivory-visage',name:'Ivory Visage',slot:'mask',rarity:'epic',role:'clarity-resources',stats:{clarity:4,crit:10}},
  {id:'mire-chain',name:'Mire Chain',slot:'necklace',rarity:'common',role:'vitality-control',stats:{health:3}},
@@ -77,8 +78,8 @@ const expansion:Item[]=[
  {id:'quiet-idol',name:'Quiet Idol',slot:'charm',rarity:'rare',role:'agility-status',stats:{stealth:18,speed:1}},
  {id:'salt-jar',name:'Salt Jar',slot:'jar',rarity:'common',role:'vitality-control',stats:{health:2}},
  {id:'ash-jar',name:'Ash Jar',slot:'jar',rarity:'rare',role:'clarity-resources',stats:{clarity:3,shield:1}},
- {id:'deep-vessel',name:'Deep Vessel',slot:'jar',rarity:'epic',role:'vitality-control',stats:{health:6,armor:1}},
- {id:'sealed-night',name:'Sealed Night',slot:'jar',rarity:'legendary',role:'vitality-control',stats:{health:9,shield:3,speed:-1}},
+ {id:'deep-vessel',name:'Deep Vessel',slot:'jar',rarity:'epic',role:'vitality-control',effects:[{trigger:'kill',kind:'heal',amount:2}],stats:{health:6,armor:1}},
+ {id:'sealed-night',name:'Sealed Night',slot:'jar',rarity:'legendary',role:'vitality-control',effects:[{trigger:'kill',kind:'cleanse',amount:1}],stats:{health:9,shield:3,speed:-1}},
  {id:'smoke-quartz',name:'Smoke Quartz',slot:'gem',rarity:'common',role:'shared',stats:{clarity:1,crit:3}},
  {id:'blood-prism',name:'Blood Prism',slot:'gem',rarity:'rare',role:'offense-guard',stats:{attack:2,health:-1}},
  {id:'lunar-splinter',name:'Lunar Splinter',slot:'gem',rarity:'epic',role:'agility-status',stats:{speed:2,dodge:8,clarity:1}},
@@ -92,6 +93,6 @@ export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:
 export const contentVersion=5;
 export function validateContent(es=enemies,gear=items){
  const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
- for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
+ for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);for(const effect of i.effects??[]){if(!Number.isSafeInteger(effect.amount)||effect.amount<=0||!(effect.trigger==='hit'&&effect.kind==='poison'||effect.trigger==='kill'&&['heal','shield','cleanse'].includes(effect.kind)))throw Error('Invalid item effect '+i.id)}ids.add(i.id)}
 }
 validateContent();

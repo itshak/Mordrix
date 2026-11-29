@@ -44,3 +44,31 @@ test('v8 15-slot equipment HUD fits the viewport',async({page})=>{
   for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(size.width+1);expect(b.top).toBeGreaterThanOrEqual(-1);expect(b.bottom).toBeLessThanOrEqual(size.height+1)}
  }
 });
+
+import {reachableBuild} from '../fixtures/build-run.ts';
+import {artifactActions,label} from '../../packages/engine/index.ts';
+test('v9 permanent altar and spell target choices are accessible, cancellable and journaled',async({page})=>{
+ const altar=reachableBuild('altar');
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v9'))localStorage.setItem('mordrix-save-v9',raw)},JSON.stringify(altar));
+ await page.goto('/?rules=9');
+ await expect(page.getByText('V0.13 PREVIEW',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('Disable 3D').check();await page.getByRole('button',{name:'Close settings'}).click();
+ const choice=legal(altar).find(c=>c.action==='stat-choose'&&c.item==='attack')!;
+ const altarCard=altar.ring.find(c=>c.id===choice.id)!;
+ await page.getByRole('button',{name:new RegExp('^[←→] '+label(altarCard)+'$')}).first().click();
+ await page.getByRole('button',{name:/^Choose attack/}).click();
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v9')!));
+ expect(await saved()).toEqual(JSON.parse(JSON.stringify(transition(altar,choice).state)));
+ const spell=reachableBuild('spell');
+ await page.evaluate(raw=>localStorage.setItem('mordrix-save-v9',raw),JSON.stringify(spell));
+ await page.reload();
+ const book=page.getByRole('button',{name:/^Spellbook: Tome of Embers/});
+ await book.click();const dialog=page.getByRole('dialog',{name:'Choose spell target'});
+ await expect(dialog).toBeVisible();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();
+ await expect(dialog).toHaveCount(0);expect(await saved()).toEqual(JSON.parse(JSON.stringify(spell)));
+ await book.click();const cmd=artifactActions(spell).find(c=>c.action==='cast')!;
+ await dialog.getByRole('button',{name:new RegExp('^Cast on '+label(spell.ring.find(c=>c.id===cmd.target)!))}).first().click();
+ await expect(dialog).toHaveCount(0);expect(await saved()).toEqual(JSON.parse(JSON.stringify(transition(spell,cmd).state)));
+ await expect(book).toContainText('Charge 0/3');
+});

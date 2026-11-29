@@ -6,14 +6,14 @@
 - [ ] Finish atomic paid/free/stray/shop opening, two offers, revision-bound choice, abandonment and tiered rerolls. (Paid/free/shop sessions integrated; direct stray gear still uses legacy equip, rarity pools and final shop pricing pending.)
 - [x] Add independent soul yields and short/experimental economy profiles with source-linked decisions (calibration harness still pending).
 ## 2. Builds
-- [ ] Add jar/gem and 50 original items; four rarity tiers, roles, shared pool and validated effect schema. (60 items, 15 slots, four roles plus shared, rarity pools implemented; declarative triggered effects pending.)
-- [ ] Implement atomic stat/effect replacement with health/shield edge-case fixtures. (Stat replacement and negative HP/shield fixtures pass; triggered effect replacement pending.)
-- [ ] Implement standard/compromise/specialist stat choices and exact previews.
-- [ ] Implement explicit active target validation, event recharge and scroll consumption.
+- [x] Add jar/gem and 50 original items; four rarity tiers, roles, shared pool and validated effect schema. (60 items, 15 slots, four roles plus shared, validated on-hit/on-kill effects.)
+- [x] Implement atomic stat/effect replacement with health/shield edge-case fixtures.
+- [x] Implement standard/compromise/specialist stat choices and exact previews.
+- [x] Implement explicit active target validation, event recharge and scroll consumption.
 ## 3. UI
 - [x] Connect v7 treasure/merchant session dialog, open price, two offers, stat comparison, reroll, resume after reload and stale-offer protection. Local Chromium desktop/mobile E2E passed.
-- [ ] Add 15-slot responsive HUD, cost and rarity text, comparison and two-offer session controls.
-- [ ] Add focus-safe target/choice flows and typed reward feedback; verify mouse/touch/keyboard/reduced motion.
+- [x] Add 15-slot responsive HUD, cost and rarity text, comparison and two-offer session controls. (Local desktop/mobile viewport and reward tests pass.)
+- [ ] Add focus-safe target/choice flows and typed reward feedback; verify mouse/touch/keyboard/reduced motion. (Stat and spell target choices and cancel flow implemented and tested locally in desktop/mobile Chromium; full input parity and hosted verification remain.)
 ## 4. Validation
 - [ ] Test replay mid-choice, stale/double actions, affordability, zero/limited pools and negative stat edges.
 - [ ] Evaluate 16-depth synthetic ledger plus short demo with 200 and 2,000 distributed seeds per policy; report by starting gear and depth.
