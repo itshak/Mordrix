@@ -3,8 +3,9 @@ export const slots=['light','head','armor','hands','legs','boots','offhand','wea
 export type Slot=typeof slots[number];
 export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',jar:'Jar',gem:'Gem',spellbook:'Spellbook',scroll:'Scroll'};
 export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number; clarity:number; crit:number; dodge:number; health:number; stealth:number};
-export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string;thorns?:number;piercing?:number;drain?:number};
-export const enemies: Enemy[] = [
+export type Behavior="pursuit"|"bomber"|"ranged"|"blocker"|"flee";
+export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string;thorns?:number;piercing?:number;drain?:number;behavior?:Behavior;};
+export const legacyEnemies: Enemy[] = [
 {id:'husk',name:'Grave Husk',hp:4,attack:2,armor:0,speed:1,poison:0,blast:0,symbol:'☠'},
 {id:'wisp',name:'Needle Wisp',hp:3,attack:2,armor:0,speed:5,poison:0,blast:0,symbol:'✦'},
 {id:'sentinel',name:'Iron Revenant',hp:6,attack:3,armor:2,speed:1,poison:0,blast:0,symbol:'⬟'},
@@ -15,6 +16,16 @@ export const enemies: Enemy[] = [
 {id:'leech',name:'Vein Leech',hp:6,attack:3,armor:0,speed:4,poison:0,blast:0,drain:2,symbol:'◉'},
 {id:'lancer',name:'Ash Lancer',hp:5,attack:2,armor:0,speed:3,poison:0,blast:0,piercing:2,symbol:'†'}
 ];
+export const dynamicEnemies:Enemy[]=[
+ {id:'grave-hound',name:'Grave Hound',hp:6,attack:3,armor:0,speed:4,poison:0,blast:0,symbol:'◇',behavior:'pursuit'},
+ {id:'fuse-moth',name:'Fuse Moth',hp:5,attack:1,armor:0,speed:3,poison:0,blast:4,symbol:'✹',behavior:'bomber'},
+ {id:'dusk-archer',name:'Dusk Archer',hp:5,attack:2,armor:0,speed:2,poison:0,blast:0,symbol:'➶',behavior:'ranged'},
+ {id:'stone-latch',name:'Stone Latch',hp:9,attack:1,armor:2,speed:0,poison:0,blast:0,symbol:'▣',behavior:'blocker'},
+ {id:'coin-wraith',name:'Coin Wraith',hp:4,attack:1,armor:0,speed:5,poison:0,blast:0,symbol:'◈',behavior:'flee'}
+];
+export const enemies:Enemy[]=[...legacyEnemies,...dynamicEnemies];
+export const dynamicSoulYields:Readonly<Record<string,number>>={'grave-hound':7,'fuse-moth':6,'dusk-archer':6,'stone-latch':8,'coin-wraith':12};
+export const dynamicContentVersion=7;
 export type Rarity="common"|"rare"|"epic"|"legendary";
 export type BuildRole="offense-guard"|"vitality-control"|"clarity-resources"|"agility-status"|"shared";
 export type ItemEffect={trigger:"hit";kind:"poison";amount:number}|{trigger:"kill";kind:"heal"|"shield"|"cleanse";amount:number};
@@ -92,7 +103,7 @@ export const expandedContentVersion=6;
 export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};
 export const contentVersion=5;
 export function validateContent(es=enemies,gear=items){
- const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
+ const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.behavior!==undefined&&!["pursuit","bomber","ranged","blocker","flee"].includes(e.behavior)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
  for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);for(const effect of i.effects??[]){if(!Number.isSafeInteger(effect.amount)||effect.amount<=0||!(effect.trigger==='hit'&&effect.kind==='poison'||effect.trigger==='kill'&&['heal','shield','cleanse'].includes(effect.kind)))throw Error('Invalid item effect '+i.id)}ids.add(i.id)}
 }
 validateContent();

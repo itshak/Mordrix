@@ -3,9 +3,10 @@ import {Canvas,useThree,useFrame} from '@react-three/fiber';
 import {animated,useSpring,to} from '@react-spring/three';
 import * as THREE from 'three';
 import {label,neighbors,legal,type Card,type State} from '../engine/index.ts';
+import {nextEnemyIntent,intentText} from '../engine/encounters.ts';
 import {enemies,items} from '../content/index.ts';
 const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
-function art(card:Card){
+function art(card:Card,intent=''){
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
  const [dark,light]=palette[card.kind];const g=x.createLinearGradient(0,0,512,704);g.addColorStop(0,'#191625');g.addColorStop(.45,dark);g.addColorStop(1,'#0b0c13');x.fillStyle=g;x.fillRect(0,0,512,704);
  x.strokeStyle=light;x.lineWidth=5;x.strokeRect(10,10,492,684);x.lineWidth=2;x.strokeRect(22,22,468,660);
@@ -35,6 +36,7 @@ function art(card:Card){
  x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.shop?'MERCHANT':card.options?'CACHE':card.kind.toUpperCase(),256,77);
  if(card.kind==='enemy'){const e=enemies.find(e=>e.id===card.ref)!;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
 x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK'+(card.poison?'  /  ☠ '+card.poison:''):card.shop?'SPEND SOULS':card.options?'CHOOSE A RELIC':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='shrine'?'PERMANENT BOON':card.kind==='curse'?'RISK / REWARD':card.kind==='heal'?'+5 HP':card.kind==='exit'?(card.ref==='sanctuary'?'SAFE ROUTE':card.ref==='trial'?'DANGEROUS ROUTE':'DESCEND'):'TRAP',256,618,430);
+ if(intent){x.fillStyle='#ffdd92';x.font='bold 26px system-ui';x.fillText(intent,256,660,430)}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 export const radius=4.25;
@@ -101,7 +103,7 @@ const Dungeon=memo(function Dungeon({room}:{room:number}){
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp,card.poison,card.options]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules===11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const texture=useMemo(()=>art(card,text),[card.kind,card.ref,card.hp,card.poison,card.options,text]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});

@@ -98,13 +98,13 @@ test('v6 saves remain compatible; v7 seeded policies terminate and replay',()=>{
  }
 });
 
-import {slots,rarityOf,soulYields,enemies,validateContent} from '../packages/content/index.ts';
+import {slots,rarityOf,soulYields,legacyEnemies,validateContent} from '../packages/content/index.ts';
 test('expanded registry covers all 15 slots, four rarity tiers and original build roles',()=>{
  assert.equal(slots.length,15);assert.ok(items.length>=50);validateContent();
  for(const slot of slots)assert.ok(items.some(i=>i.slot===slot),slot);
  for(const r of ['common','rare','epic','legendary'])assert.ok(items.some(i=>rarityOf(i)===r),r);
  for(const role of ['offense-guard','vitality-control','clarity-resources','agility-status'])assert.ok(items.some(i=>i.role===role),role);
- assert.ok(items.every(i=>i.role));assert.ok(enemies.every(e=>Number.isSafeInteger(soulYields[e.id])&&soulYields[e.id]>0));
+ assert.ok(items.every(i=>i.role));assert.ok(legacyEnemies.every(e=>Number.isSafeInteger(soulYields[e.id])&&soulYields[e.id]>0));
 });
 test('v8 merchant prices derive from actual item rarity and preserve old profiles',()=>{
  const {state,command}=reachableReward('shop',8);

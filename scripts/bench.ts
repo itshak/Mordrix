@@ -13,7 +13,7 @@ const results=seeds.map(seed=>simulate(seed));const outcomes={won:results.filter
 if(process.env.VERIFY_ONLY==='1'){
  const v7seeds=Array.from({length:count},(_,i)=>Math.imul(i+1,2654435761)>>>0);
  const policies=[['normal',simulate],['branch',simulateBranch]] as const;
- for(const rules of [7,8,9,10] as const){
+ for(const rules of [7,8,9,10,11] as const){
   const results=Object.fromEntries(policies.map(([name,run])=>{
    const states=v7seeds.map(seed=>run(seed,rules));
    const summary={won:states.filter(s=>s.status==='won').length,lost:states.filter(s=>s.status==='lost').length,unfinished:states.filter(s=>s.status==='playing').length,rewardRuns:states.filter(s=>s.reward).length,uniqueEquippedItems:[...new Set(states.flatMap(s=>Object.values(s.gear)))].sort(),minSouls:Math.min(...states.map(s=>s.souls)),permanentChoiceRuns:states.filter(s=>Object.keys(s.permanent??{}).length>0).length};
