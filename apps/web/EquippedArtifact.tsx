@@ -3,7 +3,8 @@ import {createPortal} from 'react-dom';
 import {ArtifactArt} from './ArtifactArt.tsx';
 import {slotNames,type Item,type Slot,type Stats} from '../../packages/content/index.ts';
 import {referenceEffects,referenceItemStats} from '../../packages/engine/reference-effects.ts';
-import {spellRecharge,type State} from '../../packages/engine/index.ts';
+import {activeEffect,arsenalDescriptions} from '../../packages/engine/arsenal-effects.ts';
+import {bookCharge,spellRecharge,type State} from '../../packages/engine/index.ts';
 
 const names:Record<keyof Stats,string>={attack:'Attack',armor:'Defense',speed:'Speed',clarity:'Clarity',health:'Max health',evade:'Stealth',stealth:'Stealth',crit:'Critical chance',dodge:'Dodge chance',shield:'Shield'};
 const percent=new Set(['evade','stealth','crit','dodge']);
@@ -22,7 +23,10 @@ export function artifactDetails(item:Item,state:State){
   if(item.effects?.some(e=>e.kind==='freeze')){const i=effects.findIndex(e=>e?.includes('freeze'));if(i>=0)effects[i]='On credited kill: freeze an adjacent hostile until struck.'}
   effects.push(...(referenceEffects[item.id]??[]));if(item.id==='deep-vessel')effects.push('Melee hit: transform surviving ordinary creature once, retaining its relative health.');
  }
- if(item.slot==='spellbook'){
+ if(state.rules>=19){
+  effects.push(...(arsenalDescriptions[item.id]??[]));
+  const active=activeEffect(item.id,state.rules);if(active){effects.push(active.description+(active.charge?' Recharges after '+active.charge+' attacks.':' Consumed on use.')+' Free action.');if(item.slot==='spellbook'&&state.gear.spellbook===item.id)effects.push('Charge: '+(state.spellCharge??0)+' / '+active.charge);}
+ }else if(item.slot==='spellbook'){
   effects.push(state.rules>=9?'Cast: deal 5 defense-ignoring damage to one adjacent enemy. Recharges after '+spellRecharge+' attacks.'+(state.rules>=17?' Free action.':''):'Cast: deal 3 damage to adjacent enemies; 3-turn recharge.');
   effects.push(state.rules>=9?'Charge: '+(state.spellCharge??0)+' / '+spellRecharge:state.spellReady>state.turn?'Recharge: '+(state.spellReady-state.turn)+' turns':'Ready to cast.');
  }else if(item.slot==='scroll')effects.push('Read once: gain 4 shield and remove all your poison.'+(state.rules>=17?' Free action.':''));
@@ -58,7 +62,7 @@ export function EquippedArtifact({slot,item,state,active,large,blocked,onActivat
  onPointerEnter={e=>{if(e.pointerType!=='touch'){setHover(true);setDismissed(false)}}} onPointerLeave={()=>{setHover(false);setPinned(false)}}
  onFocus={()=>{setFocused(true);setDismissed(false)}} onBlur={()=>{setFocused(false);setPinned(false)}}
  onClick={()=>{if(active){setDismissed(true);setPinned(false);onActivate()}else if(item){setPinned(!pinned);setDismissed(pinned)}else onActivate()}}>
- <ArtifactArt slot={slot} itemId={item?.id}/><small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<spellRecharge?'Charge '+(state.spellCharge??0)+'/'+spellRecharge:'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
+ <ArtifactArt slot={slot} itemId={item?.id}/><small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<bookCharge(state)?'Charge '+(state.spellCharge??0)+'/'+bookCharge(state):'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
  </button>
  <span className="artifact-sr-description" id={id+'-description'}>{accessible}</span>
  {open&&item&&details&&createPortal(<div ref={panel} role="tooltip" className={'equipped-artifact-tooltip rarity-'+(item.rarity??'common')+(large?' tooltip-large':'')} data-artifact-tooltip={item.id} aria-hidden="true">

@@ -65,6 +65,10 @@ export function generateCampaign(s:State){
   else if(depth<5)rewards.push(gear(equipment[(depth+1)%equipment.length]));
   else rewards.push(reward(random()<.4?higher:tier,random()<.3));
   if(depth>=9)rewards.push(reward(higher,random()<.2));
+  if(s.rules>=19&&!hasModifier(s,'berserker')){
+   const slot=depth===1?'spellbook':depth>1&&depth%3===2?'scroll':undefined;
+   if(slot){const pool=catalogue.filter(i=>i.slot===slot&&tiers.indexOf(rarityOf(i))<=Math.min(2,tiers.indexOf(tier)+1));if(pool.length)rewards[rewards.length-1]=card('gear',pick(pool).id);}
+  }
   const resources=[{...card('heal'),potionSize:10 as const},card('heal'),altar(depth<6?'standard':'compromise')];
   if(depth>=3)resources.push(altar(depth>=10?'specialist':'standard'));
   if(depth>=4)resources.push(card('shrine','shuffle'));

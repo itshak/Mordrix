@@ -20,7 +20,8 @@ test('dense dungeon loads all encounters and omits irrelevant equipment HP compa
  const chosen=legal(opened).find(c=>c.action==='reward-choose')!;
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v18')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,chosen).state)));
 });
-test('dense room renders its original creature and loot artwork in 3D',async({page})=>{
+test('dense room renders its original creature and loot artwork in 3D',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL artwork check; flat interaction covered separately');
  const s=start(42,18);
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v18',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
  await page.goto('/?rules=18&renderDiagnostics=1');

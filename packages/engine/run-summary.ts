@@ -52,7 +52,11 @@ export function summarizeRun(final:State){
     else if(e.credit==='player'){totals.damageDealt+=loss;if(e.critical)totals.criticalHits++}
    }else if(e.type==='heal'&&e.target==='player')totals.healing+=e.amount;
   }
-  if(final.rules>=17&&(card?.ref==='grave'||card?.ref==='sacrifice')&&cmd.action==='take')earned+=Math.max(0,r.state.souls-before.souls-earned);totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);
+  if(final.rules>=19){
+   const spent=(r.rewardOutcomes??[]).reduce((n,e)=>n+(e.type==='debit'?e.amount:0),0)+(card?.ref==='wish'&&cmd.action==='take'?10:0);
+   const extra=r.state.souls-before.souls+spent-earned;
+   totals.soulsEarned+=earned+Math.max(0,extra);totals.soulsSpent+=spent+Math.max(0,-extra);
+  }else{if(final.rules>=17&&(card?.ref==='grave'||card?.ref==='sacrifice')&&cmd.action==='take')earned+=Math.max(0,r.state.souls-before.souls-earned);totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);}
   for(const roll of r.rolls??[]){const t=chances[roll.kind];t.attempts++;if(roll.success)t.successes++}
   if(cmd.action==='attack')totals.attacks++;
   if(cmd.action==='pass')totals.passes++;

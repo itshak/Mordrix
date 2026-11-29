@@ -1,0 +1,8 @@
+- [x] Research item sets, active cooldowns, loot slot preference and damage families.
+- [x] Add 45 original equipment entries across every slot, gated to rule 19.
+- [x] Implement active and passive effects, truthful tooltips and transaction previews.
+- [x] Integrate dedicated active pickups, slot-favored treasure sampling, original art, offline manifest.
+- [x] Add six local regression groups for arsenal availability, free actions, splash, freeze, replay and soul ledger.
+- [x] Local 104 unit tests, 10 browser checks, 380-run balance and forecast study, 13 strict OpenSpec validations.
+- [ ] Hosted validation and deployment verification.
+- [ ] Further special-event fidelity, full reference effect catalogue and human balance acceptance.

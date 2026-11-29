@@ -1,3 +1,4 @@
+import {arsenal} from './relic-expansion.ts';
 export const legacySlots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','spellbook','scroll'] as const;
 export const slots=['light','head','armor','hands','legs','boots','offhand','weapon','mask','necklace','charm','jar','gem','spellbook','scroll'] as const;
 export type Slot=typeof slots[number];
@@ -124,8 +125,8 @@ export const unlockItems:Record<UnlockGroup,Item[]>={
  {id:'hourglass-bone',name:'Hourglass Bone',slot:'charm',rarity:'epic',role:'agility-status',stats:{speed:2,crit:7,armor:-1}},
  {id:'daybreak-thread',name:'Daybreak Thread',slot:'necklace',rarity:'rare',role:'vitality-control',stats:{health:4,clarity:1,attack:-1}}]
 };
-export const items:Item[]=[...baseItems,...unlockGroups.flatMap(g=>unlockItems[g])];
-export function availableItems(rules:number,unlocked:readonly UnlockGroup[]=[]){return rules<8?legacyItems:rules<16?baseItems:[...baseItems,...unlockGroups.filter(g=>unlocked.includes(g)).flatMap(g=>unlockItems[g])]}
+export const items:Item[]=[...baseItems,...unlockGroups.flatMap(g=>unlockItems[g]),...arsenal];
+export function availableItems(rules:number,unlocked:readonly UnlockGroup[]=[]){return rules<8?legacyItems:rules<16?baseItems:[...baseItems,...unlockGroups.filter(g=>unlocked.includes(g)).flatMap(g=>unlockItems[g]),...(rules>=19?arsenal:[])]}
 export const rarityOf=(i:Item):Rarity=>i.rarity??'common';
 export const expandedContentVersion=6;
 export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};

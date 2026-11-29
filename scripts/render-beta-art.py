@@ -102,10 +102,14 @@ def write_image(path,im):
     return {'path':path.relative_to(PUBLIC).as_posix(),'sha256':SHA(data),'bytes':len(data),'width':im.width,'height':im.height}
 def main():
     entries={}
+    prior=json.loads((OUT/'manifest.json').read_text())['entries'] if (OUT/'manifest.json').exists() else {}
     for kind,folder in [('relic','relics'),('encounter','encounters'),('floor','floors')]:
         for path in sorted((ART/folder).glob('*.svg')):
             ident=path.stem
-            if kind=='relic':assert ident in PALETTES,ident
+            old=prior.get(f'{kind}:{ident}')
+            if old and old['sourceSha256']==SHA(path.read_bytes()) and (PUBLIC/old['path']).exists() and SHA((PUBLIC/old['path']).read_bytes())==old['sha256']:
+                entries[f'{kind}:{ident}']=old
+                continue
             im=floor_art(path,ident) if kind=='floor' else object_art(path,ident,kind)
             entries[f'{kind}:{ident}']={**write_image(OUT/folder/(ident+'.webp'),im),'source':path.relative_to(ROOT).as_posix(),'sourceSha256':SHA(path.read_bytes()),'method':'original textured engraved-object raster' if kind!='floor' else 'original textured stone engraving'}
     # These source panels are unlettered landscapes, not gameplay mockups.

@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results=await Promise.all(paths.map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}}));
   return {count:paths.length,valid:results.filter(Boolean).length};
  });
- expect(decoded.count).toBe(206);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBe(296);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  const {origin,stop}=await isolatedOrigin();
