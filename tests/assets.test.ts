@@ -7,17 +7,22 @@ import {bestiary} from '../assets/source/bestiary.ts';
 import {encounters} from '../assets/source/relics.ts';
 import {floors} from '../assets/source/regions.ts';
 import {audioKeys} from '../assets/source/audio.ts';
+import {renderedIndex} from '../packages/presentation/rendered-index.ts';
 import {paintedIndex} from '../packages/presentation/painted-index.ts';
 import {actionCue,loadAudio,defaultAudio} from '../packages/presentation/audio.ts';
 const manifest=JSON.parse(readFileSync('public/art/manifest.json','utf8')) as {version:number;entries:Record<string,{path:string;sha256:string;bytes:number}>};
 test('asset registry covers every creature, relic, encounter and cue, with verified bytes and no external references',()=>{
  const installed=existsSync('public/art/painted/manifest.json')?JSON.parse(readFileSync('public/art/painted/manifest.json','utf8')).entries:{};
- const expected=[...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
+ const rendered=JSON.parse(readFileSync('public/art/rendered/manifest.json','utf8')).entries;
+ assert.equal(Object.keys(installed).length,enemies.length);
+ assert.equal(Object.keys(rendered).length,items.length+Object.keys(encounters).length+floors.length*2);
+ const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);
  assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
+ assert.deepEqual(renderedIndex,Object.fromEntries(Object.keys(rendered).map(k=>[k.startsWith('scene:')?'scenes/'+k.slice(6)+'.webp':manifest.entries[k].path.slice(4),manifest.entries['rendered:'+k].path.slice(4)])));
  const hashes=new Set<string>();
  for(const [key,e] of Object.entries(manifest.entries)){
-  assert.match(e.path,/^art\/(?:painted\/)?(enemies|relics|encounters|floors|audio)\/[a-z0-9-]+\.(svg|wav|webp)$/);
+  assert.match(e.path,/^art\/(?:painted\/|rendered\/)?(enemies|relics|encounters|floors|audio|scenes)\/[a-z0-9-]+\.(svg|wav|webp)$/);
   const data=readFileSync('public/'+e.path);assert.equal(data.length,e.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);
   assert.ok(!hashes.has(e.sha256),key+' duplicate asset');hashes.add(e.sha256);
   if(e.path.endsWith('.svg')){assert.match(data.toString(),/^<svg[^>]+viewBox="0 0 384 384"/);assert.ok(!/<script|<image|<foreignObject|href=|url\(https?:/i.test(data.toString()))}
@@ -33,4 +38,12 @@ test('audio preferences default muted, clamp values and distinguish accepted out
  assert.equal(actionCue({id:'x',action:'attack'},[],'playing'),'guard');
  assert.equal(actionCue({id:'x',action:'exit'},[],'won'),'victory');
  assert.equal(actionCue({id:'x',action:'equip'},[],'playing'),'equip');
+});
+
+test('every rendered illustration retains source provenance and exact authored bytes',()=>{
+ const m=JSON.parse(readFileSync('public/art/rendered/manifest.json','utf8'));
+ for(const [key,e] of Object.entries(m.entries) as [string,{source:string;sourceSha256:string;width:number;height:number}][]){
+  assert.equal(createHash('sha256').update(readFileSync(e.source)).digest('hex'),e.sourceSha256,key);
+  assert.equal(e.width,key.startsWith('scene:')?768:384);assert.equal(e.height,key.startsWith('scene:')?432:384);
+ }
 });

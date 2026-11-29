@@ -1,5 +1,5 @@
 - [x] Define verified painted-pack schema and fallback contract.
 - [x] Implement safe multi-pack import and reproducible manifest/index generation.
-- [ ] Import actual creature, relic and encounter illustrations, not concept screenshots. (All 22 creature portraits installed; remaining painted assets pending.)
-- [ ] Verify actual assets, offline decoding and fallback, then integrated correctness/performance.
+- [x] Integrate actual creature, relic and encounter illustrations. Complete mixed-media library: 22 painted portraits, 66 textured relics, nine textured encounters, four floors and four regional backdrop crops. Independent painted relics were replaced by authored textured raster designs; no mockup UI displayed.
+- [ ] Verify actual assets, offline decoding and fallback, then integrated correctness/performance. (Local tests/build and ten targeted desktop/mobile browser checks pass; exact-commit hosted matrix pending.)
 - [ ] Record final visual/playtest/device acceptance and deployment separately.

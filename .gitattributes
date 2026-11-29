@@ -6,3 +6,5 @@ public/art/**/*.webp binary
 public/art/**/*.png binary
 assets/painted-source/*.png binary
 public/art/painted/manifest.json text eol=lf
+
+public/art/rendered/manifest.json text eol=lf

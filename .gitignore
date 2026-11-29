@@ -12,3 +12,6 @@ test-results/
 *.log
 
 reports/
+
+__pycache__/
+.pw-local/

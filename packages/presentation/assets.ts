@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {renderedIndex} from './rendered-index.ts';
 import {paintedIndex} from './painted-index.ts';
 import type {Card} from '../engine/index.ts';
 export const artEnabled=(rules:number)=>rules>=16&&new URLSearchParams(location.search).get('art')!=='legacy';
@@ -26,7 +27,7 @@ function load(path:string){
 }
 export function useAssetImage(path:string|undefined){
  const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();
- useEffect(()=>{let active=true;if(path){const painted=paintedIndex[path];const selected=painted?load(painted).catch(()=>load(path)):load(path);selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
+ useEffect(()=>{let active=true;if(path){const painted=paintedIndex[path]??renderedIndex[path];const selected=painted?load(painted).catch(()=>load(path)):load(path);selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
  return loaded?.path===path?loaded?.image:undefined;
 }
 export const regionalPalettes=[

@@ -6,14 +6,14 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
  const initial=start(42,16);
  await page.goto('/?rules=16&renderDiagnostics=1');const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(initial.ring.length));
- await expect(page.locator('img[data-relic-art="emberlight"]')).toBeVisible();
+ await expect(page.locator('img[data-relic-art="emberlight"]')).toHaveAttribute("src",/art\/rendered\/relics\/emberlight\.webp/);
  const decoded=await page.evaluate(async()=>{
   const manifest=await (await fetch('./art/manifest.json')).json();
-  const paths=Object.values(manifest.entries).map((x:any)=>x.path as string).filter(p=>/\.(svg|webp)$/.test(p));
-  const results=await Promise.all(paths.map(async path=>{const image=new Image();image.src='./'+path;try{await image.decode();return image.naturalWidth===384}catch{return false}}));
+  const paths=Object.values(manifest.entries).filter((x:any)=>/\.(svg|webp)$/.test(x.path)) as {path:string;width?:number;height?:number}[];
+  const results=await Promise.all(paths.map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}}));
   return {count:paths.length,valid:results.filter(Boolean).length};
  });
- expect(decoded.count).toBeGreaterThanOrEqual(101);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBe(206);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  const {origin,stop}=await isolatedOrigin();
@@ -35,8 +35,8 @@ test('new art and audio remain available after actual offline reload',async({pag
    const bytes=await (await fetch('./art/audio/equip.wav')).arrayBuffer();
    const image=new Image();image.src='./art/enemies/dusk-oracle.svg';await image.decode();
    const manifest=await (await fetch('./art/manifest.json')).json();
-   const paths=Object.values(manifest.entries).map((e:any)=>e.path as string).filter(p=>p.endsWith('.webp'));
-   const painted=await Promise.all(paths.map(async p=>{const im=new Image();im.src='./'+p;await im.decode();return im.naturalWidth===384&&im.naturalHeight===384}));
+   const paths=Object.values(manifest.entries).filter((e:any)=>e.path.endsWith('.webp')) as {path:string;width?:number;height?:number}[];
+   const painted=await Promise.all(paths.map(async p=>{const im=new Image();im.src='./'+p.path;await im.decode();return im.naturalWidth===(p.width??384)&&im.naturalHeight===(p.height??384)}));
    return {wave:new TextDecoder().decode(bytes.slice(0,4)),art:image.naturalWidth,painted:painted.every(Boolean)};
   });
   expect(offline).toEqual({wave:'RIFF',art:384,painted:true});
@@ -55,6 +55,7 @@ test('new art and audio remain available after actual offline reload',async({pag
 test('missing art keeps the card and equipment usable',async({page})=>{
  await page.route('**/art/relics/emberlight.svg',route=>route.abort());
  await page.route('**/art/painted/relics/emberlight.webp',route=>route.abort());
+ await page.route('**/art/rendered/relics/emberlight.webp',route=>route.abort());
  await page.goto('/?rules=16');
  await expect(page.getByRole('button',{name:/^Light: Ember Lantern/})).toBeVisible();
  await expect(page.getByRole('button',{name:/^Light: Ember Lantern/}).locator('svg.artifact-art')).toBeVisible();

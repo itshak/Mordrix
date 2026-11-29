@@ -1,0 +1,860 @@
+{
+  "entries": {
+    "encounter:cache": {
+      "bytes": 8990,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/cache.webp",
+      "sha256": "9320f3a432ae0b192d77d535ddf5414cb631534128ec852d80ac374bb0285065",
+      "source": "public/art/encounters/cache.svg",
+      "sourceSha256": "7d8e008c4daeafb364e57f14f88580d7b530c19f4d05add2871ea8c5c247e9a4",
+      "width": 384
+    },
+    "encounter:curse": {
+      "bytes": 9840,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/curse.webp",
+      "sha256": "0ccd01fc20a4a5f4d9a3adced67a46da689dd9b2c4b1e3c8d92060d1cef9693c",
+      "source": "public/art/encounters/curse.svg",
+      "sourceSha256": "f87cffa344bc7b479fd751ebfc2c5732efd982faf2b7415683fae4e9d889d4c0",
+      "width": 384
+    },
+    "encounter:dawn": {
+      "bytes": 16168,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/dawn.webp",
+      "sha256": "be9d5c5fc16c804556488b255455f3a20ddb4537f13e80f05bf393050a88c479",
+      "source": "public/art/encounters/dawn.svg",
+      "sourceSha256": "76578517641c0fcf3d9acfee2d1abdf8d24445167f9ef6171803760836678b04",
+      "width": 384
+    },
+    "encounter:dusk": {
+      "bytes": 12356,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/dusk.webp",
+      "sha256": "990c6541fbf1f135df5aa1cec590d66251a8c3742586117acdda866b050748bd",
+      "source": "public/art/encounters/dusk.svg",
+      "sourceSha256": "9a491b06ee1ccd9948d2d4185164f4f94cecba060f1aa9d679d0f028355ceaa0",
+      "width": 384
+    },
+    "encounter:exit": {
+      "bytes": 11132,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/exit.webp",
+      "sha256": "50ffdd313d1cedfdbbec86102a975ef96cacebce49a0867d0e28c7a3aaefd708",
+      "source": "public/art/encounters/exit.svg",
+      "sourceSha256": "da86d75d1c2cb4305a7df51d4a09351774ea6a2ba7caf8c6571b955927b0781a",
+      "width": 384
+    },
+    "encounter:hazard": {
+      "bytes": 14170,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/hazard.webp",
+      "sha256": "29a337f19ff3ab13d088f7d48c72682a4f78e5f6dbc4e4f47bca1fe5ef45f338",
+      "source": "public/art/encounters/hazard.svg",
+      "sourceSha256": "e38c0815bc2c356b1d11df1db600b92bf71e3f34c04a97b16204e949d3ea95c1",
+      "width": 384
+    },
+    "encounter:heal": {
+      "bytes": 10392,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/heal.webp",
+      "sha256": "e8b75f183a5c4888ed5e1971fd7cab148dd52b089a2ebb0b6340cf4a7897e3a9",
+      "source": "public/art/encounters/heal.svg",
+      "sourceSha256": "8f804d44dc4604996dbb63d810426fbf93153a3464470f668e01ad2906e9d3bc",
+      "width": 384
+    },
+    "encounter:merchant": {
+      "bytes": 8554,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/merchant.webp",
+      "sha256": "6ab88f120c6d13fabca476e7d92175824efb7c37da58cf80568138cc152d7c9e",
+      "source": "public/art/encounters/merchant.svg",
+      "sourceSha256": "f6ddc40ba9d749614e0bdfbbe69aded8c728d1cf5bc088a47d7919157606e84b",
+      "width": 384
+    },
+    "encounter:shrine": {
+      "bytes": 9410,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/encounters/shrine.webp",
+      "sha256": "d4d2c367a5b96bd63e5702f865729d2e0bdaf34fc1843a173b13372f729eea3f",
+      "source": "public/art/encounters/shrine.svg",
+      "sourceSha256": "7b457da99671e335d4a9d6e7347902099b9e96df02efda9c2fa90acdc6d4a0a6",
+      "width": 384
+    },
+    "floor:ashen": {
+      "bytes": 22886,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/ashen.webp",
+      "sha256": "345eac56b95cbb0aad6cb3bbb10bdcaf20cf069e80ba79652d5632156a9c2db5",
+      "source": "public/art/floors/ashen.svg",
+      "sourceSha256": "a11b80608ff3769191022c575fb2b036386e05e884be3c36396437322cc18678",
+      "width": 384
+    },
+    "floor:silence": {
+      "bytes": 20300,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/silence.webp",
+      "sha256": "8f0e5ad3e7823c7f5376b7d953943ed2a06f48da3a0d56537bbc5ba9d4331d63",
+      "source": "public/art/floors/silence.svg",
+      "sourceSha256": "715cd12a747ee3ef7f13a9a874fbcd7768e33ad3df4a04913d5d44b2a6248ce3",
+      "width": 384
+    },
+    "floor:silted": {
+      "bytes": 21586,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/silted.webp",
+      "sha256": "9381c1d3de9bc03a30bbb5e2d677b88c742b3107159a8093b43cec9579ed2ffd",
+      "source": "public/art/floors/silted.svg",
+      "sourceSha256": "969a4839154b0fbe2d1456af2fe77ba056eadafc091cc23f9f8c0cbb168d45dc",
+      "width": 384
+    },
+    "floor:veiled": {
+      "bytes": 20610,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/veiled.webp",
+      "sha256": "3cd53c4e15a2084eb9ca0215dddf20bbdeaa6cf3ec3e76439c488be6bb1704b1",
+      "source": "public/art/floors/veiled.svg",
+      "sourceSha256": "1f00ad4db66993fc2f275f0e3a4db28706b0a9a87d414c328993f4f8e35716dc",
+      "width": 384
+    },
+    "relic:ash-jar": {
+      "bytes": 13408,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/ash-jar.webp",
+      "sha256": "d32a9ed95baa7e47c07923ccab6c2ebc0bab65205576f4e6c9690856991cede6",
+      "source": "public/art/relics/ash-jar.svg",
+      "sourceSha256": "4470ef967a0bf51ec6e64465a6f6e7ad6a9d0828cab456b71079580f45032225",
+      "width": 384
+    },
+    "relic:axe": {
+      "bytes": 10092,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/axe.webp",
+      "sha256": "f1fdc85e1f4f7422750ed3524cbda73745d5a02639caa86b671dab2344035d7b",
+      "source": "public/art/relics/axe.svg",
+      "sourceSha256": "d183cbdf6adc1dc931b3ee6abf4a9f87cf09eb8dcec8a6c942f0190ee77326c3",
+      "width": 384
+    },
+    "relic:basalt-fists": {
+      "bytes": 12334,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/basalt-fists.webp",
+      "sha256": "a4333289c04db6bfe881fb4d5dd8d05b6b8b06566e3780d43e28d72b45466797",
+      "source": "public/art/relics/basalt-fists.svg",
+      "sourceSha256": "4baf99502217fc893f64a913d6c06bbb0e9ca56a85318c01006db22cc7eb50d7",
+      "width": 384
+    },
+    "relic:blood-prism": {
+      "bytes": 13928,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/blood-prism.webp",
+      "sha256": "cf5783188203dfa08a99fa1f31cf6401b38b2579b631dec465541e8f467011c5",
+      "source": "public/art/relics/blood-prism.svg",
+      "sourceSha256": "ea8c9adeba6d0f238792568bbe615333b102eeba40d8d9a58c01b60d8101ffcd",
+      "width": 384
+    },
+    "relic:bloodsteel": {
+      "bytes": 8846,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/bloodsteel.webp",
+      "sha256": "83ec892152c26a7806ce821e4f14642db6f4c43f9c9777c34183b2309050bf6e",
+      "source": "public/art/relics/bloodsteel.svg",
+      "sourceSha256": "f9993280c9d6ede92444209ab9f09108315fd3b2b90ec2b869cd399b9284370d",
+      "width": 384
+    },
+    "relic:bone": {
+      "bytes": 15740,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/bone.webp",
+      "sha256": "a277379a35f52f5eff658bc2690c54afa1ac39c2ca31d0a216b56d029a71912e",
+      "source": "public/art/relics/bone.svg",
+      "sourceSha256": "6dfeb6008ba55a320d78900859f22d67c92a918e08ea5fcc8a1e85583c2d6ae5",
+      "width": 384
+    },
+    "relic:bramble-cowl": {
+      "bytes": 11074,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/bramble-cowl.webp",
+      "sha256": "eb644f73cec7681f8562bf18d4a0c59f1c7ab674aaf4e091a5e074c63c84e50c",
+      "source": "public/art/relics/bramble-cowl.svg",
+      "sourceSha256": "6f405b04a47bcc2386073303de2e4bf3e9fe58e363550424b35972611bbdf0a4",
+      "width": 384
+    },
+    "relic:buckler": {
+      "bytes": 14404,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/buckler.webp",
+      "sha256": "f182fe89cd26df2b454d9259e965deddb04e219eab22e388ee317bc0e970f4b8",
+      "source": "public/art/relics/buckler.svg",
+      "sourceSha256": "c34f6bc6de36afa334ec27818841e80501b2e397ebb4754f41018940a0e71966",
+      "width": 384
+    },
+    "relic:cinder-greaves": {
+      "bytes": 12802,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/cinder-greaves.webp",
+      "sha256": "82f868a7b6906efd3a44c3a728eb493da45cbe783d18ac00f623503d2916b6ef",
+      "source": "public/art/relics/cinder-greaves.svg",
+      "sourceSha256": "34c682d00f96668127f0c857d9992ad0e2efed9b33ee549b4b72bc8ea826392f",
+      "width": 384
+    },
+    "relic:daybreak-thread": {
+      "bytes": 10502,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/daybreak-thread.webp",
+      "sha256": "df89e8d3fd89cf098c0784fd369d3385a308332c343c8768840f7e7d23a8c3af",
+      "source": "public/art/relics/daybreak-thread.svg",
+      "sourceSha256": "8c2156bbd6f25f655f3d44aeba60f34bff82544258af1f294a1293bc22deace4",
+      "width": 384
+    },
+    "relic:deep-vessel": {
+      "bytes": 13458,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/deep-vessel.webp",
+      "sha256": "41abdb9e9247e0e2802eaa8655607778559de5cb290bd17d8466c26a100625ce",
+      "source": "public/art/relics/deep-vessel.svg",
+      "sourceSha256": "e2c4c0c6d5ddf5c76aa16cc2d6f601bc93dbe511a3da76c89d7144fe95e43108",
+      "width": 384
+    },
+    "relic:duskbrand": {
+      "bytes": 8822,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/duskbrand.webp",
+      "sha256": "762c4b5669e1bc1f21f013fc4e1f8b945d5f14388afe87fe5de439f9d07a354d",
+      "source": "public/art/relics/duskbrand.svg",
+      "sourceSha256": "52bc042bad9cdf71f10bf3869fa96fe01deaca5e328df32500a68a5f94b5cda1",
+      "width": 384
+    },
+    "relic:eclipse-lamp": {
+      "bytes": 13302,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/eclipse-lamp.webp",
+      "sha256": "4bdf4d0dc8260a98c1280e396539c23cd12cbf27cd781ea98d461d848d39cc4c",
+      "source": "public/art/relics/eclipse-lamp.svg",
+      "sourceSha256": "71943ea066625245d3d9246e30ae73d64619a1a548411b25b32166c61cc36cdc",
+      "width": 384
+    },
+    "relic:emberguard": {
+      "bytes": 14432,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/emberguard.webp",
+      "sha256": "79585e4bb7553fd9c790c0eeab57cfa012cd6dee6a49c49b4d60e08f8c479db2",
+      "source": "public/art/relics/emberguard.svg",
+      "sourceSha256": "665493a3dbd8f2f2f2d5498bcd4ac5fbd7004b4e1e5ce5ad3b20c859032b6cee",
+      "width": 384
+    },
+    "relic:emberlight": {
+      "bytes": 11090,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/emberlight.webp",
+      "sha256": "9abf8a789e1699bf08b1cbaa54d3a61e50c0c234587add47d794f996090ff304",
+      "source": "public/art/relics/emberlight.svg",
+      "sourceSha256": "9f9305a82d28ddb661d3d6ed0880832c91a97b20a1cb7f1622cfe5abf05a63ba",
+      "width": 384
+    },
+    "relic:eye": {
+      "bytes": 11844,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/eye.webp",
+      "sha256": "b1b4b0374e1cb0159cf72e6fd0453bc1e6ad7d9a006a3e9fcf314fc4ce60e8e4",
+      "source": "public/art/relics/eye.svg",
+      "sourceSha256": "6f218a87945fb67f85c35a257e4862035e993e721a9a2d1fe61570ff6dac808e",
+      "width": 384
+    },
+    "relic:fang": {
+      "bytes": 10920,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/fang.webp",
+      "sha256": "3685e27ec3c65db107066b566c4db91d1aea37cb92b3d6a4220ab4ea63d089ae",
+      "source": "public/art/relics/fang.svg",
+      "sourceSha256": "a97ac454f720664eca7dd5606940a0c64d8dd54019e57441e37f51ed203debc7",
+      "width": 384
+    },
+    "relic:frost-soles": {
+      "bytes": 12634,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/frost-soles.webp",
+      "sha256": "273dcc77146e5fd60fd98cdbc5e72b3621482623bdc110eb2c4bcad57627d7c0",
+      "source": "public/art/relics/frost-soles.svg",
+      "sourceSha256": "941c46a067c6eb5bba80f3499a2d2287345c44797228a157a8792f762cb01a99",
+      "width": 384
+    },
+    "relic:gauntlets": {
+      "bytes": 12894,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/gauntlets.webp",
+      "sha256": "72fc752f4c99f405210abf99d7d5768e36bcc762c4327cb775e7100feaf8cbff",
+      "source": "public/art/relics/gauntlets.svg",
+      "sourceSha256": "8bd1b112ab0854288a68e484540d66d26cf9fc3ec2a2668aa0203ab7492ac099",
+      "width": 384
+    },
+    "relic:glass-needle": {
+      "bytes": 8852,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/glass-needle.webp",
+      "sha256": "5bf8755ab9059ac641da9202c4035cc958a60f86aa3535d81a357c0f59b977dd",
+      "source": "public/art/relics/glass-needle.svg",
+      "sourceSha256": "ac07be631967b53ef7c14a1f933cfea751eadc86de456d7b9d0b9717d1a67ee2",
+      "width": 384
+    },
+    "relic:greaves": {
+      "bytes": 10772,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/greaves.webp",
+      "sha256": "a9330a47ce83e5270021a20ba0450716bd12fe8e6437b440df605e0d7a9075b8",
+      "source": "public/art/relics/greaves.svg",
+      "sourceSha256": "25030ca0fa5783756addf8b81d35ff54558b53878500494af18f4f8f61cbd5c0",
+      "width": 384
+    },
+    "relic:hide": {
+      "bytes": 13076,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/hide.webp",
+      "sha256": "e08d9db705b01520dfb99c59f1bf47661bdfd5199fc435dc29d78770651f1cf4",
+      "source": "public/art/relics/hide.svg",
+      "sourceSha256": "6df40929cf8bf11567b68401bf38f40a6583334c1a2b552dd03310afa1fc4df8",
+      "width": 384
+    },
+    "relic:hollowheart": {
+      "bytes": 12248,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/hollowheart.webp",
+      "sha256": "cd1ff419f995a75810aa35b96e1143faf616c956a54493cb183e75aa31036de6",
+      "source": "public/art/relics/hollowheart.svg",
+      "sourceSha256": "b4ee7a8d0372e678fb3abbca7a61d596db69d4345f399067b1012554de094e3e",
+      "width": 384
+    },
+    "relic:hood": {
+      "bytes": 10866,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/hood.webp",
+      "sha256": "89f058cb9886d1a160fbada80df7cbbea7309d945aa0302ef1dd2f5300f8ae70",
+      "source": "public/art/relics/hood.svg",
+      "sourceSha256": "610d1300032d6787a7f7ddb54dfb5326037dbde8d95a4a62db8783b1b2b7dd1a",
+      "width": 384
+    },
+    "relic:hourglass-bone": {
+      "bytes": 9654,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/hourglass-bone.webp",
+      "sha256": "269ca4fad6e9e6412ab4a292a36954b3cb5c1c508d72fea09161d13bab2d369f",
+      "source": "public/art/relics/hourglass-bone.svg",
+      "sourceSha256": "2ba04e3b5fd2c8b35274fcd8255ea894cd96780fc2eb3536b8b257929c31e643",
+      "width": 384
+    },
+    "relic:iron-vow": {
+      "bytes": 14040,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/iron-vow.webp",
+      "sha256": "5bb8d5d42154d15a5dd2a982d26e950cb33d31fe6a59a0622f03ea198244065b",
+      "source": "public/art/relics/iron-vow.svg",
+      "sourceSha256": "49e1e9b38388f2765abf25154199570fcfab012aad6c027e4c853c3692478c3a",
+      "width": 384
+    },
+    "relic:ivory-visage": {
+      "bytes": 14328,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/ivory-visage.webp",
+      "sha256": "fe7ca53e38c7d008ffaf68c57fc0df4c344c285706b36408df472832313e188b",
+      "source": "public/art/relics/ivory-visage.svg",
+      "sourceSha256": "a50799ff6358e2bff672041abd9593aa5919cc44e637180be2af7e2c4f973aa7",
+      "width": 384
+    },
+    "relic:knife": {
+      "bytes": 9214,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/knife.webp",
+      "sha256": "45138f248734fe6ddcf70ad57459741f572f735e7ba5c79be8191a75a3bc3ad4",
+      "source": "public/art/relics/knife.svg",
+      "sourceSha256": "9bcf4654104ae955f648b324cbec9c75b4cfae7e5fc73b7b7163dd6b5f3b3c5b",
+      "width": 384
+    },
+    "relic:last-oath": {
+      "bytes": 10498,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/last-oath.webp",
+      "sha256": "2d1a7a38487eca8854383ab2b3a597547dd6f440028523f6c6c75eec22e70ba4",
+      "source": "public/art/relics/last-oath.svg",
+      "sourceSha256": "407ec14de972cd6d6dcb906c8346113bc6ce28225074c6f5e15023ce3aee03e6",
+      "width": 384
+    },
+    "relic:leggings": {
+      "bytes": 12564,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/leggings.webp",
+      "sha256": "501302a19540b30434ef7c475779c1f3ad6d287b83f9bf6d514dc5bfc0a042f1",
+      "source": "public/art/relics/leggings.svg",
+      "sourceSha256": "2bfa4cc144ee460cbf97a11314c77d575d089fad385aefd34da66492909e49bd",
+      "width": 384
+    },
+    "relic:lunar-splinter": {
+      "bytes": 14692,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/lunar-splinter.webp",
+      "sha256": "8d3d0fdd3c88d3c42b068b1db0aa47553bdc796079596c88288c42797521ad18",
+      "source": "public/art/relics/lunar-splinter.svg",
+      "sourceSha256": "a01b34cdd0470c51e7ebff2701e05606974b16dad828b8d92519f4aa3fb247e5",
+      "width": 384
+    },
+    "relic:mail": {
+      "bytes": 14092,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/mail.webp",
+      "sha256": "d1e3c157544bd35aa624ef5110e0e923d54fcddc00b1b9bbfae881adc775bfa4",
+      "source": "public/art/relics/mail.svg",
+      "sourceSha256": "c126b89a6d26fef07fb3d04a1c776e1a90ebddbf7c711fd70ff8f7e5dcecd948",
+      "width": 384
+    },
+    "relic:mire-chain": {
+      "bytes": 9764,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/mire-chain.webp",
+      "sha256": "f75659e726096b405b53a640c4eb9d0aab0e5b7899d2296bb60804f698b26415",
+      "source": "public/art/relics/mire-chain.svg",
+      "sourceSha256": "ea3488fd4c4c0cf852a679d7a54588daf537d75b317e07fe71a7906d08ee3860",
+      "width": 384
+    },
+    "relic:mirror-buckler": {
+      "bytes": 16628,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/mirror-buckler.webp",
+      "sha256": "a13da0d28c8066237930e7fe1248e24e7c623da49549a15a91e0a9f69953dfee",
+      "source": "public/art/relics/mirror-buckler.svg",
+      "sourceSha256": "5ddde5cc5d2391b6074bbf681028cf729c2998b279b4de177fa2876d629610a3",
+      "width": 384
+    },
+    "relic:mist-cloth": {
+      "bytes": 13002,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/mist-cloth.webp",
+      "sha256": "3f823e427fa4a0115827880689e846377d86f354b66aaff756d52b632003b5d6",
+      "source": "public/art/relics/mist-cloth.svg",
+      "sourceSha256": "d8361815bed4bcc8f0c0d4a99f1f60121f0047b5c0d6a53dbc4e61a876c1e56b",
+      "width": 384
+    },
+    "relic:moonward": {
+      "bytes": 14024,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/moonward.webp",
+      "sha256": "f7b477ae528ca5b6e64793714aa90687053680ba7ad6020b9e679017f030f7a8",
+      "source": "public/art/relics/moonward.svg",
+      "sourceSha256": "ab1fcb2332915129f38e0399574b868ea65ff2865c3102b939310573df45997f",
+      "width": 384
+    },
+    "relic:moth-lantern": {
+      "bytes": 13278,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/moth-lantern.webp",
+      "sha256": "3392c9be61c7c6c7655fbaa0e8b6a26683916d4d1c69875a8a4cfd9fc036df8a",
+      "source": "public/art/relics/moth-lantern.svg",
+      "sourceSha256": "aeb1ba2185b38f040b515540844e1721a356b92a7470549e92b85e6babf1de10",
+      "width": 384
+    },
+    "relic:moth-mask": {
+      "bytes": 13788,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/moth-mask.webp",
+      "sha256": "f645063f053c8435ff9914b9aecc6a1f2fbd86a5f718cb5035df984d3b614344",
+      "source": "public/art/relics/moth-mask.svg",
+      "sourceSha256": "3b6fa6e3e0c17846b643a4bd8d2ca45e705f4d5b2cceebba74e787d500d2c7c8",
+      "width": 384
+    },
+    "relic:moth-wraps": {
+      "bytes": 12742,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/moth-wraps.webp",
+      "sha256": "54c1582ad92cb37deb7b7cc1a7c6dcc09684de976fed41239bb21b813f4ddf01",
+      "source": "public/art/relics/moth-wraps.svg",
+      "sourceSha256": "f4c6da50c26a549ef15d19a290574ee947b19fd00f4c2021f7db6c16bb643d15",
+      "width": 384
+    },
+    "relic:nightglove": {
+      "bytes": 11836,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/nightglove.webp",
+      "sha256": "92c95dc4bdc61524b11fe833dc2abaa97cdfee2de05a7a029ba7924bf60c16dd",
+      "source": "public/art/relics/nightglove.svg",
+      "sourceSha256": "d115692f41379f19747b24f6d052cfb4e5dc26bfed22e7a82a0504878af5cd1f",
+      "width": 384
+    },
+    "relic:oath-thread": {
+      "bytes": 10248,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/oath-thread.webp",
+      "sha256": "511b3b8c074af7a5ddfc38ed8194d40033d174de23686c8ab64311b791a8f0a2",
+      "source": "public/art/relics/oath-thread.svg",
+      "sourceSha256": "557bc5de4d7ecc17ca6bd5abbd798650948799497ebb85649cba5295a1c3df65",
+      "width": 384
+    },
+    "relic:oracle-crown": {
+      "bytes": 11512,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/oracle-crown.webp",
+      "sha256": "cd743c71501c2c9fdf3b0e23d508d466cca2c3c9bb388cbeb5928f3cea290f18",
+      "source": "public/art/relics/oracle-crown.svg",
+      "sourceSha256": "eedb086356c4c94b342ca5f035a14c0cb1286b60c04da07b21937c32ef0e91f8",
+      "width": 384
+    },
+    "relic:oracle-shard": {
+      "bytes": 11922,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/oracle-shard.webp",
+      "sha256": "c365ee53e57e94733c1a1def474e7388806f2e74da24b9a9ff4b1916db46889a",
+      "source": "public/art/relics/oracle-shard.svg",
+      "sourceSha256": "01e1460b4e8dc8edab40a85bc2dbb2da7755967474d583b710995fa9ac74f445",
+      "width": 384
+    },
+    "relic:pale-beacon": {
+      "bytes": 10128,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/pale-beacon.webp",
+      "sha256": "91ad570e2bf698a79a594393a634a8b873b74df06fe8bc31b81a83c97dbc2571",
+      "source": "public/art/relics/pale-beacon.svg",
+      "sourceSha256": "355692eb675466d946bef495d5827ab26d6fa142f433d0678cf42bd6aef22672",
+      "width": 384
+    },
+    "relic:pendant": {
+      "bytes": 9802,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/pendant.webp",
+      "sha256": "cd3aac740e9e69394dd104f9fa801495f4491db3a2c23cb8947ba75bb190312b",
+      "source": "public/art/relics/pendant.svg",
+      "sourceSha256": "64fc63cf2533f4ba71ba4d7b6bf57a4e4f55ad018d1a5390fdf81dceeca81479",
+      "width": 384
+    },
+    "relic:pilgrim-shoes": {
+      "bytes": 11016,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/pilgrim-shoes.webp",
+      "sha256": "9ee09ea90b0803b8c7feda355b87508b0ce6ea6a64db43373284a8de2c23e9c0",
+      "source": "public/art/relics/pilgrim-shoes.svg",
+      "sourceSha256": "0cb5e3fc7643bfbc48303f42f53507c9295389eae8b611f4d3c4c5996c63d077",
+      "width": 384
+    },
+    "relic:plate": {
+      "bytes": 13740,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/plate.webp",
+      "sha256": "09ccf60e77d8746c425c500a113002767e6aefdd864f16a9fafcc63ca124587d",
+      "source": "public/art/relics/plate.svg",
+      "sourceSha256": "349a91b049260f0776de626593afa58fb7c6e25ab7b3875152e76cc45e59899d",
+      "width": 384
+    },
+    "relic:quickstep": {
+      "bytes": 11454,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/quickstep.webp",
+      "sha256": "03496f67c7b44846e73b517107f54273511fe7e803b9dd46df8877b1c6360a65",
+      "source": "public/art/relics/quickstep.svg",
+      "sourceSha256": "416c0e09508609b753af1f0e4bec115f7fc6bb422c4dcba71d5b19d8d0aede55",
+      "width": 384
+    },
+    "relic:quiet-idol": {
+      "bytes": 12802,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/quiet-idol.webp",
+      "sha256": "b6326087120e57a1a6e8b5d87d7ad0f995e34d7d0a231f1a69681eeb133975ee",
+      "source": "public/art/relics/quiet-idol.svg",
+      "sourceSha256": "6e8e1de7e9dbe2e896ee954dc20471bb2dcb73c6542b9860af30b43cc26668d2",
+      "width": 384
+    },
+    "relic:rapier": {
+      "bytes": 8354,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/rapier.webp",
+      "sha256": "76ac7ab94d3e35cc7fff16dc143cd44846a3a1b9bc04508599aff1aa3da81edc",
+      "source": "public/art/relics/rapier.svg",
+      "sourceSha256": "db19728cc093d0e0e3cb4754faa306b0583a574f6fb6eb3d66a8d95ca9636381",
+      "width": 384
+    },
+    "relic:regent-ashes": {
+      "bytes": 12498,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/regent-ashes.webp",
+      "sha256": "4087fe9066c7cf770cd5e5d19b68924cfe2fc60733fb0285a2dc9cbc5d08bfd1",
+      "source": "public/art/relics/regent-ashes.svg",
+      "sourceSha256": "8b03fd0a31d59051f6c64b2cad4993e889e91c3a4ef4235010349990b225448c",
+      "width": 384
+    },
+    "relic:salt-jar": {
+      "bytes": 14712,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/salt-jar.webp",
+      "sha256": "ebef36fafb9f837eb2069feccf24f0a16d48399eb4917c450d6b4687e7020b79",
+      "source": "public/art/relics/salt-jar.svg",
+      "sourceSha256": "3a83e7f2c3dddb8599f9dc6611e90befdb82388371c103a13dc0f094fda4040c",
+      "width": 384
+    },
+    "relic:sealed-night": {
+      "bytes": 13498,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/sealed-night.webp",
+      "sha256": "e0305670a2a2e3d00c818bb4d0e44bae60b16ea42bfb297e7eaf3abec26c233f",
+      "source": "public/art/relics/sealed-night.svg",
+      "sourceSha256": "809d92c7673e41b60285b8e62d90b523d6e87d5aa857ac3d45ce515dc75a3200",
+      "width": 384
+    },
+    "relic:sigil": {
+      "bytes": 11750,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/sigil.webp",
+      "sha256": "fd2a4675ac5f05b238410f77dea5e0d2c81900c523c5f1c7efebb6f8c53e0bd1",
+      "source": "public/art/relics/sigil.svg",
+      "sourceSha256": "88b92f1c50d330a05cf1f0ef1d6cf991367d03d8c2e3ea006df73646b15eb170",
+      "width": 384
+    },
+    "relic:silverthread": {
+      "bytes": 10980,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/silverthread.webp",
+      "sha256": "9b46a8dd90dc9dad3d8bea43d3eeb749327a540d6e92c9900812c5c48f6d6e07",
+      "source": "public/art/relics/silverthread.svg",
+      "sourceSha256": "a941a5bf0dfa86813aff414232ff3ddd3a151db334783e4827833c8a632e505d",
+      "width": 384
+    },
+    "relic:smoke-quartz": {
+      "bytes": 14058,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/smoke-quartz.webp",
+      "sha256": "7da3f621fc96f1758afa2ad5443c435cd534f6a2a817f77c93cc1b8035bcacf5",
+      "source": "public/art/relics/smoke-quartz.svg",
+      "sourceSha256": "21960fcfec7dc58d692704bfdcb9d976f2c8c37e0b735a23abba7c32200e6929",
+      "width": 384
+    },
+    "relic:spurs": {
+      "bytes": 11450,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/spurs.webp",
+      "sha256": "7be3a6c82d38e945ad3d649f29f557e49cf6eb85ba1ffb9ab5374a5d0b34f6d7",
+      "source": "public/art/relics/spurs.svg",
+      "sourceSha256": "b1395ad6041b1b1f15f37727b7634c1f69857e9976703db37afc6c9e66aed061",
+      "width": 384
+    },
+    "relic:starless": {
+      "bytes": 13998,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/starless.webp",
+      "sha256": "aa7d2dc692d82ba914c6390210bed7b565aec0497ed1323d1e66240599ec4380",
+      "source": "public/art/relics/starless.svg",
+      "sourceSha256": "1cfca7425339ea9413c7222a540dcfba871480b07ebcaa2c411ad4e98af90700",
+      "width": 384
+    },
+    "relic:starless-diamond": {
+      "bytes": 14716,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/starless-diamond.webp",
+      "sha256": "77985b9dc58c3271bead46cd5df6a53948c8e4e55d57495d5ed42ab706d37a8d",
+      "source": "public/art/relics/starless-diamond.svg",
+      "sourceSha256": "e5102d3bf271bcc7c063b134275606d272719a9f214c8ae3e59ea6a3dab785f5",
+      "width": 384
+    },
+    "relic:sundown-mail": {
+      "bytes": 13980,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/sundown-mail.webp",
+      "sha256": "b01f0c45facfe0d1637dbd26b986dc8284ebcb0afbae31fc362464398dea50ef",
+      "source": "public/art/relics/sundown-mail.svg",
+      "sourceSha256": "543b71289f915810279133e635eef4ccd093a973d304aa88c79fe77642711da0",
+      "width": 384
+    },
+    "relic:sunken-standard": {
+      "bytes": 7604,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/sunken-standard.webp",
+      "sha256": "1f0e61a1725978577bd1d9e22cccc795cd05f6865ddd211896c6453c35ccb8e2",
+      "source": "public/art/relics/sunken-standard.svg",
+      "sourceSha256": "5075d15f5ee4cd8dc615e31f0fa8ea0d009feea975229c0f26a33b09c54d1c6c",
+      "width": 384
+    },
+    "relic:tome": {
+      "bytes": 16720,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/tome.webp",
+      "sha256": "c6d0f664d7a722e2a97e33b153dc9b08ebcfc0e56b5a45ec04342fca301016ca",
+      "source": "public/art/relics/tome.svg",
+      "sourceSha256": "5e7c5b413c20e146ecf8278604fc8293dcd022482b9a257c57bdfebe6bb10b57",
+      "width": 384
+    },
+    "relic:treads": {
+      "bytes": 9954,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/treads.webp",
+      "sha256": "91e139126400a54e3fd13f7aaf356c792b768d5e03c0d1671ef266bb59cb761c",
+      "source": "public/art/relics/treads.svg",
+      "sourceSha256": "e08a050f28462a812d1aac0327f321533fc78d035f4b02bfc30f331c05b95e03",
+      "width": 384
+    },
+    "relic:veil": {
+      "bytes": 14304,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/veil.webp",
+      "sha256": "e4acb96cf19cd41161bb8c77fc2986ef8affd4d1065d764c1e9a18d7d64fe707",
+      "source": "public/art/relics/veil.svg",
+      "sourceSha256": "add72c2039eafb6fa53ffb675a80248dbfc5e76590519ae7de3664f2d9a30ed5",
+      "width": 384
+    },
+    "relic:veil-stitch": {
+      "bytes": 13214,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/veil-stitch.webp",
+      "sha256": "60cfe14c01668d6d72dc8772a78d83f25e9ea712682f15a89477965f2cdfd396",
+      "source": "public/art/relics/veil-stitch.svg",
+      "sourceSha256": "52c3039dbf691e3aa3ea0990035003543de9415d2ff2656661e015a6f2b5396b",
+      "width": 384
+    },
+    "relic:wax-coat": {
+      "bytes": 13586,
+      "height": 384,
+      "method": "original textured engraved-object raster",
+      "path": "art/rendered/relics/wax-coat.webp",
+      "sha256": "3625f5a1085d7aef88865061861a2474a1f3efcdc16ef81e70aa479e985aeb8b",
+      "source": "public/art/relics/wax-coat.svg",
+      "sourceSha256": "b4728b5d5a1a91f053144284cd926c8f845fd9e37da47766f6f56930c84d13c5",
+      "width": 384
+    },
+    "scene:ashen": {
+      "bytes": 23182,
+      "crop": [
+        27,
+        818,
+        254,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/ashen.webp",
+      "sha256": "6496b769f8d0366a1de253f5d84a7cdc349bfe95338145b548165fd7d6abde62",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:silence": {
+      "bytes": 20724,
+      "crop": [
+        744,
+        818,
+        969,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/silence.webp",
+      "sha256": "9a91c15630f25d2b468e8fb92253bba3e24686b649171fb66c199b58370e22d4",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:silted": {
+      "bytes": 24200,
+      "crop": [
+        266,
+        818,
+        493,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/silted.webp",
+      "sha256": "50c0e935ce80f283a0f6db8fd0f2c94b8eb83da2292663b15d99124cdaf40229",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:veiled": {
+      "bytes": 22804,
+      "crop": [
+        505,
+        818,
+        730,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/veiled.webp",
+      "sha256": "76e5e97a01b85e85c93051d6231936f72f2eebfdb18dc95ebef334a6f805765b",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    }
+  },
+  "provenance": "Original Mordrix mixed-media art: textured engraved objects, stone floors and environment concept crops",
+  "version": 1
+}
