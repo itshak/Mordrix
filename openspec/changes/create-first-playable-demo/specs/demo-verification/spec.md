@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Reproducible checks
-Repository SHALL execute all automated tests and benchmarks in GitHub-hosted Actions during public development. Required checks SHALL cover strict spec validation, lint, typecheck, production build, unit/property/integration tests, seeded simulation and browser acceptance. Local results SHALL NOT substitute for required CI evidence.
+Repository SHALL execute required correctness tests in GitHub-hosted Actions during public development. Performance benchmarks SHALL be deferred until the original asset-backed working demo, with the harness retained for explicit manual execution. Required checks SHALL cover strict spec validation, lint, typecheck, production build, unit/property/integration tests, seeded simulation and browser acceptance. Local results SHALL NOT substitute for required CI evidence.
 
 #### Scenario: Verification
 - **GIVEN** clean checkout with pinned deps
@@ -25,7 +25,7 @@ Distributed content SHALL be original or redistributable with recorded permissio
 - **THEN** ledger records origin, rights and attribution before acceptance
 
 ### Requirement: Cross-platform CI and benchmark gates
-GitHub Actions SHALL run correctness checks on Linux, macOS and Windows; browser tests SHALL cover Chromium, Firefox and WebKit, including mobile viewport/touch profiles. Every PR and main push SHALL execute the applicable benchmark suite, including engine transitions, forecasts, generation, complete seeded runs, serialization, production bundle size, startup, interaction/rotation timing and repeated-run resource retention. Baseline and candidate comparison SHALL use matching runner/browser/toolchain and workload settings, repeated samples and explicit noise tolerance. Correctness failures and confirmed performance regressions SHALL block acceptance. Initial baseline creation SHALL NOT be reported as an improvement.
+GitHub Actions SHALL run correctness checks on Linux, macOS and Windows; browser tests SHALL cover Chromium, Firefox and WebKit, including mobile viewport/touch profiles. After the asset-backed demo performance gate is reactivated, every PR and main push SHALL execute the applicable benchmark suite, including engine transitions, forecasts, generation, complete seeded runs, serialization, production bundle size, startup, interaction/rotation timing and repeated-run resource retention. Baseline and candidate comparison SHALL use matching runner/browser/toolchain and workload settings, repeated samples and explicit noise tolerance. Correctness failures and confirmed performance regressions SHALL block acceptance. Initial baseline creation SHALL NOT be reported as an improvement.
 
 #### Scenario: Regression on a pull request
 - **GIVEN** a comparable baseline and candidate benchmark run

@@ -80,4 +80,15 @@ test('rapid repeated input keeps stable target and independent reduced-motion ou
  await expect(hit).toHaveCount(1);
  await expect(page.locator('[data-outcome="heal"][data-target="player"]')).toHaveCount(1);
  expect(await hit.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ // Reduced-motion users can read at their own pace, even on slow hardware.
+ await page.waitForTimeout(3000);
+ await expect(hit).toHaveCount(1);
+ await expect(page.locator('[data-outcome="heal"][data-turn="3"]')).toHaveCount(1);
+ const afterHeal=transition(afterAttack,heal).state;
+ const fourth=policy(afterHeal);expect(fourth.action).toBe('equip');
+ await page.getByRole('button',{name:new RegExp('^[←→] '+label(afterHeal.ring.find(c=>c.id===fourth.id)!)+'$')}).first().click();
+ await page.getByRole('button',{name:/^equip /i}).click();
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 4');
+ await expect(hit).toHaveCount(0);
+ await expect(page.locator('[data-outcome="heal"][data-turn="3"]')).toHaveCount(1);
 });

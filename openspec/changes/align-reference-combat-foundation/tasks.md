@@ -12,7 +12,7 @@
 - [x] Render typed damage/status effects, forecasts and feedback in existing fullscreen ring and semantic controls.
 - [ ] Verify input parity, rapid actions, stable targeting, readable HUD, reduced motion and viewport bounds.
 ## 4. Acceptance
-- [ ] Run strict OpenSpec validation, unit tests, coverage, builds, browser matrix and benchmarks on GitHub Actions.
+- [ ] Run strict OpenSpec validation, unit tests, coverage, builds, browser correctness matrix on GitHub Actions. Performance benchmarking deferred until asset-backed demo per owner decision.
 - [x] Run normal and branch simulation policies and bounded legal-action fuzzing; report balance and unresolved rules. (Local evidence recorded; hosted acceptance remains pending.)
 - [ ] Deploy validated playable branch and verify version; do not merge/archive with missing mandatory gates.
-- [ ] Update docs with measured evidence and proceed to reward-system milestone only after review.
+- [ ] Update docs with measured evidence and record outstanding acceptance evidence; reward-system implementation may start on a separate branch while M1 correctness CI runs.

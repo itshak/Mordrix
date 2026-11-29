@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_performance:
+        description: Run deferred performance benchmarks (manual opt-in)
+        type: boolean
+        default: false
   schedule:
     - cron: '30 3 * * 1'
 permissions:
@@ -37,8 +42,10 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run simulate
         env:
+          VERIFY_ONLY: ${{ inputs.run_performance && '0' || '1' }}
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Compare comparable base
+        if: inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
@@ -48,7 +55,8 @@ jobs:
           if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
             (cd ../mordrix-base && npm ci && GITHUB_SHA="$BASE" npm run simulate)
-            node scripts/compare.mjs ../mordrix-base/reports/engine.json reports/engine.json
+            cp ../mordrix-base/reports/engine.json reports/base-engine.json
+            node scripts/compare.mjs reports/base-engine.json reports/engine.json
           else
             echo "Initial benchmark baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -92,8 +100,13 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run test:e2e -- --project=${{ matrix.profile }}
+      - name: Browser correctness
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep-invert "production measurements|static dungeon draw-call budget"
+      - name: Deferred browser performance collection
+        if: inputs.run_performance == true
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep "production measurements|static dungeon draw-call budget"
       - name: Compare comparable base
+        if: inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
@@ -102,8 +115,12 @@ jobs:
           fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
+            # Run the exact same measurement harness (including timeout and
+            # raw phase diagnostics) against both production builds.
+            cp tests/e2e/performance.spec.ts ../mordrix-base/tests/e2e/performance.spec.ts
             (cd ../mordrix-base && npm ci && npm run build && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
-            node scripts/compare.mjs ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json
+            cp ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/base-browser-${{ matrix.profile }}.json
+            node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json
           else
             echo "Initial browser baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
           fi
