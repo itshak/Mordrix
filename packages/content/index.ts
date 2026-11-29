@@ -110,7 +110,22 @@ const expansion:Item[]=[
  {id:'starless-diamond',name:'Starless Diamond',slot:'gem',rarity:'legendary',role:'clarity-resources',stats:{clarity:6,crit:12,armor:-1}}
 ];
 const legacyRole=(i:Item):BuildRole=>i.slot==='weapon'||i.slot==='offhand'||i.slot==='armor'?'offense-guard':i.slot==='light'||i.slot==='spellbook'||i.slot==='mask'?'clarity-resources':i.slot==='boots'||i.slot==='hands'?'agility-status':'vitality-control';
-export const items:Item[]=[...legacyItems.map(i=>({...i,role:legacyRole(i)})),...expansion];
+export const baseItems:Item[]=[...legacyItems.map(i=>({...i,role:legacyRole(i)})),...expansion];
+export const unlockGroups=['dawn','dusk','daily'] as const;
+export type UnlockGroup=typeof unlockGroups[number];
+export const unlockItems:Record<UnlockGroup,Item[]>={
+ dawn:[
+ {id:'sunken-standard',name:'Sunken Standard',slot:'offhand',rarity:'rare',role:'offense-guard',stats:{attack:2,armor:1,speed:-1}},
+ {id:'regent-ashes',name:'Regent Ashes',slot:'jar',rarity:'legendary',role:'vitality-control',stats:{health:5,shield:4,speed:-2},effects:[{trigger:'kill',kind:'heal',amount:2}]}],
+ dusk:[
+ {id:'veil-stitch',name:'Veil Stitch',slot:'hands',rarity:'rare',role:'agility-status',stats:{speed:3,health:-1}},
+ {id:'oracle-shard',name:'Oracle Shard',slot:'gem',rarity:'legendary',role:'clarity-resources',stats:{clarity:5,dodge:9,attack:-1}}],
+ daily:[
+ {id:'hourglass-bone',name:'Hourglass Bone',slot:'charm',rarity:'epic',role:'agility-status',stats:{speed:2,crit:7,armor:-1}},
+ {id:'daybreak-thread',name:'Daybreak Thread',slot:'necklace',rarity:'rare',role:'vitality-control',stats:{health:4,clarity:1,attack:-1}}]
+};
+export const items:Item[]=[...baseItems,...unlockGroups.flatMap(g=>unlockItems[g])];
+export function availableItems(rules:number,unlocked:readonly UnlockGroup[]=[]){return rules<8?legacyItems:rules<16?baseItems:[...baseItems,...unlockGroups.filter(g=>unlocked.includes(g)).flatMap(g=>unlockItems[g])]}
 export const rarityOf=(i:Item):Rarity=>i.rarity??'common';
 export const expandedContentVersion=6;
 export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};

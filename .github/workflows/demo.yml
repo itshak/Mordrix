@@ -52,6 +52,14 @@ jobs:
         run: npm run campaign:study
         env:
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Difficulty and daily correctness study
+        run: npm run modes:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Challenge and unlock correctness study
+        run: npm run challenges:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Compare comparable base
         if: inputs.run_performance == true
         shell: bash

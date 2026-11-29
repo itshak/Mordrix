@@ -1,3 +1,4 @@
+import {bossHalf,scaleDamage} from './modes.ts';
 import {enemies} from '../content/index.ts';
 import type {Card,State} from './index.ts';
 export type EnemyIntent={source:string;kind:'move'|'arm'|'countdown'|'detonate'|'ranged'|'escape'|'wait'|'block'|'stance'|'summon'|'neutral'|'multi-hit'|'boss-charge'|'boss-release'|'boss-summon';reason:string;to?:number;countdown?:number;amount?:number;guarded?:boolean;stage?:number};
@@ -19,12 +20,12 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   return intent('move',reason,{to});
  };
  if(behavior==='dawn-boss'){
-  const stage=c.hp!<=21?2:1;
-  if((c.bossCharge??0)>0)return intent('boss-release','Radiance · '+(stage===2?7:4)+' piercing',{amount:stage===2?7:4,stage});
+  const stage=bossHalf(s,c,enemies.find(e=>e.id===c.ref)!)?2:1;
+  if((c.bossCharge??0)>0)return intent('boss-release','Radiance · '+scaleDamage(s,stage===2?7:4,true)+' piercing',{amount:scaleDamage(s,stage===2?7:4,true),stage});
   return intent('boss-charge',stage===2?'Enraged · charging radiance':'Charging radiance',{stage});
  }
  if(behavior==='dusk-boss'){
-  const stage=c.hp!<=18?2:1;
+  const stage=bossHalf(s,c,enemies.find(e=>e.id===c.ref)!)?2:1;
   if((c.bossStage??0)<stage&&s.ring.length<16)return intent('boss-summon',stage===1?'Veil court · summon guardian':'Blood court · summon two guardians',{stage});
   const guards=s.ring.filter(x=>x.id.startsWith(c.id+':court-')&&(x.hp??0)>0).length;
   return intent('wait',(stage===2?'Blood court · two melee strikes':'Veil court · poison strike')+(guards?' · guardian defense +'+Math.min(6,guards*2):''),{stage});
@@ -40,7 +41,7 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   return targets.length?intent('move','teleport',{to:targets[0]}):intent('wait','Teleport blocked');
  }
  if(behavior==='blocker')return intent('block','Cannot pass');
- if(behavior==='ranged')return !front&&turn%2===0?intent('ranged','Ranged shot',{amount:2}):intent('wait',front?'Too close to fire':'Aiming');
+ if(behavior==='ranged')return !front&&turn%2===0?intent('ranged','Ranged shot',{amount:scaleDamage(s,2)}):intent('wait',front?'Too close to fire':'Aiming');
  if(behavior==='bomber'){
   if(c.countdown!==undefined)return c.countdown<=1?intent('detonate','Detonates',{countdown:0}):intent('countdown','Fuse ticks',{countdown:c.countdown-1});
   if(front)return intent('arm','Arms fuse',{countdown:2});
