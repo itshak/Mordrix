@@ -72,3 +72,32 @@ test('v9 permanent altar and spell target choices are accessible, cancellable an
  await expect(dialog).toHaveCount(0);expect(await saved()).toEqual(JSON.parse(JSON.stringify(transition(spell,cmd).state)));
  await expect(book).toContainText('Charge 0/3');
 });
+
+test('v10 stray relic opens without spending and keyboard cancellation restores focus',async({page},info)=>{
+ const {start,policy}=await import('../../packages/engine/index.ts');
+ const initial=start(42,10),open=policy(initial);
+ await page.goto('/?rules=10');
+ await expect(page.getByText('V0.14 PREVIEW',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('Disable 3D').check();await page.getByRole('button',{name:'Close settings'}).click();
+ const action=page.getByRole('button',{name:/^Open reward/});
+ await expect(action).toBeVisible();
+ await action.focus();await page.keyboard.press('Enter');
+ const dialog=page.getByRole('dialog',{name:'Stray Relic'});await expect(dialog).toBeVisible();
+ await expect(dialog.locator('[data-offer]')).toHaveCount(1);
+ await expect(dialog).toContainText('0 souls paid to open');await expect(dialog.getByRole('button',{name:/Reroll/})).toHaveCount(0);
+ const opened=transition(initial,open).state;
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v10')!));
+ expect(await saved()).toEqual(JSON.parse(JSON.stringify(opened)));
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ const resume=page.getByRole('button',{name:'Resume reward'});
+ await expect(resume).toBeVisible();expect(await saved()).toEqual(JSON.parse(JSON.stringify(opened)));
+ await resume.focus();await page.keyboard.press('Enter');await expect(dialog).toBeVisible();
+ await dialog.getByRole('button',{name:'Return to ring'}).click();await expect(resume).toBeFocused();
+ await resume.click();
+ const choice=legal(opened).find(c=>c.action==='reward-choose')!;
+ const offer=dialog.locator('[data-offer]');
+ if(info.project.name==='mobile')await offer.tap();else{await offer.focus();await page.keyboard.press('Enter')}
+ await expect(dialog).toHaveCount(0);await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');
+ expect(await saved()).toEqual(JSON.parse(JSON.stringify(transition(opened,choice).state)));
+});

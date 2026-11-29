@@ -188,3 +188,22 @@ test('v9 distributed replay retains permanent changes and all earlier profiles',
  }
  assert.ok(count>0);
 });
+
+test('v10 known stray relic uses one free offer, explicit abandon and exact journal replay',()=>{
+ const state=start(42,10),command=legal(state).find(c=>c.action==='reward-open')!;
+ assert.ok(command);const card=state.ring.find(c=>c.id===command.id)!;
+ const r=transition(state,command);assert.ok(r.accepted);assert.equal(r.state.reward!.kind,'stray');
+ assert.equal(r.state.reward!.offers.length,1);assert.equal(r.state.reward!.offers[0].item,card.ref);
+ assert.equal(r.state.souls,state.souls);assert.equal(r.state.turn,state.turn);
+ assert.equal(transition(r.state,command).state,r.state);
+ assert.ok(!legal(r.state).some(c=>c.action==='reward-reroll'||c.action==='pass'));
+ assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+ const abandon=legal(r.state).find(c=>c.action==='reward-abandon')!;
+ const forfeited=transition(r.state,abandon);assert.equal(forfeited.state.turn,1);assert.ok(forfeited.state.reward!.closed);
+ assert.equal(forfeited.state.ring.some(c=>c.id===card.id),false);
+ const choose=legal(r.state).find(c=>c.action==='reward-choose')!;
+ const chosen=transition(r.state,choose);assert.ok(chosen.accepted);assert.equal(chosen.state.turn,1);assert.equal(chosen.state.gear.weapon,card.ref);
+ assert.equal(transition(chosen.state,choose).state,chosen.state);
+ assert.deepEqual(restore(JSON.stringify(chosen.state)),chosen.state);
+ assert.ok(legal(start(42,9)).some(c=>c.action==='equip'));
+});

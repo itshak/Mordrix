@@ -44,6 +44,10 @@ jobs:
         env:
           VERIFY_ONLY: ${{ inputs.run_performance && '0' || '1' }}
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Economy correctness study
+        run: npm run economy
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Compare comparable base
         if: inputs.run_performance == true
         shell: bash

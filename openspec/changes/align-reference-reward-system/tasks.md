@@ -3,7 +3,7 @@
 ## 1. Contracts and transactions
 - [x] Implement isolated pure reward-session reducer, explicit economy profiles and transaction tests (run-journal/equipment/UI integration below remains open).
 - [x] Add versioned session state, actions and typed economic outcomes; save/replay pending sessions; retain v6 saves. (v7 opt-in preview; v6 remains default.)
-- [ ] Finish atomic paid/free/stray/shop opening, two offers, revision-bound choice, abandonment and tiered rerolls. (Paid/free/shop sessions integrated; direct stray gear still uses legacy equip, rarity pools and final shop pricing pending.)
+- [x] Finish atomic paid/free/stray/shop opening, two offers (one for stray), revision-bound choice, abandonment and tiered rerolls.
 - [x] Add independent soul yields and short/experimental economy profiles with source-linked decisions (calibration harness still pending).
 ## 2. Builds
 - [x] Add jar/gem and 50 original items; four rarity tiers, roles, shared pool and validated effect schema. (60 items, 15 slots, four roles plus shared, validated on-hit/on-kill effects.)
@@ -15,8 +15,8 @@
 - [x] Add 15-slot responsive HUD, cost and rarity text, comparison and two-offer session controls. (Local desktop/mobile viewport and reward tests pass.)
 - [ ] Add focus-safe target/choice flows and typed reward feedback; verify mouse/touch/keyboard/reduced motion. (Stat and spell target choices and cancel flow implemented and tested locally in desktop/mobile Chromium; full input parity and hosted verification remain.)
 ## 4. Validation
-- [ ] Test replay mid-choice, stale/double actions, affordability, zero/limited pools and negative stat edges.
-- [ ] Evaluate 16-depth synthetic ledger plus short demo with 200 and 2,000 distributed seeds per policy; report by starting gear and depth.
-- [ ] Retain planned reward transaction/reroll/active benchmarks for asset-backed performance phase; preserve correctness gates.
+- [x] Test replay mid-choice, stale/double actions, affordability, zero/limited pools and negative stat edges.
+- [x] Evaluate 16-depth synthetic ledger plus short demo with 200 and 2,000 distributed seeds per policy; report by starting gear and depth. (See M2-ECONOMY.md; hosted repetition pending.)
+- [x] Retain planned reward transaction/reroll/active benchmarks for asset-backed performance phase; preserve correctness gates. (Workload plan in design; execution deferred.)
 - [ ] Pass strict OpenSpec, all applicable hosted unit/coverage/browser correctness jobs (performance deferred) and publish artifacts.
 - [ ] Deploy verified branch, verify version, document decisions and unresolved reference evidence; do not merge/archive if blocked.

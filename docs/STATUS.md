@@ -20,3 +20,5 @@
 - [ ] Retain planned reward transaction/reroll/active benchmarks for asset-backed performance phase; preserve correctness gates.
 - [ ] Pass strict OpenSpec, all applicable hosted unit/coverage/browser correctness jobs (performance deferred) and publish artifacts.
 - [ ] Deploy verified branch, verify version, document decisions and unresolved reference evidence; do not merge/archive if blocked.
+
+V0.14 reward preview (?rules=10): all stray equipment uses free single-offer sessions, explicit abandon/choose, retained focus and separate save profile. Local 41 engine groups and 2 new keyboard/touch browser tests pass. Economy study 200/2,000 seeds per policy, 6,000 live and 8,000 synthetic stress runs, no stalls, exact live replay and conserved ledgers; findings in M2-ECONOMY.md. Full-campaign prices not adopted; full hosted M2 correctness/interaction acceptance and deployment remain pending.
