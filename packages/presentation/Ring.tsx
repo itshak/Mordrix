@@ -57,15 +57,15 @@ function DrawCallProbe(){
 function FitCamera(){const {camera,size,invalidate}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();invalidate()}},[camera,size.width,size.height,invalidate]);return null}
 export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
-function VanishingCard({impact,reduced}:{impact:Impact;reduced:boolean}){
+function VanishingCard({impact,onDone}:{impact:Impact;onDone:()=>void}){
  const card=impact.removed!;const texture=useMemo(()=>art(card),[card]);useEffect(()=>()=>texture.dispose(),[texture]);
- const spring=useSpring({from:{scale:1,opacity:1,y:impact.from[1]},to:{scale:0,opacity:0,y:impact.from[1]+1.15},config:{duration:reduced?0:300}});
+ const spring=useSpring({from:{scale:1,opacity:1,y:impact.from[1]},to:{scale:0,opacity:0,y:impact.from[1]+1.15},config:{duration:300},onRest:result=>{if(result.finished)onDone()}});
  return <animated.group position-x={impact.from[0]} position-y={spring.y} position-z={impact.from[2]+.06} scale={spring.scale} rotation-x={-.12}>
  <mesh><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial map={texture} transparent opacity={.65} depthWrite={false} toneMapped={false}/></mesh>
  </animated.group>
 }
-function ImpactSlash({impact,reduced}:{impact:Impact;reduced:boolean}){
- const spring=useSpring({from:{opacity:.95,scale:.4},to:{opacity:0,scale:0},config:{duration:reduced?0:310}});
+function ImpactSlash({impact,onDone}:{impact:Impact;onDone:()=>void}){
+ const spring=useSpring({from:{opacity:.95,scale:.4},to:{opacity:0,scale:0},config:{duration:310},onRest:result=>{if(result.finished)onDone()}});
  return <animated.group position={impact.from} rotation-z={-.78} scale={spring.scale}>
  {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial color="#fff3d9" transparent opacity={.92} depthWrite={false} toneMapped={false}/></mesh>)}
  </animated.group>
@@ -116,13 +116,13 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
  {impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
  </animated.group>
 }
-export function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
+export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
+ const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
  const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
- {impact?.removed&&<VanishingCard key={"gone-"+impact.turn} impact={impact} reduced={reduced}/>}
- {impact?.action==="attack"&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} reduced={reduced}/>}
+ {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} impact={impact} onDone={()=>setGoneDone(impact)}/>}
+ {!reduced&&impact?.action==="attack"&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} onDone={()=>setSlashDone(impact)}/>}
  </Canvas>
-}
-
+});

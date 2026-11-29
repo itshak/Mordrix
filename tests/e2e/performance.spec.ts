@@ -28,6 +28,9 @@ test('stationary dungeon stops drawing and interaction wakes the renderer',async
  await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
  const idle=await count();
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ // DOM-only panel updates must not invalidate the stationary WebGL scene.
+ await page.waitForTimeout(1100);
+ expect(await count()).toBe(idle);
  await page.getByRole('button',{name:/^equip /i}).click();
  await expect(page.getByText('THE RING · TURN 1',{exact:true})).toBeVisible();
  await expect.poll(count).toBeGreaterThan(idle);
