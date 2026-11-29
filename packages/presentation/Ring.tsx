@@ -50,10 +50,10 @@ export function ringAngle(i:number,gap:number,count:number){
  return .31+offset*(Math.PI*2-.62)/(count-1);
 }
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
-function DrawCallProbe(){
+function DrawCallProbe({turn}:{turn:number}){
  const {gl}=useThree();const frames=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
- useFrame(()=>{if(enabled)frames.current++});
+ useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn)}});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
@@ -103,7 +103,7 @@ const Dungeon=memo(function Dungeon({room}:{room:number}){
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const intent=state.rules===11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const texture=useMemo(()=>art(card,text),[card.kind,card.ref,card.hp,card.poison,card.options,text]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const texture=useMemo(()=>art(card,text),[card.kind,card.ref,card.hp,card.poison,card.options,text]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});
@@ -123,7 +123,7 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
 export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
  const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} impact={impact} onDone={()=>setGoneDone(impact)}/>}

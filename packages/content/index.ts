@@ -3,7 +3,7 @@ export const slots=['light','head','armor','hands','legs','boots','offhand','wea
 export type Slot=typeof slots[number];
 export const slotNames:Record<Slot,string>={light:'Light',head:'Head',armor:'Body',hands:'Hands',legs:'Legs',boots:'Feet',offhand:'Off-hand',weapon:'Weapon',mask:'Mask',necklace:'Necklace',charm:'Charm',jar:'Jar',gem:'Gem',spellbook:'Spellbook',scroll:'Scroll'};
 export type Stats = {attack:number; armor:number; speed:number; evade:number; shield:number; clarity:number; crit:number; dodge:number; health:number; stealth:number};
-export type Behavior="pursuit"|"bomber"|"ranged"|"blocker"|"flee";
+export type Behavior="pursuit"|"bomber"|"ranged"|"blocker"|"flee"|"stance"|"split"|"teleport"|"summon"|"neutral"|"multi-hit";
 export type Enemy = {id:string;name:string;hp:number;attack:number;armor:number;speed:number;poison:number;blast:number;symbol:string;thorns?:number;piercing?:number;drain?:number;behavior?:Behavior;};
 export const legacyEnemies: Enemy[] = [
 {id:'husk',name:'Grave Husk',hp:4,attack:2,armor:0,speed:1,poison:0,blast:0,symbol:'☠'},
@@ -23,12 +23,21 @@ export const dynamicEnemies:Enemy[]=[
  {id:'stone-latch',name:'Stone Latch',hp:9,attack:1,armor:2,speed:0,poison:0,blast:0,symbol:'▣',behavior:'blocker'},
  {id:'coin-wraith',name:'Coin Wraith',hp:4,attack:1,armor:0,speed:5,poison:0,blast:0,symbol:'◈',behavior:'flee'}
 ];
-export const enemies:Enemy[]=[...legacyEnemies,...dynamicEnemies];
-export const dynamicSoulYields:Readonly<Record<string,number>>={'grave-hound':7,'fuse-moth':6,'dusk-archer':6,'stone-latch':8,'coin-wraith':12};
+export const advancedEnemies:Enemy[]=[
+ {id:'mirror-mantle',name:'Mirror Mantle',hp:9,attack:3,armor:1,speed:2,poison:0,blast:0,symbol:'◐',behavior:'stance'},
+ {id:'fractured-shell',name:'Fractured Shell',hp:7,attack:2,armor:1,speed:1,poison:0,blast:0,symbol:'◒',behavior:'split'},
+ {id:'veil-stepper',name:'Veil Stepper',hp:5,attack:3,armor:0,speed:5,poison:0,blast:0,symbol:'⌁',behavior:'teleport'},
+ {id:'hollow-caller',name:'Hollow Caller',hp:7,attack:2,armor:0,speed:2,poison:0,blast:0,symbol:'◎',behavior:'summon'},
+ {id:'pale-pilgrim',name:'Pale Pilgrim',hp:4,attack:0,armor:0,speed:1,poison:0,blast:0,symbol:'✧',behavior:'neutral'},
+ {id:'twin-fang',name:'Twin Fang',hp:7,attack:2,armor:0,speed:4,poison:0,blast:0,symbol:'⋈',behavior:'multi-hit'}
+];
+export const enemies:Enemy[]=[...legacyEnemies,...dynamicEnemies,...advancedEnemies];
+export const dynamicSoulYields:Readonly<Record<string,number>>={'grave-hound':7,'fuse-moth':6,'dusk-archer':6,'stone-latch':8,'coin-wraith':12,'mirror-mantle':9,'fractured-shell':8,'veil-stepper':7,'hollow-caller':8,'pale-pilgrim':0,'twin-fang':8};
 export const dynamicContentVersion=7;
+export const advancedContentVersion=8;
 export type Rarity="common"|"rare"|"epic"|"legendary";
 export type BuildRole="offense-guard"|"vitality-control"|"clarity-resources"|"agility-status"|"shared";
-export type ItemEffect={trigger:"hit";kind:"poison";amount:number}|{trigger:"kill";kind:"heal"|"shield"|"cleanse";amount:number};
+export type ItemEffect={trigger:"hit";kind:"poison";amount:number}|{trigger:"kill";kind:"heal"|"shield"|"cleanse"|"freeze";amount:number};
 export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity;role?:BuildRole;effects?:readonly ItemEffect[]};
 export const itemPrice=(item:Item)=>item.rarity==="legendary"?18:item.rarity==="epic"?12:item.rarity==="rare"?8:5;
 export const legacyItems:Item[]=[
@@ -79,7 +88,7 @@ const expansion:Item[]=[
  {id:'basalt-fists',name:'Basalt Fists',slot:'hands',rarity:'epic',role:'offense-guard',stats:{attack:3,armor:1,speed:-1}},
  {id:'cinder-greaves',name:'Cinder Greaves',slot:'legs',rarity:'rare',role:'offense-guard',stats:{armor:2,health:2}},
  {id:'mist-cloth',name:'Mist Cloth',slot:'legs',rarity:'epic',role:'agility-status',stats:{speed:3,stealth:10}},
- {id:'frost-soles',name:'Frost Soles',slot:'boots',rarity:'epic',role:'agility-status',stats:{speed:4,dodge:8,armor:-1}},
+ {id:'frost-soles',name:'Frost Soles',slot:'boots',rarity:'epic',role:'agility-status',effects:[{trigger:'kill',kind:'freeze',amount:2}],stats:{speed:4,dodge:8,armor:-1}},
  {id:'pilgrim-shoes',name:'Pilgrim Shoes',slot:'boots',rarity:'common',role:'vitality-control',stats:{health:2,speed:1}},
  {id:'mirror-buckler',name:'Mirror Buckler',slot:'offhand',rarity:'epic',role:'offense-guard',effects:[{trigger:'kill',kind:'shield',amount:1}],stats:{shield:5,armor:2,speed:-1}},
  {id:'moth-mask',name:'Moth Mask',slot:'mask',rarity:'common',role:'agility-status',stats:{stealth:12,dodge:4}},
@@ -103,7 +112,7 @@ export const expandedContentVersion=6;
 export const soulYields:Readonly<Record<string,number>>={husk:4,wisp:3,sentinel:7,mire:5,cinder:3,warden:24,thorn:8,leech:7,lancer:6};
 export const contentVersion=5;
 export function validateContent(es=enemies,gear=items){
- const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.behavior!==undefined&&!["pursuit","bomber","ranged","blocker","flee"].includes(e.behavior)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
- for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);for(const effect of i.effects??[]){if(!Number.isSafeInteger(effect.amount)||effect.amount<=0||!(effect.trigger==='hit'&&effect.kind==='poison'||effect.trigger==='kill'&&['heal','shield','cleanse'].includes(effect.kind)))throw Error('Invalid item effect '+i.id)}ids.add(i.id)}
+ const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.behavior!==undefined&&!["pursuit","bomber","ranged","blocker","flee","stance","split","teleport","summon","neutral","multi-hit"].includes(e.behavior)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0||[e.thorns,e.piercing,e.drain].some(x=>x!==undefined&&(!Number.isInteger(x)||x<0)))throw Error('Invalid enemy '+e.id);ids.add(e.id)}
+ for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic","legendary"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isSafeInteger(v)))throw Error('Invalid item '+i.id);for(const effect of i.effects??[]){if(!Number.isSafeInteger(effect.amount)||effect.amount<=0||!(effect.trigger==='hit'&&effect.kind==='poison'||effect.trigger==='kill'&&['heal','shield','cleanse','freeze'].includes(effect.kind)))throw Error('Invalid item effect '+i.id)}ids.add(i.id)}
 }
 validateContent();
