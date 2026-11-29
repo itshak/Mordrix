@@ -1,6 +1,7 @@
-import {start,restore,transition,type State} from './index.ts';
+import {type State} from './index.ts';
+import {summarizeRun} from './run-summary.ts';
 import {items,type UnlockGroup} from '../content/index.ts';
-import {runScore,normalizeConfig,startingLights,type RunConfig,type StartingLight} from './modes.ts';
+import {normalizeConfig,startingLights,type RunConfig,type StartingLight} from './modes.ts';
 export type RunRecord={id:string;rules?:15|16;seed:number;config:RunConfig;status:'won'|'lost';depth:number;turns:number;kills:number;score:number;ending?:'dawn'|'dusk';items:string[]};
 export type PlayerProfile={version:1;records:RunRecord[]};
 export const emptyProfile=():PlayerProfile=>({version:1,records:[]});
@@ -22,15 +23,8 @@ export function recordCompleted(profile:PlayerProfile,state:State):PlayerProfile
  // Exact canonical identity, not a lossy fingerprint. Repeated reload/import is idempotent.
  const id=JSON.stringify(state.rules===15?[state.seed,state.config,state.log]:[state.rules,state.seed,state.config,state.log]);
  if(profile.records.some(r=>r.id===id))return profile;
- const verified=restore(JSON.stringify(state));
- let replay=start(verified.seed,verified.rules,verified.config),kills=0;
- const acquired=new Set<string>(Object.values(replay.gear));
- for(const cmd of verified.log){
-  const r=transition(replay,cmd);for(const e of r.outcomes)if(e.type==='death'&&e.credit==='player'&&e.target!=='player')kills++;
-  for(const e of r.rewardOutcomes??[])if(e.type==='acquire')acquired.add(e.item);
-  Object.values(r.state.gear).forEach(x=>acquired.add(x));replay=r.state;
- }
- const record:RunRecord={id,...(verified.rules===16?{rules:16 as const}:{}),seed:verified.seed,config:verified.config!,status:verified.status as 'won'|'lost',depth:verified.room+1,turns:verified.turn,kills,score:runScore(verified,kills),...(verified.campaign?.ending?{ending:verified.campaign.ending}:{}),items:[...acquired].sort()};
+ const summary=summarizeRun(state);
+ const record:RunRecord={id,...(state.rules===16?{rules:16 as const}:{}),seed:state.seed,config:state.config!,status:state.status as 'won'|'lost',depth:summary.depth,turns:summary.turns,kills:summary.totals.kills,score:summary.score,...(state.campaign?.ending?{ending:state.campaign.ending}:{}),items:summary.acquired.map(a=>a.id).sort()};
  return {...profile,records:[...profile.records,record]};
 }
 export function profileSummary(p:PlayerProfile){

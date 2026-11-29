@@ -11,3 +11,4 @@
 - [ ] Obtain missing reference traces; resolve uncertain formulas and priorities rather than assume equality.
 - [ ] Run consolidated conformance, correctness and performance matrix; verify deployment.
 - [x] Correct health modifier vs current/max HP in reward comparisons; shared calculation, lethal warning, terminal acquisition/death attribution, explicit unavailable reasons; reachable seeded regression and exact replay (84 local tests).
+- [x] Dedicated v16 victory/defeat summary, complete acquired relic collection and final equipment, replay-derived statistics and chance outcomes, shared verified profile record calculation; preserve save format.

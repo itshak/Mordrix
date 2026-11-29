@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+import {simulate,transition} from '../../packages/engine/index.ts';
+import {summarizeRun} from '../../packages/engine/run-summary.ts';
+import {lethalReward} from '../fixtures/lethal-reward.ts';
+test('victory summary shows final characteristics, all collected equipment, stats and new run',async({page})=>{
+ const s=simulate(0,16),summary=summarizeRun(s);expect(s.status).toBe('won');
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v16'))localStorage.setItem('mordrix-save-v16',raw)},JSON.stringify(s));
+ await page.goto('/?rules=16');await expect(page.getByRole('heading',{name:'DAWN VICTORY'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Final characteristics'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Run statistics'})).toBeVisible();
+ await expect(page.locator('.summary-equipment .summary-slot')).toHaveCount(15);
+ await expect(page.locator('[data-collected-item]')).toHaveCount(summary.acquired.length);
+ for(const a of summary.acquired)await expect(page.locator('[data-collected-item="'+a.id+'"]')).toHaveCount(1);
+ await expect(page.locator('.summary-overview')).toContainText(String(summary.score));
+ await expect(page.locator('.summary-collection')).toContainText('No longer equipped');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.reload();await expect(page.locator('[data-collected-item]')).toHaveCount(summary.acquired.length);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-player-v1')!).records.length)).toBe(1);
+ await page.getByRole('button',{name:'Retry seed',exact:true}).click();
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!).seed)).toBe(s.seed);
+});
+test('defeat summary identifies lethal relic and opens settings without losing results',async({page})=>{
+ const f=lethalReward(),s=transition(f.state,f.command).state;
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v16'))localStorage.setItem('mordrix-save-v16',raw)},JSON.stringify(s));
+ await page.goto('/?rules=16');await expect(page.getByRole('heading',{name:'YOU FELL'})).toBeVisible();
+ await expect(page.locator('.summary-header')).toContainText('Equipment: Bloodsteel');
+ await expect(page.locator('.health-stat strong')).toContainText('0 / 13');
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Close settings'}).click();
+ await expect(page.getByRole('heading',{name:'YOU FELL'})).toBeVisible();
+ await page.getByRole('button',{name:'New run',exact:true}).click();
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');
+});

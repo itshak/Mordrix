@@ -33,3 +33,13 @@ Equipment comparisons SHALL show real current and maximum health before and imme
 #### Scenario: Unavailable offer
 - **WHEN** a reward cannot be purchased or a command is rejected
 - **THEN** the player sees an explicit reason and can return to the ring without an uncommitted change.
+
+### Requirement: End-of-run summary
+The latest gameplay profile SHALL display a dedicated results page after both victory and defeat, including after reloading a terminal save.
+#### Scenario: Complete a run
+- **WHEN** a run reaches a terminal result
+- **THEN** the summary displays final HP, characteristics, final equipment slots, all collected equipment including replaced and consumed items, score, depth, turns, currency, combat, rewards and recorded chance outcomes
+- **AND** the player can retry or start a new run.
+#### Scenario: Verify historical results
+- **WHEN** the summary reconstructs statistics
+- **THEN** it uses the committed command journal and typed outcomes, rejects inconsistent replays, and does not invent unrecorded elapsed time.

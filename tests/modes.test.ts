@@ -155,3 +155,36 @@ test('all six unlocked relics are obtainable through the actual merchant transac
   }
  }
 });
+
+import {summarizeRun} from '../packages/engine/run-summary.ts';
+import {simulate,artifactActions} from '../packages/engine/index.ts';
+import {lethalReward} from './fixtures/lethal-reward.ts';
+test('terminal summary is verified, complete, immutable and consistent with profile score',()=>{
+ for(const seed of [0,1,2,3,4,42]){
+  const state=simulate(seed,16),raw=JSON.stringify(state);
+  const summary=summarizeRun(state),record=recordCompleted(emptyProfile(),state).records[0];
+  assert.equal(summary.status,state.status);assert.equal(summary.hp,state.hp);assert.equal(summary.maxHp,state.maxHp);
+  assert.equal(summary.totals.kills,record.kills);assert.equal(summary.score,record.score);
+  assert.equal(summary.totals.soulsEarned-summary.totals.soulsSpent,state.souls);
+  assert.equal(summary.acquisitions.length,summary.totals.equipmentAcquired);
+  assert.deepEqual(summary.acquired.map(a=>a.id).sort(),record.items);
+  assert.ok(Object.values(state.gear).every(id=>summary.acquired.some(a=>a.id===id)));
+  assert.ok(summary.acquired.some(a=>a.starting));
+  assert.deepEqual(summary,summarizeRun(restore(raw)));assert.equal(JSON.stringify(state),raw);
+  assert.throws(()=>summarizeRun({...state,souls:state.souls+1}));
+ }
+ assert.throws(()=>summarizeRun(start(42,16)));
+ const f=lethalReward(),defeat=summarizeRun(transition(f.state,f.command).state);
+ assert.equal(defeat.cause,'Equipment: Bloodsteel Edge');assert.equal(defeat.hp,0);
+});
+test('summary retains replaced equipment and consumed scrolls, not just final gear',()=>{
+ let s=start(0,16,{...defaultConfig,difficulty:'story'});
+ for(let i=0;i<1800&&s.status==='playing';i++){
+  const read=artifactActions(s).find(c=>c.action==='read');
+  s=transition(s,read??policy(s)).state;
+ }
+ const summary=summarizeRun(s);
+ assert.ok(summary.acquired.some(a=>!Object.values(s.gear).includes(a.id)));
+ assert.ok(summary.totals.scrolls>0);assert.ok(summary.acquired.some(a=>a.id==='sigil'));
+ assert.ok(!Object.values(s.gear).includes('sigil'));
+});
