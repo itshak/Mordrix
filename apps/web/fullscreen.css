@@ -78,3 +78,5 @@ main.visual-mode{display:flex;flex-direction:column}
 .visual-mode .hud .stat-token{display:grid;min-width:0;min-height:0}
 .visual-mode .hud .health-stat,.visual-mode .hud .status-stat{flex-direction:column}
 @media(max-height:500px) and (min-width:600px){.visual-mode .hud .stat-strip{flex:1 1 0}.visual-mode .hud .health-stat{flex:0 1 125px}.visual-mode .hud .status-stat{flex:0 1 100px}}
+
+.visual-mode.reduced-motion .impact-number{animation:none;opacity:1;translate:none}

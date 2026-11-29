@@ -40,6 +40,9 @@ jobs:
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if ! git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null && git merge-base --is-ancestor 081652bfa019613a206076295cc76b1d7da88023 HEAD; then
+            BASE=081652bfa019613a206076295cc76b1d7da88023
+          fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
             (cd ../mordrix-base && npm ci && npm run simulate)
@@ -92,6 +95,9 @@ jobs:
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if ! git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null && git merge-base --is-ancestor 081652bfa019613a206076295cc76b1d7da88023 HEAD; then
+            BASE=081652bfa019613a206076295cc76b1d7da88023
+          fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
             (cd ../mordrix-base && npm ci && npm run build && npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')

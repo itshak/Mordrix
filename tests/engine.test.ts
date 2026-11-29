@@ -1,10 +1,10 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
+import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,preview,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
 test('registry',()=>{assert.equal(enemies.length,9);assert.equal(items.length,29);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
 test('deterministic replay, illegal action, topology and forecast invariants',()=>{for(let seed=0;seed<500;seed++){let s=start(seed);for(let i=0;i<100&&s.status==='playing';i++){const before=JSON.stringify(s);const illegal=transition(s,{id:'stale',action:'attack'});assert.equal(illegal.state,s);assert.equal(illegal.accepted,false);const opts=legal(s);assert.ok(opts.length);const cmd=opts[(seed+i*13)%opts.length];assert.ok(neighbors(s).some(c=>c.id===cmd.id));assert.ok(forecast(s,cmd));assert.equal(JSON.stringify(s),before);const r=transition(s,cmd);assert.equal(r.accepted,true);assert.equal(r.state.turn,s.turn+1);assert.equal(new Set(r.state.ring.map(c=>c.id)).size,r.state.ring.length);assert.ok(r.state.gap>=0&&r.state.gap<Math.max(1,r.state.ring.length));assert.deepEqual(transition(s,cmd),r);s=r.state}assert.deepEqual(restore(JSON.stringify(s)),s)}});
 test('winning and losing seeds, terminal and corruption',()=>{const runs=Array.from({length:100},(_,i)=>simulate(i));assert.ok(runs.some(s=>s.status==='won'));assert.ok(runs.every(s=>s.status!=='playing'));const w=runs.find(s=>s.status==='won')!;assert.equal(w.room,3);assert.equal(legal(w).length,0);assert.throws(()=>restore(JSON.stringify({...w,hp:999})));assert.throws(()=>restore('{}'));assert.throws(()=>restore('bad'))});
 function fixture(ring:State['ring'],props:Partial<State>={}):State{return {...start(1),ring,gap:0,...props}}
 test('wrap and removal preserve adjacency',()=>{let s=fixture([{id:'a',kind:'heal'},{id:'b',kind:'hazard'},{id:'c',kind:'heal'}]);s=transition(s,{id:'c',action:'pass'}).state;assert.equal(s.gap,2);assert.deepEqual(neighbors(s).map(c=>c.id),['b','c']);s=transition(s,{id:'c',action:'take'}).state;assert.deepEqual(neighbors(s).map(c=>c.id),['b','a'])});
-test('first strike, explosion chain, armor and poison',()=>{let s=fixture([{id:'a',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);let r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.hp,s.hp);assert.ok(!r.state.ring.some(c=>c.id==='a'));s=fixture([{id:'a',kind:'enemy',ref:'cinder',hp:3},{id:'b',kind:'enemy',ref:'cinder',hp:2},{id:'e',kind:'exit'}]);r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.hp,s.hp-4);assert.equal(r.state.ring.length,1);s=fixture([{id:'a',kind:'enemy',ref:'mire',hp:8},{id:'e',kind:'exit'}],{gear:{armor:'plate'},shield:1});r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.poison,1);assert.equal(r.state.hp,s.hp);assert.equal(r.state.shield,0)});
+test('first strike, explosion chain, armor and poison',()=>{let s=fixture([{id:'a',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);let r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.hp,s.hp);assert.ok(!r.state.ring.some(c=>c.id==='a'));s=fixture([{id:'a',kind:'enemy',ref:'cinder',hp:3},{id:'b',kind:'enemy',ref:'cinder',hp:2},{id:'e',kind:'exit'}]);r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.hp,s.hp-4);assert.equal(r.state.ring.length,1);s=fixture([{id:'a',kind:'enemy',ref:'mire',hp:8},{id:'e',kind:'exit'}],{gear:{armor:'plate'},shield:1});r=transition(s,{id:'a',action:'attack'});assert.equal(r.state.poison,1);assert.equal(r.state.hp,s.hp-1);assert.equal(r.state.shield,0)});
 test('gear replacement, decline, boss lock',()=>{let s=fixture([{id:'a',kind:'gear',ref:'axe'},{id:'e',kind:'exit'}],{gear:{weapon:'knife'}});assert.equal(stats(s).attack,6);s=transition(s,{id:'a',action:'equip'}).state;assert.equal(stats(s).attack,7);s=fixture([{id:'a',kind:'gear',ref:'axe'},{id:'e',kind:'exit'}],{gear:{weapon:'knife'}});assert.equal(transition(s,{id:'a',action:'decline'}).state.gear.weapon,'knife');s=fixture([{id:'a',kind:'enemy',ref:'warden',hp:16},{id:'e',kind:'exit'}],{room:3});assert.ok(!legal(s).some(c=>c.action==='exit'))});
 
 
@@ -103,4 +103,46 @@ test('new enemy abilities and trial exit lock',()=>{
  s=fixture([{id:'lancer',kind:'enemy',ref:'lancer',hp:5},e],{rng:1000,gear:{},region:'trial'});
  const attack=transition(s,{id:'lancer',action:'attack'});
  assert.equal(attack.state.hp,s.hp-4);assert.ok(forecast(s,{id:'lancer',action:'attack'}).includes('4 return damage'));
+});
+
+test('poison stacks tick 3,2,1 on both targets and potions cleanse',()=>{
+ let s=fixture([{id:'a',kind:'heal'},{id:'b',kind:'enemy',ref:'warden',hp:22,poison:3,poisonSource:'player'},{id:'e',kind:'exit'}],{poison:3,poisonSource:'b'});
+ for(const amount of [3,2,1]){const r=transition(s,{id:neighbors(s).find(c=>c.kind!=='enemy')!.id,action:'pass'});assert.deepEqual(r.outcomes.flatMap(e=>e.type==='damage'&&e.kind==='poison'?[e.amount]:[]),[amount,amount]);s=r.state}
+ assert.equal(s.poison,0);assert.equal(s.hp,10);assert.equal(s.ring.find(c=>c.id==='b')!.hp,16);
+ for(const kind of ['heal','curse'] as const){const r=transition(fixture([{id:'p',kind},{id:'e',kind:'exit'}],{poison:4,hp:1,rng:2000}),{id:'p',action:'take'});assert.equal(r.state.poison,0);assert.ok(r.state.hp>=1);assert.ok(!r.outcomes.some(e=>e.type==='damage'&&e.kind==='poison'))}
+});
+test('curse profile boundaries, nonlethal floor and no shield mitigation',()=>{
+ const p=stats(start(0));for(const [clarity,chance] of [[-100,0],[-1,49],[0,50],[1,51],[40,90],[99,90]])assert.equal(curseChance({...p,clarity}),chance);
+ for(const hp of [1,2,3]){const s=fixture([{id:'c',kind:'curse'},{id:'e',kind:'exit'}],{hp,shield:4,rng:2000,boons:{attack:0,armor:0,clarity:-100}});const r=transition(s,{id:'c',action:'take'});assert.equal(r.state.hp,1);assert.equal(r.state.shield,4);assert.equal(r.state.status,'playing');assert.ok(r.outcomes.some(e=>e.type==='damage'&&e.kind==='curse'&&e.hpAfter===1))}
+});
+test('spatial explosion, frozen suppression and independent attribution',()=>{
+ const ring:State['ring']=[{id:'a',kind:'heal'},{id:'b',kind:'enemy',ref:'cinder',hp:1,poison:1,poisonSource:'player'},{id:'c',kind:'enemy',ref:'cinder',hp:2},{id:'d',kind:'enemy',ref:'husk',hp:2},{id:'e',kind:'exit'}];
+ const s=fixture(ring);const r=transition(s,{id:'a',action:'pass'});const deaths=r.outcomes.filter(e=>e.type==='death');assert.deepEqual(deaths.map(e=>[e.target,e.source,e.credit]),[['b','player','player'],['c','b','player'],['d','c','player']]);assert.equal(r.state.souls,10);assert.equal(r.state.hp,16-4);assert.equal(new Set(deaths.map(e=>e.target)).size,3);
+ const distant=fixture(ring,{gap:0});const noBlast=transition(distant,{id:'e',action:'pass'});assert.equal(noBlast.state.hp,16);
+ const frozen=transition(fixture([{id:'f',kind:'enemy',ref:'cinder',hp:1,frozen:true},{id:'e',kind:'exit'}]),{id:'f',action:'attack'});assert.equal(frozen.state.hp,16);assert.ok(!frozen.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'));
+});
+test('stat breakpoints and preview is independent of RNG',()=>{
+ for(const [excess,chance] of [[-1,0],[0,20],[1,20],[2,25],[3,25],[4,30],[5,30],[6,40],[7,40],[8,50],[9,50],[10,60],[19,60],[20,80],[100,80]])assert.equal(parryChance(excess+3,3,2),chance);
+ assert.equal(parryChance(3,3,0),100);assert.equal(potionAmount({...stats(start(0)),clarity:-9}),5);
+ const s=fixture([{id:'c',kind:'curse'},{id:'e',kind:'exit'}],{poison:3,hp:2});const cmd:Command={id:'c',action:'take'};const before=JSON.stringify(s);assert.deepEqual(preview(s,cmd),preview({...s,rng:987654},cmd));assert.equal(JSON.stringify(s),before);assert.equal(preview(s,cmd).poisonTick,0);assert.equal(preview(s,cmd).lethalRisk,false);
+ const strike=fixture([{id:'a',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);const attack:Command={id:'a',action:'attack'};const forecasted=preview(strike,attack);const actual=transition(strike,attack);assert.equal(forecasted.outgoing?.min,4);assert.equal(forecasted.incoming?.max,0);assert.equal(actual.outcomes.filter(e=>e.type==='damage'&&e.target==='player').length,0);assert.ok(!forecasted.intents.some(e=>e.kind==='strike'));
+ assert.throws(()=>restore(JSON.stringify({...start(1),version:1})));
+});
+test('bounded legal action fuzz checks previews, outcomes, state and replay',()=>{
+ for(let seed=0;seed<200;seed++){let s=start(seed),rng=seed+123;
+  for(let i=0;i<120&&s.status==='playing';i++){
+   rng=(Math.imul(rng,1664525)+1013904223)>>>0;
+   const options=[...legal(s),...artifactActions(s)],cmd=options[rng%options.length];
+   assert.ok(cmd);const before=JSON.stringify(s),p=preview(s,cmd);
+   assert.deepEqual(p,preview({...s,rng:s.rng^0x12345678},cmd));
+   const r=transition(s,cmd);assert.ok(r.accepted);assert.equal(JSON.stringify(s),before);
+   assert.ok(p.projectedHp&&r.state.hp>=p.projectedHp.min&&r.state.hp<=p.projectedHp.max);
+   if(p.certainOutcomes)assert.deepEqual(r.outcomes,p.certainOutcomes);
+   const deaths=r.outcomes.filter(e=>e.type==='death');assert.equal(new Set(deaths.map(e=>e.target)).size,deaths.length);
+   for(const e of r.outcomes)if(e.type==='damage'){assert.ok(e.hpAfter>=0&&e.hpAfter<=e.hpBefore);assert.equal(e.amount-e.mitigated,e.hpBefore-e.hpAfter)}
+   assert.ok(r.state.hp>=0&&r.state.hp<=r.state.maxHp&&r.state.poison>=0&&r.state.shield>=0);
+   s=r.state;
+  }
+  assert.deepEqual(restore(JSON.stringify(s)),s);
+ }
 });
