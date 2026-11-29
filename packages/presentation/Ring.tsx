@@ -20,7 +20,7 @@ function art(card:Card){
  case 'cinder':shape([[0,-148],[62,-72],[112,22],[74,120],[-74,120],[-112,22],[-62,-72]],'#271c23');shape([[0,-85],[45,8],[13,72],[-42,16]],'#e7a06b');break;
  case 'sentinel':shape([[-91,-90],[-39,-133],[39,-133],[91,-90],[85,43],[48,99],[-48,99],[-85,43]],'#272c39');shape([[-62,-31],[62,-31],[41,-8],[-41,-8]],light);shape([[-100,24],[-140,110],[140,110],[100,24]],'#24222c');break;
  default:shape([[-102,100],[-64,34],[-87,-30],[-65,-101],[-25,-128],[25,-128],[65,-101],[87,-30],[64,34],[102,100],[0,142]],'#19151e');shape([[-58,-15],[-12,-3],[-39,19]],light);shape([[58,-15],[12,-3],[39,19]],light);shape([[-27,54],[0,39],[27,54],[0,79]],'#08090e');if(card.ref==='warden')shape([[-88,-86],[-112,-160],[-45,-133],[0,-192],[45,-133],[112,-160],[88,-86]],'#8b6947');break;}
- }else if(card.kind==='gear'){
+ }else if(card.kind==='gear'&&card.options){shape([[-112,-45],[-85,-100],[85,-100],[112,-45],[112,95],[-112,95]],'#57402e');shape([[-112,-45],[112,-45],[112,-12],[-112,-12]],'#b49150');shape([[-22,-45],[22,-45],[22,35],[-22,35]],'#e3bc70');circle(0,-4,10,'#16111b')}else if(card.kind==='gear'){
  const slot=items.find(i=>i.id===card.ref)?.slot;
  if(slot==='weapon'){shape([[-18,50],[-14,-93],[0,-151],[24,-92],[15,50]],'#c5cbd0');shape([[-65,52],[65,52],[55,72],[-55,72]],'#87654d');shape([[-15,72],[15,72],[15,139],[-15,139]],'#30232b')}
  else if(slot==='armor'||slot==='offhand'||slot==='head'||slot==='hands'){shape([[-88,-90],[-38,-119],[0,-76],[38,-119],[88,-90],[121,-26],[80,10],[70,125],[-70,125],[-80,10],[-121,-26]],'#4c424b');shape([[0,-48],[48,12],[0,80],[-48,12]],'#c49b66')}
@@ -31,7 +31,7 @@ function art(card:Card){
  else{for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[0,0],[-33,-62],[0,-156],[33,-62]],'#773b37')}circle(0,0,37,light)}
  x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.kind.toUpperCase(),256,77);
  if(card.kind==='enemy'){const e=enemies.find(e=>e.id===card.ref)!;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
-x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
+x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.options?'CHOOSE A RELIC':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 export const radius=4.25;
@@ -74,7 +74,7 @@ function Dungeon({room}:{room:number}){
  </>;
 }
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp,card.options]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});

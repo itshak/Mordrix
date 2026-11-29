@@ -2,6 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 async function openSettings(page:Page){const toggle=page.getByRole('button',{name:'Settings',exact:false}).filter({hasNotText:'Close'});if(await page.locator('#game-settings').count()===0)await toggle.first().click()}
 
 import * as THREE from 'three';
+import {items} from '../../packages/content/index.ts';
 import {start,transition,neighbors,simulate,policy} from '../../packages/engine/index.ts';
 import {cameraFov,cardPosition,cameraPosition,cameraTarget} from '../../packages/presentation/Ring.tsx';
 test('actual 3D card raycasts equip, attack and traverse without text action panel',async({page},info)=>{
@@ -41,9 +42,10 @@ test('full mouse-only victory through actual mesh interactions',async({page},inf
    const i=s.ring.findIndex(c=>c.id===cmd.id);const v=new THREE.Vector3(...cardPosition(i,s.gap,s.ring.length)).project(camera);
    await page.mouse.move(b.x+5,b.y+5);
    await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
-   const verb={attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend'}[cmd.action];
+   const verb=s.ring[i].options?'Open cache':{attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend',cast:'Cast',read:'Read',reroll:'Reroll'}[cmd.action];
    await expect(page.locator('.arena-preview b')).toContainText(verb);
    await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
+   if(cmd.item)await page.getByRole('button',{name:'Choose '+items.find(i=>i.id===cmd.item)!.name,exact:true}).click();
   }
   s=transition(s,cmd).state;
   await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn);

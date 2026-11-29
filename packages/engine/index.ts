@@ -1,7 +1,7 @@
 import {enemies,items,contentVersion,type Slot,type Stats} from '../content/index.ts';
-export type Card={id:string;kind:'enemy'|'gear'|'heal'|'hazard'|'exit';ref?:string;hp?:number};
-export type Command={id:string;action:'attack'|'pass'|'equip'|'decline'|'take'|'exit'};
-export type State={version:1;content:number;seed:number;rng:number;room:number;turn:number;hp:number;maxHp:number;souls:number;poison:number;shield:number;gear:Partial<Record<Slot,string>>;ring:Card[];gap:number;status:'playing'|'won'|'lost';log:Command[];message:string};
+export type Card={id:string;kind:'enemy'|'gear'|'heal'|'hazard'|'exit';ref?:string;hp?:number;options?:string[]};
+export type Command={id:string;action:'attack'|'pass'|'equip'|'decline'|'take'|'exit'|'reroll'|'cast'|'read';item?:string};
+export type State={version:1;content:number;seed:number;rng:number;room:number;turn:number;hp:number;maxHp:number;souls:number;spellReady:number;poison:number;shield:number;gear:Partial<Record<Slot,string>>;ring:Card[];gap:number;status:'playing'|'won'|'lost';log:Command[];message:string};
 export const roomNames=['The Ashen Gate','The Mire Below','The Ossuary','The Hollow Crown'];
 export function stats(s:State):Stats{const out:Stats={attack:4,armor:0,speed:3,evade:34,shield:0,clarity:0,crit:0,dodge:0,health:0,stealth:0};for(const id of Object.values(s.gear)){const item=items.find(i=>i.id===id);if(item)for(const k of Object.keys(item.stats) as (keyof Stats)[])out[k]+=item.stats[k]??0}out.stealth=clamp(out.evade+out.stealth+Math.floor(out.speed/2),80);out.evade=out.stealth;out.dodge=clamp(out.dodge+Math.floor(out.speed/2),80);out.crit=clamp(out.crit+Math.floor(out.clarity/1.5),80);return out}
 const clamp=(n:number,max:number)=>Math.max(0,Math.min(max,n));
@@ -13,27 +13,32 @@ function generate(s:State){let n=0;const card=(kind:Card['kind'],ref?:string,hp?
  const slot:Slot[]=['weapon','armor','charm','boots'];
  const gear=(sl:Slot)=>card('gear',choose(s,items.filter(i=>i.slot===sl)).id);
  s.ring=s.room===3?[gear('weapon'),foe('warden'),card('heal'),gear('armor'),card('exit')]:[gear(slot[s.room]),foe(choose(s,enemies.slice(0,Math.min(5,3+s.room))).id),card('heal'),gear(slot[s.room+1]),foe(choose(s,enemies.slice(0,5)).id),card('hazard'),card('exit')];
- if(s.room>0&&s.room<3){const extra:Slot[]=['head','hands','legs','offhand','mask','necklace'];s.ring.splice(s.ring.length-1,0,gear(extra[Math.floor(random(s)*extra.length)]))}
+ if(s.room>0&&s.room<3){const extra:Slot[]=['head','hands','legs','offhand','mask','necklace'];const reward=gear(extra[Math.floor(random(s)*extra.length)]);reward.options=[reward.ref!,s.room===1?'tome':'sigil',items.find(i=>i.slot===extra[(extra.indexOf(items.find(i=>i.id===reward.ref)!.slot)+1)%extra.length])!.id];s.ring.splice(s.ring.length-1,0,reward)}
  s.gap=0;
 }
-export function start(seed:number):State{const s:State={version:1,content:contentVersion,seed:seed>>>0,rng:seed>>>0,room:0,turn:0,hp:16,maxHp:16,souls:0,poison:0,shield:0,gear:{light:"emberlight"},ring:[],gap:0,status:'playing',log:[],message:'The gate opens.'};generate(s);return s}
+export function start(seed:number):State{const s:State={version:1,content:contentVersion,seed:seed>>>0,rng:seed>>>0,room:0,turn:0,hp:16,maxHp:16,souls:0,spellReady:0,poison:0,shield:0,gear:{light:"emberlight"},ring:[],gap:0,status:'playing',log:[],message:'The gate opens.'};generate(s);return s}
 export function neighbors(s:State):Card[]{const n=s.ring.length;return n?[s.ring[(s.gap+n-1)%n],s.ring[s.gap%n]].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i):[]}
-export function legal(s:State):Command[]{if(s.status!=='playing')return [];return neighbors(s).flatMap(c=>{const actions:Command['action'][]=c.kind==='enemy'?['attack','pass']:c.kind==='gear'?['equip','decline','pass']:c.kind==='exit'?(s.room===3&&s.ring.some(x=>x.ref==='warden')?['pass']:['exit','pass']):['take','pass'];return actions.map(action=>({id:c.id,action}))})}
-export function label(c:Card){return c.kind==='enemy'?enemies.find(e=>e.id===c.ref)!.name:c.kind==='gear'?items.find(i=>i.id===c.ref)!.name:c.kind==='heal'?'Restorative Flask':c.kind==='hazard'?'Razor Bloom':'Descending Gate'}
+export function legal(s:State):Command[]{if(s.status!=='playing')return [];return neighbors(s).flatMap(c=>{const actions:Command['action'][]=c.kind==='enemy'?['attack','pass']:c.kind==='gear'?['equip','decline','pass']:c.kind==='exit'?(s.room===3&&s.ring.some(x=>x.ref==='warden')?['pass']:['exit','pass']):['take','pass'];if(c.options){const choices:Command[]=c.options.map(item=>({id:c.id,action:'equip',item}));return [...choices,{id:c.id,action:'decline'},{id:c.id,action:'pass'},...(s.souls>=4?[{id:c.id,action:'reroll' as const}]:[])]}return actions.map(action=>({id:c.id,action}))})}
+export function artifactActions(s:State):Command[]{if(s.status!=='playing')return [];const out:Command[]=[];if(s.gear.spellbook==='tome'&&s.turn>=s.spellReady&&neighbors(s).some(c=>c.kind==='enemy'))out.push({id:'spellbook',action:'cast'});if(s.gear.scroll==='sigil')out.push({id:'scroll',action:'read'});return out}
+function sameCommand(a:Command,b:Command){return a.id===b.id&&a.action===b.action&&a.item===b.item}
+export function label(c:Card){if(c.options)return 'Relic Cache';return c.kind==='enemy'?enemies.find(e=>e.id===c.ref)!.name:c.kind==='gear'?items.find(i=>i.id===c.ref)!.name:c.kind==='heal'?'Restorative Flask':c.kind==='hazard'?'Razor Bloom':'Descending Gate'}
 export function symbol(c:Card){return c.kind==='enemy'?enemies.find(e=>e.id===c.ref)!.symbol:c.kind==='gear'?'⚔':c.kind==='heal'?'✚':c.kind==='hazard'?'✷':'◈'}
 function hurt(s:State,n:number,events:string[]){const d=Math.max(0,n);const absorbed=Math.min(s.shield,d);s.shield-=absorbed;s.hp=Math.max(0,s.hp-d+absorbed);if(d)events.push('Damage '+(d-absorbed)+(absorbed?' (shield '+absorbed+')':''))}
 function remove(s:State,id:string){const i=s.ring.findIndex(c=>c.id===id);if(i<0)return;s.ring.splice(i,1);if(i<s.gap)s.gap--;s.gap=s.ring.length?s.gap%s.ring.length:0}
 function pass(s:State,i:number){const n=s.ring.length;s.gap=i===s.gap?(s.gap+1)%n:(s.gap+n-1)%n}
 export function transition(state:State,cmd:Command):{state:State;events:string[];accepted:boolean}{
- if(!legal(state).some(c=>c.id===cmd.id&&c.action===cmd.action))return {state,events:['Illegal action'],accepted:false};
+ if(![...legal(state),...artifactActions(state)].some(c=>sameCommand(c,cmd)))return {state,events:['Illegal action'],accepted:false};
  const s=structuredClone(state),events:string[]=[],i=s.ring.findIndex(c=>c.id===cmd.id),c=s.ring[i],p=stats(s);s.turn++;s.log.push({...cmd});
  const strike=(e:typeof enemies[number])=>{if(random(s)*100<p.dodge){events.push('Dodged '+e.name);return}const piercing=e.id==='warden'&&s.turn%3===0?2:0;const physical=Math.max(0,e.attack-p.armor);const parried=piercing>0&&random(s)*100<parryChance(p.armor,e.attack,piercing);if(parried)events.push('Parried piercing');hurt(s,physical+(parried?0:piercing),events);if(e.poison&&s.hp>0)s.poison=Math.max(s.poison,e.poison)};
  const deaths=()=>{while(true){const dead=s.ring.find(x=>x.kind==='enemy'&&x.hp!<=0);if(!dead)break;const e=enemies.find(x=>x.id===dead.ref)!;const idx=s.ring.indexOf(dead);const adjacent=[s.ring[(idx+s.ring.length-1)%s.ring.length],s.ring[(idx+1)%s.ring.length]];remove(s,dead.id);const reward=Math.max(1,Math.round(e.hp*(1+Math.max(0,p.clarity)*.035)));s.souls+=reward;events.push(e.name+' falls','+'+reward+' souls');if(e.blast){events.push('Explosion');hurt(s,e.blast,events);for(const x of new Set(adjacent))if(x!==dead&&x.kind==='enemy')x.hp!-=e.blast}}};
- if(c.kind==='enemy'){const e=enemies.find(x=>x.id===c.ref)!;
+ if(cmd.action==='cast'){s.spellReady=s.turn+3;for(const foe of neighbors(s).filter(x=>x.kind==='enemy')){foe.hp!-=3;events.push('Embers hit '+label(foe)+' for 3')}deaths()}
+ else if(cmd.action==='read'){delete s.gear.scroll;s.shield+=4;s.poison=0;events.push('Ward Sigil: +4 shield, poison cleansed')}
+ else if(cmd.action==='reroll'){s.souls-=4;const pool=items.filter(i=>!c.options!.includes(i.id)&&s.gear[i.slot]!==i.id);c.options=[];while(c.options.length<3&&pool.length){const index=Math.floor(random(s)*pool.length);c.options.push(pool.splice(index,1)[0].id)}c.ref=c.options[0];events.push('Cache rerolled for 4 souls')}
+ else if(c.kind==='enemy'){const e=enemies.find(x=>x.id===c.ref)!;
  if(cmd.action==='pass'){if(random(s)*100<p.stealth)events.push('Sneaked past '+e.name);else strike(e);pass(s,i)}
  else {const hit=()=>{const raw=p.attack-e.armor;const critical=raw>0&&random(s)*100<p.crit;const damage=Math.max(1,raw)*(critical?2:1);c.hp!-=damage;events.push('Struck '+e.name+' for '+damage+(critical?' (critical)':''))};if(p.speed>=e.speed){hit();if(c.hp!>0)strike(e)}else{strike(e);if(s.hp>0)hit()}deaths()}
  }else if(cmd.action==='pass'){pass(s,i);events.push('Passed '+label(c))}
- else if(c.kind==='gear'){if(cmd.action==='equip'){const item=items.find(x=>x.id===c.ref)!;s.gear[item.slot]=item.id;const updated=stats(s);const maxHp=Math.max(1,16+updated.health);s.hp=Math.max(0,Math.min(maxHp,s.hp+maxHp-s.maxHp));s.maxHp=maxHp;s.shield=updated.shield;events.push('Equipped '+item.name)}else events.push('Declined '+label(c));remove(s,c.id)}
+ else if(c.kind==='gear'){if(cmd.action==='equip'){const item=items.find(x=>x.id===(cmd.item??c.ref))!;s.gear[item.slot]=item.id;if(item.slot==='spellbook')s.spellReady=s.turn;const updated=stats(s);const maxHp=Math.max(1,16+updated.health);s.hp=Math.max(0,Math.min(maxHp,s.hp+maxHp-s.maxHp));s.maxHp=maxHp;s.shield=updated.shield;events.push('Equipped '+item.name)}else events.push('Declined '+label(c));remove(s,c.id)}
  else if(c.kind==='heal'){s.hp=Math.min(s.maxHp,s.hp+potionAmount(p));events.push('Restored health');remove(s,c.id)}
  else if(c.kind==='hazard'){hurt(s,3,events);events.push('Razor Bloom');remove(s,c.id)}
  else if(c.kind==='exit'){if(s.room===3){s.status='won';events.push('Escaped the Hollow Crown')}else{s.room++;generate(s);events.push('Descended into '+roomNames[s.room])}}
@@ -42,7 +47,10 @@ export function transition(state:State,cmd:Command):{state:State;events:string[]
  s.message=events.join('. ');return {state:s,events,accepted:true}
 }
 export function forecast(s:State,cmd:Command):string{
- if(!legal(s).some(x=>x.id===cmd.id&&x.action===cmd.action))return 'Unavailable';
+ if(![...legal(s),...artifactActions(s)].some(x=>sameCommand(x,cmd)))return 'Unavailable';
+ if(cmd.action==='cast')return 'Deal 3 piercing damage to each adjacent enemy. Recharge after 3 turns.';
+ if(cmd.action==='read')return 'Consume scroll: gain 4 shield and cleanse poison.';
+ if(cmd.action==='reroll')return 'Spend 4 souls for three new relic choices.';
  const c=s.ring.find(x=>x.id===cmd.id)!,p=stats(s);
  if(c.kind==='enemy'){
  const e=enemies.find(x=>x.id===c.ref)!;const piercing=e.id==='warden'&&(s.turn+1)%3===0?2:0;const harm=Math.max(0,Math.max(0,e.attack-p.armor)+piercing-s.shield);const damage=Math.max(1,p.attack-e.armor);const poison=(s.poison||e.poison)?' · Poison risk':'';const parry=piercing?' · '+parryChance(p.armor,e.attack,piercing)+'% parry':'';

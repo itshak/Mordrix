@@ -35,7 +35,7 @@ export const items:Item[]=[
 {id:'tome',name:'Tome of Embers',slot:'spellbook',stats:{clarity:1,crit:5}},
 {id:'sigil',name:'Ward Sigil',slot:'scroll',stats:{armor:1}}
 ];
-export const contentVersion=2;
+export const contentVersion=3;
 export function validateContent(es=enemies,gear=items){
  const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0)throw Error('Invalid enemy '+e.id);ids.add(e.id)}
  for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}

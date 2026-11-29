@@ -66,3 +66,23 @@ main.visual-mode{background:#030507}
 .visual-mode .arena .soul-counter{height:auto!important;min-height:0;width:auto;max-width:30%;white-space:nowrap}
 .visual-mode .artifact-slot.active-slot .artifact-art{height:84%}
 .visual-mode .arena-preview{pointer-events:none}
+
+/* Readability pass: keep the icon strip compact but scale the contents. */
+.visual-mode .hud{width:min(100%,850px)}
+.visual-mode .hud .health-stat{width:min(100%,580px);min-height:32px}
+.visual-mode .health-stat strong{font-size:clamp(1.3rem,2.7vh,1.8rem)}
+.visual-mode .health-stat strong span{font-size:inherit}
+.visual-mode .health-stat progress{height:17px}
+.visual-mode .hud .stat-strip{padding:5px 8px}
+.visual-mode .hud .stat-token{gap:7px;padding:2px 6px}
+.visual-mode .stat-token span,.visual-mode .stat-token strong{font-size:clamp(1.25rem,2.6vh,1.8rem);line-height:1.15}
+.visual-mode.large .stat-token strong,.visual-mode.large .stat-token span{font-size:clamp(1.5rem,3.3vh,2.15rem)}
+.relic-dialog{width:min(900px,96vw);max-height:90dvh;overflow:auto;background:radial-gradient(ellipse at top,#302e3e,#10131d 70%);color:#eee4cf;border:2px solid #8b7457;border-radius:10px;padding:clamp(12px,3vw,30px);box-shadow:0 15px 90px #000}
+.relic-dialog::backdrop{background:#020407c9;backdrop-filter:blur(3px)}
+.relic-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.relic-heading h2{color:#f1dba7;font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.5rem);margin:0}.relic-heading span{color:#9ae5cb;font-size:1.15rem}.relic-dialog>p{color:#d8d4ce}
+.relic-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.relic-choice{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;background:linear-gradient(#34414a,#141a25 60%);border:2px solid #8b765b;padding:12px 8px;border-radius:9px;color:#f2e8d6;font-size:1rem}
+.relic-choice:hover,.relic-choice:focus-visible{border-color:#ffe2a0;background:linear-gradient(#4a5660,#1c2736)}
+.relic-choice .artifact-art{width:min(100%,110px);height:100px}.relic-choice strong{font:700 1.25rem Georgia}.relic-choice small{font-size:.85rem;color:#d3c8b8}.relic-choice .gain{color:#9ae6b0}.relic-choice .loss{color:#ffadad}.relic-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.relic-actions button{min-height:44px}
+@media(max-width:760px){.visual-mode .hud .health-stat{min-height:30px;width:90%}.visual-mode .health-stat strong{font-size:1.15rem}.visual-mode .health-stat progress{height:14px}.visual-mode .hud .stat-strip{padding:4px 3px}.visual-mode .hud .stat-token{gap:2px;padding:1px 2px}.visual-mode .stat-token span,.visual-mode .stat-token strong{font-size:clamp(.85rem,3.5vw,1.25rem)}.relic-choices{gap:5px}.relic-choice{padding:8px 4px}.relic-choice strong{font-size:1rem}.relic-choice small{font-size:.72rem}.relic-choice .artifact-art{height:60px}}
+@media(max-height:500px) and (min-width:600px){.visual-mode .hud .health-stat{min-height:22px;padding:2px 7px}.visual-mode .health-stat strong{font-size:1rem}.visual-mode .health-stat progress{height:10px}.visual-mode .hud .stat-strip{padding:2px 4px}.visual-mode .hud .stat-token{padding:1px 3px;gap:3px}.visual-mode .stat-token span,.visual-mode .stat-token strong{font-size:1rem}}

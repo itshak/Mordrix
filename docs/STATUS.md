@@ -14,3 +14,5 @@ V0.4: viewport-filling visual mode with persistent bottom HUD and inventory, nat
 V0.5: reference-led HUD, 13 equipment positions, longer floating damage, separate movement strip, clarity, dodge, stealth, crit, parry and souls. Rules version 2 uses a separate save key; old saves remain untouched. Full reference mechanics parity is not claimed.
 
 V0.6: screenshot-led HUD composition, compact corner currency and controls, bottom-left health/stat stack, original SVG artifact silhouettes and larger spellbook/scroll frames. Desktop navigation wings use a conservative projected foreground clearance; narrow displays reserve a separate control strip. No engine rule or save changes. Active spellbook/scroll use remains unimplemented.
+
+V0.7: larger HUD, Relic Cache with three choices and stat comparison, four-soul deterministic reroll, Tome of Embers active adjacent damage with three-turn cooldown, Ward Sigil consumable shield/cleanse. Rules version 3 starts a separate save; old saves retained. Shop, curses, branching and broader content remain pending.
