@@ -1,0 +1,84 @@
+import {test,expect} from '@playwright/test';
+import {start,policy,legal,transition} from '../../packages/engine/index.ts';
+import {isolatedOrigin} from './isolated-origin.ts';
+test('bundled artwork loads on actual meshes and every SVG decodes',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL mesh validation on desktop and mobile Chromium');
+ const initial=start(42,16);
+ await page.goto('/?rules=16&renderDiagnostics=1');const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(initial.ring.length));
+ await expect(page.locator('img[data-relic-art="emberlight"]')).toBeVisible();
+ const decoded=await page.evaluate(async()=>{
+  const manifest=await (await fetch('./art/manifest.json')).json();
+  const paths=Object.values(manifest.entries).map((x:any)=>x.path as string).filter(p=>p.endsWith('.svg'));
+  const results=await Promise.all(paths.map(async path=>{const image=new Image();image.src='./'+path;try{await image.decode();return image.naturalWidth===384}catch{return false}}));
+  return {count:paths.length,valid:results.filter(Boolean).length};
+ });
+ expect(decoded).toEqual({count:97,valid:97});
+});
+test('new art and audio remain available after actual offline reload',async({page})=>{
+ const {origin,stop}=await isolatedOrigin();
+ try{
+  await page.goto(origin+'?rules=16');
+  await page.getByRole('button',{name:/Settings/}).first().click();
+  await page.getByLabel('Disable 3D').check();
+  await page.getByLabel('Sound effects',{exact:true}).check();
+  await page.getByRole('slider',{name:'Effects volume'}).fill('0.25');
+  await page.getByRole('button',{name:'Preview audio'}).click();
+  await page.getByRole('button',{name:'Close settings'}).click();
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await stop();
+  await expect(fetch(origin,{cache:'no-store'})).rejects.toThrow();
+  await page.reload();
+  await expect(page.locator('img[data-relic-art="emberlight"]')).toBeVisible();
+  const offline=await page.evaluate(async()=>{
+   const bytes=await (await fetch('./art/audio/equip.wav')).arrayBuffer();
+   const image=new Image();image.src='./art/enemies/dusk-oracle.svg';await image.decode();
+   return {wave:new TextDecoder().decode(bytes.slice(0,4)),art:image.naturalWidth};
+  });
+  expect(offline).toEqual({wave:'RIFF',art:384});
+  await page.getByRole('button',{name:/Settings/}).first().click();
+  await expect(page.getByLabel('Sound effects',{exact:true})).toBeChecked();
+  await expect(page.getByRole('slider',{name:'Effects volume'})).toHaveValue('0.25');
+  await page.getByLabel('Disable 3D').check();await page.getByRole('button',{name:'Close settings'}).click();
+  const initial=start(42,16),open=policy(initial);
+  await page.getByRole('button',{name:/^Open reward/}).click();
+  const opened=transition(initial,open).state,choose=legal(opened).find(c=>c.action==='reward-choose')!;
+  const dialog=page.getByRole('dialog',{name:'Stray Relic'});await expect(dialog.locator('img[data-relic-art]')).toBeVisible();
+  await dialog.locator('[data-offer]').click();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,choose).state)));
+ }finally{await stop()}
+});
+test('missing art keeps the card and equipment usable',async({page})=>{
+ await page.route('**/art/relics/emberlight.svg',route=>route.abort());
+ await page.goto('/?rules=16');
+ await expect(page.getByRole('button',{name:/^Light: Ember Lantern/})).toBeVisible();
+ await expect(page.getByRole('button',{name:/^Light: Ember Lantern/}).locator('svg.artifact-art')).toBeVisible();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('Disable 3D').check();await page.getByRole('button',{name:'Close settings'}).click();
+ await page.getByRole('button',{name:/^Open reward/}).click();
+ await expect(page.getByRole('dialog',{name:'Stray Relic'})).toBeVisible();
+});
+
+test('effects and loop actually decode and start only after user audio activation',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Web Audio start instrumentation');
+ await page.addInitScript(()=>{
+  const original=AudioBufferSourceNode.prototype.start;
+  const originalStop=AudioBufferSourceNode.prototype.stop;
+  const audioLog:{started:boolean;loop:boolean}[]=[];
+  (window as unknown as {mordrixAudioLog:typeof audioLog}).mordrixAudioLog=audioLog;
+  AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof original>){original.apply(this,args);audioLog.push({started:true,loop:this.loop})};
+  AudioBufferSourceNode.prototype.stop=function(...args:Parameters<typeof originalStop>){originalStop.apply(this,args);audioLog.push({started:false,loop:this.loop})};
+ });
+ await page.goto('/?rules=16');
+ const log=()=>page.evaluate(()=>(window as unknown as {mordrixAudioLog:{started:boolean;loop:boolean}[]}).mordrixAudioLog);
+ expect(await log()).toEqual([]);
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('Sound effects',{exact:true}).check();
+ await page.getByRole('button',{name:'Preview audio'}).click();
+ await expect.poll(async()=>(await log()).some(x=>x.started&&!x.loop)).toBe(true);
+ await page.getByLabel('Ambient sound',{exact:true}).check();
+ await expect.poll(async()=>(await log()).some(x=>x.started&&x.loop)).toBe(true);
+ await page.getByLabel('Ambient sound',{exact:true}).uncheck();
+ await expect.poll(async()=>(await log()).some(x=>!x.started&&x.loop)).toBe(true);
+});

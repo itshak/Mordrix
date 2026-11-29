@@ -6,3 +6,10 @@ Third-party runtime packages: React, React DOM, Three.js and React Three Fiber; 
 Card illustrations are original procedural vector silhouettes drawn in Canvas 2D; React Spring (MIT) supplies animation, not assets.
 
 V0.6: original hand-authored SVG equipment silhouettes and gradients in apps/web/ArtifactArt.tsx. The supplied reference screenshot informs layout only; no pixels or assets from it are distributed.
+
+## M6 first original asset library — art v0.21
+All 97 bundled illustrations are original vector compositions authored specifically for Mordrix. Sources: assets/source/bestiary.ts (22 distinct creature compositions), assets/source/relics.ts (66 relics using fifteen slot anatomy families, specific overrides and individually keyed engravings, plus nine encounter illustrations). The shared gradients, motifs and tint treatments are original, with no downloaded references, extracted assets, third-party fonts or stock artwork. They are a first engraved-vector art direction for owner review, not final painted illustrations. Item variants still share substantial slot geometry. Four regional lighting palettes reuse the existing procedural dungeon geometry.
+
+Audio: assets/source/audio.ts synthesizes eleven original cues and a sixteen-second seamless ambient loop; no samples, external recordings or copied compositions. Runtime uses independent Web Audio gain nodes and user-gesture activation. No background audio starts on page load.
+
+Regenerate with npm run assets:generate. Committed public/art/manifest.json records exact file paths, sizes and SHA-256 checksums; correctness tests ensure coverage, unique bytes and local-only SVG. Service worker precaches all 109 assets. Runtime card and equipment art falls back to earlier original geometry on load failure. The 1.5 MB library is a working asset pack, not a final aesthetic acceptance. No license is granted.

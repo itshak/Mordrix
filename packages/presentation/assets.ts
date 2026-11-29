@@ -1,0 +1,33 @@
+import {useEffect,useState} from 'react';
+import type {Card} from '../engine/index.ts';
+export const artEnabled=(rules:number)=>rules>=16&&new URLSearchParams(location.search).get('art')!=='legacy';
+export const assetUrl=(key:string)=>new URL('./art/'+key,document.baseURI).href;
+export function cardArtPath(card:Card){
+ if(card.kind==='enemy')return 'enemies/'+card.ref+'.svg';
+ if(card.kind==='gear')return card.shop?'encounters/merchant.svg':card.options?'encounters/cache.svg':'relics/'+card.ref+'.svg';
+ if(card.kind==='exit'&&['dawn','dusk'].includes(card.ref??''))return 'encounters/'+card.ref+'.svg';
+ return 'encounters/'+card.kind+'.svg';
+}
+const images=new Map<string,Promise<HTMLImageElement>>();
+function load(path:string){
+ let pending=images.get(path);
+ if(!pending){
+  pending=new Promise<HTMLImageElement>((resolve,reject)=>{
+   const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Art unavailable: '+path));img.src=assetUrl(path);
+  });
+  images.set(path,pending);
+  pending.catch(()=>{images.delete(path)});
+ }
+ return pending;
+}
+export function useAssetImage(path:string|undefined){
+ const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();
+ useEffect(()=>{let active=true;if(path)load(path).then(image=>{if(active)setLoaded({path,image})}).catch(()=>{});return()=>{active=false}},[path]);
+ return loaded?.path===path?loaded?.image:undefined;
+}
+export const regionalPalettes=[
+ {stone:'#45372f',floor:'#100c10',fog:'#08070b',lamp:'#e6a76f',rim:'#ffe0ac'},
+ {stone:'#283c39',floor:'#081311',fog:'#040d0c',lamp:'#74c6ae',rim:'#bbe4cf'},
+ {stone:'#393047',floor:'#100d1a',fog:'#090710',lamp:'#ba9ace',rim:'#e3c9f0'},
+ {stone:'#302f3c',floor:'#0a0b14',fog:'#04050c',lamp:'#97aee0',rim:'#c8dcff'}
+] as const;
