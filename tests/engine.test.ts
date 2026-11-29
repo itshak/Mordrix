@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,preview,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
+import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,preview,potionEffect,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
 test('registry',()=>{assert.equal(enemies.length,9);assert.equal(items.length,29);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
 test('deterministic replay, illegal action, topology and forecast invariants',()=>{for(let seed=0;seed<500;seed++){let s=start(seed);for(let i=0;i<100&&s.status==='playing';i++){const before=JSON.stringify(s);const illegal=transition(s,{id:'stale',action:'attack'});assert.equal(illegal.state,s);assert.equal(illegal.accepted,false);const opts=legal(s);assert.ok(opts.length);const cmd=opts[(seed+i*13)%opts.length];assert.ok(neighbors(s).some(c=>c.id===cmd.id));assert.ok(forecast(s,cmd));assert.equal(JSON.stringify(s),before);const r=transition(s,cmd);assert.equal(r.accepted,true);assert.equal(r.state.turn,s.turn+1);assert.equal(new Set(r.state.ring.map(c=>c.id)).size,r.state.ring.length);assert.ok(r.state.gap>=0&&r.state.gap<Math.max(1,r.state.ring.length));assert.deepEqual(transition(s,cmd),r);s=r.state}assert.deepEqual(restore(JSON.stringify(s)),s)}});
 test('winning and losing seeds, terminal and corruption',()=>{const runs=Array.from({length:100},(_,i)=>simulate(i));assert.ok(runs.some(s=>s.status==='won'));assert.ok(runs.every(s=>s.status!=='playing'));const w=runs.find(s=>s.status==='won')!;assert.equal(w.room,3);assert.equal(legal(w).length,0);assert.throws(()=>restore(JSON.stringify({...w,hp:999})));assert.throws(()=>restore('{}'));assert.throws(()=>restore('bad'))});
@@ -125,11 +125,11 @@ test('stat breakpoints and preview is independent of RNG',()=>{
  for(const [excess,chance] of [[-1,0],[0,20],[1,20],[2,25],[3,25],[4,30],[5,30],[6,40],[7,40],[8,50],[9,50],[10,60],[19,60],[20,80],[100,80]])assert.equal(parryChance(excess+3,3,2),chance);
  assert.equal(parryChance(3,3,0),100);assert.equal(potionAmount({...stats(start(0)),clarity:-9}),5);
  const s=fixture([{id:'c',kind:'curse'},{id:'e',kind:'exit'}],{poison:3,hp:2});const cmd:Command={id:'c',action:'take'};const before=JSON.stringify(s);assert.deepEqual(preview(s,cmd),preview({...s,rng:987654},cmd));assert.equal(JSON.stringify(s),before);assert.equal(preview(s,cmd).poisonTick,0);assert.equal(preview(s,cmd).lethalRisk,false);
- const strike=fixture([{id:'a',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);const attack:Command={id:'a',action:'attack'};const forecasted=preview(strike,attack);const actual=transition(strike,attack);assert.equal(forecasted.outgoing?.min,4);assert.equal(forecasted.incoming?.max,0);assert.equal(actual.outcomes.filter(e=>e.type==='damage'&&e.target==='player').length,0);assert.ok(!forecasted.intents.some(e=>e.kind==='strike'));
+ const strike=fixture([{id:'a',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);const attack:Command={id:'a',action:'attack'};const forecasted=preview(strike,attack);const actual=transition(strike,attack);assert.equal(forecasted.outgoing?.min,4);assert.equal(forecasted.incoming?.max,0);assert.equal(actual.outcomes.filter(e=>e.type==='damage'&&e.target==='player').length,0);assert.ok(!forecasted.intents.some(e=>e.kind==='strike'&&e.target==='player'));
  assert.throws(()=>restore(JSON.stringify({...start(1),version:1})));
 });
 test('bounded legal action fuzz checks previews, outcomes, state and replay',()=>{
- for(let seed=0;seed<200;seed++){let s=start(seed),rng=seed+123;
+ for(let seed=0;seed<(process.env.STRESS==='1'?2000:200);seed++){let s=start(seed),rng=seed+123;
   for(let i=0;i<120&&s.status==='playing';i++){
    rng=(Math.imul(rng,1664525)+1013904223)>>>0;
    const options=[...legal(s),...artifactActions(s)],cmd=options[rng%options.length];
@@ -145,4 +145,22 @@ test('bounded legal action fuzz checks previews, outcomes, state and replay',()=
   }
   assert.deepEqual(restore(JSON.stringify(s)),s);
  }
+});
+
+test('shared potion effects cleanse living creatures without inventing creature AI',()=>{
+ const creature={id:'foe',hp:2,maxHp:6,poison:3};
+ const heal=potionEffect(creature,'flask','normal',5);
+ assert.deepEqual(heal,{hp:6,poison:0,outcomes:[{type:'status',source:'flask',target:'foe',kind:'poison',before:3,after:0},{type:'heal',source:'flask',target:'foe',amount:4,hpBefore:2,hpAfter:6}]});
+ const curse=potionEffect(creature,'chalice','cursed',7,false);
+ assert.equal(curse.hp,1);assert.equal(curse.poison,0);
+ assert.equal(curse.outcomes[0].type,'status');assert.equal(curse.outcomes[1].type,'damage');
+ assert.equal(potionEffect(creature,'chalice','cursed',7,true).hp,6);
+ assert.equal(potionEffect({...creature,hp:0},'flask','normal',5).hp,0);
+ assert.deepEqual(creature,{id:'foe',hp:2,maxHp:6,poison:3});
+});
+test('preview exposes distant poison explosion and chained target intents',()=>{
+ const s=fixture([{id:'a',kind:'heal'},{id:'b',kind:'enemy',ref:'cinder',hp:1,poison:1,poisonSource:'player'},{id:'c',kind:'enemy',ref:'husk',hp:4},{id:'e',kind:'exit'}]);
+ const p=preview(s,{id:'e',action:'pass'});
+ assert.ok(p.intents.some(i=>i.source==='b'&&i.target==='c'&&i.kind==='explosion'&&!i.conditional));
+ assert.ok(!p.intents.some(i=>i.target==='player'&&i.kind==='explosion'));
 });

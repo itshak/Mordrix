@@ -5,7 +5,7 @@ export type DamageKind='physical'|'piercing'|'curse'|'poison'|'explosion'|'refle
 export type DamageEvent={type:'damage';source:string;target:string;kind:DamageKind;amount:number;mitigated:number;hpBefore:number;hpAfter:number;critical?:boolean;credit:string};
 export type StatusEvent={type:'status';source:string;target:string;kind:'poison'|'shield'|'freeze';before:number;after:number};
 export type OutcomeEvent=DamageEvent|StatusEvent|{type:'death';source:string;target:string;credit:string;reward:number}|{type:'heal';source:string;target:string;amount:number;hpBefore:number;hpAfter:number}|{type:'reaction';source:string;target:string;kind:'dodge'|'parry'|'stealth'|'curse-resist'};
-export type Intent={source:string;target:string;kind:'strike'|'pass'|'explosion'|'poison'|'curse';conditional:boolean};
+export type Intent={source:string;target:string;kind:'strike'|'pass'|'explosion'|'poison'|'curse'|'reflect'|'hazard'|'cast'|'heal';conditional:boolean};
 export type Preview={legal:boolean;action:Command;summary:string;intents:Intent[];outgoing?:{min:number;max:number;criticalChance:number};incoming?:{min:number;max:number};chances?:{stealth?:number;dodge?:number;parry?:number;curseResist?:number};poisonTick:number;lethalRisk:boolean|null;projectedHp?:{min:number;max:number};certainOutcomes?:OutcomeEvent[]};
 export const ruleProfile={version:6,curseBase:50,curseCap:90,cursePerClarity:1,speedTie:'player-first'} as const;
 export type Region="normal"|"sanctuary"|"trial";
@@ -17,6 +17,25 @@ const clamp=(n:number,max:number)=>Math.max(0,Math.min(max,n));
 export function parryChance(defense:number,attack:number,piercing:number){if(defense<attack)return 0;if(!piercing)return 100;const x=defense-attack;return x>=20?80:x>=10?60:x>=8?50:x>=6?40:x>=4?30:x>=2?25:20}
 export function curseChance(p:Stats){return clamp(ruleProfile.curseBase+p.clarity*ruleProfile.cursePerClarity,ruleProfile.curseCap)}
 export function potionAmount(p:Stats){return 5+Math.max(0,Math.floor(p.clarity/2.5))}
+// A target-independent potion effect: callers supply a resolved resistance decision.
+export type PotionTarget={id:string;hp:number;maxHp:number;poison:number};
+export type PotionEffect={hp:number;poison:number;outcomes:OutcomeEvent[]};
+export function potionEffect(target:PotionTarget,source:string,kind:'normal'|'cursed',healAmount:number,resisted=false):PotionEffect{
+ const outcomes:OutcomeEvent[]=[];
+ if(target.poison)outcomes.push({type:'status',source,target:target.id,kind:'poison',before:target.poison,after:0});
+ if(kind==='cursed'&&resisted)outcomes.push({type:'reaction',source,target:target.id,kind:'curse-resist'});
+ let hp=target.hp;
+ if(target.hp>0){
+  if(kind==='normal'||resisted){
+   hp=Math.min(target.maxHp,target.hp+Math.max(0,healAmount));
+   outcomes.push({type:'heal',source,target:target.id,amount:hp-target.hp,hpBefore:target.hp,hpAfter:hp});
+  }else{
+   hp=Math.max(1,target.hp-3);
+   outcomes.push({type:'damage',source,target:target.id,kind:'curse',amount:3,mitigated:3-(target.hp-hp),hpBefore:target.hp,hpAfter:hp,credit:source});
+  }
+ }
+ return {hp,poison:0,outcomes};
+}
 function random(s:State){s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296}
 function choose<T>(s:State,a:T[]):T{return a[Math.floor(random(s)*a.length)]!}
 function generate(s:State){let n=0;const card=(kind:Card['kind'],ref?:string,hp?:number):Card=>({id:s.room+'-'+n++,kind,ref,hp});const foe=(id:string)=>card('enemy',id,enemies.find(e=>e.id===id)!.hp);
@@ -61,6 +80,13 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean):{stat
  };
  const heal=(source:string,target:Card|'player',amount:number)=>{const before=target==='player'?s.hp:target.hp!;const max=target==='player'?s.maxHp:enemies.find(e=>e.id===target.ref)!.hp;const after=Math.min(max,before+amount);if(target==='player')s.hp=after;else target.hp=after;outcomes.push({type:'heal',source,target:target==='player'?'player':target.id,amount:after-before,hpBefore:before,hpAfter:after});return after-before};
  const poison=(source:string,target:Card|'player',after:number)=>{const before=target==='player'?s.poison:target.poison??0;if(target==='player'){s.poison=after;if(after)s.poisonSource=source;else delete s.poisonSource}else{target.poison=after;if(after)target.poisonSource=source;else delete target.poisonSource}if(before!==after)outcomes.push({type:'status',source,target:target==='player'?'player':target.id,kind:'poison',before,after})};
+ const drink=(source:string,target:Card|'player',kind:'normal'|'cursed',amount:number,resisted=false)=>{
+  const player=target==='player';
+  const effect=potionEffect(player?{id:'player',hp:s.hp,maxHp:s.maxHp,poison:s.poison}:{id:target.id,hp:target.hp!,maxHp:enemies.find(e=>e.id===target.ref)!.hp,poison:target.poison??0},source,kind,amount,resisted);
+  if(player){s.hp=effect.hp;s.poison=0;delete s.poisonSource}else{target.hp=effect.hp;target.poison=0;delete target.poisonSource}
+  outcomes.push(...effect.outcomes);
+  return effect;
+ };
  const react=(source:string,target:string,kind:Extract<OutcomeEvent,{type:'reaction'}>['kind'])=>outcomes.push({type:'reaction',source,target,kind});
  const strike=(e:typeof enemies[number],target:Card)=>{
   if(target.frozen)return;
@@ -82,9 +108,9 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean):{stat
  else {const deal=(n:number,critical:boolean)=>damage('player',c,'physical',n,'player',critical);const hit=()=>{const raw=p.attack-e.armor;const critical=raw>0&&roll(p.crit);const dealt=Math.max(1,raw)*(critical?2:1);deal(dealt,critical);if(c.frozen&&c.hp!>0){delete c.frozen;outcomes.push({type:'status',source:'player',target:c.id,kind:'freeze',before:1,after:0})}events.push('Struck '+e.name+' for '+dealt+(critical?' (critical)':''));if(e.thorns){damage(c.id,'player','reflect',e.thorns);events.push('Thorns '+e.thorns)}};if(p.speed>=e.speed){hit();if(c.hp!>0&&s.hp>0)strike(e,c)}else{strike(e,c);if(s.hp>0)hit()}deaths()}
  }else if(cmd.action==='pass'){pass(s,i);events.push('Passed '+label(c))}
  else if(c.kind==='gear'){if(cmd.action==='equip'){const item=items.find(x=>x.id===(cmd.item??c.ref))!;if(c.shop){const cost=itemPrice(item);s.souls-=cost;events.push('Spent '+cost+' souls')}s.gear[item.slot]=item.id;if(item.slot==='spellbook')s.spellReady=s.turn;const updated=stats(s);const maxHp=Math.max(1,16+updated.health);s.hp=Math.max(0,Math.min(maxHp,s.hp+maxHp-s.maxHp));s.maxHp=maxHp;s.shield=Math.max(0,s.shield+updated.shield-p.shield);events.push('Equipped '+item.name)}else events.push('Declined '+label(c));remove(s,c.id)}
- else if(c.kind==='heal'){poison(c.id,'player',0);heal(c.id,'player',potionAmount(p));events.push('Restored health');remove(s,c.id)}
+ else if(c.kind==='heal'){drink(c.id,'player','normal',potionAmount(p));events.push('Restored health');remove(s,c.id)}
  else if(c.kind==='shrine'){const stat=c.ref as keyof State['boons'];s.boons[stat]+=stat==='clarity'?2:1;events.push('Permanent blessing: +'+(stat==='clarity'?2:1)+' '+stat);for(const altar of s.ring.filter(x=>x.kind==='shrine'))remove(s,altar.id)}
- else if(c.kind==='curse'){poison(c.id,'player',0);if(roll(curseChance(p))){react(c.id,'player','curse-resist');heal(c.id,'player',7);events.push('Curse resisted: healed up to 7')}else{const lost=damage(c.id,'player','curse',3);events.push('Curse: lost '+lost+' health')}remove(s,c.id)}
+ else if(c.kind==='curse'){const before=s.hp;const resisted=roll(curseChance(p));drink(c.id,'player','cursed',7,resisted);if(resisted)events.push('Curse resisted: healed up to 7');else{const lost=before-s.hp;events.push('Damage '+lost+' · curse','Curse: lost '+lost+' health')}remove(s,c.id)}
  else if(c.kind==='hazard'){damage(c.id,'player','hazard',3);events.push('Razor Bloom');remove(s,c.id)}
  else if(c.kind==='exit'){pendingExit=true}
  if(s.poison>0&&s.hp>0){const source=s.poisonSource??'environment';damage(source,'player','poison',s.poison);poison(source,'player',s.poison-1);events.push('Poison tick')}
@@ -124,24 +150,34 @@ export function preview(s:State,cmd:Command):Preview{
  const tick=cleanses?0:s.poison;
  const result:Preview={legal:allowed,action:{...cmd},summary:describe(s,cmd),intents:[],poisonTick:tick,lethalRisk:null};
  if(!allowed)return result;
- if(tick)result.intents.push({source:s.poisonSource??'environment',target:'player',kind:'poison',conditional:false});
- if(c?.kind==='curse'&&cmd.action==='take'){result.chances={curseResist:curseChance(p)};result.incoming={min:0,max:Math.min(3,Math.max(0,s.hp-1))};result.lethalRisk=false;result.intents.push({source:c.id,target:'player',kind:'curse',conditional:true})}
+ if(c?.kind==='curse'&&cmd.action==='take')result.chances={curseResist:curseChance(p)};
  else if(c?.kind==='enemy'){
   const e=enemies.find(x=>x.id===c.ref)!,piercing=enemyPiercing(e,s.turn+1),hit=Math.max(1,p.attack-e.armor),crit=p.attack>e.armor?p.crit:0;
-  const attack=cmd.action==='attack',first=p.speed>=e.speed;
-  const counter=c.frozen?attack&&first&&hit<c.hp!:(!attack||!first||hit<c.hp!);
+  const attack=cmd.action==='attack';
   if(attack)result.outgoing={min:hit,max:crit?hit*2:hit,criticalChance:crit};
   result.chances={dodge:p.dodge,parry:parryChance(p.armor,e.attack,piercing),...(attack?{}:{stealth:c.frozen?100:p.stealth})};
-  if(counter)result.intents.push({source:c.id,target:'player',kind:attack?'strike':'pass',conditional:p.dodge>0||!attack||first&&crit>0});
-  const chainPossible=attack&&Boolean(e.blast)&&!c.frozen;
-  if(chainPossible)result.intents.push({source:c.id,target:'player',kind:'explosion',conditional:true});
-
  }
  // Enumerate only boolean combat decisions, never generate new cards or sample the saved RNG.
  // Each currently implemented command has at most four decisions. A guard keeps extensions bounded.
  const missing=Symbol('decision'),branches:ReturnType<typeof resolve>[]=[];
  const visit=(path:boolean[])=>{let cursor=0;try{branches.push(resolve(s,cmd,chance=>{if(chance<=0)return false;if(chance>=100)return true;if(cursor===path.length)throw missing;return path[cursor++]}))}catch(e){if(e!==missing)throw e;if(path.length>=8)throw Error('Preview decision limit exceeded');visit([...path,false]);visit([...path,true])}};
  visit([]);
+ // Collect all possible effect intents with conditionality derived from branch coverage.
+ const intents=new Map<string,{intent:Intent;count:number}>();
+ for(const branch of branches){
+  const seen=new Set<string>();
+  for(const event of branch.outcomes){
+   let kind:Intent['kind']|undefined;
+   if(event.type==='damage')kind=event.kind==='physical'||event.kind==='piercing'?(event.source==='spellbook'?'cast':cmd.action==='pass'?'pass':'strike'):event.kind;
+   else if(event.type==='heal')kind='heal';
+   else if(event.type==='status'&&event.kind==='poison'&&event.after>event.before)kind='poison';
+   if(!kind)continue;
+   const key=event.source+'|'+event.target+'|'+kind;
+   if(seen.has(key))continue;seen.add(key);
+   const prior=intents.get(key);if(prior)prior.count++;else intents.set(key,{intent:{source:event.source,target:event.target,kind,conditional:false},count:1});
+  }
+ }
+ result.intents=Array.from(intents.values(),({intent,count})=>({...intent,conditional:count!==branches.length}));
  const totals=branches.map(b=>b.outcomes.filter((e):e is DamageEvent=>e.type==='damage'&&e.target==='player').reduce((sum,e)=>sum+e.hpBefore-e.hpAfter,0));
  const health=branches.map(b=>b.state.hp);
  result.incoming={min:Math.min(...totals),max:Math.max(...totals)};

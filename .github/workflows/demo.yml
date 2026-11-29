@@ -32,6 +32,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run coverage
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - run: npm audit --audit-level=high
       - run: npm run simulate
         env:
@@ -45,7 +47,7 @@ jobs:
           fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
-            (cd ../mordrix-base && npm ci && npm run simulate)
+            (cd ../mordrix-base && npm ci && GITHUB_SHA="$BASE" npm run simulate)
             node scripts/compare.mjs ../mordrix-base/reports/engine.json reports/engine.json
           else
             echo "Initial benchmark baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
@@ -70,11 +72,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: ubuntu-latest, profile: chromium, browser: chromium}
-          - {os: ubuntu-latest, profile: firefox, browser: firefox}
-          - {os: ubuntu-latest, profile: webkit, browser: webkit}
-          - {os: ubuntu-latest, profile: mobile, browser: chromium}
-          - {os: ubuntu-latest, profile: mobile-webkit, browser: webkit}
+          - {os: ubuntu-24.04, profile: chromium, browser: chromium}
+          - {os: ubuntu-24.04, profile: firefox, browser: firefox}
+          - {os: ubuntu-24.04, profile: webkit, browser: webkit}
+          - {os: ubuntu-24.04, profile: mobile, browser: chromium}
+          - {os: ubuntu-24.04, profile: mobile-webkit, browser: webkit}
           - {os: windows-latest, profile: chromium, browser: chromium}
           - {os: macos-latest, profile: webkit, browser: webkit}
     runs-on: ${{ matrix.os }}
@@ -100,7 +102,7 @@ jobs:
           fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
-            (cd ../mordrix-base && npm ci && npm run build && npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
+            (cd ../mordrix-base && npm ci && npm run build && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
             node scripts/compare.mjs ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json
           else
             echo "Initial browser baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"

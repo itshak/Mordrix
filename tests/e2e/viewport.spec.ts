@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {cameraFov,cameraPosition,cameraTarget,cardPosition} from '../../packages/presentation/Ring.tsx';
 test('game, inventory and health fit viewport; settings stay in view',async({page},info)=>{
  await page.goto('/');
- for(const viewport of [{width:1440,height:900},{width:1280,height:720},{width:390,height:844},{width:844,height:390},{width:360,height:640}]){
+ for(const viewport of [{width:1440,height:900},{width:1280,height:720},{width:1024,height:768},{width:390,height:844},{width:844,height:390},{width:360,height:640}]){
   await page.setViewportSize(viewport);
   await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector(".game-toolbar")!.getBoundingClientRect().width-innerWidth))).toBeLessThanOrEqual(1);
   const result=await page.evaluate(()=>{const selectors=['.game-toolbar','.arena','.hud','.inventory-bar','.move.left','.move.right','.arena-preview'];return {width:innerWidth,height:innerHeight,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,boxes:selectors.map(selector=>{const b=document.querySelector(selector)!.getBoundingClientRect();return {selector,x:b.x,y:b.y,right:b.right,bottom:b.bottom,height:b.height}})}});

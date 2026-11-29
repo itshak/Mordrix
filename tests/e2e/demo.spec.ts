@@ -28,3 +28,28 @@ test('rule v6 save preserves legacy key and announces typed combat feedback',asy
  expect(await page.evaluate(()=>localStorage.getItem('mordrix-save-v5'))).toBe('legacy-run-preserved');
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v6')!));expect(saved.rules).toBe(6);expect(saved.turn).toBe(s.turn);
 });
+
+test('rapid repeated input keeps stable target and independent reduced-motion outcomes',async({page})=>{
+ await page.goto('/');
+ await openSettings(page);await page.getByLabel('Reduced motion').check();
+ await openSettings(page);await page.getByRole('button',{name:'Close settings'}).click();
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const seed=start(42),equip=policy(seed),afterEquip=transition(seed,equip).state;
+ await page.getByRole('button',{name:/^equip /i}).click();
+ const attack=policy(afterEquip);expect(attack.action).toBe('attack');
+ const foe=afterEquip.ring.find(c=>c.id===attack.id)!;
+ await page.getByRole('button',{name:new RegExp('^[←→] '+label(foe)+'$')}).first().click();
+ // Two dispatches against the same stale, removed encounter must not retarget.
+ await page.getByRole('button',{name:/^attack /i}).evaluate((button:HTMLButtonElement)=>{button.click();button.click()});
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 2');
+ const afterAttack=transition(afterEquip,attack).state;
+ const heal=policy(afterAttack);expect(heal.action).toBe('take');
+ const flask=afterAttack.ring.find(c=>c.id===heal.id)!;
+ await page.getByRole('button',{name:new RegExp('^[←→] '+label(flask)+'$')}).first().click();
+ await page.getByRole('button',{name:/^take /i}).click();
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 3');
+ const hit=page.locator('[data-outcome="damage"][data-target="'+attack.id+'"]');
+ await expect(hit).toHaveCount(1);
+ await expect(page.locator('[data-outcome="heal"][data-target="player"]')).toHaveCount(1);
+ expect(await hit.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+});

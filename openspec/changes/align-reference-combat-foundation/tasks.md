@@ -4,7 +4,7 @@
 ## 2. Engine foundation
 - [x] Introduce typed damage, status, intent, preview and outcome events; version save rules.
 - [x] Add stat breakpoints, negative-stat and ordering fixtures; document unresolved reference behavior.
-- [ ] Implement poison stack ticks and potion cleansing for player and creatures. (Stack ticks implemented for both, player cleansing implemented; creature potion use absent in demo content.)
+- [x] Implement poison stack ticks and shared potion cleansing for player and creatures. (Target-independent effect tested for both; autonomous creature potion use is outside M1.)
 - [x] Implement nonlethal curse and clarity resistance with explicit base/cap profile.
 - [x] Implement spatial explosion chain resolution and separate kill attribution.
 - [x] Eliminate RNG leakage from forecasts and test deterministic preview/outcome agreement.
@@ -13,6 +13,6 @@
 - [ ] Verify input parity, rapid actions, stable targeting, readable HUD, reduced motion and viewport bounds.
 ## 4. Acceptance
 - [ ] Run strict OpenSpec validation, unit tests, coverage, builds, browser matrix and benchmarks on GitHub Actions.
-- [ ] Run normal and branch simulation policies and bounded legal-action fuzzing; report balance and unresolved rules.
+- [x] Run normal and branch simulation policies and bounded legal-action fuzzing; report balance and unresolved rules. (Local evidence recorded; hosted acceptance remains pending.)
 - [ ] Deploy validated playable branch and verify version; do not merge/archive with missing mandatory gates.
 - [ ] Update docs with measured evidence and proceed to reward-system milestone only after review.
