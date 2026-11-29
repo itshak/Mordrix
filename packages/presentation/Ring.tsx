@@ -1,0 +1,130 @@
+import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {Canvas,useThree,useFrame} from '@react-three/fiber';
+import {animated,useSpring,to} from '@react-spring/three';
+import * as THREE from 'three';
+import {label,neighbors,legal,type Card,type State} from '../engine/index.ts';
+import {enemies,items} from '../content/index.ts';
+const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
+function art(card:Card){
+ const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
+ const [dark,light]=palette[card.kind];const g=x.createLinearGradient(0,0,512,704);g.addColorStop(0,'#191625');g.addColorStop(.45,dark);g.addColorStop(1,'#0b0c13');x.fillStyle=g;x.fillRect(0,0,512,704);
+ x.strokeStyle=light;x.lineWidth=5;x.strokeRect(10,10,492,684);x.lineWidth=2;x.strokeRect(22,22,468,660);
+ const glow=x.createRadialGradient(256,280,18,256,280,225);glow.addColorStop(0,light+'99');glow.addColorStop(1,'#00000000');x.fillStyle=glow;x.fillRect(25,45,462,450);
+ x.save();x.translate(256,275);x.strokeStyle=light+'65';x.lineWidth=3;for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(0,-184);x.lineTo(12,-164);x.lineTo(0,-148);x.stroke()}for(const r of [132,187]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke()}
+ function shape(points:number[][],fill='#16111b',stroke=light){x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=4;x.stroke()}
+ function circle(a:number,b:number,r:number,fill:string){x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fillStyle=fill;x.fill()}
+ if(card.kind==='enemy'){
+ switch(card.ref){
+ case 'thorn':for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-32,25],[0,-157],[32,25]],'#4b3438')}circle(0,0,73,'#242a30');circle(0,-12,25,light);break;
+ case 'leech':shape([[-90,-105],[0,-148],[90,-105],[65,60],[0,135],[-65,60]],'#49202e');circle(0,-18,60,'#160e20');for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-10,-55],[0,-25],[10,-55]],'#f4c2a2')}break;
+ case 'lancer':shape([[-70,-90],[0,-130],[70,-90],[42,115],[-42,115]],'#33394b');shape([[65,-155],[93,-101],[78,100],[60,100]],'#e1bc86');circle(0,-35,22,light);break;
+ case 'wisp':shape([[0,-148],[38,-60],[117,-32],[53,19],[80,128],[0,80],[-84,135],[-53,19],[-117,-32],[-38,-60]],'#272239');circle(0,-15,30,light);break;
+ case 'mire':for(let i=0;i<8;i++){const a=i*Math.PI/4;shape([[0,0],[Math.cos(a-.3)*110,Math.sin(a-.3)*110],[Math.cos(a)*166,Math.sin(a)*166],[Math.cos(a+.25)*95,Math.sin(a+.25)*95]],'#251b25')}circle(0,0,63,'#1b1a24');for(let i=-1;i<=1;i++)circle(i*24,-12,8,light);break;
+ case 'cinder':shape([[0,-148],[62,-72],[112,22],[74,120],[-74,120],[-112,22],[-62,-72]],'#271c23');shape([[0,-85],[45,8],[13,72],[-42,16]],'#e7a06b');break;
+ case 'sentinel':shape([[-91,-90],[-39,-133],[39,-133],[91,-90],[85,43],[48,99],[-48,99],[-85,43]],'#272c39');shape([[-62,-31],[62,-31],[41,-8],[-41,-8]],light);shape([[-100,24],[-140,110],[140,110],[100,24]],'#24222c');break;
+ default:shape([[-102,100],[-64,34],[-87,-30],[-65,-101],[-25,-128],[25,-128],[65,-101],[87,-30],[64,34],[102,100],[0,142]],'#19151e');shape([[-58,-15],[-12,-3],[-39,19]],light);shape([[58,-15],[12,-3],[39,19]],light);shape([[-27,54],[0,39],[27,54],[0,79]],'#08090e');if(card.ref==='warden')shape([[-88,-86],[-112,-160],[-45,-133],[0,-192],[45,-133],[112,-160],[88,-86]],'#8b6947');break;}
+ }else if(card.kind==='gear'&&card.options){shape([[-112,-45],[-85,-100],[85,-100],[112,-45],[112,95],[-112,95]],'#57402e');shape([[-112,-45],[112,-45],[112,-12],[-112,-12]],'#b49150');shape([[-22,-45],[22,-45],[22,35],[-22,35]],'#e3bc70');circle(0,-4,10,'#16111b')}else if(card.kind==='gear'){
+ const slot=items.find(i=>i.id===card.ref)?.slot;
+ if(slot==='weapon'){shape([[-18,50],[-14,-93],[0,-151],[24,-92],[15,50]],'#c5cbd0');shape([[-65,52],[65,52],[55,72],[-55,72]],'#87654d');shape([[-15,72],[15,72],[15,139],[-15,139]],'#30232b')}
+ else if(slot==='armor'||slot==='offhand'||slot==='head'||slot==='hands'){shape([[-88,-90],[-38,-119],[0,-76],[38,-119],[88,-90],[121,-26],[80,10],[70,125],[-70,125],[-80,10],[-121,-26]],'#4c424b');shape([[0,-48],[48,12],[0,80],[-48,12]],'#c49b66')}
+ else if(slot==='charm'||slot==='necklace'||slot==='mask'||slot==='light'||slot==='spellbook'||slot==='scroll'){circle(0,0,94,'#211e2b');shape([[0,-106],[67,0],[0,106],[-67,0]],'#896b8b');circle(0,0,25,light)}
+ else {shape([[-82,-103],[-15,-103],[-15,55],[24,85],[24,123],[-101,123],[-101,70]],'#453441');shape([[22,-103],[87,-103],[87,55],[125,85],[125,123],[15,123],[15,70]],'#624951')}
+ }else if(card.kind==='shrine'){shape([[-105,123],[-70,78],[-48,-38],[0,-150],[48,-38],[70,78],[105,123]],'#33554b');shape([[0,-90],[45,-15],[0,60],[-45,-15]],'#b5f7d7');circle(0,-15,18,'#315e64')}else if(card.kind==='curse'){shape([[-92,-115],[92,-115],[76,-35],[25,12],[18,91],[77,117],[-77,117],[-18,91],[-25,12],[-76,-35]],'#57344d');circle(0,-45,35,'#e290e2');shape([[-32,-58],[0,-25],[32,-58],[0,-86]],'#210c30')}else if(card.kind==='heal'){shape([[-35,-123],[35,-123],[35,-58],[87,-8],[87,95],[56,131],[-56,131],[-87,95],[-87,-8],[-35,-58]],'#1c5549');shape([[-65,31],[65,31],[65,87],[45,110],[-45,110],[-65,87]],'#79c6a9');x.fillStyle=light;x.fillRect(-12,36,24,60);x.fillRect(-30,54,60,24)}
+ else if(card.kind==='exit'){shape([[-120,135],[-120,-35],[-86,-102],[0,-149],[86,-102],[120,-35],[120,135]],'#1a243c');shape([[-65,135],[-65,-30],[0,-88],[65,-30],[65,135]],'#718fa9');for(let i=0;i<4;i++){x.fillStyle='#202a40';x.fillRect(-60,20+i*29,120,10)}}
+ else{for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[0,0],[-33,-62],[0,-156],[33,-62]],'#773b37')}circle(0,0,37,light)}
+ x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.shop?'MERCHANT':card.options?'CACHE':card.kind.toUpperCase(),256,77);
+ if(card.kind==='enemy'){const e=enemies.find(e=>e.id===card.ref)!;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
+x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK'+(card.poison?'  /  ☠ '+card.poison:''):card.shop?'SPEND SOULS':card.options?'CHOOSE A RELIC':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='shrine'?'PERMANENT BOON':card.kind==='curse'?'RISK / REWARD':card.kind==='heal'?'+5 HP':card.kind==='exit'?(card.ref==='sanctuary'?'SAFE ROUTE':card.ref==='trial'?'DANGEROUS ROUTE':'DESCEND'):'TRAP',256,618,430);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+export const radius=4.25;
+export const cameraPosition:[number,number,number]=[0,3.7,10.8];
+export const cameraTarget:[number,number,number]=[0,1.05,0];
+// Keep the two encounters at the player's gap in fixed foreground slots, even
+// as cards are consumed. Other encounters occupy the arc behind them.
+export function ringAngle(i:number,gap:number,count:number){
+ if(count<=1)return 0;
+ const offset=((i-gap)%count+count)%count;
+ return .31+offset*(Math.PI*2-.62)/(count-1);
+}
+export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
+function DrawCallProbe(){
+ const {gl}=useThree();const frames=useRef(0);
+ const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
+ useFrame(()=>{if(enabled)frames.current++});
+ useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
+}
+// The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
+// fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
+function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
+export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
+export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
+function VanishingCard({impact,onDone}:{impact:Impact;onDone:()=>void}){
+ const card=impact.removed!;const texture=useMemo(()=>art(card),[card]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const spring=useSpring({from:{scale:1,opacity:1,y:impact.from[1]},to:{scale:0,opacity:0,y:impact.from[1]+1.15},config:{duration:300},onRest:result=>{if(result.finished)onDone()}});
+ return <animated.group position-x={impact.from[0]} position-y={spring.y} position-z={impact.from[2]+.06} scale={spring.scale} rotation-x={-.12}>
+ <mesh><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial map={texture} transparent opacity={.65} depthWrite={false} toneMapped={false}/></mesh>
+ </animated.group>
+}
+function ImpactSlash({impact,onDone}:{impact:Impact;onDone:()=>void}){
+ const spring=useSpring({from:{opacity:.95,scale:.4},to:{opacity:0,scale:0},config:{duration:310},onRest:result=>{if(result.finished)onDone()}});
+ return <animated.group position={impact.from} rotation-z={-.78} scale={spring.scale}>
+ {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial color="#fff3d9" transparent opacity={.92} depthWrite={false} toneMapped={false}/></mesh>)}
+ </animated.group>
+}
+type Placement={position:[number,number,number];rotation:[number,number,number];scale:[number,number,number]};
+const placement=(position:Placement['position'],rotation:Placement['rotation']=[0,0,0],scale:Placement['scale']=[1,1,1]):Placement=>({position,rotation,scale});
+function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placement[];geometry:React.ReactNode;color:string;roughness?:number}){
+ const ref=useRef<THREE.InstancedMesh>(null);
+ useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const dummy=new THREE.Object3D();for(let i=0;i<placements.length;i++){const p=placements[i];dummy.position.set(...p.position);dummy.rotation.set(...p.rotation);dummy.scale.set(...p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()},[placements]);
+ return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
+}
+const Dungeon=memo(function Dungeon({room}:{room:number}){
+ const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=colors[room]??colors[0];
+ const groups=useMemo(()=>{
+  const stones=new Map<string,{radius:number;color:string;placements:Placement[]}>();
+  for(let i=0;i<19;i++){const a=i*2.399963,r=1.5+((i*7)%13)/3,radius=.28+(i%5)*.05,color=i%3===0?"#777164":"#282b32",key=radius+'|'+color;const group=stones.get(key)??{radius,color,placements:[]};group.placements.push(placement([Math.sin(a)*r,-.14,Math.cos(a)*r],[-Math.PI/2,0,a],[.8+(i%4)*.17,.52+(i%3)*.1,1]));stones.set(key,group)}
+  const ticks=Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return placement([Math.sin(a)*5.3,-.12,Math.cos(a)*5.3],[0,a,0])});
+  const columns=[[],[],[]] as Placement[][],caps:Placement[]=[];
+  for(let i=0;i<13;i++){const a=Math.PI*.34+i*Math.PI*1.32/12,x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;columns[i%3].push(placement([x,1.35,z],[0,a,0]));const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,a,0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,.2)));const rot=new THREE.Euler().setFromQuaternion(q);caps.push(placement([x,2.9,z],[rot.x,rot.y,rot.z]))}
+  return {stones:[...stones.entries()],ticks,columns,caps};
+ },[]);
+ return <>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#0b100c" roughness={1}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
+ {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
+ {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
+ <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
+ {groups.columns.map((p,i)=><StaticBatch key={i} placements={p} geometry={<cylinderGeometry args={[.45,.66,2.9+i*.3,5]}/>} color={stone}/>)}
+ <StaticBatch placements={groups.caps} geometry={<dodecahedronGeometry args={[.65,0]}/>} color="#282630"/>
+ {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={room===1?'#58a99a':'#d08045'} intensity={12} distance={5}/></group>)}
+ </>;
+});
+function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
+ const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp,card.poison,card.options]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
+ const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
+ const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});
+ const [hit,hitApi]=useSpring(()=>({jolt:0,flash:0}));
+ useEffect(()=>{if(impact?.id===card.id&&impact.action==='attack'&&!reduced){void hitApi.start({from:{jolt:.23,flash:1},to:{jolt:0,flash:0},config:{tension:280,friction:18}})}},[impact,card.id,reduced,hitApi]);
+ const position=to([spring.angle,spring.lift,hit.jolt],(angle,lift,jolt)=>[Math.sin(angle)*radius,1.5+lift,Math.cos(angle)*radius-jolt] as [number,number,number]);
+ return <animated.group position={position} rotation-x={-.12} rotation-y={spring.tilt} scale={spring.scale}
+ onPointerOver={e=>{e.stopPropagation();setHover(true);onHover(card.id);document.body.style.cursor=active?'pointer':'help'}}
+ onPointerOut={()=>{setHover(false);document.body.style.cursor=''}}
+ onClick={e=>{e.stopPropagation();onActivate(card.id)}}
+ onContextMenu={e=>{e.stopPropagation();e.nativeEvent.preventDefault();onPass(card.id)}}>
+ <mesh><boxGeometry args={[1.95,2.68,.13]}/><meshStandardMaterial color={selected?'#f9dc9f':active?'#bfa275':'#6e6058'} emissive={selected?'#805323':'#201914'} emissiveIntensity={.7}/></mesh>
+ <mesh position={[0,0,.075]}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial map={texture} color={active?"#ffffff":Math.cos(a)<0?"#706979":"#9b8c9b"} toneMapped={false}/></mesh>
+ {impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
+ </animated.group>
+}
+export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
+ const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
+ const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
+ {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
+ {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} impact={impact} onDone={()=>setGoneDone(impact)}/>}
+ {!reduced&&impact?.action==="attack"&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} onDone={()=>setSlashDone(impact)}/>}
+ </Canvas>
+});

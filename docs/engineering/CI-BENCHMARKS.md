@@ -1,7 +1,9 @@
-# Mandatory GitHub CI and benchmarking policy
+# GitHub CI and deferred benchmarking policy
+
+**Owner decision, 2026-11-29:** Performance collection and regression gates are deferred until a working demo with actual original production assets exists. This overrides earlier benchmark-per-PR wording below; existing workloads, thresholds and evidence are retained for reactivation. All correctness, accessibility, replay, coverage, build and multi-OS/browser checks remain mandatory. Deterministic simulations still run without timing collection. Manual workflow dispatch can opt into existing performance harnesses; default PR/main/scheduled jobs do not run timing comparisons. Do not describe a deferred benchmark as passed. Asset-backed milestone must explicitly reinstate performance gates before performance acceptance.
 
 ## Owner decision
-Mordrix remains publicly visible during development, without a project license. Use GitHub-hosted Actions heavily: every automated test and benchmark must execute there while public. Local/aiserver checks are useful for debugging, not acceptance evidence. No local-only benchmark claims. If the owner later elects to make the repo private, revisit hosted CI policy before changing visibility; do not silently inherit the public workflow or change repo settings.
+Mordrix remains publicly visible during development, without a project license. Use GitHub-hosted Actions heavily: every required automated correctness test executes there; performance benchmarks run there when explicitly reactivated. Local/aiserver checks are useful for debugging, not acceptance evidence. No local-only benchmark claims. If the owner later elects to make the repo private, revisit hosted CI policy before changing visibility; do not silently inherit the public workflow or change repo settings.
 
 ## Workflow matrix
 | Job | Environment | Frequency |
