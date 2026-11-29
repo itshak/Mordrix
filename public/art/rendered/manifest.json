@@ -150,26 +150,6 @@
       "sourceSha256": "547a33bcd19b0f3985f818016aa42ff53eda79167de54db83c693b18c5d72297",
       "width": 384
     },
-    "relic:bell-hammer": {
-      "bytes": 9338,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/bell-hammer.webp",
-      "sha256": "c706e142ec0204ddfcc4d92e76ad44bb9e2655e479f3dad8b4c1965c1233b3f7",
-      "source": "public/art/relics/bell-hammer.svg",
-      "sourceSha256": "9cb72fcbdb72ecf0d67473e10980148ad8c2988ce1c9d87ba368d27d50b606ad",
-      "width": 384
-    },
-    "relic:blood-prism": {
-      "bytes": 13928,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/blood-prism.webp",
-      "sha256": "cf5783188203dfa08a99fa1f31cf6401b38b2579b631dec465541e8f467011c5",
-      "source": "public/art/relics/blood-prism.svg",
-      "sourceSha256": "ea8c9adeba6d0f238792568bbe615333b102eeba40d8d9a58c01b60d8101ffcd",
-      "width": 384
-    },
     "relic:bone-carapace": {
       "bytes": 13838,
       "height": 384,
@@ -208,26 +188,6 @@
       "sha256": "fdf2d71854a5408a61b031e4aa8eb4c9a2a6e705e59a7d82691e9f8c0099d730",
       "source": "public/art/relics/copper-link.svg",
       "sourceSha256": "1de1d8d95fc31ce6f3a454286375ef5199d968ce31d73278984cb777cddf9adf",
-      "width": 384
-    },
-    "relic:crown-of-cinders": {
-      "bytes": 11794,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/crown-of-cinders.webp",
-      "sha256": "a070f6a09ca532c1798acac2b8f4e4f92ad3e0a3f539f00b32bb06f5780bf629",
-      "source": "public/art/relics/crown-of-cinders.svg",
-      "sourceSha256": "9ba4ec4f5d7dbc97771a840543e44e69bcf1f9207fc9b245cb070c814aeff57a",
-      "width": 384
-    },
-    "relic:daybreak-thread": {
-      "bytes": 10502,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/daybreak-thread.webp",
-      "sha256": "df89e8d3fd89cf098c0784fd369d3385a308332c343c8768840f7e7d23a8c3af",
-      "source": "public/art/relics/daybreak-thread.svg",
-      "sourceSha256": "8c2156bbd6f25f655f3d44aeba60f34bff82544258af1f294a1293bc22deace4",
       "width": 384
     },
     "relic:echo-vessel": {
@@ -290,26 +250,6 @@
       "sourceSha256": "cd39d73d61436c40d1f9fca9112c8cc135a7f9af47ac88be3c0098849e3499aa",
       "width": 384
     },
-    "relic:hollow-helm": {
-      "bytes": 11400,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/hollow-helm.webp",
-      "sha256": "226c3d2793519ade4cc000b31d926ef5a9aa012d7cbc3c0119c02c42ea20c632",
-      "source": "public/art/relics/hollow-helm.svg",
-      "sourceSha256": "e5d7cb164ba4dfbb49604215e81ea5d4d463e2bc4a67d4b1e0510dde8069af6b",
-      "width": 384
-    },
-    "relic:hourglass-bone": {
-      "bytes": 9654,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/hourglass-bone.webp",
-      "sha256": "269ca4fad6e9e6412ab4a292a36954b3cb5c1c508d72fea09161d13bab2d369f",
-      "source": "public/art/relics/hourglass-bone.svg",
-      "sourceSha256": "2ba04e3b5fd2c8b35274fcd8255ea894cd96780fc2eb3536b8b257929c31e643",
-      "width": 384
-    },
     "relic:lantern-of-reeds": {
       "bytes": 10944,
       "height": 384,
@@ -328,16 +268,6 @@
       "sha256": "f06549c24321d0d1aec4e246cd286806ef44775f386695edc9eb8a6158b48250",
       "source": "public/art/relics/leech-chain.svg",
       "sourceSha256": "0ce41e19e4836f4cfe872c91e8f6c9f43aebdcca2637707681ec5cda05b4c9e9",
-      "width": 384
-    },
-    "relic:lunar-splinter": {
-      "bytes": 14692,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/lunar-splinter.webp",
-      "sha256": "8d3d0fdd3c88d3c42b068b1db0aa47553bdc796079596c88288c42797521ad18",
-      "source": "public/art/relics/lunar-splinter.svg",
-      "sourceSha256": "a01b34cdd0470c51e7ebff2701e05606974b16dad828b8d92519f4aa3fb247e5",
       "width": 384
     },
     "relic:mending-pages": {
@@ -440,16 +370,6 @@
       "sourceSha256": "00daa028c3542ece81d89f1c24598b2965cccf9bcb025fe7d79c49185f118158",
       "width": 384
     },
-    "relic:regent-ashes": {
-      "bytes": 12498,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/regent-ashes.webp",
-      "sha256": "4087fe9066c7cf770cd5e5d19b68924cfe2fc60733fb0285a2dc9cbc5d08bfd1",
-      "source": "public/art/relics/regent-ashes.svg",
-      "sourceSha256": "8b03fd0a31d59051f6c64b2cad4993e889e91c3a4ef4235010349990b225448c",
-      "width": 384
-    },
     "relic:rust-hook": {
       "bytes": 8992,
       "height": 384,
@@ -468,16 +388,6 @@
       "sha256": "dae64c68f2fc955bd4b78675937f66114b51b9adff7e3af587ff730a0caed105",
       "source": "public/art/relics/shatter-script.svg",
       "sourceSha256": "d9304dda42e741e42ed7d4daf08575489974e2529979363d03d234bf875d0485",
-      "width": 384
-    },
-    "relic:smoke-quartz": {
-      "bytes": 14058,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/smoke-quartz.webp",
-      "sha256": "7da3f621fc96f1758afa2ad5443c435cd534f6a2a817f77c93cc1b8035bcacf5",
-      "source": "public/art/relics/smoke-quartz.svg",
-      "sourceSha256": "21960fcfec7dc58d692704bfdcb9d976f2c8c37e0b735a23abba7c32200e6929",
       "width": 384
     },
     "relic:soul-chime": {
@@ -500,16 +410,6 @@
       "sourceSha256": "abfbbdf643525dd8d5918d9ee1b8cff8039fa45fd805f01564351c7bcf64fa9f",
       "width": 384
     },
-    "relic:starless-diamond": {
-      "bytes": 14716,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/starless-diamond.webp",
-      "sha256": "77985b9dc58c3271bead46cd5df6a53948c8e4e55d57495d5ed42ab706d37a8d",
-      "source": "public/art/relics/starless-diamond.svg",
-      "sourceSha256": "e5102d3bf271bcc7c063b134275606d272719a9f214c8ae3e59ea6a3dab785f5",
-      "width": 384
-    },
     "relic:sun-disc": {
       "bytes": 15178,
       "height": 384,
@@ -518,16 +418,6 @@
       "sha256": "3532d5cb5bcfa495f47e8644b10bde390afbc3fe94cd74d97dd80cc07d7762a1",
       "source": "public/art/relics/sun-disc.svg",
       "sourceSha256": "e2b7f93ee0c5bb480b87ea8ed75817acc0973cd7b18bf695e55dfbbe19d1db51",
-      "width": 384
-    },
-    "relic:sunken-standard": {
-      "bytes": 7604,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/sunken-standard.webp",
-      "sha256": "1f0e61a1725978577bd1d9e22cccc795cd05f6865ddd211896c6453c35ccb8e2",
-      "source": "public/art/relics/sunken-standard.svg",
-      "sourceSha256": "5075d15f5ee4cd8dc615e31f0fa8ea0d009feea975229c0f26a33b09c54d1c6c",
       "width": 384
     },
     "relic:veil-of-stars": {
@@ -550,16 +440,6 @@
       "sourceSha256": "52f45e53df4a27e57ee7a5c0f7ecd1d8d3938f8f603faeace3ae7ad4b7983475",
       "width": 384
     },
-    "relic:veil-stitch": {
-      "bytes": 13214,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/veil-stitch.webp",
-      "sha256": "60cfe14c01668d6d72dc8772a78d83f25e9ea712682f15a89477965f2cdfd396",
-      "source": "public/art/relics/veil-stitch.svg",
-      "sourceSha256": "52c3039dbf691e3aa3ea0990035003543de9415d2ff2656661e015a6f2b5396b",
-      "width": 384
-    },
     "relic:venom-aegis": {
       "bytes": 15238,
       "height": 384,
@@ -578,16 +458,6 @@
       "sha256": "7604c7c6e4c355fa3ac50b17b6e510c641cf9e5f7481df11aa9cf6619899c648",
       "source": "public/art/relics/venom-pages.svg",
       "sourceSha256": "a613695304068d065462d1d49856469bcb0589e09fae9b8e1ac47f34d92b2308",
-      "width": 384
-    },
-    "relic:venom-urn": {
-      "bytes": 13892,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/venom-urn.webp",
-      "sha256": "0fc9954f2891740f7e2fccf042594baa8115f992eb89bbdb60ec2e90202a905e",
-      "source": "public/art/relics/venom-urn.svg",
-      "sourceSha256": "642a0464b49cdaf9193331a25f36c72252e99cb7a718be1eacbb20e06d5dd04e",
       "width": 384
     },
     "relic:viper-grips": {

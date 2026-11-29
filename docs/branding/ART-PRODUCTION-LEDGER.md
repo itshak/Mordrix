@@ -2,21 +2,11 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 59/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 4974146 bytes.
+Equipment: 72/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5248300 bytes.
 
-## Missing equipment (52)
+## Missing equipment (39)
 
-- [ ] smoke-quartz — Smoke Quartz (gem)
-- [ ] blood-prism — Blood Prism (gem)
-- [ ] lunar-splinter — Lunar Splinter (gem)
-- [ ] starless-diamond — Starless Diamond (gem)
-- [ ] sunken-standard — Sunken Standard (offhand)
-- [ ] regent-ashes — Regent Ashes (jar)
-- [ ] veil-stitch — Veil Stitch (hands)
-- [ ] hourglass-bone — Hourglass Bone (charm)
-- [ ] daybreak-thread — Daybreak Thread (necklace)
 - [ ] rust-hook — Rust Hook (weapon)
-- [ ] bell-hammer — Bell Hammer (weapon)
 - [ ] grave-scythe — Grave Scythe (weapon)
 - [ ] reed-coat — Reed Coat (armor)
 - [ ] bone-carapace — Bone Carapace (armor)
@@ -25,8 +15,6 @@ Equipment: 59/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 4
 - [ ] lantern-of-reeds — Lantern of Reeds (light)
 - [ ] ashen-sun — Ashen Sun (light)
 - [ ] reed-cap — Reed Cap (head)
-- [ ] hollow-helm — Hollow Helm (head)
-- [ ] crown-of-cinders — Crown of Cinders (head)
 - [ ] viper-grips — Viper Grips (hands)
 - [ ] grave-mitts — Grave Mitts (hands)
 - [ ] bell-gloves — Bell Gloves (hands)
@@ -48,7 +36,6 @@ Equipment: 59/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 4
 - [ ] ember-token — Ember Token (charm)
 - [ ] quiet-bell — Quiet Bell (charm)
 - [ ] brine-flask — Brine Flask (jar)
-- [ ] venom-urn — Venom Urn (jar)
 - [ ] echo-vessel — Echo Vessel (jar)
 - [ ] reed-agate — Reed Agate (gem)
 - [ ] void-pearl — Void Pearl (gem)

@@ -91,3 +91,6 @@ Nine additional original equipment paintings, including Silver Thread, Nightweav
 
 ### v0.37 — equipment atlas 07 and compact packaging
 59/111 relic paintings, 52 remain; all 22 base creatures painted, 33 distinct breed illustrations outstanding. Nine additional original equipment paintings. One mismatched atlas excluded. Removed 59 redundant textured versions (725,702 bytes) while retaining SVG fallback for every item; unpainted items still use textured illustrations. Runtime library 4,974,146 bytes under unchanged 6 MB budget. 104 game tests, eight Python artwork tests, six desktop/mobile browser checks, lint/build, 14 OpenSpec validations and ledger check passed. No engine/save changes. Hosted CI and complete offline acceptance for this revision remain pending.
+
+### v0.38 — gems and advanced equipment paintings
+Thirteen new painted relics, 72/111 completed, 39 remaining. Nine exact atlas matches and four visually matching selected cells; five unrelated objects excluded. Runtime asset library 5,248,300 bytes under 6 MB budget. 104 game tests, eight Python artwork tests, six desktop/mobile browser checks, lint/build, fourteen OpenSpec validations and ledger check passed. No gameplay or save changes. Distinct breed/encounter illustrations, hosted CI and offline acceptance remain outstanding.

@@ -16,3 +16,5 @@
 - [ ] Remaining 61 relic paintings, 33 distinct breed images and special encounter artwork; optimize packaging before exceeding 6 MB runtime budget.
 - [x] v0.37: nine painted relics, retire redundant textured raster copies without changing painted quality, preserve vector fallback and enforce unchanged 6 MB budget in unit tests.
 - [ ] Remaining 52 relics, 33 breed images and individual encounter illustrations; continue checking runtime budget and full offline acceptance.
+- [x] v0.38: thirteen additional painted relics and corresponding redundant-raster retirement; local verification passed.
+- [ ] Remaining 39 relics, 33 breed images, special encounter artwork and final packaging/offline acceptance.
