@@ -16,3 +16,5 @@ V0.5: reference-led HUD, 13 equipment positions, longer floating damage, separat
 V0.6: screenshot-led HUD composition, compact corner currency and controls, bottom-left health/stat stack, original SVG artifact silhouettes and larger spellbook/scroll frames. Desktop navigation wings use a conservative projected foreground clearance; narrow displays reserve a separate control strip. No engine rule or save changes. Active spellbook/scroll use remains unimplemented.
 
 V0.7: larger HUD, Relic Cache with three choices and stat comparison, four-soul deterministic reroll, Tome of Embers active adjacent damage with three-turn cooldown, Ward Sigil consumable shield/cleanse. Rules version 3 starts a separate save; old saves retained. Shop, curses, branching and broader content remain pending.
+
+V0.8: wandering merchant, soul-priced rarity tiers, eight additional relics, cursed chalice risk/reward and clarity resistance, shield refill exploit fix. New rule version 4 uses separate local save.

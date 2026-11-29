@@ -1,5 +1,5 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,restore,neighbors,simulate,stats,parryChance,potionAmount,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
-test('registry',()=>{assert.equal(enemies.length,6);assert.equal(items.length,21);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
+import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
+test('registry',()=>{assert.equal(enemies.length,6);assert.equal(items.length,29);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
 test('deterministic replay, illegal action, topology and forecast invariants',()=>{for(let seed=0;seed<500;seed++){let s=start(seed);for(let i=0;i<100&&s.status==='playing';i++){const before=JSON.stringify(s);const illegal=transition(s,{id:'stale',action:'attack'});assert.equal(illegal.state,s);assert.equal(illegal.accepted,false);const opts=legal(s);assert.ok(opts.length);const cmd=opts[(seed+i*13)%opts.length];assert.ok(neighbors(s).some(c=>c.id===cmd.id));assert.ok(forecast(s,cmd));assert.equal(JSON.stringify(s),before);const r=transition(s,cmd);assert.equal(r.accepted,true);assert.equal(r.state.turn,s.turn+1);assert.equal(new Set(r.state.ring.map(c=>c.id)).size,r.state.ring.length);assert.ok(r.state.gap>=0&&r.state.gap<Math.max(1,r.state.ring.length));assert.deepEqual(transition(s,cmd),r);s=r.state}assert.deepEqual(restore(JSON.stringify(s)),s)}});
 test('winning and losing seeds, terminal and corruption',()=>{const runs=Array.from({length:100},(_,i)=>simulate(i));assert.ok(runs.some(s=>s.status==='won'));assert.ok(runs.every(s=>s.status!=='playing'));const w=runs.find(s=>s.status==='won')!;assert.equal(w.room,3);assert.equal(legal(w).length,0);assert.throws(()=>restore(JSON.stringify({...w,hp:999})));assert.throws(()=>restore('{}'));assert.throws(()=>restore('bad'))});
 function fixture(ring:State['ring'],props:Partial<State>={}):State{return {...start(1),ring,gap:0,...props}}
@@ -45,8 +45,28 @@ test('artifact and cache replay through generated rooms',()=>{
  const cache=neighbors(s).find(c=>c.options)!;
  apply({id:cache.id,action:'equip',item:'tome'});
  assert.equal(s.gear.spellbook,'tome');
- apply({id:neighbors(s)[0].id,action:'pass'});
+ for(let i=0;i<8&&!artifactActions(s).some(c=>c.action==='cast');i++)apply({id:neighbors(s)[0].id,action:'pass'});
  assert.ok(artifactActions(s).some(c=>c.action==='cast'));
  apply({id:'spellbook',action:'cast'});
  assert.deepEqual(restore(JSON.stringify(s)),s);
+});
+
+test('merchant prices, insufficient funds, rarity and one purchase',()=>{
+ const shop={id:'shop',kind:'gear' as const,shop:true,options:['bloodsteel','moonward','nightglove']};
+ const s=fixture([shop,{id:'exit',kind:'exit'}],{souls:8});
+ assert.equal(transition(s,{id:'shop',action:'equip',item:'bloodsteel'}).accepted,false);
+ assert.equal(transition(s,{id:'shop',action:'reroll'}).accepted,false);
+ const result=transition(s,{id:'shop',action:'equip',item:'moonward'});
+ assert.equal(result.accepted,true);assert.equal(result.state.souls,0);assert.equal(result.state.gear.armor,'moonward');assert.equal(result.state.ring.length,1);
+ assert.equal(s.souls,8);assert.equal(transition(result.state,{id:'shop',action:'equip',item:'nightglove'}).accepted,false);
+});
+test('curse is deterministic, clarity improves chance, and shields do not absorb curse',()=>{
+ assert.equal(curseChance({...stats(start(0)),clarity:0}),50);assert.equal(curseChance({...stats(start(0)),clarity:99}),90);
+ const outcomes=new Set<string>();
+ for(let rng=0;rng<5000;rng+=113){const s=fixture([{id:'curse',kind:'curse'},{id:'exit',kind:'exit'}],{rng,hp:8,shield:4,gear:{}});const cmd:Command={id:'curse',action:'take'};const r=transition(s,cmd);assert.equal(r.state.shield,4);assert.ok([5,15].includes(r.state.hp));assert.deepEqual(r,transition(s,cmd));outcomes.add(String(r.state.hp));assert.ok(forecast(s,cmd).includes('50%'))}
+ assert.equal(outcomes.size,2);
+});
+test('unrelated equipment does not refill spent shield',()=>{
+ const s=fixture([{id:'a',kind:'gear',ref:'knife'},{id:'e',kind:'exit'}],{gear:{charm:'bone'},shield:0});
+ assert.equal(transition(s,{id:'a',action:'equip'}).state.shield,0);
 });

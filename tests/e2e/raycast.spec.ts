@@ -29,9 +29,9 @@ test('actual 3D card raycasts equip, attack and traverse without text action pan
 test('full mouse-only victory through actual mesh interactions',async({page},info)=>{
  test.skip(info.project.name!=='chromium','Full 3D campaign on Chromium; separate touch raycast gate');
  test.setTimeout(180000);
- await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();await openSettings(page);await page.getByLabel('Run seed').fill('0');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();await openSettings(page);await page.getByLabel('Run seed').fill('42');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
- let s=start(0);expect(simulate(0).status).toBe('won');
+ let s=start(42);expect(simulate(42).status).toBe('won');
  while(s.status==='playing'&&s.turn<60){
   const cmd=policy(s),near=neighbors(s);
   if(cmd.action==='pass'||cmd.action==='decline'){
@@ -42,10 +42,10 @@ test('full mouse-only victory through actual mesh interactions',async({page},inf
    const i=s.ring.findIndex(c=>c.id===cmd.id);const v=new THREE.Vector3(...cardPosition(i,s.gap,s.ring.length)).project(camera);
    await page.mouse.move(b.x+5,b.y+5);
    await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
-   const verb=s.ring[i].options?'Open cache':{attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend',cast:'Cast',read:'Read',reroll:'Reroll'}[cmd.action];
+   const verb=s.ring[i].shop?'Trade':s.ring[i].options?'Open cache':{attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend',cast:'Cast',read:'Read',reroll:'Reroll'}[cmd.action];
    await expect(page.locator('.arena-preview b')).toContainText(verb);
    await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
-   if(cmd.item)await page.getByRole('button',{name:'Choose '+items.find(i=>i.id===cmd.item)!.name,exact:true}).click();
+   if(cmd.item)await page.getByRole('button',{name:(s.ring[i].shop?'Buy ':'Choose ')+items.find(i=>i.id===cmd.item)!.name,exact:true}).click();
   }
   s=transition(s,cmd).state;
   await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn);

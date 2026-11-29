@@ -4,7 +4,7 @@ import {animated,useSpring,to} from '@react-spring/three';
 import * as THREE from 'three';
 import {label,neighbors,legal,type Card,type State} from '../engine/index.ts';
 import {enemies,items} from '../content/index.ts';
-const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],exit:['#3d6092','#c3e0ff']} as const;
+const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],exit:['#3d6092','#c3e0ff']} as const;
 function art(card:Card){
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
  const [dark,light]=palette[card.kind];const g=x.createLinearGradient(0,0,512,704);g.addColorStop(0,'#191625');g.addColorStop(.45,dark);g.addColorStop(1,'#0b0c13');x.fillStyle=g;x.fillRect(0,0,512,704);
@@ -26,12 +26,12 @@ function art(card:Card){
  else if(slot==='armor'||slot==='offhand'||slot==='head'||slot==='hands'){shape([[-88,-90],[-38,-119],[0,-76],[38,-119],[88,-90],[121,-26],[80,10],[70,125],[-70,125],[-80,10],[-121,-26]],'#4c424b');shape([[0,-48],[48,12],[0,80],[-48,12]],'#c49b66')}
  else if(slot==='charm'||slot==='necklace'||slot==='mask'||slot==='light'||slot==='spellbook'||slot==='scroll'){circle(0,0,94,'#211e2b');shape([[0,-106],[67,0],[0,106],[-67,0]],'#896b8b');circle(0,0,25,light)}
  else {shape([[-82,-103],[-15,-103],[-15,55],[24,85],[24,123],[-101,123],[-101,70]],'#453441');shape([[22,-103],[87,-103],[87,55],[125,85],[125,123],[15,123],[15,70]],'#624951')}
- }else if(card.kind==='heal'){shape([[-35,-123],[35,-123],[35,-58],[87,-8],[87,95],[56,131],[-56,131],[-87,95],[-87,-8],[-35,-58]],'#1c5549');shape([[-65,31],[65,31],[65,87],[45,110],[-45,110],[-65,87]],'#79c6a9');x.fillStyle=light;x.fillRect(-12,36,24,60);x.fillRect(-30,54,60,24)}
+ }else if(card.kind==='curse'){shape([[-92,-115],[92,-115],[76,-35],[25,12],[18,91],[77,117],[-77,117],[-18,91],[-25,12],[-76,-35]],'#57344d');circle(0,-45,35,'#e290e2');shape([[-32,-58],[0,-25],[32,-58],[0,-86]],'#210c30')}else if(card.kind==='heal'){shape([[-35,-123],[35,-123],[35,-58],[87,-8],[87,95],[56,131],[-56,131],[-87,95],[-87,-8],[-35,-58]],'#1c5549');shape([[-65,31],[65,31],[65,87],[45,110],[-45,110],[-65,87]],'#79c6a9');x.fillStyle=light;x.fillRect(-12,36,24,60);x.fillRect(-30,54,60,24)}
  else if(card.kind==='exit'){shape([[-120,135],[-120,-35],[-86,-102],[0,-149],[86,-102],[120,-35],[120,135]],'#1a243c');shape([[-65,135],[-65,-30],[0,-88],[65,-30],[65,135]],'#718fa9');for(let i=0;i<4;i++){x.fillStyle='#202a40';x.fillRect(-60,20+i*29,120,10)}}
  else{for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[0,0],[-33,-62],[0,-156],[33,-62]],'#773b37')}circle(0,0,37,light)}
- x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.kind.toUpperCase(),256,77);
+ x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.shop?'MERCHANT':card.options?'CACHE':card.kind.toUpperCase(),256,77);
  if(card.kind==='enemy'){const e=enemies.find(e=>e.id===card.ref)!;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
-x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.options?'CHOOSE A RELIC':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
+x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const enemy=enemies.find(e=>e.id===card.ref);x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK':card.shop?'SPEND SOULS':card.options?'CHOOSE A RELIC':card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='curse'?'RISK / REWARD':card.kind==='heal'?'+5 HP':card.kind==='exit'?'DESCEND':'TRAP',256,618,430);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 export const radius=4.25;

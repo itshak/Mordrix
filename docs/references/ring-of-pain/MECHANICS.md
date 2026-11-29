@@ -20,3 +20,5 @@ Sources (public reference, not source code):
 - Visual: reserve a distinct movement control strip; health bar, compact stat icons, framed equipment slots, 2.8s floating numbers, independent overlapping lifetimes. Original Mordrix illustrations and frames only.
 - Save compatibility: rules version 2 uses separate storage key; v1 saves are retained but not loaded automatically. 
 - References: screenshots are research-only; no third-party assets in the production game. The community wiki is not an official exhaustive rules spec; some pages failed to load. Future implementation should validate exact values against actual play.
+
+V0.8 implementation decisions (Mordrix balance, not asserted original formulas): common/rare/epic shop prices 5/8/12 souls, one purchase per merchant; cursed chalice 50% + 5 percentage points per positive clarity, cap 90%, heals up to 7 or loses 3 health directly. Eight original relics added.

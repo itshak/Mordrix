@@ -11,7 +11,9 @@ export const enemies: Enemy[] = [
 {id:'cinder',name:'Cinder Vessel',hp:3,attack:2,armor:0,speed:1,poison:0,blast:2,symbol:'✹'},
 {id:'warden',name:'The Hollow Crown',hp:22,attack:6,armor:1,speed:3,poison:0,blast:0,symbol:'♛'}
 ];
-export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>};
+export type Rarity="common"|"rare"|"epic";
+export type Item = {id:string;name:string;slot:Slot;stats:Partial<Stats>;rarity?:Rarity};
+export const itemPrice=(item:Item)=>item.rarity==="epic"?12:item.rarity==="rare"?8:5;
 export const items:Item[]=[
 {id:'knife',name:'Grave Knife',slot:'weapon',stats:{attack:2}},
 {id:'axe',name:'Ash Cleaver',slot:'weapon',stats:{attack:3,speed:-1}},
@@ -33,11 +35,19 @@ export const items:Item[]=[
 {id:'veil',name:'Moon Veil',slot:'mask',stats:{clarity:2,dodge:5}},
 {id:'pendant',name:'Sable Pendant',slot:'necklace',stats:{stealth:10,health:2}},
 {id:'tome',name:'Tome of Embers',slot:'spellbook',stats:{clarity:1,crit:5}},
-{id:'sigil',name:'Ward Sigil',slot:'scroll',stats:{armor:1}}
+{id:'sigil',name:'Ward Sigil',slot:'scroll',stats:{armor:1}},
+{id:'bloodsteel',name:'Bloodsteel Edge',slot:'weapon',rarity:'epic',stats:{attack:5,health:-3}},
+{id:'moonward',name:'Moonward Shell',slot:'armor',rarity:'rare',stats:{armor:3,speed:-1}},
+{id:'quickstep',name:'Miststep Boots',slot:'boots',rarity:'rare',stats:{speed:3,dodge:10}},
+{id:'starless',name:'Starless Lens',slot:'mask',rarity:'rare',stats:{clarity:4,crit:4}},
+{id:'emberguard',name:'Emberguard',slot:'offhand',rarity:'rare',stats:{shield:3,armor:1}},
+{id:'hollowheart',name:'Hollow Heart',slot:'charm',rarity:'epic',stats:{health:5,attack:2,clarity:-1}},
+{id:'silverthread',name:'Silver Thread',slot:'necklace',rarity:'rare',stats:{stealth:15,dodge:5}},
+{id:'nightglove',name:'Nightweave Gloves',slot:'hands',rarity:'common',stats:{attack:1,speed:2}}
 ];
-export const contentVersion=3;
+export const contentVersion=4;
 export function validateContent(es=enemies,gear=items){
  const ids=new Set<string>(); for(const e of es){if(ids.has(e.id)||e.hp<=0||e.attack<0||e.armor<0||e.poison<0||e.blast<0)throw Error('Invalid enemy '+e.id);ids.add(e.id)}
- for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
+ for(const i of gear){if(ids.has(i.id)||!slots.includes(i.slot)||(i.rarity!==undefined&&!["common","rare","epic"].includes(i.rarity))||Object.entries(i.stats).some(([k,v])=>!['attack','armor','speed','evade','shield','clarity','crit','dodge','health','stealth'].includes(k)||!Number.isFinite(v)))throw Error('Invalid item '+i.id);ids.add(i.id)}
 }
 validateContent();
