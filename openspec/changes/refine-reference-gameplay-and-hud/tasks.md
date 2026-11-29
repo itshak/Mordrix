@@ -8,3 +8,6 @@
 - [x] Add optional sanctuary/crucible branches, permanent blessings, and three enemy behaviors.
 - [ ] Expand campaign and content further; validate exact mechanics against reference gameplay.
 - [ ] Verify hosted CI and physical-device accessibility.
+
+- [x] Record expanded reference specifications and gap matrix.
+- [ ] Follow align-reference-combat-foundation before expanding content further.

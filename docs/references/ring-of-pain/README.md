@@ -1,3 +1,7 @@
+# Current reference baseline
+
+Read [SPECIFICATION.md](SPECIFICATION.md) first. It supersedes the early prototype notes below and links the complete research and implementation plan.
+
 # Ring of Pain: visual research reference pack
 
 Reference only. All screenshots remain the property of their respective rights holders. Do not distribute them with Mordrix, embed them in the game, crop them into sprites, use them as textures, or add them to GitHub/CI fixtures. The original sources are linked below; run the downloader to keep a local research copy. This directory documents design observations, not a claim to any third-party rights.

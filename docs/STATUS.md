@@ -22,3 +22,5 @@ V0.8: wandering merchant, soul-priced rarity tiers, eight additional relics, cur
 V0.9: two optional branching room variants, peaceful sanctuary with one permanent blessing, dangerous crucible with a locked exit, three new enemy archetypes (thorns, drain, piercing), persistent route history and previews. Rule version 5 uses a separate local save.
 
 V0.9 local validation: 15 engine groups passed; 200 baseline and 200 branch-policy simulations terminate. Branch policy wins 197/200 (not a human win rate and not comparable to baseline policy). This is an initial balance, not final difficulty.
+
+Research milestone: comprehensive system-level reference specification in docs/references/ring-of-pain/SPECIFICATION.md. Next implementation change: align-reference-combat-foundation. No gameplay changes in this commit; v0.9 remains the deployed demo.

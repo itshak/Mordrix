@@ -1,3 +1,5 @@
+> Historical v0.5–v0.9 implementation notes, not authoritative reference rules. See [SPECIFICATION.md](SPECIFICATION.md) for the researched baseline and corrections.
+
 # Ring of Pain mechanics research — independent Mordrix implementation
 Sources (public reference, not source code): 
 - https://ring-of-pain.fandom.com/wiki/Stats
