@@ -85,3 +85,6 @@ Nine new original paintings, now 27/111 equipment items and 22 base enemy portra
 
 ### v0.35 — painted relics batch 04
 Nine additional original equipment paintings, including Silver Thread, Nightweave Gloves, three weapons, three armor pieces and Moth Lantern. 36/111 equipment paintings; 75 remain, plus 33 breed illustrations. 104 game tests, eight Python artwork tests, four desktop/mobile browser artwork checks, lint/build and 14 OpenSpec validations passed. Runtime 4,946,044 bytes, below 6 MB budget; no gameplay changes. Two overview posters excluded. Automated production ledger added.
+
+### v0.36 — fourteen additional paintings
+50/111 relic paintings installed; 61 remain plus 33 differentiated creature variants. Nine matched atlas cells and five selected cells from a second atlas, with four mismatches excluded. 104 game tests, eight Python artwork tests, four Chromium desktop/mobile asset checks, lint/build and 14 OpenSpec validations passed. Runtime library 5,417,784 bytes under the unchanged 6 MB budget. No gameplay changes. New selective atlas mapping tested; source provenance preserved.

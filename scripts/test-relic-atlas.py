@@ -34,4 +34,11 @@ class AtlasTest(unittest.TestCase):
                         self.assertEqual(tile.getpixel((192,192))[3],255)
                 self.assertEqual(z.read('assets/painted-source/test.png'),source.read_bytes())
             with self.assertRaises(ValueError):packer.pack(source,out,'test',ids,xs,[0,300,299,900])
+            selected=[ids[0],'-','-',ids[3],'-','-','-',ids[7],'-']
+            packer.pack(source,out,'test',selected,xs,ys)
+            with zipfile.ZipFile(out) as z:
+                m=json.loads(z.read('public/art/painted/manifest.json'))
+                self.assertEqual(set(m['entries']),{'relic:'+ids[i] for i in [0,3,7]})
+                self.assertEqual(len(z.namelist()),5)
+            with self.assertRaises(ValueError):packer.pack(source,out,'test',['-']*9,xs,ys)
 if __name__=='__main__':unittest.main()

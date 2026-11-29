@@ -62,6 +62,24 @@
         "sha256": "3096368bcd023bb44093a98cdd1a5997b5d6ca45e3c9e7ce002628ce3869c958",
         "width": 1254
       }
+    },
+    "relics-05": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-05.png",
+        "sha256": "6a37996a119960d65b3ebcd0ae9b77f9f2ca6bf10003113260b8abddac5587eb",
+        "width": 1254
+      }
+    },
+    "relics-06-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-06-select.png",
+        "sha256": "d099a64c027f1b61bceec7238f574fe32d4a191f68181e4c1630f36244c812d5",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -387,6 +405,20 @@
       ],
       "width": 384
     },
+    "relic:basalt-fists": {
+      "batch": "relics-05",
+      "bytes": 43352,
+      "height": 384,
+      "path": "art/painted/relics/basalt-fists.webp",
+      "sha256": "9f39eeef65e669480bd86119f639ebb96e361d56e5ca7d742a5cb575462c74a2",
+      "sourceCrop": [
+        838,
+        421,
+        1252,
+        800
+      ],
+      "width": 384
+    },
     "relic:bloodsteel": {
       "batch": "relics-03",
       "bytes": 21452,
@@ -398,6 +430,20 @@
         400,
         416,
         805
+      ],
+      "width": 384
+    },
+    "relic:bloodstep": {
+      "batch": "relics-06-select",
+      "bytes": 40266,
+      "height": 384,
+      "path": "art/painted/relics/bloodstep.webp",
+      "sha256": "e0ffbedc55571a846c8337f3de2765f34e143e7be2f70a2b212d39cb098ebb99",
+      "sourceCrop": [
+        2,
+        832,
+        416,
+        1252
       ],
       "width": 384
     },
@@ -415,6 +461,20 @@
       ],
       "width": 384
     },
+    "relic:bramble-cowl": {
+      "batch": "relics-05",
+      "bytes": 35016,
+      "height": 384,
+      "path": "art/painted/relics/bramble-cowl.webp",
+      "sha256": "40fbb743d968b99deb7bab5baa63d2623fa9b8a22e8b9d83a84440836aab30a2",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        417
+      ],
+      "width": 384
+    },
     "relic:buckler": {
       "batch": "relics-02",
       "bytes": 26914,
@@ -425,6 +485,20 @@
         420,
         792,
         834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:cinder-greaves": {
+      "batch": "relics-05",
+      "bytes": 32958,
+      "height": 384,
+      "path": "art/painted/relics/cinder-greaves.webp",
+      "sha256": "7b89457cda76c30d52541df9815d91a58c84ce1f2d640c02c04b7eb76d614646",
+      "sourceCrop": [
+        2,
+        804,
+        416,
         1252
       ],
       "width": 384
@@ -440,6 +514,20 @@
         2,
         1252,
         416
+      ],
+      "width": 384
+    },
+    "relic:eclipse-lamp": {
+      "batch": "relics-05",
+      "bytes": 28866,
+      "height": 384,
+      "path": "art/painted/relics/eclipse-lamp.webp",
+      "sha256": "ee65ae30fe57ddd5c3dc33cbe530ad41e893ca05a15c68542653dae596efa91e",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        417
       ],
       "width": 384
     },
@@ -494,6 +582,20 @@
       "sourceCrop": [
         838,
         838,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:frost-soles": {
+      "batch": "relics-05",
+      "bytes": 39882,
+      "height": 384,
+      "path": "art/painted/relics/frost-soles.webp",
+      "sha256": "1330c3a683210a92790fadf0a790147a49874f03de11c7396b00266c20817bbb",
+      "sourceCrop": [
+        838,
+        804,
         1252,
         1252
       ],
@@ -597,6 +699,20 @@
       ],
       "width": 384
     },
+    "relic:ivory-visage": {
+      "batch": "relics-06-select",
+      "bytes": 42284,
+      "height": 384,
+      "path": "art/painted/relics/ivory-visage.webp",
+      "sha256": "fab56e1eb5a02afe8c166db44849346ce0a59e3077c5d3246d404f39595c732b",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        416
+      ],
+      "width": 384
+    },
     "relic:knife": {
       "batch": "relics-01",
       "bytes": 17906,
@@ -653,6 +769,20 @@
       ],
       "width": 384
     },
+    "relic:mist-cloth": {
+      "batch": "relics-05",
+      "bytes": 30984,
+      "height": 384,
+      "path": "art/painted/relics/mist-cloth.webp",
+      "sha256": "e9c489599023c8d89df3c23fe8c534b540c7796e23d0cb3afd7445f26d709282",
+      "sourceCrop": [
+        420,
+        804,
+        834,
+        1252
+      ],
+      "width": 384
+    },
     "relic:moonward": {
       "batch": "relics-03",
       "bytes": 55760,
@@ -681,6 +811,20 @@
       ],
       "width": 384
     },
+    "relic:moth-wraps": {
+      "batch": "relics-05",
+      "bytes": 39968,
+      "height": 384,
+      "path": "art/painted/relics/moth-wraps.webp",
+      "sha256": "f7f1f0ab88d2fe690d04a405f8d031440d995daa8173485b40f214294aedb1aa",
+      "sourceCrop": [
+        420,
+        421,
+        834,
+        800
+      ],
+      "width": 384
+    },
     "relic:nightglove": {
       "batch": "relics-04",
       "bytes": 42292,
@@ -692,6 +836,48 @@
         2,
         834,
         416
+      ],
+      "width": 384
+    },
+    "relic:oracle-crown": {
+      "batch": "relics-05",
+      "bytes": 26694,
+      "height": 384,
+      "path": "art/painted/relics/oracle-crown.webp",
+      "sha256": "2d1b0e10fdbd4de0ebfc041d2eef7d1454d944d85934d96650d3026ef639c2c3",
+      "sourceCrop": [
+        2,
+        421,
+        416,
+        800
+      ],
+      "width": 384
+    },
+    "relic:oracle-shard": {
+      "batch": "relics-06-select",
+      "bytes": 28726,
+      "height": 384,
+      "path": "art/painted/relics/oracle-shard.webp",
+      "sha256": "77348e2739ed44f372486a04e8424cb326dda716d20cb68334fde4dd6f3c8a8a",
+      "sourceCrop": [
+        420,
+        832,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:pale-beacon": {
+      "batch": "relics-05",
+      "bytes": 24572,
+      "height": 384,
+      "path": "art/painted/relics/pale-beacon.webp",
+      "sha256": "3ba73b1bd2f0a19b11b541d401d39cfc8724786e544315a04c60ccc558efc944",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        417
       ],
       "width": 384
     },
@@ -737,6 +923,20 @@
       ],
       "width": 384
     },
+    "relic:quiet-idol": {
+      "batch": "relics-06-select",
+      "bytes": 31304,
+      "height": 384,
+      "path": "art/painted/relics/quiet-idol.webp",
+      "sha256": "53f2beb4d49265fc3efdbe4dd73f1b1899de436b0b0a749f825381a925d18c10",
+      "sourceCrop": [
+        420,
+        420,
+        834,
+        828
+      ],
+      "width": 384
+    },
     "relic:rapier": {
       "batch": "relics-01",
       "bytes": 14818,
@@ -747,6 +947,20 @@
         838,
         2,
         1252,
+        416
+      ],
+      "width": 384
+    },
+    "relic:scarlet-opal": {
+      "batch": "relics-06-select",
+      "bytes": 26868,
+      "height": 384,
+      "path": "art/painted/relics/scarlet-opal.webp",
+      "sha256": "d26c58b746859b1cb58c3b9944f0a5f5262935d6e971beda60d7d8f2da4ac055",
+      "sourceCrop": [
+        420,
+        2,
+        834,
         416
       ],
       "width": 384

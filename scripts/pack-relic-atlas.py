@@ -7,7 +7,8 @@ from pathlib import Path
 from PIL import Image
 def digest(data):return hashlib.sha256(data).hexdigest()
 def pack(source,output,batch,ids,x_edges=None,y_edges=None):
-    if not re.fullmatch(r'[a-z0-9-]+',batch) or len(ids)!=9 or len(set(ids))!=9 or any(not re.fullmatch(r'[a-z0-9-]+',i) for i in ids):raise ValueError('Require 9 unique explicit registry IDs and valid batch')
+    selected=[i for i in ids if i!='-']
+    if not re.fullmatch(r'[a-z0-9-]+',batch) or len(ids)!=9 or not selected or len(set(selected))!=len(selected) or any(not re.fullmatch(r'[a-z0-9-]+',i) for i in selected):raise ValueError('Require nine explicitly mapped cells; use - for rejected cells, and unique registry IDs')
     raw=source.read_bytes()
     with Image.open(BytesIO(raw)) as im:
         if im.format!='PNG' or not 900<=im.width<=4096 or not 900<=im.height<=4096 or abs(im.width-im.height)>im.width*.08:raise ValueError('Expected square PNG atlas')
@@ -23,6 +24,7 @@ def pack(source,output,batch,ids,x_edges=None,y_edges=None):
         with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr(source_path,raw)
             for i,ident in enumerate(ids):
+                if ident=='-':continue
                 row,col=divmod(i,3)
                 bounds=(xs[col]+2,ys[row]+2,xs[col+1]-2,ys[row+1]-2)
                 crop=im.crop(bounds).convert('RGB')

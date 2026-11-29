@@ -2,26 +2,15 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 36/111 painted. Base creatures: 22/22 painted. Runtime assets: 344, 4946044 bytes.
+Equipment: 50/111 painted. Base creatures: 22/22 painted. Runtime assets: 358, 5417784 bytes.
 
-## Missing equipment (75)
+## Missing equipment (61)
 
-- [ ] pale-beacon — Pale Beacon (light)
-- [ ] eclipse-lamp — Eclipse Lamp (light)
-- [ ] bramble-cowl — Bramble Cowl (head)
-- [ ] oracle-crown — Oracle Crown (head)
-- [ ] moth-wraps — Moth Wraps (hands)
-- [ ] basalt-fists — Basalt Fists (hands)
-- [ ] cinder-greaves — Cinder Greaves (legs)
-- [ ] mist-cloth — Mist Cloth (legs)
-- [ ] frost-soles — Frost Soles (boots)
 - [ ] pilgrim-shoes — Pilgrim Shoes (boots)
 - [ ] mirror-buckler — Mirror Buckler (offhand)
 - [ ] moth-mask — Moth Mask (mask)
-- [ ] ivory-visage — Ivory Visage (mask)
 - [ ] mire-chain — Mire Chain (necklace)
 - [ ] oath-thread — Oath Thread (necklace)
-- [ ] quiet-idol — Quiet Idol (charm)
 - [ ] salt-jar — Salt Jar (jar)
 - [ ] ash-jar — Ash Jar (jar)
 - [ ] deep-vessel — Deep Vessel (jar)
@@ -33,7 +22,6 @@ Equipment: 36/111 painted. Base creatures: 22/22 painted. Runtime assets: 344, 4
 - [ ] sunken-standard — Sunken Standard (offhand)
 - [ ] regent-ashes — Regent Ashes (jar)
 - [ ] veil-stitch — Veil Stitch (hands)
-- [ ] oracle-shard — Oracle Shard (gem)
 - [ ] hourglass-bone — Hourglass Bone (charm)
 - [ ] daybreak-thread — Daybreak Thread (necklace)
 - [ ] rust-hook — Rust Hook (weapon)
@@ -56,7 +44,6 @@ Equipment: 36/111 painted. Base creatures: 22/22 painted. Runtime assets: 344, 4
 - [ ] spore-weave — Spore Weave (legs)
 - [ ] reed-sandals — Reed Sandals (boots)
 - [ ] grave-striders — Grave Striders (boots)
-- [ ] bloodstep — Bloodstep (boots)
 - [ ] wooden-aegis — Wooden Aegis (offhand)
 - [ ] venom-aegis — Venom Aegis (offhand)
 - [ ] sun-disc — Sun Disc (offhand)
@@ -74,7 +61,6 @@ Equipment: 36/111 painted. Base creatures: 22/22 painted. Runtime assets: 344, 4
 - [ ] echo-vessel — Echo Vessel (jar)
 - [ ] reed-agate — Reed Agate (gem)
 - [ ] void-pearl — Void Pearl (gem)
-- [ ] scarlet-opal — Scarlet Opal (gem)
 - [ ] mending-pages — Mending Pages (spellbook)
 - [ ] winter-pages — Winter Pages (spellbook)
 - [ ] venom-pages — Venom Pages (spellbook)

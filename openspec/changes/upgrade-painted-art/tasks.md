@@ -12,3 +12,5 @@
 - [ ] Remaining 84 individual equipment paintings, 33 breed illustrations, special encounter art and final visual review.
 - [x] v0.35: nine additional equipment paintings and reproducible registry-based art ledger.
 - [ ] Remaining 75 equipment paintings, 33 breed illustrations and individual encounter artwork.
+- [x] v0.36: fourteen additional painted relics and validated selective atlas import.
+- [ ] Remaining 61 relic paintings, 33 distinct breed images and special encounter artwork; optimize packaging before exceeding 6 MB runtime budget.
