@@ -191,3 +191,29 @@ test('v16 unaffordable chest inspection is free and affordable opening uses exac
  const r=transition(s,legal(s).find(c=>c.id===chest.id&&c.action==='reward-open')!);
  assert.equal(r.accepted,true);assert.equal(r.state.souls,0);assert.equal(r.state.turn,s.turn);assert.equal(r.state.reward?.offers.length,2);
 });
+
+import {equipmentHealth} from '../packages/engine/index.ts';
+import {lethalReward} from './fixtures/lethal-reward.ts';
+test('health comparison uses actual current/max HP instead of equipment bonus',()=>{
+ const s=start(42,16);
+ const item=items.find(i=>i.id==='bramble-cowl')!;
+ assert.equal(stats(s).health,0);
+ assert.deepEqual(equipmentHealth(s,item),{hp:17,maxHp:17,rawHp:17,lethal:false,delta:1});
+ const wounded={...s,hp:6};assert.equal(equipmentHealth(wounded,item).hp,7);
+ const negative=items.find(i=>i.id==='bloodsteel')!;
+ assert.deepEqual(equipmentHealth(s,negative),{hp:13,maxHp:13,rawHp:13,lethal:false,delta:-3});
+ for(const hp of [1,2,3,4]){const p={...s,hp};const next=equipmentHealth(p,negative);assert.equal(next.hp,Math.max(0,hp-3));assert.equal(next.lethal,hp<=3);}
+});
+test('reachable lethal relic acquisition resolves once, closes session, and replays terminal state',()=>{
+ const {state,command}=lethalReward(),item=items.find(i=>i.id===command.item)!;
+ assert.equal(state.hp,2);assert.equal(state.maxHp,16);
+ assert.equal(equipmentHealth(state,item).rawHp,-1);
+ const result=transition(state,command);
+ assert.equal(result.accepted,true);assert.equal(result.state.hp,0);assert.equal(result.state.maxHp,13);
+ assert.equal(result.state.status,'lost');assert.equal(result.state.reward?.closed,true);assert.equal(result.state.gear[item.slot],item.id);
+ assert.ok(result.outcomes.some(e=>e.type==='death'&&e.target==='player'&&e.credit==='equipment'&&e.source===item.id));
+ assert.deepEqual(preview(state,command).projectedHp,{min:0,max:0});
+ assert.equal(preview(state,command).lethalRisk,true);
+ assert.equal(transition(result.state,command).accepted,false);
+ assert.deepEqual(restore(JSON.stringify(result.state)),result.state);
+});

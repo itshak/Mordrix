@@ -19,3 +19,17 @@ Documented gameplay corrections SHALL use an independent rules profile with sour
 #### Scenario: Free active item
 - **WHEN** a valid normally free spell or scroll is committed in the new profile
 - **THEN** the immediate effect resolves without advancing world time or unrelated status and creature ticks.
+
+### Requirement: Authoritative equipment health
+Equipment comparisons SHALL show real current and maximum health before and immediately after acquisition, using the same calculation as the committed action.
+#### Scenario: Nonlethal reduction
+- **WHEN** a relic reduces maximum health but current health remains positive
+- **THEN** the comparison displays the resulting HP and maximum HP rather than the aggregate health bonus
+- **AND** the item remains selectable when affordable.
+#### Scenario: Lethal replacement
+- **WHEN** the player accepts a relic that reduces current health to zero or below
+- **THEN** the comparison warns of certain death before acceptance
+- **AND** accepting commits the acquisition once, closes the reward and saves a terminal defeat at zero HP.
+#### Scenario: Unavailable offer
+- **WHEN** a reward cannot be purchased or a command is rejected
+- **THEN** the player sees an explicit reason and can return to the ring without an uncommitted change.
