@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {animated,useSpring,to} from '@react-spring/three';
 import * as THREE from 'three';
@@ -48,6 +48,7 @@ export function ringAngle(i:number,gap:number,count:number){
  return .31+offset*(Math.PI*2-.62)/(count-1);
 }
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
+function DrawCallProbe(){const {gl}=useThree();useEffect(()=>{if(!new URLSearchParams(window.location.search).has('renderDiagnostics'))return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles)},250);return()=>window.clearInterval(interval)},[gl]);return null}
 function FitCamera(){const {camera,size}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix()}},[camera,size.width,size.height]);return null}
 export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
@@ -64,18 +65,34 @@ function ImpactSlash({impact,reduced}:{impact:Impact;reduced:boolean}){
  {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial color="#fff3d9" transparent opacity={.92} depthWrite={false} toneMapped={false}/></mesh>)}
  </animated.group>
 }
-function Dungeon({room}:{room:number}){
+type Placement={position:[number,number,number];rotation:[number,number,number];scale:[number,number,number]};
+const placement=(position:Placement['position'],rotation:Placement['rotation']=[0,0,0],scale:Placement['scale']=[1,1,1]):Placement=>({position,rotation,scale});
+function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placement[];geometry:React.ReactNode;color:string;roughness?:number}){
+ const ref=useRef<THREE.InstancedMesh>(null);
+ useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const dummy=new THREE.Object3D();for(let i=0;i<placements.length;i++){const p=placements[i];dummy.position.set(...p.position);dummy.rotation.set(...p.rotation);dummy.scale.set(...p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()},[placements]);
+ return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
+}
+const Dungeon=memo(function Dungeon({room}:{room:number}){
  const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=colors[room]??colors[0];
+ const groups=useMemo(()=>{
+  const stones=new Map<string,{radius:number;color:string;placements:Placement[]}>();
+  for(let i=0;i<19;i++){const a=i*2.399963,r=1.5+((i*7)%13)/3,radius=.28+(i%5)*.05,color=i%3===0?"#777164":"#282b32",key=radius+'|'+color;const group=stones.get(key)??{radius,color,placements:[]};group.placements.push(placement([Math.sin(a)*r,-.14,Math.cos(a)*r],[-Math.PI/2,0,a],[.8+(i%4)*.17,.52+(i%3)*.1,1]));stones.set(key,group)}
+  const ticks=Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return placement([Math.sin(a)*5.3,-.12,Math.cos(a)*5.3],[0,a,0])});
+  const columns=[[],[],[]] as Placement[][],caps:Placement[]=[];
+  for(let i=0;i<13;i++){const a=Math.PI*.34+i*Math.PI*1.32/12,x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;columns[i%3].push(placement([x,1.35,z],[0,a,0]));const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,a,0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,.2)));const rot=new THREE.Euler().setFromQuaternion(q);caps.push(placement([x,2.9,z],[rot.x,rot.y,rot.z]))}
+  return {stones:[...stones.entries()],ticks,columns,caps};
+ },[]);
  return <>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#0b100c" roughness={1}/></mesh>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
- {Array.from({length:19},(_,i)=>{const a=i*2.399963;const r=1.5+((i*7)%13)/3;return <mesh key={'stone'+i} position={[Math.sin(a)*r,-.14,Math.cos(a)*r]} rotation={[-Math.PI/2,0,a]} scale={[.8+(i%4)*.17,.52+(i%3)*.1,1]}><circleGeometry args={[.28+(i%5)*.05,5]}/><meshStandardMaterial color={i%3===0?"#777164":"#282b32"} roughness={1}/></mesh>})}
+ {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
- {Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return <mesh key={i} position={[Math.sin(a)*5.3,-.12,Math.cos(a)*5.3]} rotation={[0,a,0]}><boxGeometry args={[.08,.06,.32]}/><meshStandardMaterial color="#79614e"/></mesh>})}
- {Array.from({length:13},(_,i)=>{const a=Math.PI*.34+i*Math.PI*1.32/12;const x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;return <group key={i} position={[x,0,z]} rotation={[0,a,0]}><mesh position={[0,1.35,0]}><cylinderGeometry args={[.45,.66,2.9+(i%3)*.3,5]}/><meshStandardMaterial color={stone} roughness={1}/></mesh><mesh position={[0,2.9,0]} rotation={[.15,0,.2]}><dodecahedronGeometry args={[.65,0]}/><meshStandardMaterial color="#282630" roughness={1}/></mesh></group>})}
+ <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
+ {groups.columns.map((p,i)=><StaticBatch key={i} placements={p} geometry={<cylinderGeometry args={[.45,.66,2.9+i*.3,5]}/>} color={stone}/>)}
+ <StaticBatch placements={groups.caps} geometry={<dodecahedronGeometry args={[.65,0]}/>} color="#282630"/>
  {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={room===1?'#58a99a':'#d08045'} intensity={12} distance={5}/></group>)}
  </>;
-}
+});
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
  const [hover,setHover]=useState(false);const texture=useMemo(()=>art(card),[card.kind,card.ref,card.hp,card.poison,card.options]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
@@ -96,7 +113,7 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
 }
 export function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/><color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ <FitCamera/><DrawCallProbe/><color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {impact?.removed&&<VanishingCard key={"gone-"+impact.turn} impact={impact} reduced={reduced}/>}
