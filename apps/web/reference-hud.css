@@ -104,3 +104,5 @@ main.visual-mode{background:#030507}
 .enemy-intent{color:#ffdd92;font-weight:700;font-size:1rem}
 
 .campaign-location{font-size:.8rem;color:#f0d7ad;margin:0;text-align:center}
+
+.run-mode-controls{display:grid;gap:8px}.run-mode-controls select{font:inherit;background:#211b16;color:#f6e7d0;border:1px solid #897050;padding:8px;min-height:40px}.run-mode-controls p{margin:0}.player-collection ul{max-height:180px;overflow:auto;padding-left:1.4rem}.settings-overlay{overflow-y:auto}

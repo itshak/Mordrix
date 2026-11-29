@@ -24,7 +24,12 @@ export const liveCampaignEconomy:EconomyProfile={
  epic:{opening:28,firstReroll:5,increment:4,shop:25},
  legendary:{opening:48,firstReroll:10,increment:8,shop:40}
 };
-export const economyForRules=(rules:number)=>rules>=14?liveCampaignEconomy:demoEconomy;
+export function economyForRules(rules:number,difficulty?:'story'|'normal'|'harsh'):EconomyProfile{
+ const base=rules>=14?liveCampaignEconomy:demoEconomy;
+ if(rules<15||!difficulty||difficulty==='normal')return base;
+ const factor=difficulty==='story'?.8:1.2;
+ return Object.fromEntries(rarities.map(r=>[r,Object.fromEntries(Object.entries(base[r]).map(([k,n])=>[k,n===0?0:Math.max(1,Math.round(n*factor))]))])) as EconomyProfile;
+}
 export type Offer={id:string;item:string;price:number};
 export type RewardSession={id:string;source:string;kind:RewardKind;rarity:RewardRarity;revision:number;rerollCount:number;openingPaid:number;offers:Offer[];consumed:string[];closed:boolean};
 export type RewardLedger={souls:number;rng:number;session?:RewardSession;opened?:Array<{id:string;source:string}>};

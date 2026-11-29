@@ -1,0 +1,37 @@
+import {test,expect} from '@playwright/test';
+import {start,transition,policy} from '../../packages/engine/index.ts';
+import {defaultConfig,dailySeed} from '../../packages/engine/modes.ts';
+test('v15 configurable run, locked lights and UTC daily persist separately from earlier saves',async({page})=>{
+ await page.goto('/?rules=15');
+ await expect(page.getByText('V0.19 MODES',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('New run difficulty').selectOption('harsh');
+ await page.getByLabel('Starting light').selectOption('moth-lantern');
+ await expect(page.locator('#run-light option[value="pale-beacon"]')).toBeDisabled();
+ await page.getByRole('button',{name:'New run',exact:true}).click();
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v15')!));
+ expect((await saved()).config).toEqual({difficulty:'harsh',light:'moth-lantern',mode:'campaign'});
+ await page.reload();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await expect(page.getByLabel('New run difficulty')).toHaveValue('harsh');
+ const daily=page.getByRole('button',{name:/^Play daily/});
+ const date=(await daily.textContent())!.match(/\d{4}-\d{2}-\d{2}/)![0];
+ await daily.click();
+ expect((await saved()).config).toEqual({difficulty:'normal',light:'emberlight',mode:'daily',date});
+ expect((await saved()).seed).toBe(dailySeed(date));
+ await expect(page.locator('.campaign-location')).toContainText('Depth 1 of 7');
+});
+test('v15 terminal replay unlocks a light and records collection only once across reload',async({page})=>{
+ let s=start(42,15,{...defaultConfig,difficulty:'story'});
+ for(let i=0;i<1800&&s.status==='playing';i++)s=transition(s,policy(s)).state;
+ expect(s.status).toBe('won');
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v15'))localStorage.setItem('mordrix-save-v15',raw)},JSON.stringify(s));
+ await page.goto('/?rules=15');
+ await page.getByRole('button',{name:'Collection',exact:true}).click();
+ await expect(page.getByRole('region',{name:'Player collection'})).toContainText('1 completed · 1 wins');
+ await expect(page.locator('#run-light option[value="pale-beacon"]')).toBeEnabled();
+ await expect(page.getByRole('region',{name:'Player collection'})).toContainText('Crown of Dawn');
+ await page.reload();await page.getByRole('button',{name:'Collection',exact:true}).click();
+ await expect(page.getByRole('region',{name:'Player collection'})).toContainText('1 completed · 1 wins');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-player-v1')!).records.length)).toBe(1);
+});

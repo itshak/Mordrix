@@ -12,12 +12,13 @@
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "node scripts/check-foundation.mjs && tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts",
-    "coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts",
+    "test": "node --experimental-strip-types --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts tests/modes.test.ts",
+    "coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts tests/modes.test.ts",
     "simulate": "node --experimental-strip-types scripts/bench.ts",
     "test:e2e": "playwright test",
     "economy": "node --experimental-strip-types scripts/economy.ts",
-    "campaign:study": "node --experimental-strip-types scripts/campaign-study.ts"
+    "campaign:study": "node --experimental-strip-types scripts/campaign-study.ts",
+    "modes:study": "node --experimental-strip-types scripts/mode-study.ts"
   },
   "dependencies": {
     "@react-spring/three": "10.1.2",
