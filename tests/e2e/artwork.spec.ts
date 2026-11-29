@@ -16,6 +16,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
  expect(decoded.count).toBe(296);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
+ test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
  const {origin,stop}=await isolatedOrigin();
  try{
   await page.goto(origin+'?rules=16');
@@ -36,7 +37,7 @@ test('new art and audio remain available after actual offline reload',async({pag
    const image=new Image();image.src='./art/enemies/dusk-oracle.svg';await image.decode();
    const manifest=await (await fetch('./art/manifest.json')).json();
    const paths=Object.values(manifest.entries).filter((e:any)=>e.path.endsWith('.webp')) as {path:string;width?:number;height?:number}[];
-   const painted=await Promise.all(paths.map(async p=>{const im=new Image();im.src='./'+p.path;await im.decode();return im.naturalWidth===(p.width??384)&&im.naturalHeight===(p.height??384)}));
+   const painted:boolean[]=[];for(let i=0;i<paths.length;i+=12){painted.push(...await Promise.all(paths.slice(i,i+12).map(async p=>{const im=new Image();im.src='./'+p.path;await im.decode();return im.naturalWidth===(p.width??384)&&im.naturalHeight===(p.height??384)})));}
    return {wave:new TextDecoder().decode(bytes.slice(0,4)),art:image.naturalWidth,painted:painted.every(Boolean)};
   });
   expect(offline).toEqual({wave:'RIFF',art:384,painted:true});

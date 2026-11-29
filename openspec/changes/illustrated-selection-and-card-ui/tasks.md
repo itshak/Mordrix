@@ -1,0 +1,7 @@
+- [x] Research official item-choice screenshots and observed interaction design.
+- [x] Large illustrated offer cards, stat icons, rarity frames, title ribbon and concise effects.
+- [x] Equipped-item comparison, hover/focus stat and HP preview, inventory highlight, reroll/discard/resume.
+- [x] Art-first 3D card texture and compact combat readout.
+- [x] Illustrated stat-choice scene including accessible list/keyboard.
+- [x] Local unit/lint/build and eight final desktop/mobile UI checks.
+- [ ] Hosted matrix and human visual acceptance.
