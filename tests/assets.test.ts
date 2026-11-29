@@ -5,15 +5,16 @@ import {createHash} from 'node:crypto';
 import {enemies,items} from '../packages/content/index.ts';
 import {bestiary} from '../assets/source/bestiary.ts';
 import {encounters} from '../assets/source/relics.ts';
+import {floors} from '../assets/source/regions.ts';
 import {audioKeys} from '../assets/source/audio.ts';
 import {actionCue,loadAudio,defaultAudio} from '../packages/presentation/audio.ts';
 const manifest=JSON.parse(readFileSync('public/art/manifest.json','utf8')) as {version:number;entries:Record<string,{path:string;sha256:string;bytes:number}>};
 test('asset registry covers every creature, relic, encounter and cue, with verified bytes and no external references',()=>{
- const expected=[...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...audioKeys.map(k=>'audio:'+k)].sort();
+ const expected=[...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);assert.equal(Object.keys(bestiary).length,enemies.length);
  const hashes=new Set<string>();
  for(const [key,e] of Object.entries(manifest.entries)){
-  assert.match(e.path,/^art\/(enemies|relics|encounters|audio)\/[a-z0-9-]+\.(svg|wav)$/);
+  assert.match(e.path,/^art\/(enemies|relics|encounters|floors|audio)\/[a-z0-9-]+\.(svg|wav)$/);
   const data=readFileSync('public/'+e.path);assert.equal(data.length,e.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);
   assert.ok(!hashes.has(e.sha256),key+' duplicate asset');hashes.add(e.sha256);
   if(e.path.endsWith('.svg')){assert.match(data.toString(),/^<svg[^>]+viewBox="0 0 384 384"/);assert.ok(!/<script|<image|<foreignObject|href=|url\(https?:/i.test(data.toString()))}

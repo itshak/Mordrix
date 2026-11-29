@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every SVG decodes',async({page}
   const results=await Promise.all(paths.map(async path=>{const image=new Image();image.src='./'+path;try{await image.decode();return image.naturalWidth===384}catch{return false}}));
   return {count:paths.length,valid:results.filter(Boolean).length};
  });
- expect(decoded).toEqual({count:97,valid:97});
+ expect(decoded).toEqual({count:101,valid:101});
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  const {origin,stop}=await isolatedOrigin();

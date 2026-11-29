@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import * as THREE from 'three';
 import {cameraFov,cameraPosition,cameraTarget,cardPosition} from '../../packages/presentation/Ring.tsx';
 test('game, inventory and health fit viewport; settings stay in view',async({page},info)=>{
- await page.goto('/');
+ await page.goto('/?rules=6');
  for(const viewport of [{width:1440,height:900},{width:1280,height:720},{width:1024,height:768},{width:390,height:844},{width:844,height:390},{width:360,height:640}]){
   await page.setViewportSize(viewport);
   await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector(".game-toolbar")!.getBoundingClientRect().width-innerWidth))).toBeLessThanOrEqual(1);

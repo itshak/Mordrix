@@ -56,7 +56,7 @@ function DrawCallProbe({turn}:{turn:number}){
  const {gl,scene}=useThree();const frames=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
  useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0;scene.traverse(o=>{if(o.userData.mordrixArtwork)count++});gl.domElement.dataset.artworkCount=String(count)}});
- useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
+ useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
 // fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
@@ -84,6 +84,9 @@ function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placeme
  return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
 }
 const Dungeon=memo(function Dungeon({room,regionArt}:{room:number;regionArt?:number}){
+ const floorImage=useAssetImage(regionArt!==undefined?'floors/'+['ashen','silted','veiled','silence'][regionArt]+'.svg':undefined);
+ const floorTexture=useMemo(()=>{if(!floorImage)return;const t=new THREE.Texture(floorImage);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t},[floorImage]);
+ useEffect(()=>()=>floorTexture?.dispose(),[floorTexture]);
  const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=regionArt!==undefined?regionalPalettes[regionArt].stone:colors[room]??colors[0];
  const groups=useMemo(()=>{
   const stones=new Map<string,{radius:number;color:string;placements:Placement[]}>();
@@ -95,7 +98,7 @@ const Dungeon=memo(function Dungeon({room,regionArt}:{room:number;regionArt?:num
  },[]);
  return <>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={regionArt!==undefined?regionalPalettes[regionArt].floor:"#0b100c"} roughness={1}/></mesh>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>{floorTexture&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={.8}/></mesh>}
  {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
  <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
@@ -124,7 +127,7 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
 }
 export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
- const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const colors=regionArt!==undefined?regionalPalettes[regionArt]:undefined;const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const colors=regionArt!==undefined?regionalPalettes[regionArt]:undefined;const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<color attach="background" args={[colors?.fog??'#030507']}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}

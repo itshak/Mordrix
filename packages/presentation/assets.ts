@@ -8,6 +8,7 @@ export function cardArtPath(card:Card){
  if(card.kind==='exit'&&['dawn','dusk'].includes(card.ref??''))return 'encounters/'+card.ref+'.svg';
  return 'encounters/'+card.kind+'.svg';
 }
+const MAX_DECODED_IMAGES=40;
 const images=new Map<string,Promise<HTMLImageElement>>();
 function load(path:string){
  let pending=images.get(path);
@@ -16,8 +17,10 @@ function load(path:string){
    const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Art unavailable: '+path));img.src=assetUrl(path);
   });
   images.set(path,pending);
-  pending.catch(()=>{images.delete(path)});
+  while(images.size>MAX_DECODED_IMAGES)images.delete(images.keys().next().value!);
+  pending.catch(()=>{if(images.get(path)===pending)images.delete(path)});
  }
+ else{images.delete(path);images.set(path,pending)}
  return pending;
 }
 export function useAssetImage(path:string|undefined){

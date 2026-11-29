@@ -4,7 +4,7 @@ import {cameraFov,cameraPosition,cameraTarget,cardPosition} from '../../packages
 import {start,neighbors,transition,artifactActions} from '../../packages/engine/index.ts';
 test('relic cache chooses spellbook and casts from inventory',async({page},info)=>{
  test.skip(info.project.name!=='chromium','3D artifact workflow on desktop');
- await page.goto('/');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('0');await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/?rules=6');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('0');await page.getByRole('button',{name:'New run'}).click();
  let s=start(0);const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  async function hit(id:string){const b=await canvas.boundingBox();if(!b)throw Error('Missing canvas');const cam=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);cam.position.set(...cameraPosition);cam.lookAt(...cameraTarget);cam.updateMatrixWorld();const v=new THREE.Vector3(...cardPosition(s.ring.findIndex(c=>c.id===id),s.gap,s.ring.length)).project(cam);await page.mouse.move(b.x+5,b.y+5);await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2)}
  const exit=neighbors(s)[0];await hit(exit.id);s=transition(s,{id:exit.id,action:'exit'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');
@@ -18,7 +18,7 @@ test('relic cache chooses spellbook and casts from inventory',async({page},info)
 
 test('merchant opens even without souls; prices and disabled purchases visible',async({page},info)=>{
  test.skip(info.project.name!=='chromium','3D merchant workflow on desktop');
- await page.goto('/');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('42');await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/?rules=6');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('42');await page.getByRole('button',{name:'New run'}).click();
  let s=start(42);const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  async function hit(id:string){const b=await canvas.boundingBox();if(!b)throw Error('Missing canvas');const cam=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);cam.position.set(...cameraPosition);cam.lookAt(...cameraTarget);cam.updateMatrixWorld();const v=new THREE.Vector3(...cardPosition(s.ring.findIndex(c=>c.id===id),s.gap,s.ring.length)).project(cam);await page.mouse.move(b.x+5,b.y+5);await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2)}
  for(let room=0;room<2;room++){const exit=neighbors(s)[0];await hit(exit.id);s=transition(s,{id:exit.id,action:'exit'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn)}
@@ -31,7 +31,7 @@ test('merchant opens even without souls; prices and disabled purchases visible',
 
 test('mouse-only sanctuary blessing and trial entry persist after reload',async({page},info)=>{
  test.skip(info.project.name!=='chromium','3D branch workflow on desktop');
- await page.goto('/');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('42');await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/?rules=6');await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Reduced motion').check();await page.getByLabel('Run seed').fill('42');await page.getByRole('button',{name:'New run'}).click();
  let s=start(42);const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  async function hit(id:string,action:'take'|'exit'){const b=await canvas.boundingBox();if(!b)throw Error('Missing canvas');const cam=new THREE.PerspectiveCamera(cameraFov(b.width/b.height),b.width/b.height,.1,60);cam.position.set(...cameraPosition);cam.lookAt(...cameraTarget);cam.updateMatrixWorld();const v=new THREE.Vector3(...cardPosition(s.ring.findIndex(c=>c.id===id),s.gap,s.ring.length)).project(cam);await page.mouse.move(b.x+5,b.y+5);await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);s=transition(s,{id,action}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn)}
  async function left(){await page.getByRole('button',{name:'Move left'}).click();s=transition(s,{id:neighbors(s)[0].id,action:'pass'}).state;await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN '+s.turn)}

@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+import {mkdirSync,writeFileSync,readdirSync,readFileSync,statSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import os from 'node:os';
+import {start} from '../../packages/engine/index.ts';
+const quant=(values:number[])=>{const a=[...values].sort((x,y)=>x-y);return {samples:values,p50:a[Math.floor(a.length/2)],p95:a[Math.ceil(a.length*.95)-1]}};
+test('asset-backed campaign production measurements',async({page,browser},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Instrumented WebGL asset-backed workload');
+ test.setTimeout(240000);
+ const startup:number[]=[],interaction:number[]=[],frames:number[]=[],textures:number[]=[],geometries:number[]=[],canvases:number[]=[],calls:number[]=[];
+ for(let i=0;i<6;i++){
+  const t=performance.now();await page.goto('/?rules=16&renderDiagnostics=1');
+  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('data-artwork-count',String(start(42,16).ring.length),{timeout:30000});
+  if(i)startup.push(performance.now()-t);
+  await page.getByRole('button',{name:/Settings/}).first().click();await page.getByLabel('Run seed').fill('42');
+  await page.getByRole('button',{name:'New run',exact:true}).click();
+  if(await page.getByRole('button',{name:'Show detailed action controls'}).count())await page.getByRole('button',{name:'Show detailed action controls'}).click();
+  const tick=performance.now();await page.getByRole('button',{name:/^Open reward/}).click();
+  await page.getByRole('dialog',{name:'Stray Relic'}).locator('[data-offer]').click();
+  await expect(canvas).toHaveAttribute('data-rendered-turn','1');
+  if(i)interaction.push(performance.now()-tick);
+  const f=await page.evaluate(()=>new Promise<number[]>(resolve=>{let prior=performance.now();const a:number[]=[];function frame(t:number){a.push(t-prior);prior=t;if(a.length<20)requestAnimationFrame(frame);else resolve(a.slice(1))}requestAnimationFrame(frame)}));
+  if(i)frames.push(...f);
+  await expect.poll(async()=>Number(await canvas.getAttribute('data-textures')??0)).toBeGreaterThan(0);
+  textures.push(Number(await canvas.getAttribute('data-textures')));geometries.push(Number(await canvas.getAttribute('data-geometries')));calls.push(Number(await canvas.getAttribute('data-draw-calls')));canvases.push(await page.locator('canvas').count());
+  await page.getByRole('button',{name:/Settings/}).first().click();await page.getByRole('button',{name:'New run',exact:true}).click();
+ }
+ const bundle=readdirSync('dist/assets').map(f=>readFileSync('dist/assets/'+f));
+ const manifest=JSON.parse(readFileSync('dist/art/manifest.json','utf8')) as {entries:Record<string,{path:string}>};
+ const assetBytes=Object.values(manifest.entries).reduce((n,e)=>n+statSync('dist/'+e.path).size,0);
+ const report={version:2,workload:'asset-backed-browser-v1',rules:16,commit:process.env.GITHUB_SHA??'local',os:process.platform,cpu:os.cpus()[0]?.model,browser:browser.version(),profile:info.project.name,seed:42,startup:quant(startup),interaction:quant(interaction),frames:quant(frames),textures,geometries,canvases,calls,assets:{count:Object.keys(manifest.entries).length,bytes:assetBytes},bundle:{raw:bundle.reduce((s,b)=>s+b.length,0),gzip:bundle.reduce((s,b)=>s+gzipSync(b).length,0)},rendering:'virtual/software GPU; not physical certification'};
+ mkdirSync('reports',{recursive:true});writeFileSync('reports/asset-browser-'+info.project.name+'.json',JSON.stringify(report,null,2));
+ expect(Math.max(...canvases)).toBe(1);expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThan(3000000);
+ expect(textures.at(-1)!).toBeLessThanOrEqual(Math.max(...textures.slice(0,3))+4);expect(geometries.at(-1)!).toBeLessThanOrEqual(Math.max(...geometries.slice(0,3))+4);
+});

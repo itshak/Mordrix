@@ -1,14 +1,14 @@
 # Roadmap
-Milestones are proposed outcomes, not release dates.
+Current release train: integrated browser/PWA alpha candidate. The detailed staged plan is in references/ring-of-pain/IMPLEMENTATION-PLAN.md.
 
-| Milestone | Scope | Exit criteria |
+| Milestone | Scope | Implementation status |
 |---|---|---|
-| M0 Foundation | Repository, docs, OpenSpec | Strict validation, clean main |
-| M1 Playable demo | Real 3D ring, combat, gear, seeded rooms, boss, saves | Complete playable run on desktop/mobile browser, automated checks |
-| M2 Depth | More creatures, equipment, statuses, special paths | Balance evidence and replayability |
-| M3 Presentation | Original art, audio, animation, onboarding | Provenance and accessibility verification |
-| M4 Public alpha | Offline robustness, compatibility, distribution | Stable saves and tested device matrix |
-| M5 Expanded game | Branching dungeons, unlocks, daily seeds, richer bosses | Validated content progression |
-| M6 Mobile release | Evaluate Capacitor and stores | Store readiness, device and legal checks |
+| M1 | Combat foundation | Implemented |
+| M2 | Rewards and character builds | Implemented |
+| M3 | Dynamic encounters | Implemented |
+| M4 | 16-depth campaign, branches and finales | Implemented |
+| M5 | Difficulty, daily challenges and player progression | Implemented |
+| M6 | Original art, audio and visual identity | Integrated vector-art candidate |
+| M7 | Release presentation, optimization and verification | Integrated implementation; consolidated checks required |
 
-M1 alone is active. Later milestones require separate OpenSpec changes.
+Final acceptance requires full hosted correctness/performance, owner visual/playtest feedback, real-device accessibility/GPU review, and verified deployment. No claims of final human balance or exact reference parity. Native/mobile store packaging is a future distribution decision, not part of this browser alpha. No project license or commercial clearance is implied.

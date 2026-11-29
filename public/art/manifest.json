@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "provenance": "Original Mordrix authored vector compositions",
   "entries": {
     "enemy:husk": {
@@ -289,18 +289,18 @@
     },
     "relic:moth-lantern": {
       "path": "art/relics/moth-lantern.svg",
-      "sha256": "ef0b1dc300e193362f350f4ffcb88e1b63fdf963b5f46da0491b5bd942035c1d",
-      "bytes": 2572
+      "sha256": "aeb1ba2185b38f040b515540844e1721a356b92a7470549e92b85e6babf1de10",
+      "bytes": 2570
     },
     "relic:pale-beacon": {
       "path": "art/relics/pale-beacon.svg",
-      "sha256": "fa153a615d83cd6c520568ada644dec716047ef11a9627212774c5613ef75d91",
-      "bytes": 2571
+      "sha256": "355692eb675466d946bef495d5827ab26d6fa142f433d0678cf42bd6aef22672",
+      "bytes": 2305
     },
     "relic:eclipse-lamp": {
       "path": "art/relics/eclipse-lamp.svg",
-      "sha256": "cb8e5f891366d3ddc13af3366843d8167754a769e5a287bf0b555bd99f9e55a4",
-      "bytes": 2571
+      "sha256": "71943ea066625245d3d9246e30ae73d64619a1a548411b25b32166c61cc36cdc",
+      "bytes": 2359
     },
     "relic:bramble-cowl": {
       "path": "art/relics/bramble-cowl.svg",
@@ -334,8 +334,8 @@
     },
     "relic:frost-soles": {
       "path": "art/relics/frost-soles.svg",
-      "sha256": "a377a5948f7ef22131fa7552b6409e9b733682db7d64ad3a74e9d8e0f5875865",
-      "bytes": 2694
+      "sha256": "941c46a067c6eb5bba80f3499a2d2287345c44797228a157a8792f762cb01a99",
+      "bytes": 2607
     },
     "relic:pilgrim-shoes": {
       "path": "art/relics/pilgrim-shoes.svg",
@@ -344,8 +344,8 @@
     },
     "relic:mirror-buckler": {
       "path": "art/relics/mirror-buckler.svg",
-      "sha256": "6c596589767634b3bd250e6a4ba88e769431e35c78100c7d0848cf42ea2bd15a",
-      "bytes": 2540
+      "sha256": "5ddde5cc5d2391b6074bbf681028cf729c2998b279b4de177fa2876d629610a3",
+      "bytes": 2488
     },
     "relic:moth-mask": {
       "path": "art/relics/moth-mask.svg",
@@ -384,8 +384,8 @@
     },
     "relic:deep-vessel": {
       "path": "art/relics/deep-vessel.svg",
-      "sha256": "6bdf46fd978c0a6bfb12070252c846111ea8ac86ad941a1a35a908a77a95a545",
-      "bytes": 2694
+      "sha256": "e2c4c0c6d5ddf5c76aa16cc2d6f601bc93dbe511a3da76c89d7144fe95e43108",
+      "bytes": 2500
     },
     "relic:sealed-night": {
       "path": "art/relics/sealed-night.svg",
@@ -419,8 +419,8 @@
     },
     "relic:regent-ashes": {
       "path": "art/relics/regent-ashes.svg",
-      "sha256": "4d2777565b3f5e71fe96fa3ea183df1dfddd5c8400f7f31446b972c73db06c0c",
-      "bytes": 2694
+      "sha256": "8b03fd0a31d59051f6c64b2cad4993e889e91c3a4ef4235010349990b225448c",
+      "bytes": 2413
     },
     "relic:veil-stitch": {
       "path": "art/relics/veil-stitch.svg",
@@ -434,8 +434,8 @@
     },
     "relic:hourglass-bone": {
       "path": "art/relics/hourglass-bone.svg",
-      "sha256": "ff763d646df3fecaee8b4e33ec291cfd99bfab5d53b9efcc15675ce0ffb424b9",
-      "bytes": 2443
+      "sha256": "2ba04e3b5fd2c8b35274fcd8255ea894cd96780fc2eb3536b8b257929c31e643",
+      "bytes": 2414
     },
     "relic:daybreak-thread": {
       "path": "art/relics/daybreak-thread.svg",
@@ -486,6 +486,26 @@
       "path": "art/encounters/dusk.svg",
       "sha256": "9a491b06ee1ccd9948d2d4185164f4f94cecba060f1aa9d679d0f028355ceaa0",
       "bytes": 1655
+    },
+    "floor:ashen": {
+      "path": "art/floors/ashen.svg",
+      "sha256": "a11b80608ff3769191022c575fb2b036386e05e884be3c36396437322cc18678",
+      "bytes": 2739
+    },
+    "floor:silted": {
+      "path": "art/floors/silted.svg",
+      "sha256": "969a4839154b0fbe2d1456af2fe77ba056eadafc091cc23f9f8c0cbb168d45dc",
+      "bytes": 2791
+    },
+    "floor:veiled": {
+      "path": "art/floors/veiled.svg",
+      "sha256": "1f00ad4db66993fc2f275f0e3a4db28706b0a9a87d414c328993f4f8e35716dc",
+      "bytes": 2719
+    },
+    "floor:silence": {
+      "path": "art/floors/silence.svg",
+      "sha256": "715cd12a747ee3ef7f13a9a874fbcd7768e33ad3df4a04913d5d44b2a6248ce3",
+      "bytes": 2763
     },
     "audio:move": {
       "path": "art/audio/move.wav",

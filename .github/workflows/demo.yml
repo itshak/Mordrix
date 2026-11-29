@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       run_performance:
-        description: Run deferred performance benchmarks (manual opt-in)
+        description: Collect performance on a manually dispatched workflow
         type: boolean
-        default: false
+        default: true
   schedule:
     - cron: '30 3 * * 1'
 permissions:
@@ -42,7 +42,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run simulate
         env:
-          VERIFY_ONLY: ${{ inputs.run_performance && '0' || '1' }}
+          VERIFY_ONLY: '1'
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Economy correctness study
         run: npm run economy
@@ -60,13 +60,22 @@ jobs:
         run: npm run challenges:study
         env:
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Legacy engine performance
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        run: npm run simulate
+        env:
+          VERIFY_ONLY: '0'
+          STRESS: '0'
+      - name: Asset-backed engine performance (new baseline)
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        run: npm run bench:assets
       - name: Compare comparable base
-        if: inputs.run_performance == true
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
-          if ! git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null && git merge-base --is-ancestor 081652bfa019613a206076295cc76b1d7da88023 HEAD; then
-            BASE=081652bfa019613a206076295cc76b1d7da88023
+          if ! git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null && git merge-base --is-ancestor c5083610dabc28d46654c71d087593e8850dc26c HEAD; then
+            BASE=c5083610dabc28d46654c71d087593e8850dc26c
           fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
@@ -77,7 +86,7 @@ jobs:
             echo "Initial benchmark baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
           fi
         env:
-          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          STRESS: '0'
       - name: Publish playable build
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4
@@ -118,16 +127,16 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Browser correctness
         run: npm run test:e2e -- --project=${{ matrix.profile }} --grep-invert "production measurements|static dungeon draw-call budget"
-      - name: Deferred browser performance collection
-        if: inputs.run_performance == true
+      - name: Browser performance collection
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
         run: npm run test:e2e -- --project=${{ matrix.profile }} --grep "production measurements|static dungeon draw-call budget"
       - name: Compare comparable base
-        if: inputs.run_performance == true
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
-          if ! git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null && git merge-base --is-ancestor 081652bfa019613a206076295cc76b1d7da88023 HEAD; then
-            BASE=081652bfa019613a206076295cc76b1d7da88023
+          if ! git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null && git merge-base --is-ancestor c5083610dabc28d46654c71d087593e8850dc26c HEAD; then
+            BASE=c5083610dabc28d46654c71d087593e8850dc26c
           fi
           if [ -n "$BASE" ] && git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null; then
             git worktree add --detach ../mordrix-base "$BASE"
@@ -149,3 +158,28 @@ jobs:
             test-results/
           retention-days: 30
 
+  final-stress:
+    if: github.event_name == 'pull_request' && github.head_ref == 'openspec/finish-playable-campaign'
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [simulate, economy, 'campaign:study', 'modes:study', 'challenges:study']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.study }}
+        env:
+          STRESS: '1'
+          VERIFY_ONLY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-stress-${{ strategy.job-index }}
+          path: reports/
+          retention-days: 30

@@ -2,6 +2,7 @@ import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {enemies,items} from '../packages/content/index.ts';
 import {bestiary} from '../assets/source/bestiary.ts';
+import {floors,floorArt} from '../assets/source/regions.ts';
 import {audioKeys,synthesize} from '../assets/source/audio.ts';
 import {relic,encounters} from '../assets/source/relics.ts';
 const root='public/art',entries:Record<string,{path:string;sha256:string;bytes:number}>={};
@@ -22,6 +23,7 @@ function svg({tone,art}:{tone:string;art:string}){
 for(const e of enemies){const art=bestiary[e.id];if(!art)throw Error('Missing creature art '+e.id);save('enemy:'+e.id,root+'/enemies/'+e.id+'.svg',svg(art))}
 for(const i of items)save('relic:'+i.id,root+'/relics/'+i.id+'.svg',svg(relic(i)));
 for(const [id,art] of Object.entries(encounters))save('encounter:'+id,root+'/encounters/'+id+'.svg',svg(art));
+for(const f of floors)save('floor:'+f.id,root+'/floors/'+f.id+'.svg',floorArt(f));
 for(const id of audioKeys)save('audio:'+id,root+'/audio/'+id+'.wav',synthesize(id));
-writeFileSync('public/art/manifest.json',JSON.stringify({version:1,provenance:'Original Mordrix authored vector compositions',entries},null,2)+'\n');
+writeFileSync('public/art/manifest.json',JSON.stringify({version:2,provenance:'Original Mordrix authored vector compositions',entries},null,2)+'\n');
 console.log('Generated',Object.keys(entries).length,'art assets');

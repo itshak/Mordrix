@@ -7,7 +7,7 @@ import {start,transition,neighbors,simulate,policy} from '../../packages/engine/
 import {cameraFov,cardPosition,cameraPosition,cameraTarget} from '../../packages/presentation/Ring.tsx';
 test('actual 3D card raycasts equip, attack and traverse without text action panel',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL raycast gate uses Chromium desktop and touch profiles');
- await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();
+ await page.goto('/?rules=6');await openSettings(page);await page.getByLabel('Reduced motion').check();
  await openSettings(page);await page.getByLabel('Run seed').fill('42');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  let s=start(42);
@@ -29,7 +29,7 @@ test('actual 3D card raycasts equip, attack and traverse without text action pan
 test('full mouse-only victory through actual mesh interactions',async({page},info)=>{
  test.skip(info.project.name!=='chromium','Full 3D campaign on Chromium; separate touch raycast gate');
  test.setTimeout(180000);
- await page.goto('/');await openSettings(page);await page.getByLabel('Reduced motion').check();await openSettings(page);await page.getByLabel('Run seed').fill('42');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
+ await page.goto('/?rules=6');await openSettings(page);await page.getByLabel('Reduced motion').check();await openSettings(page);await page.getByLabel('Run seed').fill('42');await openSettings(page);await page.getByRole('button',{name:'New run'}).click();
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
  let s=start(42);expect(simulate(42).status).toBe('won');
  while(s.status==='playing'&&s.turn<60){

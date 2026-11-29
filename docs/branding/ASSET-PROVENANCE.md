@@ -13,3 +13,5 @@ All 97 bundled illustrations are original vector compositions authored specifica
 Audio: assets/source/audio.ts synthesizes eleven original cues and a sixteen-second seamless ambient loop; no samples, external recordings or copied compositions. Runtime uses independent Web Audio gain nodes and user-gesture activation. No background audio starts on page load.
 
 Regenerate with npm run assets:generate. Committed public/art/manifest.json records exact file paths, sizes and SHA-256 checksums; correctness tests ensure coverage, unique bytes and local-only SVG. Service worker precaches all 109 assets. Runtime card and equipment art falls back to earlier original geometry on load failure. The 1.5 MB library is a working asset pack, not a final aesthetic acceptance. No license is granted.
+
+V0.22 final batch: four original regional floor engravings (assets/source/regions.ts), eight individually refined relic silhouettes, revised original broken-ring icon. Manifest v2: 101 SVG and 12 WAV assets. No third-party art. Owner visual acceptance pending.

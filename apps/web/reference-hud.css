@@ -112,3 +112,11 @@ main.visual-mode{background:#030507}
 img.artifact-art{object-fit:contain;display:block;width:100%;height:100%;min-width:0;pointer-events:none}
 
 .art-build{color:#ceb98c;font-size:.65rem}
+
+/* Latest presentation polish: readable text, no clipped settings on zoom, clear focus. */
+.game-help{padding:10px 0;border-top:1px solid #645640}.game-help summary{font-weight:700;color:#f4dfb8;cursor:pointer}.game-help p{line-height:1.5;margin:.6em 0}.legacy-links{display:flex;flex-wrap:wrap;gap:12px}
+.settings-overlay{max-height:calc(100dvh - 72px);overscroll-behavior:contain}.settings-overlay input[type=range]{min-width:90px;accent-color:#d8b477}.settings-overlay a{color:#f2d7a1}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
+.visual-mode.large .arena-preview{font-size:clamp(.9rem,1.6vw,1.3rem);line-height:1.25}.visual-mode.large .impact-number strong{font-size:clamp(1.6rem,4vw,3rem)}
+.relic-dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+@media(max-width:420px){.visual-mode .game-brand .art-build{display:none}.settings-overlay{max-height:calc(100dvh - 64px)}}
