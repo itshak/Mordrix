@@ -1,6 +1,6 @@
 // Correctness/economy study, not a performance benchmark or a full campaign.
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {items,rarityOf,soulYields} from '../packages/content/index.ts';
+import {baseItems as items,rarityOf,soulYields} from '../packages/content/index.ts';
 import {openReward,applyReward,rerollCost,campaignEconomy,demoEconomy,rarities,type RewardLedger,type RewardRarity,type EconomyProfile} from '../packages/engine/rewards.ts';
 import {start,legal,neighbors,policy,branchPolicy,transition,rewardInfo,isRewardCard,restore,type State} from '../packages/engine/index.ts';
 const count=process.env.STRESS==='1'?2000:200;

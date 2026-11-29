@@ -35,3 +35,26 @@ test('v15 terminal replay unlocks a light and records collection only once acros
  await expect(page.getByRole('region',{name:'Player collection'})).toContainText('1 completed · 1 wins');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-player-v1')!).records.length)).toBe(1);
 });
+
+test('v16 modifiers and unlocked reward snapshot persist; daily resets both',async({page})=>{
+ let s=start(42,15,{...defaultConfig,difficulty:'story'});
+ for(let i=0;i<1800&&s.status==='playing';i++)s=transition(s,policy(s)).state;
+ const {emptyProfile,recordCompleted}=await import('../../packages/engine/profile.ts');
+ const profile=recordCompleted(emptyProfile(),s);
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-player-v1'))localStorage.setItem('mordrix-player-v1',raw)},JSON.stringify(profile));
+ await page.goto('/?rules=16');await expect(page.getByText('V0.20 CHALLENGES',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Collection',exact:true}).click();
+ await expect(page.getByRole('region',{name:'Player collection'})).toContainText('Unlocked · Win the dawn campaign');
+ await expect(page.getByRole('region',{name:'Player collection'})).toContainText('Locked · Win the dusk campaign');
+ await page.getByRole('button',{name:'Hide player collection'}).click();
+ await page.getByLabel(/Frail vessel/).check();await page.getByLabel(/Sealed vaults/).check();
+ await page.getByRole('button',{name:'New run',exact:true}).click();
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!));
+ expect((await saved()).config.modifiers).toEqual(['frail','sealed']);
+ expect((await saved()).config.unlocks).toEqual(['dawn']);expect((await saved()).maxHp).toBe(12);
+ await page.reload();await page.getByRole('button',{name:/Settings/}).first().click();
+ await expect(page.getByLabel(/Frail vessel/)).toBeChecked();
+ await page.getByRole('button',{name:/^Play daily/}).click();
+ expect((await saved()).config.modifiers).toEqual([]);expect((await saved()).config.unlocks).toEqual([]);
+ await expect(page.locator('.campaign-location')).toContainText('Depth 1 of 7');
+});

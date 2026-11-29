@@ -4,3 +4,5 @@ Local profile v1 records completed, replay-verified rule-15 runs keyed by seed a
 Daily: UTC date derives uint32 seed deterministically from date and version; fixed normal/Ember light and seven core depths, no detours, final decision at depth seven. Daily result uses same replay and deterministic scoring, no wall-clock bonus; first completed attempt retained, best score local only. Daily identity/version prevents cross-date comparison. No network required.
 
 Implementation choices and local evidence: docs/references/ring-of-pain/M5-MODES.md. Daily uses reduced boss HP/damage for seven-depth progression. Starter unlocks gate selection only, not item drops.
+
+Rule 16/content 12 adds canonical modifier/unlock snapshots. Three independent constraints: Frail (-4 HP), Sealed (no reroll), Relentless (clear each core and half souls). Six original reward-pool sidegrades in three milestone groups. Daily uses original pool, no modifiers, separate rule-versioned score category. Profile v1 retains historical records. Matched-finale evidence and limitations in M5-MODES.md.

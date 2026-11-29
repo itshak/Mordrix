@@ -1,5 +1,5 @@
-import {depthCount,scaledEnemyHp} from './modes.ts';
-import {enemies,items,rarityOf,type Slot} from '../content/index.ts';
+import {depthCount,scaledEnemyHp,hasModifier} from './modes.ts';
+import {enemies,items,availableItems,rarityOf,type Slot} from '../content/index.ts';
 import type {Card,State,Command} from './index.ts';
 import type {RewardRarity} from './rewards.ts';
 export const campaignContentVersion=9;
@@ -21,7 +21,7 @@ const risk:Record<OptionalTemplate,string>={rest:'Safe · restorative flasks',cr
 export function campaignName(s:State){const v=s.campaign!.visit;return v.type==='core'?v.depth===depthCount(s)-1?'The Last Decision':regions[Math.floor(v.depth/4)].name:visitNames[v.type]}
 export function gateText(ref?:string){if(ref==='dawn'||ref==='dusk')return visitNames[ref];if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return visitNames[ref as OptionalTemplate];return 'Descending Gate'}
 export function gateDescription(ref?:string,advanced=false){if(advanced&&ref==='dawn')return 'Dawn finale · defeat the Regent; avoid its charged radiance';if(advanced&&ref==='dusk')return 'Dusk finale · defeat the Oracle and its summoned court';if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
-export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;return (['crucible','ambush','dawn','dusk'].includes(v)||s.rules>=14&&v==='core'&&[3,7,11,14].includes(s.room))&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')}
+export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;return (['crucible','ambush','dawn','dusk'].includes(v)||s.rules>=14&&v==='core'&&([3,7,11,14].includes(s.room)||hasModifier(s,'relentless')))&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')}
 export function createCampaign():Campaign{const visit:Visit={id:0,depth:0,type:'core'};return {visit,history:[visit]}}
 export function generateCampaign(s:State){
  const visit=s.campaign!.visit,depth=visit.depth;let index=0;
@@ -29,9 +29,10 @@ export function generateCampaign(s:State){
  const pick=<T>(pool:readonly T[])=>pool[Math.floor(random()*pool.length)]!;
  const card=(kind:Card['kind'],ref?:string):Card=>({id:'v'+visit.id+'-'+index++,kind,ref});
  const foe=(ref:string):Card=>({...card('enemy',ref),hp:scaledEnemyHp(s,enemies.find(e=>e.id===ref)!)});
- const gear=(slot:Slot)=>card('gear',pick(items.filter(i=>i.slot===slot&&rarityOf(i)==='common')).id);
+ const catalogue=availableItems(s.rules,s.config?.unlocks);
+ const gear=(slot:Slot)=>card('gear',pick(catalogue.filter(i=>i.slot===slot&&rarityOf(i)==='common')).id);
  const reward=(rarity:RewardRarity,free=false,shop=false):Card=>{
-  const options=items.filter(i=>shop?rarityOf(i)!=='common':rarityOf(i)===rarity).map(i=>i.id);
+  const options=catalogue.filter(i=>shop?rarityOf(i)!=='common':rarityOf(i)===rarity).map(i=>i.id);
   return {...card('gear',options[0]),options,rewardRarity:rarity,freeReward:free,shop};
  };
  const altar=(kind:'standard'|'compromise'|'specialist'='standard'):Card=>({...card('shrine'),statChoice:kind});

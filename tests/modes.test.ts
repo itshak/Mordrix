@@ -65,3 +65,93 @@ test('daily first and best completed results remain distinct and repeat records 
  assert.equal(dailyResults(p,'2026-11-30').attempts,0);
  assert.equal(recordCompleted(p,first),p);
 });
+
+import {availableItems,unlockItems} from '../packages/content/index.ts';
+import {modifiers,normalizeConfig,hasModifier} from '../packages/engine/modes.ts';
+import {generateCampaign,campaignExitLocked} from '../packages/engine/campaign.ts';
+test('v16 canonical modifier configuration and frail health survive replay and equipment changes',()=>{
+ const s=start(42,16,{...defaultConfig,modifiers:['sealed','frail','frail'],unlocks:['dusk','dawn']});
+ assert.deepEqual(s.config?.modifiers,['frail','sealed']);assert.deepEqual(s.config?.unlocks,['dawn','dusk']);
+ assert.equal(s.maxHp,12);assert.ok(hasModifier(s,'frail'));
+ const opened=transition(s,policy(s)).state,chosen=transition(opened,policy(opened)).state;
+ assert.equal(chosen.maxHp,16+stats(chosen).health);
+ assert.deepEqual(restore(JSON.stringify(chosen)),chosen);
+ assert.throws(()=>normalizeConfig({...defaultConfig,modifiers:['invalid' as never]},16));
+ assert.throws(()=>start(42,15,{...defaultConfig,modifiers:['frail']}));
+});
+test('v16 sealed blocks reroll without debit; relentless locks ordinary core exit',()=>{
+ const s=start(42,16,{...defaultConfig,modifiers:['sealed','relentless']});
+ assert.ok(campaignExitLocked(s));
+ const chest=s.ring.find(c=>c.options)!;s.souls=100;s.gap=s.ring.indexOf(chest);
+ const cmd=legal(s).find(c=>c.id===chest.id&&c.action==='reward-open')!;
+ const opened=transition(s,cmd).state;assert.ok(opened.reward&&!opened.reward.closed);
+ assert.ok(!legal(opened).some(c=>c.action==='reward-reroll'));
+ const r=transition(opened,{id:chest.id,action:'reward-reroll',session:opened.reward!.id,revision:0});
+ assert.equal(r.accepted,false);assert.equal(r.state,opened);
+});
+test('v16 locked pool never leaks into prior saves, daily or reroll; unlocked items appear in actual generated offers',()=>{
+ assert.equal(availableItems(15,['dawn','dusk','daily']).length,60);
+ assert.equal(availableItems(16).length,60);assert.equal(availableItems(16,['dawn','dusk','daily']).length,66);
+ for(const unlocked of [[],['dawn']] as const){
+  const s=start(42,16,{...defaultConfig,unlocks:[...unlocked]});s.room=5;s.campaign!.visit={id:4,depth:5,type:'merchant'};generateCampaign(s);
+  const shop=s.ring.find(c=>c.shop)!;
+  assert.equal(shop.options!.includes(unlockItems.dawn[0].id),unlocked.length>0);
+  assert.ok(!shop.options!.includes(unlockItems.dusk[0].id));
+  s.room=4;s.campaign!.visit={id:5,depth:4,type:'core'};generateCampaign(s);
+  const cache=s.ring.find(c=>c.options)!;s.souls=100;s.gap=s.ring.indexOf(cache);
+  let t=transition(s,legal(s).find(c=>c.id===cache.id&&c.action==='reward-open')!).state;
+  for(let i=0;i<5;i++){
+   assert.ok(t.reward!.offers.every(o=>availableItems(16,[...unlocked]).some(x=>x.id===o.item)));
+   const cmd=legal(t).find(c=>c.action==='reward-reroll');if(!cmd)break;t=transition(t,cmd).state;
+  }
+ }
+ const date='2026-11-29',config=dailyConfig(date,16);
+ assert.throws(()=>start(dailySeed(date),16,{...config,unlocks:['dawn']}));
+ assert.throws(()=>start(dailySeed(date),16,{...config,modifiers:['frail']}));
+});
+test('v16 terminal profile merges historical records and separates versioned daily results',()=>{
+ let s=start(42,16,{...defaultConfig,difficulty:'story',modifiers:[...modifiers]});
+ for(let i=0;i<1800&&s.status==='playing';i++)s=transition(s,branchPolicy(s)).state;
+ assert.notEqual(s.status,'playing');assert.deepEqual(restore(JSON.stringify(s)),s);
+ const old=complete(42,{...defaultConfig,difficulty:'story'});
+ const previous=recordCompleted(emptyProfile(),old),merged=recordCompleted(previous,s);
+ assert.equal(merged.records.length,2);assert.equal(recordCompleted(merged,s),merged);
+ assert.deepEqual(loadProfile(JSON.stringify(merged)),merged);
+ assert.ok(profileSummary(merged).unlocks.includes('dawn'));
+ const date='2026-11-29',dailyOld=complete(dailySeed(date),dailyConfig(date));
+ let dailyNew=start(dailySeed(date),16,dailyConfig(date,16));
+ for(let i=0;i<1800&&dailyNew.status==='playing';i++)dailyNew=transition(dailyNew,policy(dailyNew)).state;
+ const both=recordCompleted(recordCompleted(merged,dailyOld),dailyNew);
+ assert.equal(dailyResults(both,date,15).attempts,1);assert.equal(dailyResults(both,date,16).attempts,1);
+});
+
+test('v16 relentless halves earned souls, without changing earlier profiles or zero-reward spawns',()=>{
+ const make=(rules:15|16,relentless=false)=>{const s=start(42,rules,{...defaultConfig,...(relentless?{modifiers:['relentless'] as NonNullable<RunConfig['modifiers']>}: {})});s.ring=[{id:'foe',kind:'enemy',ref:'husk',hp:1},{id:'exit',kind:'exit'}];s.gap=0;return s};
+ const cmd={id:'foe',action:'attack'} as const;
+ assert.equal(transition(make(15),cmd).state.souls,4);
+ assert.equal(transition(make(16,true),cmd).state.souls,2);
+ const spawned=make(16,true);spawned.ring[0].spawned=true;assert.equal(transition(spawned,cmd).state.souls,0);
+});
+
+test('all six unlocked relics are obtainable through the actual merchant transaction',()=>{
+ for(const [group,relics] of Object.entries(unlockItems)){
+  for(const item of relics){
+   let acquired=false;
+   for(let i=0;i<256&&!acquired;i++){
+    const s=start(Math.imul(i+1,2654435761)>>>0,16,{...defaultConfig,unlocks:[group as keyof typeof unlockItems]});
+    s.room=12;s.campaign!.visit={id:15,depth:12,type:'merchant'};generateCampaign(s);
+    const shop=s.ring.find(c=>c.shop)!;s.gap=s.ring.indexOf(shop);s.souls=500;
+    const open=legal(s).find(c=>c.id===shop.id&&c.action==='reward-open')!;
+    const r=transition(s,open);assert.ok(r.accepted);
+    const choice=legal(r.state).find(c=>c.action==='reward-choose'&&c.item===item.id);
+    if(choice){
+     const purchase=transition(r.state,choice);assert.ok(purchase.accepted);
+     assert.equal(purchase.state.gear[item.slot],item.id);
+     assert.ok(purchase.rewardOutcomes?.some(e=>e.type==='acquire'&&e.item===item.id));
+     acquired=true;
+    }
+   }
+   assert.ok(acquired,item.id+' not obtainable');
+  }
+ }
+});

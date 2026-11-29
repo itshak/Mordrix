@@ -28,3 +28,21 @@ npm run modes:study runs 200 distributed seeds per campaign strategy and 200 con
 | Daily direct/Dawn | 144 |
 
 All 1,400 runs terminated, conserved souls and replayed exactly. Different finale and detour policies confound balance; not human victory estimates. Further difficulty tuning, additional modes/modifiers, item unlock pools beyond starter lights, hosted acceptance and asset-backed deployment pending. Local 71 engine groups and four Chromium desktop/mobile tests pass.
+
+## V0.20 challenge and unlock expansion (rule 16/content 12)
+Three independent optional modifiers: Frail Vessel subtracts four maximum HP via the authoritative stat calculation; Sealed Vaults disables reroll commands without a debit; Relentless locks every core gate while hostiles remain and halves credited soul yield (rounded, positive minimum one; zero rewards stay zero). These are challenge constraints, not necessarily monotonic difficulty increases. Canonical ordered modifier and unlock snapshots are part of the replay root. Prior rule 15 and historical reward pools remain intact.
+
+Six additional original equipment sidegrades (66 total): Dawn campaign victory unlocks Sunken Standard and Regent Ashes; Dusk campaign victory unlocks Veil Stitch and Oracle Shard; daily victory unlocks Hourglass Bone and Daybreak Thread. New campaign snapshots unlocked groups at launch. Drops, merchant offers and rerolls use the same filtered catalogue. All six obtainable through tested merchant transactions. Daily fixes original 60-item pool and no modifiers, same seed derivation, separate rule-16 score category. Local profile accepts rule-15 and rule-16 records; idempotence and prior records preserved. Threefold Oath achievement added for a win with all modifiers.
+
+### Matched-finale validation
+npm run challenges:study uses 200 seeds per policy (STRESS=1 2,000), Dawn finale for both direct and detour policies, one affordable reroll per treasure. Optional CHALLENGE_STUDY selects one case. Dedicated unlocked Dusk and daily cases. All 2,400 local runs terminated, conserved souls, replayed exactly. No locked-item leakage. Five of six new relics acquired in live study; all six individually exercised by deterministic merchant fixtures.
+
+| Modifier | Direct Dawn wins / 200 | Detours Dawn wins / 200 |
+|---|---:|---:|
+| None | 131 | 199 |
+| Frail | 102 | 197 |
+| Sealed | 144 | 199 |
+| Relentless | 187 | 199 |
+| All three | 172 | 196 |
+
+Relentless increased mean direct turns 92.39 to 175.58 and mean detour turns 142.475 to 206.575. Additional combat still yields more resources for this bot, even at half yield. Sealed blocks all rerolls (baseline direct 727, detours 1091); the forced-reroll bot sometimes replaces better offers, so its success rate is not a meaningful estimate of the modifier's human difficulty. Daily 136/200 with this policy; unlocked Dusk 200/200. Do not claim harder win-rate ordering or final balance. M5 core and modifier/content work implemented; full hosted acceptance and deployment pending. Final difficulty tuning belongs with human playtesting and assets.

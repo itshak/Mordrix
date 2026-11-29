@@ -6,6 +6,6 @@
 ## Interface
 - [x] Accessible new-run setup, locked choices, daily launch and local profile summary.
 ## Verification
-- [ ] Unit, replay, distributed difficulty/daily study and browser controls; hosted correctness. (71 local engine groups, four local browser tests and 1,400 distributed runs pass; hosted matrix and scheduled stress pending.)
-- [ ] Evaluate further difficulty tuning, broader modifier system and content unlocks beyond starting lights.
+- [ ] Unit, replay, distributed difficulty/daily study and browser controls; hosted correctness. (77 local engine groups, six local browser tests, 1,400 mode and 2,400 challenge runs pass; hosted matrix and scheduled stress pending.)
+- [x] Evaluate further difficulty tuning, broader modifier system and content unlocks beyond starting lights. (Three modifiers, six relics, matched-finale study; final human balance deferred.)
 - [ ] Verify deployment and archive after acceptance. Performance deferred.
