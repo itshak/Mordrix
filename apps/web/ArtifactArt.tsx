@@ -23,7 +23,7 @@ const order=Object.keys(silhouettes);
 export function ArtifactArt({slot,itemId}:{slot:Slot;itemId?:string}){
  const id=useId(),color=colors[order.indexOf(slot)],equipped=!!itemId;
  const shape=silhouettes[slot];
- const rule=Number(new URLSearchParams(location.search).get('rules')??16);
+ const rule=Number(new URLSearchParams(location.search).get('rules')??19);
  const file=itemId&&artEnabled(rule)?'relics/'+itemId+'.svg':undefined;
  const image=useAssetImage(file);
  if(image&&file)return <img src={image.src} className="artifact-art" alt="" aria-hidden="true" draggable={false} data-relic-art={itemId}/>;

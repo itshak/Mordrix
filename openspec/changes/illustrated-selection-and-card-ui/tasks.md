@@ -4,4 +4,6 @@
 - [x] Art-first 3D card texture and compact combat readout.
 - [x] Illustrated stat-choice scene including accessible list/keyboard.
 - [x] Local unit/lint/build and eight final desktop/mobile UI checks.
-- [ ] Hosted matrix and human visual acceptance.
+- [x] v0.30 hosted CI matrix passed 15/15.
+- [x] v0.31 distinct creature cards, intent indicators, enlarged inspection and raised rear arc; latest profile default and desktop reward footer fit.
+- [ ] v0.31 hosted matrix and human visual acceptance.

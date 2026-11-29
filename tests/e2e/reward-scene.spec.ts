@@ -18,6 +18,7 @@ test('illustrated choice scene: two large offers, corner stats, nonmutating repl
  const boxes=await page.evaluate(()=>Array.from(document.querySelectorAll('.offer-card')).map(el=>{const r=el.getBoundingClientRect(),a=el.querySelector('.offer-illustration')!.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,artHeight:a.height,cardHeight:r.height}}));
  for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual((page.viewportSize()?.width??1280)+1);expect(b.artHeight).toBeGreaterThanOrEqual(115);expect(b.artHeight/b.cardHeight).toBeGreaterThan(.35)}
  expect(await page.evaluate(()=>{const d=document.querySelector('.reward-scene')!;return d.scrollWidth<=d.clientWidth+1})).toBe(true);
+ if((page.viewportSize()?.width??0)>=760){const footer=await dialog.locator('.scene-inventory').boundingBox();expect(footer!.y+footer!.height).toBeLessThanOrEqual(page.viewportSize()!.height+1)}
  await page.screenshot({path:info.outputPath('illustrated-reward.png')});
  await dialog.getByRole('button',{name:'Return to ring'}).click();await expect(dialog).toHaveCount(0);
  await page.getByRole('button',{name:'Resume reward'}).click();await expect(offers).toHaveCount(2);
@@ -57,4 +58,20 @@ test('stat upgrades use enlarged visual options from accessible controls',async(
  await dialog.getByRole('button',{name:'Choose '+cmd.item,exact:true}).click();
  await expect(dialog).toHaveCount(0);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(transition(s,cmd).state)));
+});
+test('default opens current beta and enlarged inspection does not mutate a run',async({page})=>{
+ const s=start(1,19),old=start(42,16);
+ await page.addInitScript(({current,old})=>{if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',current);if(!localStorage.getItem('mordrix-save-v16'))localStorage.setItem('mordrix-save-v16',old);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},{current:JSON.stringify(s),old:JSON.stringify(old)});
+ await page.goto('/');
+ await expect(page.getByText('ARSENAL RULES 19',{exact:true})).toBeVisible();
+ const idx=s.ring.findIndex(c=>c.kind==='enemy'),foe=s.ring[idx];
+ await page.locator('.ringlist button').nth(idx).click();
+ await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+ const dialog=page.locator('.inspect-scene');await expect(dialog).toBeVisible();
+ await expect(dialog.locator('.inspect-health')).toContainText(String(foe.hp));
+ await expect(dialog.locator('.inspect-corner .corner-stat')).toHaveCount(3);
+ await expect(dialog.locator('.inspect-portrait img')).toBeVisible();
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(s)));
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!))).toEqual(JSON.parse(JSON.stringify(old)));
 });

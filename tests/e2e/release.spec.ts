@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {start,policy,legal,transition} from '../../packages/engine/index.ts';
-test('default campaign preserves legacy save and display preferences',async({page})=>{
+test('legacy challenge campaign preserves legacy save and display preferences',async({page})=>{
  const legacy=start(17,6);
  await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v6'))localStorage.setItem('mordrix-save-v6',raw)},JSON.stringify(legacy));
- await page.goto('/');
+ await page.goto('/?rules=16');
  await expect(page.getByText('V0.20 CHALLENGES',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:/Settings/}).first().click();
  await page.getByLabel('Disable 3D').check();
