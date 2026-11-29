@@ -84,3 +84,20 @@
  .reward-scene .offer-effects{min-height:38px;padding:7px 9px}
  .reward-scene .offer-effects:empty{min-height:18px;padding:4px}
 }
+/* Stronger contrast and atmospheric accents, without moving interactive targets. */
+.reward-scene .offer-card{background:radial-gradient(ellipse at 50% 30%,#293a46,#10151d 53%,#070a10 90%)}
+.reward-scene .offer-card.rarity-rare{background:radial-gradient(ellipse at 50% 32%,#244966,#111e2c 55%,#080c14 90%)}
+.reward-scene .offer-card.rarity-epic{background:radial-gradient(ellipse at 50% 32%,#54365e,#21182b 55%,#0c0913 90%)}
+.reward-scene .offer-card.rarity-legendary{background:radial-gradient(ellipse at 50% 32%,#725023,#2c2016 55%,#100b08 90%)}
+.reward-scene .offer-illustration .artifact-art[src*="/painted/"]{filter:drop-shadow(0 5px 6px #000c) drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 30%,transparent))}
+.reward-scene .offer-name{background:linear-gradient(92deg,#85623f,#edcf99 12%,#dfb982 85%,#8e6440);text-shadow:0 1px #f7dfb9;box-shadow:0 3px 8px #0008}
+.visual-mode.illustrated-ui .impact-number{pointer-events:none;animation:mordrix-impact 3.5s ease-out forwards;font-size:clamp(2rem,6.1vh,4.8rem);text-shadow:0 2px 2px #000,0 0 8px #000,0 0 15px #b24d30}
+.visual-mode.illustrated-ui .impact-number.danger{color:#ff849c;text-shadow:0 3px 2px #000,0 0 11px #741832}
+.visual-mode.illustrated-ui .heal-impact{color:#9affcd;text-shadow:0 3px 2px #000,0 0 11px #205948}
+.visual-mode.illustrated-ui .death-impact{font-size:clamp(1.3rem,3.5vh,2.6rem);color:#8bf8d8}
+.visual-mode.illustrated-ui .status-impact,.visual-mode.illustrated-ui .reaction-impact,.visual-mode.illustrated-ui .spawn-impact,.visual-mode.illustrated-ui .escape-impact,.visual-mode.illustrated-ui .boss-phase-impact{font-size:clamp(1.15rem,2.9vh,2.15rem)}
+.visual-mode.illustrated-ui .critical-impact{color:#ffd17a;font-size:clamp(2.5rem,7.5vh,5.5rem)}
+.visual-mode.illustrated-ui .impact-number small{font-size:clamp(.65rem,1.5vh,1rem);letter-spacing:.015em}
+@keyframes mordrix-impact{0%{opacity:0;translate:0 7px;scale:.88}7%{opacity:1;translate:0 0;scale:1.06}14%{scale:1}75%{opacity:1;translate:0 -8px}100%{opacity:0;translate:0 -27px}}
+.visual-mode.illustrated-ui.reduced-motion .impact-number{animation:none;opacity:1;translate:none;scale:1}
+@media(prefers-reduced-motion:reduce){.visual-mode.illustrated-ui .impact-number{animation:none;opacity:1;translate:none;scale:1}}

@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results=await Promise.all(paths.map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}}));
   return {count:paths.length,valid:results.filter(Boolean).length};
  });
- expect(decoded.count).toBe(296);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBe(305);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
@@ -87,4 +87,20 @@ test('effects and loop actually decode and start only after user audio activatio
  await expect.poll(async()=>(await log()).some(x=>x.started&&x.loop)).toBe(true);
  await page.getByLabel('Ambient sound',{exact:true}).uncheck();
  await expect.poll(async()=>(await log()).some(x=>!x.started&&x.loop)).toBe(true);
+});
+test.describe('painted asset network fallback',()=>{
+ test.use({serviceWorkers:'block'});
+ test('painted relics appear on both illustrated offers and equipped slot; fallback preserves play',async({page})=>{
+ const s=start(2,19),opened=transition(s,policy(s)).state;
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(opened));
+ await page.goto('/?rules=19');
+ const dialog=page.locator('.reward-scene');await expect(dialog).toBeVisible();
+ await expect(dialog.locator('.offer-illustration img[src*="/painted/"]')).toHaveCount(2);
+ const cmd=legal(opened).find(c=>c.action==='reward-choose'&&c.offer===opened.reward!.offers[0].id)!;
+ await dialog.locator('[data-offer]').first().click();
+ await expect(page.locator('.inventory-bar img[data-relic-art="rapier"]')).toHaveAttribute('src',/painted\/relics\/rapier\.webp/);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,cmd).state)));
+ await page.route('**/art/painted/relics/rapier.webp',route=>route.abort());await page.reload();
+ await expect(page.locator('.inventory-bar img[data-relic-art="rapier"]')).toHaveAttribute('src',/rendered\/relics\/rapier\.webp/);
+});
 });

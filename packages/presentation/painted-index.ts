@@ -21,5 +21,14 @@ export const paintedIndex:Record<string,string>={
   "enemies/twin-fang.svg": "painted/enemies/twin-fang.webp",
   "enemies/veil-stepper.svg": "painted/enemies/veil-stepper.webp",
   "enemies/warden.svg": "painted/enemies/warden.webp",
-  "enemies/wisp.svg": "painted/enemies/wisp.webp"
+  "enemies/wisp.svg": "painted/enemies/wisp.webp",
+  "relics/axe.svg": "painted/relics/axe.webp",
+  "relics/bone.svg": "painted/relics/bone.webp",
+  "relics/eye.svg": "painted/relics/eye.webp",
+  "relics/fang.svg": "painted/relics/fang.webp",
+  "relics/hide.svg": "painted/relics/hide.webp",
+  "relics/knife.svg": "painted/relics/knife.webp",
+  "relics/mail.svg": "painted/relics/mail.webp",
+  "relics/plate.svg": "painted/relics/plate.webp",
+  "relics/rapier.svg": "painted/relics/rapier.webp"
 };

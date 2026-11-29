@@ -902,6 +902,51 @@
       "sha256": "7717085639c9dc840444a581bd38ef74a1a73bc846e7af3b10bc2f353d835fb7",
       "bytes": 18534
     },
+    "painted:relic:axe": {
+      "path": "art/painted/relics/axe.webp",
+      "sha256": "777ca7a8361ff9f648849937491f752c9e531215dd92efde58385ec75310b54a",
+      "bytes": 22106
+    },
+    "painted:relic:bone": {
+      "path": "art/painted/relics/bone.webp",
+      "sha256": "d1a755e9cb4b425080406373171cd9550813327ab360f92bc06ee99eab00f18f",
+      "bytes": 22610
+    },
+    "painted:relic:eye": {
+      "path": "art/painted/relics/eye.webp",
+      "sha256": "3f0e23b2ffb1c80c2ef9b43449c9b74d6726bf0fe04e41a2e67a93b3ad3d426f",
+      "bytes": 20486
+    },
+    "painted:relic:fang": {
+      "path": "art/painted/relics/fang.webp",
+      "sha256": "894d3000f8fb6811a53f01cc84610dc1780489af9b3e6ac952472af7364451f5",
+      "bytes": 13802
+    },
+    "painted:relic:hide": {
+      "path": "art/painted/relics/hide.webp",
+      "sha256": "434631d8c5a29cab81adf45e354ce11ffd5007ea618253134b9439935e2e158c",
+      "bytes": 40798
+    },
+    "painted:relic:knife": {
+      "path": "art/painted/relics/knife.webp",
+      "sha256": "8d088b5a964c363145f66e84aaf7b61448c0872fdbac5f9fc7789af4808dd76a",
+      "bytes": 17906
+    },
+    "painted:relic:mail": {
+      "path": "art/painted/relics/mail.webp",
+      "sha256": "1d0c86b2b3f252ed571254f6294da5ae4a5958488fb3f859dffb259b5f8856ec",
+      "bytes": 47680
+    },
+    "painted:relic:plate": {
+      "path": "art/painted/relics/plate.webp",
+      "sha256": "c34a6efc7f1241d4e0401fd302420f3dd322c67db5c174bc5a948bf539c2bf71",
+      "bytes": 50882
+    },
+    "painted:relic:rapier": {
+      "path": "art/painted/relics/rapier.webp",
+      "sha256": "018b5fa3b819549852ef4264c6cf8451b52edeef7387b656ec035df59b06c7e3",
+      "bytes": 14818
+    },
     "rendered:encounter:cache": {
       "path": "art/rendered/encounters/cache.webp",
       "sha256": "9320f3a432ae0b192d77d535ddf5414cb631534128ec852d80ac374bb0285065",

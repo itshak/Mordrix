@@ -27,7 +27,7 @@ function load(path:string){
 }
 export function useAssetImage(path:string|undefined){
  const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();
- useEffect(()=>{let active=true;if(path){const painted=paintedIndex[path]??renderedIndex[path];const selected=painted?load(painted).catch(()=>load(path)):load(path);selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
+ useEffect(()=>{let active=true;if(path){const choices=[paintedIndex[path],renderedIndex[path],path].filter((v,i,a):v is string=>!!v&&a.indexOf(v)===i);const selected=choices.slice(1).reduce((pending,next)=>pending.catch(()=>load(next)),load(choices[0]));selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
  return loaded?.path===path?loaded?.image:undefined;
 }
 export const regionalPalettes=[
