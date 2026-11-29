@@ -1,5 +1,5 @@
 import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {Canvas,useThree} from '@react-three/fiber';
+import {Canvas,useThree,useFrame} from '@react-three/fiber';
 import {animated,useSpring,to} from '@react-spring/three';
 import * as THREE from 'three';
 import {label,neighbors,legal,type Card,type State} from '../engine/index.ts';
@@ -48,8 +48,13 @@ export function ringAngle(i:number,gap:number,count:number){
  return .31+offset*(Math.PI*2-.62)/(count-1);
 }
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
-function DrawCallProbe(){const {gl}=useThree();useEffect(()=>{if(!new URLSearchParams(window.location.search).has('renderDiagnostics'))return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles)},250);return()=>window.clearInterval(interval)},[gl]);return null}
-function FitCamera(){const {camera,size}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix()}},[camera,size.width,size.height]);return null}
+function DrawCallProbe(){
+ const {gl}=useThree();const frames=useRef(0);
+ const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
+ useFrame(()=>{if(enabled)frames.current++});
+ useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
+}
+function FitCamera(){const {camera,size,invalidate}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();invalidate()}},[camera,size.width,size.height,invalidate]);return null}
 export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,reduced}:{impact:Impact;reduced:boolean}){
@@ -112,8 +117,8 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
  </animated.group>
 }
 export function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
- const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/><DrawCallProbe/><color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
+ const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {impact?.removed&&<VanishingCard key={"gone-"+impact.turn} impact={impact} reduced={reduced}/>}
