@@ -42,7 +42,7 @@ test('full mouse-only victory through actual mesh interactions',async({page},inf
    const i=s.ring.findIndex(c=>c.id===cmd.id);const v=new THREE.Vector3(...cardPosition(i,s.gap,s.ring.length)).project(camera);
    await page.mouse.move(b.x+5,b.y+5);
    await page.mouse.move(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
-   const verb=s.ring[i].shop?'Trade':s.ring[i].options?'Open cache':{attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend',cast:'Cast',read:'Read',reroll:'Reroll'}[cmd.action];
+   const verb=s.ring[i].shop?'Trade':s.ring[i].options?'Open cache':{attack:'Attack',equip:'Equip',take:'Collect',exit:'Descend',cast:'Cast',read:'Read',reroll:'Reroll','reward-open':'Open cache','reward-choose':'Equip','reward-reroll':'Reroll','reward-abandon':'Decline'}[cmd.action];
    await expect(page.locator('.arena-preview b')).toContainText(verb);
    await page.mouse.click(b.x+(v.x+1)*b.width/2,b.y+(1-v.y)*b.height/2);
    if(cmd.item)await page.getByRole('button',{name:(s.ring[i].shop?'Buy ':'Choose ')+items.find(i=>i.id===cmd.item)!.name,exact:true}).click();

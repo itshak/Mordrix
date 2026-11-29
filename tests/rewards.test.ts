@@ -50,3 +50,50 @@ test('completed reward identity is retained after later sessions',()=>{
  assert.equal(openReward(done,request,demoEconomy).state,done);
  assert.equal(openReward(done,{...request,id:'r3'},demoEconomy).state,done);
 });
+
+import {reachableReward} from './fixtures/reward-run.ts';
+import {legal,transition,restore,preview,stats,simulate,simulateBranch,start} from '../packages/engine/index.ts';
+import {items} from '../packages/content/index.ts';
+test('v7 reachable treasure: opening and rerolls do not tick poison or turns; replay restores offers and costs',()=>{
+ const {state,command}=reachableReward('treasure');
+ const snapshot=JSON.stringify(state);const forecast=preview(state,command);
+ assert.equal(forecast.poisonTick,0);assert.equal(JSON.stringify(state),snapshot);
+ assert.deepEqual(preview({...state,rng:999},command),forecast);
+ const opened=transition(state,command);assert.ok(opened.accepted);assert.equal(opened.state.turn,state.turn);
+ assert.equal(opened.state.souls,state.souls-4);assert.equal(opened.state.reward!.offers.length,2);
+ assert.equal(opened.rewardOutcomes?.[0].type,'debit');assert.deepEqual(restore(JSON.stringify(opened.state)),opened.state);
+ assert.equal(transition(opened.state,command).state,opened.state);
+ assert.ok(legal(opened.state).every(c=>c.action.startsWith('reward-')));
+ const stale=legal(opened.state).find(c=>c.action==='reward-choose')!;
+ const reroll=legal(opened.state).find(c=>c.action==='reward-reroll')!;
+ const rolled=transition(opened.state,reroll);assert.ok(rolled.accepted);assert.equal(rolled.state.turn,state.turn);assert.equal(rolled.state.souls,opened.state.souls);
+ assert.deepEqual(restore(JSON.stringify(rolled.state)),rolled.state);
+ assert.equal(transition(rolled.state,stale).state,rolled.state);
+ const chosen=legal(rolled.state).find(c=>c.action==='reward-choose')!;
+ const predicted=preview(rolled.state,chosen);
+ const result=transition(rolled.state,chosen);assert.ok(result.accepted);assert.equal(result.state.turn,state.turn+1);
+ const item=items.find(i=>i.id===chosen.item)!;assert.equal(result.state.gear[item.slot],item.id);
+ assert.ok(predicted.projectedHp!.min<=result.state.hp&&predicted.projectedHp!.max>=result.state.hp);
+ assert.equal(result.state.reward!.closed,true);assert.ok(!result.state.ring.some(c=>c.id===command.id));
+ assert.equal(transition(result.state,chosen).state,result.state);
+ assert.deepEqual(restore(JSON.stringify(result.state)),result.state);
+});
+test('v7 shop retains remaining offer after purchase and commits exactly one turn per purchase',()=>{
+ const {state,command}=reachableReward('shop');
+ const opened=transition(state,command).state;assert.equal(opened.souls,state.souls);
+ const choices=legal(opened).filter(c=>c.action==='reward-choose');assert.equal(choices.length,2);
+ const first=transition(opened,choices[0]).state;
+ assert.equal(first.souls,opened.souls-opened.reward!.offers[0].price);
+ assert.equal(first.turn,opened.turn+1);assert.equal(first.reward!.closed,false);
+ assert.equal(transition(first,choices[0]).state,first);
+ assert.ok(first.ring.some(c=>c.id===command.id));assert.deepEqual(restore(JSON.stringify(first)),first);
+ const second=transition(first,choices[1]).state;assert.equal(second.turn,first.turn+1);assert.ok(second.reward!.closed);
+ assert.equal(second.souls,first.souls-opened.reward!.offers[1].price);
+ assert.ok(!second.ring.some(c=>c.id===command.id));assert.deepEqual(restore(JSON.stringify(second)),second);
+});
+test('v6 saves remain compatible; v7 seeded policies terminate and replay',()=>{
+ const old=start(42);assert.equal(old.rules,6);assert.deepEqual(restore(JSON.stringify(old)),old);
+ for(const policy of [simulate,simulateBranch])for(let i=0;i<40;i++){
+  const s=policy(i,7);assert.notEqual(s.status,'playing');assert.equal(s.rules,7);assert.deepEqual(restore(JSON.stringify(s)),s);assert.ok(Number.isFinite(stats(s).attack));
+ }
+});
