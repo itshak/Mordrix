@@ -2,12 +2,13 @@ import React,{useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArtifactArt} from './ArtifactArt.tsx';
 import {slotNames,type Item,type Slot,type Stats} from '../../packages/content/index.ts';
+import {referenceEffects,referenceItemStats} from '../../packages/engine/reference-effects.ts';
 import {spellRecharge,type State} from '../../packages/engine/index.ts';
 
 const names:Record<keyof Stats,string>={attack:'Attack',armor:'Defense',speed:'Speed',clarity:'Clarity',health:'Max health',evade:'Stealth',stealth:'Stealth',crit:'Critical chance',dodge:'Dodge chance',shield:'Shield'};
 const percent=new Set(['evade','stealth','crit','dodge']);
 export function artifactDetails(item:Item,state:State){
- const values=Object.entries(item.stats).filter(([,v])=>v!==0).map(([k,v])=>({label:names[k as keyof Stats],value:(v>0?'+':'')+v+(percent.has(k)?'%':'')}));
+ const values=Object.entries(referenceItemStats(item,state.rules)).filter(([,v])=>v!==0).map(([k,v])=>({label:names[k as keyof Stats],value:(v>0?'+':'')+v+(percent.has(k)?'%':'')}));
  const effects=state.rules>=9?(item.effects??[]).filter(e=>e.kind!=='freeze'||state.rules>=12).map(e=>{
   switch(e.kind){
    case 'poison':return 'On hit: inflict '+e.amount+' poison on a surviving enemy.';
@@ -17,10 +18,14 @@ export function artifactDetails(item:Item,state:State){
    case 'freeze':return 'On credited kill: freeze an adjacent hostile creature for '+e.amount+' turns (ends early when struck).';
   }
  }):[];
+ if(state.rules>=17){
+  if(item.effects?.some(e=>e.kind==='freeze')){const i=effects.findIndex(e=>e?.includes('freeze'));if(i>=0)effects[i]='On credited kill: freeze an adjacent hostile until struck.'}
+  effects.push(...(referenceEffects[item.id]??[]));if(item.id==='deep-vessel')effects.push('Melee hit: transform surviving ordinary creature once, retaining its relative health.');
+ }
  if(item.slot==='spellbook'){
-  effects.push(state.rules>=9?'Cast: deal 5 defense-ignoring damage to one adjacent enemy. Recharges after '+spellRecharge+' attacks.':'Cast: deal 3 damage to adjacent enemies; 3-turn recharge.');
+  effects.push(state.rules>=9?'Cast: deal 5 defense-ignoring damage to one adjacent enemy. Recharges after '+spellRecharge+' attacks.'+(state.rules>=17?' Free action.':''):'Cast: deal 3 damage to adjacent enemies; 3-turn recharge.');
   effects.push(state.rules>=9?'Charge: '+(state.spellCharge??0)+' / '+spellRecharge:state.spellReady>state.turn?'Recharge: '+(state.spellReady-state.turn)+' turns':'Ready to cast.');
- }else if(item.slot==='scroll')effects.push('Read once: gain 4 shield and remove all your poison.');
+ }else if(item.slot==='scroll')effects.push('Read once: gain 4 shield and remove all your poison.'+(state.rules>=17?' Free action.':''));
  return {values,effects};
 }
 type Props={slot:Slot;item?:Item;state:State;active:boolean;large:boolean;blocked:boolean;onActivate:()=>void};

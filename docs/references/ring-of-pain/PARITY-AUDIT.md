@@ -37,3 +37,15 @@ New versioned rules profile(s), preserve v6–16 exact state/replay and daily id
 
 ### v0.25 equipment health correction
 The aggregate equipment/permanent health modifier in stats.health is not current health and must not be labeled HP. HUD, comparison, forecast and acquisition use State.hp and State.maxHp. Shared equipmentHealth computes max HP from the new build, preserves missing HP using the existing rule-16 replacement formula, and clamps current HP to zero/max. Equipping at projected zero or negative current HP is permitted and fatal; it is not an invalid/unaffordable offer. Death attribution identifies the relic, the reward closes and the terminal run is saved. Display current HP/max HP, immediate after-equip HP/max HP, max-HP delta, fatal warning, and separate subsequent combat risk. Show actual unavailable offer/transaction explanations instead of silent rejection. No RNG, save-format, or historical state changes intended. Exact original game's max-HP floor and missing-HP adjustment remain reference-verification questions.
+
+## Rule 17 implementation and verification
+Rule 17 is separately playable at `?rules=17`; rules 6–16 and historical journals remain supported. This is not a claim of exact parity.
+- RP01–04: reference light bonuses, lethal zero maximum HP, guaranteed critical/stealth checks, ranged dodge, free spell and scroll actions. Base stats and fractional stat/curse breakpoints still require controlled observations.
+- RP05–07: 3/10 potions, generated three-way upgrades, sacrifice/cursed upgrades, persistent freeze, ensnare, intimidation, knockback, petrify and one-time transformation. Exact interaction precedence, player-side ensnare and cursed damage remain unverified.
+- RP08–09: published opening costs 20/40/75/160, rarity-dependent rerolls and prices, single shop purchase, free gifts, themed loot, shuffle and grave events. Exact rarity weights, promotion and grave probabilities remain unknown.
+- RP10–12: ordinary exits, scheduled shops/gifts, alternate rooms advance depth, four pillars for dusk, five dawn stages and two-stage dusk with stuns, anchors and marked targets. Original Mordrix creatures and art; exact boss timing, center behavior, hatchling evolution and generation weights require observations.
+- RP13: seven-floor daily, two deterministic modifiers from thirteen supported, Pacific 17:00 reset, no final boss. Per-creature score weights and time bonus remain provisional/missing, and full modifier catalogue incomplete.
+- RP14–15: original relic effects and inspection expanded; not the full reference catalogue. Complex or shuffled forecasts explicitly decline unsupported bounds.
+- Verification: lint, build, 93 unit tests and 6 desktop/mobile Chromium checks passed. Reference study completed 1,565 runs, 154,223 actions, 8,429 matching forecast bounds, zero stalls. These are policy stress outcomes, not evidence of reference balance.
+
+The original game has not been instrumented under controlled traces here. Do not close full parity until the unknowns above and hosted cross-platform gates are resolved.

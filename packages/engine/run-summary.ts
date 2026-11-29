@@ -1,6 +1,7 @@
 import {start,transition,stats,curseChance,roomName,type State,type ChanceRoll} from './index.ts';
 import {items,enemies,type Slot} from '../content/index.ts';
 import {runScore,depthCount} from './modes.ts';
+import {eliteTitles} from './reference-effects.ts';
 import {visitNames,regions} from './campaign.ts';
 
 export function summarizeRun(final:State){
@@ -14,7 +15,7 @@ export function summarizeRun(final:State){
  }
  for(const id of Object.values(s.gear))if(id)collect(id,0,true);
  const totals={kills:0,otherDeaths:0,damageDealt:0,damageTaken:0,healing:0,soulsEarned:0,soulsSpent:0,attacks:0,passes:0,potions:0,treasuresOpened:0,rerolls:0,spells:0,scrolls:0,statUpgrades:0,equipmentAcquired:0,criticalHits:0,poisonDamage:0,explosionDamage:0};
- const chances:Record<ChanceRoll['kind'],{attempts:number;successes:number}>={stealth:{attempts:0,successes:0},dodge:{attempts:0,successes:0},parry:{attempts:0,successes:0},critical:{attempts:0,successes:0},'curse-resist':{attempts:0,successes:0}};
+ const chances:Record<ChanceRoll['kind'],{attempts:number;successes:number}>={stealth:{attempts:0,successes:0},dodge:{attempts:0,successes:0},parry:{attempts:0,successes:0},critical:{attempts:0,successes:0},'curse-resist':{attempts:0,successes:0},transform:{attempts:0,successes:0},grave:{attempts:0,successes:0},'stat-selection':{attempts:0,successes:0}};
  const defeated=new Map<string,{id:string;kills:number;other:number}>();
  const acquisitions:{id:string;turn:number;slot:Slot}[]=[];
  let cause:string|undefined,highestMaxHp=s.maxHp;
@@ -51,7 +52,7 @@ export function summarizeRun(final:State){
     else if(e.credit==='player'){totals.damageDealt+=loss;if(e.critical)totals.criticalHits++}
    }else if(e.type==='heal'&&e.target==='player')totals.healing+=e.amount;
   }
-  totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);
+  if(final.rules>=17&&card?.ref==='grave'&&cmd.action==='take')earned+=Math.max(0,r.state.souls-before.souls-earned);totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);
   for(const roll of r.rolls??[]){const t=chances[roll.kind];t.attempts++;if(roll.success)t.successes++}
   if(cmd.action==='attack')totals.attacks++;
   if(cmd.action==='pass')totals.passes++;
@@ -64,6 +65,6 @@ export function summarizeRun(final:State){
   s=r.state;highestMaxHp=Math.max(highestMaxHp,s.maxHp);
  }
  if(JSON.stringify(s)!==JSON.stringify(final))throw Error('Run summary does not match replay');
- const route=final.campaign?.history.map(v=>({depth:v.depth+1,visit:v.id+1,name:v.type==='core'?(v.depth===depthCount(final)-1?'The Last Decision':regions[Math.floor(v.depth/4)]?.name??'Core dungeon'):visitNames[v.type]}))??[];
- return {status:final.status,seed:final.seed,starting,depth:final.room+1,depths:final.campaign?depthCount(final):4,turns:final.turn,actions:final.log.length,visits:route.length||final.route.length,route,score:runScore(final,totals.kills),totals,chances,defeated:[...defeated.values()],acquired:[...acquired.values()],acquisitions,gear:{...final.gear},stats:stats(final),hp:final.hp,maxHp:final.maxHp,highestMaxHp,curseResist:curseChance(stats(final)),cause:final.status==='lost'?cause??final.message:undefined,location:roomName(final),remainingSouls:final.souls};
+ const route=final.campaign?.history.map(v=>({depth:v.depth+1,visit:v.id+1,name:v.type==='core'?(v.depth===depthCount(final)-1?'The Last Decision':regions[Math.floor(v.depth/4)]?.name??'Core dungeon'):v.type==='dawn'&&v.stage!==undefined?eliteTitles[(['farshot','bond','attrition','thaw','veil'] as const)[v.stage]]:visitNames[v.type]}))??[];
+ return {status:final.status,seed:final.seed,starting,depth:final.room+1,depths:final.campaign?depthCount(final):4,turns:final.turn,actions:final.log.length,visits:route.length||final.route.length,route,score:runScore(final,totals.kills,totals.soulsEarned),totals,chances,defeated:[...defeated.values()],acquired:[...acquired.values()],acquisitions,gear:{...final.gear},stats:stats(final),hp:final.hp,maxHp:final.maxHp,highestMaxHp,curseResist:curseChance(stats(final)),cause:final.status==='lost'?cause??final.message:undefined,location:roomName(final),remainingSouls:final.souls};
 }

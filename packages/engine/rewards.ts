@@ -25,7 +25,7 @@ export const liveCampaignEconomy:EconomyProfile={
  legendary:{opening:48,firstReroll:10,increment:8,shop:40}
 };
 export function economyForRules(rules:number,difficulty?:'story'|'normal'|'harsh'):EconomyProfile{
- const base=rules>=14?liveCampaignEconomy:demoEconomy;
+ const base=rules>=17?campaignEconomy:rules>=14?liveCampaignEconomy:demoEconomy;
  if(rules<15||!difficulty||difficulty==='normal')return base;
  const factor=difficulty==='story'?.8:1.2;
  return Object.fromEntries(rarities.map(r=>[r,Object.fromEntries(Object.entries(base[r]).map(([k,n])=>[k,n===0?0:Math.max(1,Math.round(n*factor))]))])) as EconomyProfile;
@@ -60,7 +60,7 @@ export function openReward(state:RewardLedger,request:OpenReward,profile:Economy
  const session:RewardSession={id:request.id,source:request.source,kind:request.kind,rarity:request.rarity,revision:0,rerollCount:0,openingPaid:cost,offers,consumed:[],closed:false};
  return {accepted:true,state:{...state,souls:state.souls-cost,rng:picked.rng,session,opened:[...(state.opened??[]),{id:request.id,source:request.source}]},outcomes:[...(cost?[{type:'debit' as const,amount:cost}]:[]),{type:'offer',revision:0,offers}],commitsTurn:false};
 }
-export function applyReward(state:RewardLedger,cmd:RewardAction,profile:EconomyProfile,pool:readonly string[]):RewardResult{
+export function applyReward(state:RewardLedger,cmd:RewardAction,profile:EconomyProfile,pool:readonly string[],singleShopPurchase=false):RewardResult{
  const s=state.session;
  if(!s||s.closed||s.id!==cmd.session||s.revision!==cmd.revision||!validMoney(state.souls))return reject(state,'stale or closed session');
  if(cmd.action==='abandon')return {accepted:true,state:{...state,session:{...s,closed:true}},outcomes:[{type:'close',reason:'abandoned'}],commitsTurn:s.kind!=='shop'};
@@ -78,6 +78,6 @@ export function applyReward(state:RewardLedger,cmd:RewardAction,profile:EconomyP
  if(cmd.action!=='choose')return reject(state,'invalid action');
  const offer=s.offers.find(o=>o.id===cmd.offer);
  if(!offer||s.consumed.includes(offer.id)||!validMoney(offer.price)||state.souls<offer.price)return reject(state,'invalid or unaffordable offer');
- const consumed=[...s.consumed,offer.id],closed=s.kind!=='shop'||consumed.length===s.offers.length;
+ const consumed=[...s.consumed,offer.id],closed=s.kind!=='shop'||singleShopPurchase||consumed.length===s.offers.length;
  return {accepted:true,state:{...state,souls:state.souls-offer.price,session:{...s,consumed,closed}},outcomes:[...(offer.price?[{type:'debit' as const,amount:offer.price}]:[]),{type:'acquire',item:offer.item,offerId:offer.id},...(closed?[{type:'close' as const,reason:s.kind==='shop'?'sold-out' as const:'chosen' as const}]:[])],commitsTurn:true};
 }

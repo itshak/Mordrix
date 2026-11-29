@@ -4,7 +4,7 @@ import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree,useFrame} from '@react-three/fiber';
 import {animated,useSpring,to} from '@react-spring/three';
 import * as THREE from 'three';
-import {label,neighbors,legal,rewardInfo,type Card,type State} from '../engine/index.ts';
+import {label,neighbors,legal,rewardInfo,potionFor,stats,creatureStats,type Card,type State} from '../engine/index.ts';
 import {nextEnemyIntent,intentText} from '../engine/encounters.ts';
 import {enemies,items} from '../content/index.ts';
 const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
@@ -16,7 +16,7 @@ function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
  x.save();x.translate(256,275);x.strokeStyle=light+'65';x.lineWidth=3;for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(0,-184);x.lineTo(12,-164);x.lineTo(0,-148);x.stroke()}for(const r of [132,187]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke()}
  function shape(points:number[][],fill='#16111b',stroke=light){x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=4;x.stroke()}
  function circle(a:number,b:number,r:number,fill:string){x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fillStyle=fill;x.fill()}
- if(illustration){x.drawImage(illustration,-192,-165,384,384)}else if(card.kind==='enemy'){
+ if(card.obscured){x.fillStyle='#0b0c13';x.fillRect(-192,-165,384,384);x.fillStyle='#c0abc8';x.font='bold 100px Georgia';x.textAlign='center';x.fillText('?',0,40)}else if(illustration){x.drawImage(illustration,-192,-165,384,384)}else if(card.kind==='enemy'){
  switch(card.ref){
  case 'thorn':for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-32,25],[0,-157],[32,25]],'#4b3438')}circle(0,0,73,'#242a30');circle(0,-12,25,light);break;
  case 'leech':shape([[-90,-105],[0,-148],[90,-105],[65,60],[0,135],[-65,60]],'#49202e');circle(0,-18,60,'#160e20');for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-10,-55],[0,-25],[10,-55]],'#f4c2a2')}break;
@@ -36,8 +36,8 @@ function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
  else if(card.kind==='exit'){shape([[-120,135],[-120,-35],[-86,-102],[0,-149],[86,-102],[120,-35],[120,135]],'#1a243c');shape([[-65,135],[-65,-30],[0,-88],[65,-30],[65,135]],'#718fa9');for(let i=0;i<4;i++){x.fillStyle='#202a40';x.fillRect(-60,20+i*29,120,10)}}
  else{for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[0,0],[-33,-62],[0,-156],[33,-62]],'#773b37')}circle(0,0,37,light)}
  x.restore();x.fillStyle='#100e16ee';x.fillRect(23,495,466,184);x.strokeStyle=light;x.beginPath();x.moveTo(40,495);x.lineTo(472,495);x.stroke();x.textAlign='center';x.fillStyle=light;x.font='bold 25px system-ui';x.fillText(card.shop?'MERCHANT':card.options?(state&&state.rules>=7&&rewardInfo(state,card).kind==='corpse'?'FREE RELIC':'TREASURE'):card.kind.toUpperCase(),256,77);
- if(card.kind==='enemy'){const base=enemies.find(e=>e.id===card.ref)!;const e=state?effectiveEnemy(state,base):base;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
-x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(label(card),256,553,438);x.font='bold 30px system-ui';const base=enemies.find(e=>e.id===card.ref);const enemy=base&&state?effectiveEnemy(state,base):base;x.fillText(enemy?card.hp+' HP  /  '+enemy.attack+' ATK'+(card.poison?'  /  ☠ '+card.poison:''):card.shop?'SPEND SOULS':card.options?(state&&state.rules>=7?(rewardInfo(state,card).opening?rewardInfo(state,card).opening+' SOULS':'FREE · CHOOSE RELIC'):'CHOOSE A RELIC'):card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='shrine'?'PERMANENT BOON':card.kind==='curse'?'RISK / REWARD':card.kind==='heal'?'+5 HP':card.kind==='exit'?(card.ref==='sanctuary'?'SAFE ROUTE':card.ref==='trial'?'DANGEROUS ROUTE':'DESCEND'):'TRAP',256,618,430);
+ if(card.kind==='enemy'){const base=enemies.find(e=>e.id===card.ref)!;const e=state?creatureStats(state,card):base;x.fillStyle='#271b28';x.fillRect(58,91,396,15);x.fillStyle='#ec7f82';x.fillRect(58,91,396*Math.max(0,(card.hp??0)/e.hp),15);x.strokeStyle='#ffc5bd';x.lineWidth=2;x.strokeRect(58,91,396,15)}
+x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(card.obscured?'Veiled encounter':label(card),256,553,438);x.font='bold 30px system-ui';const base=enemies.find(e=>e.id===card.ref);const enemy=base&&state?creatureStats(state,card):base;x.fillText(card.obscured?'HIDDEN':enemy?card.hp+' HP  /  '+enemy.attack+' ATK'+(card.poison?'  /  ☠ '+card.poison:''):card.shop?'SPEND SOULS':card.options?(state&&state.rules>=7?(rewardInfo(state,card).opening?rewardInfo(state,card).opening+' SOULS':'FREE · CHOOSE RELIC'):'CHOOSE A RELIC'):card.kind==='gear'?Object.entries(items.find(i=>i.id===card.ref)?.stats??{}).map(([k,v])=>(v!>0?'+':'')+v+' '+k.toUpperCase()).join('  '):card.kind==='shrine'?'PERMANENT BOON':card.kind==='curse'?'RISK / REWARD':card.kind==='heal'?'+'+(state?potionFor(state,card):card.potionSize??5)+' HP':card.kind==='exit'?(card.ref==='sanctuary'?'SAFE ROUTE':card.ref==='trial'?'DANGEROUS ROUTE':'DESCEND'):'TRAP',256,618,430);
  if(intent){x.fillStyle='#ffdd92';x.font='bold 26px system-ui';x.fillText(intent,256,660,430)}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
@@ -108,7 +108,7 @@ const Dungeon=memo(function Dungeon({room,regionArt}:{room:number;regionArt?:num
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.hp,card.poison,card.options,text,state.config,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.obscured,card.potionSize,card.kind==='heal'?stats(state).clarity:0,card.options,text,state.config,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});

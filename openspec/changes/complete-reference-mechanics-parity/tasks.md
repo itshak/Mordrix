@@ -2,7 +2,7 @@
 - [x] Equipped-artifact hover/focus/tap descriptions, live stats/effects and charge.
 - [x] Explicit chest cost, shortfall/adjacency and actual committed chance feedback.
 - [x] Local engine and browser validation of inspection, affordability and chance traces (82 engine/asset groups; six desktop/mobile tests).
-- [ ] New rules profile: RP01–RP04 stat/chance/free-action and ranged correction, random fresh runs; preserve historical replay.
+- [x] Rule 17 profile: starting-light/chance/free-action and ranged corrections, random fresh runs, historical replay compatibility.
 - [ ] RP05–RP07 potion and stat variants, complete status/trigger framework, exact preview.
 - [ ] RP08–RP09 reference-scale economy, loot families, missing cards and transactions.
 - [ ] RP10–RP12 hallway/shop/gift, alternate paths and finale progression.
@@ -12,3 +12,7 @@
 - [ ] Run consolidated conformance, correctness and performance matrix; verify deployment.
 - [x] Correct health modifier vs current/max HP in reward comparisons; shared calculation, lethal warning, terminal acquisition/death attribution, explicit unavailable reasons; reachable seeded regression and exact replay (84 local tests).
 - [x] Dedicated v16 victory/defeat summary, complete acquired relic collection and final equipment, replay-derived statistics and chance outcomes, shared verified profile record calculation; preserve save format.
+
+- [x] Implement rule-17 potion sizes, three-way choices, status families, published economy, alternate paths and finales, seven-floor daily and thirteen modifiers.
+- [x] Local conformance study: 93 tests, 6 browser checks, 1,565 terminal simulations and 8,429 matching forecast checks.
+- [ ] Resolve provisional formulas, status ordering, generation weights, boss behaviors, scoring and complete catalogue through controlled reference evidence.
