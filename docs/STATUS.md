@@ -18,3 +18,7 @@ V0.6: screenshot-led HUD composition, compact corner currency and controls, bott
 V0.7: larger HUD, Relic Cache with three choices and stat comparison, four-soul deterministic reroll, Tome of Embers active adjacent damage with three-turn cooldown, Ward Sigil consumable shield/cleanse. Rules version 3 starts a separate save; old saves retained. Shop, curses, branching and broader content remain pending.
 
 V0.8: wandering merchant, soul-priced rarity tiers, eight additional relics, cursed chalice risk/reward and clarity resistance, shield refill exploit fix. New rule version 4 uses separate local save.
+
+V0.9: two optional branching room variants, peaceful sanctuary with one permanent blessing, dangerous crucible with a locked exit, three new enemy archetypes (thorns, drain, piercing), persistent route history and previews. Rule version 5 uses a separate local save.
+
+V0.9 local validation: 15 engine groups passed; 200 baseline and 200 branch-policy simulations terminate. Branch policy wins 197/200 (not a human win rate and not comparable to baseline policy). This is an initial balance, not final difficulty.

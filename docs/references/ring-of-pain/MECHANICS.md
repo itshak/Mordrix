@@ -22,3 +22,5 @@ Sources (public reference, not source code):
 - References: screenshots are research-only; no third-party assets in the production game. The community wiki is not an official exhaustive rules spec; some pages failed to load. Future implementation should validate exact values against actual play.
 
 V0.8 implementation decisions (Mordrix balance, not asserted original formulas): common/rare/epic shop prices 5/8/12 souls, one purchase per merchant; cursed chalice 50% + 5 percentage points per positive clarity, cap 90%, heals up to 7 or loses 3 health directly. Eight original relics added.
+
+V0.9: original alternate-path room layouts, exclusive permanent stat blessings and challenge room exit lock. New monster mechanics: contact thorns even on lethal strike, health drain limited to actual HP lost, always-on piercing. Values and routes are Mordrix design choices, not exact reference parity.

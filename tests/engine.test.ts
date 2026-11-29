@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {start,legal,transition,forecast,restore,neighbors,simulate,stats,parryChance,potionAmount,curseChance,artifactActions,type State,type Command} from '../packages/engine/index.ts';import {validateContent,enemies,items} from '../packages/content/index.ts';
-test('registry',()=>{assert.equal(enemies.length,6);assert.equal(items.length,29);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
+test('registry',()=>{assert.equal(enemies.length,9);assert.equal(items.length,29);assert.throws(()=>validateContent([...enemies,enemies[0]],items))});
 test('deterministic replay, illegal action, topology and forecast invariants',()=>{for(let seed=0;seed<500;seed++){let s=start(seed);for(let i=0;i<100&&s.status==='playing';i++){const before=JSON.stringify(s);const illegal=transition(s,{id:'stale',action:'attack'});assert.equal(illegal.state,s);assert.equal(illegal.accepted,false);const opts=legal(s);assert.ok(opts.length);const cmd=opts[(seed+i*13)%opts.length];assert.ok(neighbors(s).some(c=>c.id===cmd.id));assert.ok(forecast(s,cmd));assert.equal(JSON.stringify(s),before);const r=transition(s,cmd);assert.equal(r.accepted,true);assert.equal(r.state.turn,s.turn+1);assert.equal(new Set(r.state.ring.map(c=>c.id)).size,r.state.ring.length);assert.ok(r.state.gap>=0&&r.state.gap<Math.max(1,r.state.ring.length));assert.deepEqual(transition(s,cmd),r);s=r.state}assert.deepEqual(restore(JSON.stringify(s)),s)}});
 test('winning and losing seeds, terminal and corruption',()=>{const runs=Array.from({length:100},(_,i)=>simulate(i));assert.ok(runs.some(s=>s.status==='won'));assert.ok(runs.every(s=>s.status!=='playing'));const w=runs.find(s=>s.status==='won')!;assert.equal(w.room,3);assert.equal(legal(w).length,0);assert.throws(()=>restore(JSON.stringify({...w,hp:999})));assert.throws(()=>restore('{}'));assert.throws(()=>restore('bad'))});
 function fixture(ring:State['ring'],props:Partial<State>={}):State{return {...start(1),ring,gap:0,...props}}
@@ -69,4 +69,38 @@ test('curse is deterministic, clarity improves chance, and shields do not absorb
 test('unrelated equipment does not refill spent shield',()=>{
  const s=fixture([{id:'a',kind:'gear',ref:'knife'},{id:'e',kind:'exit'}],{gear:{charm:'bone'},shield:0});
  assert.equal(transition(s,{id:'a',action:'equip'}).state.shield,0);
+});
+
+test('branch routes are optional, deterministic, and shrine choice is exclusive',()=>{
+ let s=start(42);
+ const apply=(cmd:Command)=>{const result=transition(s,cmd);assert.equal(result.accepted,true);s=result.state};
+ apply({id:neighbors(s)[0].id,action:'pass'});
+ const gate=neighbors(s).find(c=>c.ref==='sanctuary')!;
+ assert.ok(forecast(s,{id:gate.id,action:'exit'}).includes('Safe route'));
+ apply({id:gate.id,action:'exit'});
+ assert.equal(s.region,'sanctuary');assert.equal(s.room,1);
+ assert.equal(s.ring.some(c=>c.kind==='enemy'),false);
+ apply({id:neighbors(s).at(-1)!.id,action:'take'});
+ const altar=neighbors(s).find(c=>c.kind==='shrine')!;
+ apply({id:altar.id,action:'take'});
+ assert.equal(s.boons.attack,1);assert.equal(stats(s).attack,5);assert.equal(s.ring.some(c=>c.kind==='shrine'),false);
+ apply({id:neighbors(s)[0].id,action:'pass'});
+ const trial=neighbors(s).find(c=>c.ref==='trial')!;
+ apply({id:trial.id,action:'exit'});
+ assert.equal(s.region,'trial');assert.equal(s.room,2);
+ assert.deepEqual(s.route,['normal','sanctuary','trial']);
+ assert.equal(legal(s).some(c=>c.action==='exit'),false);
+ assert.deepEqual(restore(JSON.stringify(s)),s);
+});
+test('new enemy abilities and trial exit lock',()=>{
+ const e={id:'exit',kind:'exit' as const};
+ let s=fixture([{id:'thorn',kind:'enemy',ref:'thorn',hp:1},e],{gear:{},region:'trial'});
+ const r=transition(s,{id:'thorn',action:'attack'});
+ assert.equal(r.state.hp,s.hp-1);assert.ok(r.events.includes('Thorns 1'));assert.ok(legal(r.state).some(c=>c.action==='exit'));
+ s=fixture([{id:'leech',kind:'enemy',ref:'leech',hp:2},e],{rng:1000,gear:{},region:'trial'});
+ const leech=transition(s,{id:'leech',action:'attack'});
+ assert.ok(leech.events.some(e=>e.includes('drained 2 HP')));
+ s=fixture([{id:'lancer',kind:'enemy',ref:'lancer',hp:5},e],{rng:1000,gear:{},region:'trial'});
+ const attack=transition(s,{id:'lancer',action:'attack'});
+ assert.equal(attack.state.hp,s.hp-4);assert.ok(forecast(s,{id:'lancer',action:'attack'}).includes('4 return damage'));
 });

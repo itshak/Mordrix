@@ -5,5 +5,6 @@
 - [x] Implement three-option relic caches, stat comparisons, paid rerolls, active spellbook and consumable scroll.
 - [x] Implement soul-priced merchant, rarity tiers, additional relics and clarity-based cursed rewards.
 - [ ] Implement additional active items and advanced status effects.
-- [ ] Expand content, routes and validate exact mechanics against reference gameplay.
+- [x] Add optional sanctuary/crucible branches, permanent blessings, and three enemy behaviors.
+- [ ] Expand campaign and content further; validate exact mechanics against reference gameplay.
 - [ ] Verify hosted CI and physical-device accessibility.
