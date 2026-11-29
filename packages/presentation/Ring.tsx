@@ -1,3 +1,4 @@
+import {artEnabled,cardArtPath,useAssetImage,regionalPalettes} from './assets.ts';
 import {effectiveEnemy} from '../engine/modes.ts';
 import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree,useFrame} from '@react-three/fiber';
@@ -7,7 +8,7 @@ import {label,neighbors,legal,type Card,type State} from '../engine/index.ts';
 import {nextEnemyIntent,intentText} from '../engine/encounters.ts';
 import {enemies,items} from '../content/index.ts';
 const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
-function art(card:Card,intent='',state?:State){
+function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
  const [dark,light]=palette[card.kind];const g=x.createLinearGradient(0,0,512,704);g.addColorStop(0,'#191625');g.addColorStop(.45,dark);g.addColorStop(1,'#0b0c13');x.fillStyle=g;x.fillRect(0,0,512,704);
  x.strokeStyle=light;x.lineWidth=5;x.strokeRect(10,10,492,684);x.lineWidth=2;x.strokeRect(22,22,468,660);
@@ -15,7 +16,7 @@ function art(card:Card,intent='',state?:State){
  x.save();x.translate(256,275);x.strokeStyle=light+'65';x.lineWidth=3;for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(0,-184);x.lineTo(12,-164);x.lineTo(0,-148);x.stroke()}for(const r of [132,187]){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke()}
  function shape(points:number[][],fill='#16111b',stroke=light){x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=4;x.stroke()}
  function circle(a:number,b:number,r:number,fill:string){x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fillStyle=fill;x.fill()}
- if(card.kind==='enemy'){
+ if(illustration){x.drawImage(illustration,-192,-165,384,384)}else if(card.kind==='enemy'){
  switch(card.ref){
  case 'thorn':for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-32,25],[0,-157],[32,25]],'#4b3438')}circle(0,0,73,'#242a30');circle(0,-12,25,light);break;
  case 'leech':shape([[-90,-105],[0,-148],[90,-105],[65,60],[0,135],[-65,60]],'#49202e');circle(0,-18,60,'#160e20');for(let i=0;i<8;i++){x.rotate(Math.PI/4);shape([[-10,-55],[0,-25],[10,-55]],'#f4c2a2')}break;
@@ -52,9 +53,9 @@ export function ringAngle(i:number,gap:number,count:number){
 }
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
 function DrawCallProbe({turn}:{turn:number}){
- const {gl}=useThree();const frames=useRef(0);
+ const {gl,scene}=useThree();const frames=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
- useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn)}});
+ useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0;scene.traverse(o=>{if(o.userData.mordrixArtwork)count++});gl.domElement.dataset.artworkCount=String(count)}});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
@@ -82,8 +83,8 @@ function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placeme
  useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const dummy=new THREE.Object3D();for(let i=0;i<placements.length;i++){const p=placements[i];dummy.position.set(...p.position);dummy.rotation.set(...p.rotation);dummy.scale.set(...p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()},[placements]);
  return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
 }
-const Dungeon=memo(function Dungeon({room}:{room:number}){
- const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=colors[room]??colors[0];
+const Dungeon=memo(function Dungeon({room,regionArt}:{room:number;regionArt?:number}){
+ const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=regionArt!==undefined?regionalPalettes[regionArt].stone:colors[room]??colors[0];
  const groups=useMemo(()=>{
   const stones=new Map<string,{radius:number;color:string;placements:Placement[]}>();
   for(let i=0;i<19;i++){const a=i*2.399963,r=1.5+((i*7)%13)/3,radius=.28+(i%5)*.05,color=i%3===0?"#777164":"#282b32",key=radius+'|'+color;const group=stones.get(key)??{radius,color,placements:[]};group.placements.push(placement([Math.sin(a)*r,-.14,Math.cos(a)*r],[-Math.PI/2,0,a],[.8+(i%4)*.17,.52+(i%3)*.1,1]));stones.set(key,group)}
@@ -93,18 +94,18 @@ const Dungeon=memo(function Dungeon({room}:{room:number}){
   return {stones:[...stones.entries()],ticks,columns,caps};
  },[]);
  return <>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color="#0b100c" roughness={1}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={regionArt!==undefined?regionalPalettes[regionArt].floor:"#0b100c"} roughness={1}/></mesh>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={stone} roughness={.96}/></mesh>
  {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
  <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
  {groups.columns.map((p,i)=><StaticBatch key={i} placements={p} geometry={<cylinderGeometry args={[.45,.66,2.9+i*.3,5]}/>} color={stone}/>)}
  <StaticBatch placements={groups.caps} geometry={<dodecahedronGeometry args={[.65,0]}/>} color="#282630"/>
- {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={room===1?'#58a99a':'#d08045'} intensity={12} distance={5}/></group>)}
+ {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={regionArt!==undefined?regionalPalettes[regionArt].lamp:room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={regionArt!==undefined?regionalPalettes[regionArt].lamp:room===1?'#58a99a':'#d08045'} intensity={12} distance={5}/></group>)}
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const texture=useMemo(()=>art(card,text,state),[card.kind,card.ref,card.hp,card.poison,card.options,text,state.config]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.hp,card.poison,card.options,text,state.config,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.13:0,tilt:Math.sin(a)*.12,scale:hover&&active?1.24:active?1.18:.83,config:{mass:.6,tension:290,friction:28},immediate:reduced});
@@ -117,15 +118,15 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
  onClick={e=>{e.stopPropagation();onActivate(card.id)}}
  onContextMenu={e=>{e.stopPropagation();e.nativeEvent.preventDefault();onPass(card.id)}}>
  <mesh><boxGeometry args={[1.95,2.68,.13]}/><meshStandardMaterial color={selected?'#f9dc9f':active?'#bfa275':'#6e6058'} emissive={selected?'#805323':'#201914'} emissiveIntensity={.7}/></mesh>
- <mesh position={[0,0,.075]}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial map={texture} color={active?"#ffffff":Math.cos(a)<0?"#706979":"#9b8c9b"} toneMapped={false}/></mesh>
+ <mesh position={[0,0,.075]} userData={{mordrixArtwork:!!illustration}}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial map={texture} color={active?"#ffffff":Math.cos(a)<0?"#706979":"#9b8c9b"} toneMapped={false}/></mesh>
  {impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
  </animated.group>
 }
 export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
- const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<color attach="background" args={['#030507']}/><fog attach="fog" args={['#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color="#ffd5a3"/>
- <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room}/>
+ const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const colors=regionArt!==undefined?regionalPalettes[regionArt]:undefined;const near=neighbors(state).map(c=>c.id);const playable=legal(state);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<color attach="background" args={[colors?.fog??'#030507']}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
+ <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} impact={impact} onDone={()=>setGoneDone(impact)}/>}
  {!reduced&&impact?.action==="attack"&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} onDone={()=>setSlashDone(impact)}/>}

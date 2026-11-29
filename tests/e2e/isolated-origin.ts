@@ -7,7 +7,7 @@ import type {AddressInfo} from 'node:net';
 // A real connection refusal exercises the worker without browser-specific emulation.
 export async function isolatedOrigin(){
  const root=resolve('dist');
- const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.json':'application/json'};
+ const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.json':'application/json','.wav':'audio/wav'};
  const server=createServer(async(req,res)=>{
   try{
    const path=new URL(req.url??'/','http://127.0.0.1').pathname;

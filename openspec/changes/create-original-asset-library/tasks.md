@@ -1,6 +1,6 @@
 - [x] Specify art direction, provenance and integration boundary.
-- [ ] Author all 22 creature portraits, 66 relic illustrations and special encounter art.
-- [ ] Integrate card/inventory art and regional palettes, preserve accessible controls.
-- [ ] Add distinct action/outcome audio and ambient loop, independent persisted settings.
-- [ ] Verify manifest coverage, offline, desktop/mobile rendering and audio controls; hosted correctness.
+- [x] Author all 22 creature portraits, 66 relic illustrations and nine encounter illustrations (first vector art direction; final visual acceptance pending).
+- [x] Integrate card/inventory art and regional palettes, preserve accessible controls.
+- [x] Add distinct action/outcome audio and ambient loop, independent persisted settings.
+- [ ] Verify manifest coverage, offline, desktop/mobile rendering and audio controls; hosted correctness. (79 local unit/asset groups and eight targeted Chromium desktop/mobile browser tests pass, including actual decoded-buffer starts and loop stop; hosted matrix pending.)
 - [ ] Obtain owner visual review, refine final art/branding, verify deployment. Performance deferred.
