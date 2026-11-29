@@ -54,7 +54,9 @@ function DrawCallProbe(){
  useFrame(()=>{if(enabled)frames.current++});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
-function FitCamera(){const {camera,size,invalidate}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();invalidate()}},[camera,size.width,size.height,invalidate]);return null}
+// The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
+// fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
+function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
 export function cardPosition(i:number,gap:number,count:number):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5,Math.cos(a)*radius]}
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,onDone}:{impact:Impact;onDone:()=>void}){
