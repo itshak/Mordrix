@@ -80,6 +80,15 @@
         "sha256": "d099a64c027f1b61bceec7238f574fe32d4a191f68181e4c1630f36244c812d5",
         "width": 1254
       }
+    },
+    "relics-07": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-07.png",
+        "sha256": "900b17ca6fee896d8cb3f3e0f698d1e74504d38b63657b60f84fe7aab93470c9",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -391,6 +400,20 @@
       ],
       "width": 384
     },
+    "relic:ash-jar": {
+      "batch": "relics-07",
+      "bytes": 29238,
+      "height": 384,
+      "path": "art/painted/relics/ash-jar.webp",
+      "sha256": "56dfc03ced47d77c92bbaefdb6fc91017b250d8e09d1825755ce2f110aac5618",
+      "sourceCrop": [
+        2,
+        801,
+        416,
+        1252
+      ],
+      "width": 384
+    },
     "relic:axe": {
       "batch": "relics-01",
       "bytes": 22106,
@@ -499,6 +522,20 @@
         2,
         804,
         416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:deep-vessel": {
+      "batch": "relics-07",
+      "bytes": 32632,
+      "height": 384,
+      "path": "art/painted/relics/deep-vessel.webp",
+      "sha256": "8b615f3a48e09c81b69026a44b5fb94c1a2f81d712e0533c0b672ef4eb285b2f",
+      "sourceCrop": [
+        420,
+        801,
+        834,
         1252
       ],
       "width": 384
@@ -769,6 +806,34 @@
       ],
       "width": 384
     },
+    "relic:mire-chain": {
+      "batch": "relics-07",
+      "bytes": 30722,
+      "height": 384,
+      "path": "art/painted/relics/mire-chain.webp",
+      "sha256": "3308d8909c2ea547ea7e5c1bc0f000b704e50d249a2c3f576c2e6044e1c2b2b8",
+      "sourceCrop": [
+        2,
+        412,
+        416,
+        797
+      ],
+      "width": 384
+    },
+    "relic:mirror-buckler": {
+      "batch": "relics-07",
+      "bytes": 26946,
+      "height": 384,
+      "path": "art/painted/relics/mirror-buckler.webp",
+      "sha256": "dd2641c32a15178c6c75f10cc2f4b4eaabe42fa8954a4dc76227ec4e6279e6a3",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        408
+      ],
+      "width": 384
+    },
     "relic:mist-cloth": {
       "batch": "relics-05",
       "bytes": 30984,
@@ -811,6 +876,20 @@
       ],
       "width": 384
     },
+    "relic:moth-mask": {
+      "batch": "relics-07",
+      "bytes": 34538,
+      "height": 384,
+      "path": "art/painted/relics/moth-mask.webp",
+      "sha256": "a5b3eaf1fed54a92826d69a4eff299f02b3bb3626398b4ffcfcfa4c1e69bc5e1",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        408
+      ],
+      "width": 384
+    },
     "relic:moth-wraps": {
       "batch": "relics-05",
       "bytes": 39968,
@@ -836,6 +915,20 @@
         2,
         834,
         416
+      ],
+      "width": 384
+    },
+    "relic:oath-thread": {
+      "batch": "relics-07",
+      "bytes": 28518,
+      "height": 384,
+      "path": "art/painted/relics/oath-thread.webp",
+      "sha256": "b261ec6f789ec4c3c3e7003e66ab74ef52b08bec4d665c374073a8d00153244d",
+      "sourceCrop": [
+        420,
+        412,
+        834,
+        797
       ],
       "width": 384
     },
@@ -895,6 +988,20 @@
       ],
       "width": 384
     },
+    "relic:pilgrim-shoes": {
+      "batch": "relics-07",
+      "bytes": 42922,
+      "height": 384,
+      "path": "art/painted/relics/pilgrim-shoes.webp",
+      "sha256": "67c492a4c5b2f72583ea8ddac89b66f7e8f84c84512282343c597fb9e0fede26",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        408
+      ],
+      "width": 384
+    },
     "relic:plate": {
       "batch": "relics-01",
       "bytes": 50882,
@@ -951,6 +1058,20 @@
       ],
       "width": 384
     },
+    "relic:salt-jar": {
+      "batch": "relics-07",
+      "bytes": 23302,
+      "height": 384,
+      "path": "art/painted/relics/salt-jar.webp",
+      "sha256": "a6d2b12ea2699db96d154872253827dc2d0391a39ba3fa19d50b2aa12fed7c47",
+      "sourceCrop": [
+        838,
+        412,
+        1252,
+        797
+      ],
+      "width": 384
+    },
     "relic:scarlet-opal": {
       "batch": "relics-06-select",
       "bytes": 26868,
@@ -962,6 +1083,20 @@
         2,
         834,
         416
+      ],
+      "width": 384
+    },
+    "relic:sealed-night": {
+      "batch": "relics-07",
+      "bytes": 33246,
+      "height": 384,
+      "path": "art/painted/relics/sealed-night.webp",
+      "sha256": "e8533030d558e3b6574d4fea1f053bc254ca1109c9859118172d914ddc735888",
+      "sourceCrop": [
+        838,
+        801,
+        1252,
+        1252
       ],
       "width": 384
     },

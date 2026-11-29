@@ -902,6 +902,11 @@
       "sha256": "7717085639c9dc840444a581bd38ef74a1a73bc846e7af3b10bc2f353d835fb7",
       "bytes": 18534
     },
+    "painted:relic:ash-jar": {
+      "path": "art/painted/relics/ash-jar.webp",
+      "sha256": "56dfc03ced47d77c92bbaefdb6fc91017b250d8e09d1825755ce2f110aac5618",
+      "bytes": 29238
+    },
     "painted:relic:axe": {
       "path": "art/painted/relics/axe.webp",
       "sha256": "777ca7a8361ff9f648849937491f752c9e531215dd92efde58385ec75310b54a",
@@ -941,6 +946,11 @@
       "path": "art/painted/relics/cinder-greaves.webp",
       "sha256": "7b89457cda76c30d52541df9815d91a58c84ce1f2d640c02c04b7eb76d614646",
       "bytes": 32958
+    },
+    "painted:relic:deep-vessel": {
+      "path": "art/painted/relics/deep-vessel.webp",
+      "sha256": "8b615f3a48e09c81b69026a44b5fb94c1a2f81d712e0533c0b672ef4eb285b2f",
+      "bytes": 32632
     },
     "painted:relic:duskbrand": {
       "path": "art/painted/relics/duskbrand.webp",
@@ -1037,6 +1047,16 @@
       "sha256": "1d0c86b2b3f252ed571254f6294da5ae4a5958488fb3f859dffb259b5f8856ec",
       "bytes": 47680
     },
+    "painted:relic:mire-chain": {
+      "path": "art/painted/relics/mire-chain.webp",
+      "sha256": "3308d8909c2ea547ea7e5c1bc0f000b704e50d249a2c3f576c2e6044e1c2b2b8",
+      "bytes": 30722
+    },
+    "painted:relic:mirror-buckler": {
+      "path": "art/painted/relics/mirror-buckler.webp",
+      "sha256": "dd2641c32a15178c6c75f10cc2f4b4eaabe42fa8954a4dc76227ec4e6279e6a3",
+      "bytes": 26946
+    },
     "painted:relic:mist-cloth": {
       "path": "art/painted/relics/mist-cloth.webp",
       "sha256": "e9c489599023c8d89df3c23fe8c534b540c7796e23d0cb3afd7445f26d709282",
@@ -1052,6 +1072,11 @@
       "sha256": "352b8f269d5f408f277d999ef2cce175f3b634961918ef8770b465d2f59c04f5",
       "bytes": 27014
     },
+    "painted:relic:moth-mask": {
+      "path": "art/painted/relics/moth-mask.webp",
+      "sha256": "a5b3eaf1fed54a92826d69a4eff299f02b3bb3626398b4ffcfcfa4c1e69bc5e1",
+      "bytes": 34538
+    },
     "painted:relic:moth-wraps": {
       "path": "art/painted/relics/moth-wraps.webp",
       "sha256": "f7f1f0ab88d2fe690d04a405f8d031440d995daa8173485b40f214294aedb1aa",
@@ -1061,6 +1086,11 @@
       "path": "art/painted/relics/nightglove.webp",
       "sha256": "84153805ba6a8a580f12aa5c3ade64093ef267f4590e12f838804c566028cc4d",
       "bytes": 42292
+    },
+    "painted:relic:oath-thread": {
+      "path": "art/painted/relics/oath-thread.webp",
+      "sha256": "b261ec6f789ec4c3c3e7003e66ab74ef52b08bec4d665c374073a8d00153244d",
+      "bytes": 28518
     },
     "painted:relic:oracle-crown": {
       "path": "art/painted/relics/oracle-crown.webp",
@@ -1082,6 +1112,11 @@
       "sha256": "89d89befa360eb861dfc27188c6776b5b2c11d44e1f97dc682f8750b4847712b",
       "bytes": 27258
     },
+    "painted:relic:pilgrim-shoes": {
+      "path": "art/painted/relics/pilgrim-shoes.webp",
+      "sha256": "67c492a4c5b2f72583ea8ddac89b66f7e8f84c84512282343c597fb9e0fede26",
+      "bytes": 42922
+    },
     "painted:relic:plate": {
       "path": "art/painted/relics/plate.webp",
       "sha256": "c34a6efc7f1241d4e0401fd302420f3dd322c67db5c174bc5a948bf539c2bf71",
@@ -1102,10 +1137,20 @@
       "sha256": "018b5fa3b819549852ef4264c6cf8451b52edeef7387b656ec035df59b06c7e3",
       "bytes": 14818
     },
+    "painted:relic:salt-jar": {
+      "path": "art/painted/relics/salt-jar.webp",
+      "sha256": "a6d2b12ea2699db96d154872253827dc2d0391a39ba3fa19d50b2aa12fed7c47",
+      "bytes": 23302
+    },
     "painted:relic:scarlet-opal": {
       "path": "art/painted/relics/scarlet-opal.webp",
       "sha256": "d26c58b746859b1cb58c3b9944f0a5f5262935d6e971beda60d7d8f2da4ac055",
       "bytes": 26868
+    },
+    "painted:relic:sealed-night": {
+      "path": "art/painted/relics/sealed-night.webp",
+      "sha256": "e8533030d558e3b6574d4fea1f053bc254ca1109c9859118172d914ddc735888",
+      "bytes": 33246
     },
     "painted:relic:sigil": {
       "path": "art/painted/relics/sigil.webp",
@@ -1243,31 +1288,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:ash-jar": {
-      "path": "art/rendered/relics/ash-jar.webp",
-      "sha256": "d32a9ed95baa7e47c07923ccab6c2ebc0bab65205576f4e6c9690856991cede6",
-      "bytes": 13408,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:ashen-sun": {
       "path": "art/rendered/relics/ashen-sun.webp",
       "sha256": "1feb1f6f404193b0c568bc6b18f925573eb5a980fb4e986a2d22c91a26198893",
       "bytes": 10726,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:axe": {
-      "path": "art/rendered/relics/axe.webp",
-      "sha256": "f1fdc85e1f4f7422750ed3524cbda73745d5a02639caa86b671dab2344035d7b",
-      "bytes": 10092,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:basalt-fists": {
-      "path": "art/rendered/relics/basalt-fists.webp",
-      "sha256": "a4333289c04db6bfe881fb4d5dd8d05b6b8b06566e3780d43e28d72b45466797",
-      "bytes": 12334,
       "width": 384,
       "height": 384
     },
@@ -1292,38 +1316,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:bloodsteel": {
-      "path": "art/rendered/relics/bloodsteel.webp",
-      "sha256": "83ec892152c26a7806ce821e4f14642db6f4c43f9c9777c34183b2309050bf6e",
-      "bytes": 8846,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:bloodstep": {
-      "path": "art/rendered/relics/bloodstep.webp",
-      "sha256": "44054fc067097502ab57d96ff800f0dd52182afd4fb43b269f6e0a8aeed1e979",
-      "bytes": 11534,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:bone": {
-      "path": "art/rendered/relics/bone.webp",
-      "sha256": "a277379a35f52f5eff658bc2690c54afa1ac39c2ca31d0a216b56d029a71912e",
-      "bytes": 15740,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:bone-carapace": {
       "path": "art/rendered/relics/bone-carapace.webp",
       "sha256": "680b09376ca8359ffa4d0c91138411429acdd914aca3db97266227563c704f7f",
       "bytes": 13838,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:bramble-cowl": {
-      "path": "art/rendered/relics/bramble-cowl.webp",
-      "sha256": "eb644f73cec7681f8562bf18d4a0c59f1c7ab674aaf4e091a5e074c63c84e50c",
-      "bytes": 11074,
       "width": 384,
       "height": 384
     },
@@ -1338,20 +1334,6 @@
       "path": "art/rendered/relics/brine-flask.webp",
       "sha256": "7721bca6f9067be937fc9bdf82feb2dd9c7f6139b96cfbc6ed7573762b2254da",
       "bytes": 13544,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:buckler": {
-      "path": "art/rendered/relics/buckler.webp",
-      "sha256": "f182fe89cd26df2b454d9259e965deddb04e219eab22e388ee317bc0e970f4b8",
-      "bytes": 14404,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:cinder-greaves": {
-      "path": "art/rendered/relics/cinder-greaves.webp",
-      "sha256": "82f868a7b6906efd3a44c3a728eb493da45cbe783d18ac00f623503d2916b6ef",
-      "bytes": 12802,
       "width": 384,
       "height": 384
     },
@@ -1376,31 +1358,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:deep-vessel": {
-      "path": "art/rendered/relics/deep-vessel.webp",
-      "sha256": "41abdb9e9247e0e2802eaa8655607778559de5cb290bd17d8466c26a100625ce",
-      "bytes": 13458,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:duskbrand": {
-      "path": "art/rendered/relics/duskbrand.webp",
-      "sha256": "762c4b5669e1bc1f21f013fc4e1f8b945d5f14388afe87fe5de439f9d07a354d",
-      "bytes": 8822,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:echo-vessel": {
       "path": "art/rendered/relics/echo-vessel.webp",
       "sha256": "d0afe26f88a330fa2c2bf0827fe0d78c4458412e402936221618805cd2f59eb5",
       "bytes": 14376,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:eclipse-lamp": {
-      "path": "art/rendered/relics/eclipse-lamp.webp",
-      "sha256": "4bdf4d0dc8260a98c1280e396539c23cd12cbf27cd781ea98d461d848d39cc4c",
-      "bytes": 13302,
       "width": 384,
       "height": 384
     },
@@ -1415,55 +1376,6 @@
       "path": "art/rendered/relics/ember-token.webp",
       "sha256": "d8f4f92de82f415d00d104613443f39dbda6e85919b955faf2b89d252eeafc7e",
       "bytes": 13048,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:emberguard": {
-      "path": "art/rendered/relics/emberguard.webp",
-      "sha256": "79585e4bb7553fd9c790c0eeab57cfa012cd6dee6a49c49b4d60e08f8c479db2",
-      "bytes": 14432,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:emberlight": {
-      "path": "art/rendered/relics/emberlight.webp",
-      "sha256": "9abf8a789e1699bf08b1cbaa54d3a61e50c0c234587add47d794f996090ff304",
-      "bytes": 11090,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:eye": {
-      "path": "art/rendered/relics/eye.webp",
-      "sha256": "b1b4b0374e1cb0159cf72e6fd0453bc1e6ad7d9a006a3e9fcf314fc4ce60e8e4",
-      "bytes": 11844,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:fang": {
-      "path": "art/rendered/relics/fang.webp",
-      "sha256": "3685e27ec3c65db107066b566c4db91d1aea37cb92b3d6a4220ab4ea63d089ae",
-      "bytes": 10920,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:frost-soles": {
-      "path": "art/rendered/relics/frost-soles.webp",
-      "sha256": "273dcc77146e5fd60fd98cdbc5e72b3621482623bdc110eb2c4bcad57627d7c0",
-      "bytes": 12634,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:gauntlets": {
-      "path": "art/rendered/relics/gauntlets.webp",
-      "sha256": "72fc752f4c99f405210abf99d7d5768e36bcc762c4327cb775e7100feaf8cbff",
-      "bytes": 12894,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:glass-needle": {
-      "path": "art/rendered/relics/glass-needle.webp",
-      "sha256": "5bf8755ab9059ac641da9202c4035cc958a60f86aa3535d81a357c0f59b977dd",
-      "bytes": 8852,
       "width": 384,
       "height": 384
     },
@@ -1488,38 +1400,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:greaves": {
-      "path": "art/rendered/relics/greaves.webp",
-      "sha256": "a9330a47ce83e5270021a20ba0450716bd12fe8e6437b440df605e0d7a9075b8",
-      "bytes": 10772,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:hide": {
-      "path": "art/rendered/relics/hide.webp",
-      "sha256": "e08d9db705b01520dfb99c59f1bf47661bdfd5199fc435dc29d78770651f1cf4",
-      "bytes": 13076,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:hollow-helm": {
       "path": "art/rendered/relics/hollow-helm.webp",
       "sha256": "226c3d2793519ade4cc000b31d926ef5a9aa012d7cbc3c0119c02c42ea20c632",
       "bytes": 11400,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:hollowheart": {
-      "path": "art/rendered/relics/hollowheart.webp",
-      "sha256": "cd1ff419f995a75810aa35b96e1143faf616c956a54493cb183e75aa31036de6",
-      "bytes": 12248,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:hood": {
-      "path": "art/rendered/relics/hood.webp",
-      "sha256": "89f058cb9886d1a160fbada80df7cbbea7309d945aa0302ef1dd2f5300f8ae70",
-      "bytes": 10866,
       "width": 384,
       "height": 384
     },
@@ -1530,38 +1414,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:iron-vow": {
-      "path": "art/rendered/relics/iron-vow.webp",
-      "sha256": "5bb8d5d42154d15a5dd2a982d26e950cb33d31fe6a59a0622f03ea198244065b",
-      "bytes": 14040,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:ivory-visage": {
-      "path": "art/rendered/relics/ivory-visage.webp",
-      "sha256": "fe7ca53e38c7d008ffaf68c57fc0df4c344c285706b36408df472832313e188b",
-      "bytes": 14328,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:knife": {
-      "path": "art/rendered/relics/knife.webp",
-      "sha256": "45138f248734fe6ddcf70ad57459741f572f735e7ba5c79be8191a75a3bc3ad4",
-      "bytes": 9214,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:lantern-of-reeds": {
       "path": "art/rendered/relics/lantern-of-reeds.webp",
       "sha256": "4b54bf94a92c56193f2837f7f7624399cc05e9802210853a20b6f27d96e66959",
       "bytes": 10944,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:last-oath": {
-      "path": "art/rendered/relics/last-oath.webp",
-      "sha256": "2d1a7a38487eca8854383ab2b3a597547dd6f440028523f6c6c75eec22e70ba4",
-      "bytes": 10498,
       "width": 384,
       "height": 384
     },
@@ -1572,24 +1428,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:leggings": {
-      "path": "art/rendered/relics/leggings.webp",
-      "sha256": "501302a19540b30434ef7c475779c1f3ad6d287b83f9bf6d514dc5bfc0a042f1",
-      "bytes": 12564,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:lunar-splinter": {
       "path": "art/rendered/relics/lunar-splinter.webp",
       "sha256": "8d3d0fdd3c88d3c42b068b1db0aa47553bdc796079596c88288c42797521ad18",
       "bytes": 14692,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:mail": {
-      "path": "art/rendered/relics/mail.webp",
-      "sha256": "d1e3c157544bd35aa624ef5110e0e923d54fcddc00b1b9bbfae881adc775bfa4",
-      "bytes": 14092,
       "width": 384,
       "height": 384
     },
@@ -1607,59 +1449,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:mire-chain": {
-      "path": "art/rendered/relics/mire-chain.webp",
-      "sha256": "f75659e726096b405b53a640c4eb9d0aab0e5b7899d2296bb60804f698b26415",
-      "bytes": 9764,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:mirror-buckler": {
-      "path": "art/rendered/relics/mirror-buckler.webp",
-      "sha256": "a13da0d28c8066237930e7fe1248e24e7c623da49549a15a91e0a9f69953dfee",
-      "bytes": 16628,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:mist-cloth": {
-      "path": "art/rendered/relics/mist-cloth.webp",
-      "sha256": "3f823e427fa4a0115827880689e846377d86f354b66aaff756d52b632003b5d6",
-      "bytes": 13002,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:moonward": {
-      "path": "art/rendered/relics/moonward.webp",
-      "sha256": "f7b477ae528ca5b6e64793714aa90687053680ba7ad6020b9e679017f030f7a8",
-      "bytes": 14024,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:moss-token": {
       "path": "art/rendered/relics/moss-token.webp",
       "sha256": "ab3f404b47a91a15365d8bead19ba5e1410f160af0583db5539167cb0467742d",
       "bytes": 12478,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:moth-lantern": {
-      "path": "art/rendered/relics/moth-lantern.webp",
-      "sha256": "3392c9be61c7c6c7655fbaa0e8b6a26683916d4d1c69875a8a4cfd9fc036df8a",
-      "bytes": 13278,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:moth-mask": {
-      "path": "art/rendered/relics/moth-mask.webp",
-      "sha256": "f645063f053c8435ff9914b9aecc6a1f2fbd86a5f718cb5035df984d3b614344",
-      "bytes": 13788,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:moth-wraps": {
-      "path": "art/rendered/relics/moth-wraps.webp",
-      "sha256": "54c1582ad92cb37deb7b7cc1a7c6dcc09684de976fed41239bb21b813f4ddf01",
-      "bytes": 12742,
       "width": 384,
       "height": 384
     },
@@ -1670,41 +1463,6 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:nightglove": {
-      "path": "art/rendered/relics/nightglove.webp",
-      "sha256": "92c95dc4bdc61524b11fe833dc2abaa97cdfee2de05a7a029ba7924bf60c16dd",
-      "bytes": 11836,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:oath-thread": {
-      "path": "art/rendered/relics/oath-thread.webp",
-      "sha256": "511b3b8c074af7a5ddfc38ed8194d40033d174de23686c8ab64311b791a8f0a2",
-      "bytes": 10248,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:oracle-crown": {
-      "path": "art/rendered/relics/oracle-crown.webp",
-      "sha256": "cd743c71501c2c9fdf3b0e23d508d466cca2c3c9bb388cbeb5928f3cea290f18",
-      "bytes": 11512,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:oracle-shard": {
-      "path": "art/rendered/relics/oracle-shard.webp",
-      "sha256": "c365ee53e57e94733c1a1def474e7388806f2e74da24b9a9ff4b1916db46889a",
-      "bytes": 11922,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:pale-beacon": {
-      "path": "art/rendered/relics/pale-beacon.webp",
-      "sha256": "91ad570e2bf698a79a594393a634a8b873b74df06fe8bc31b81a83c97dbc2571",
-      "bytes": 10128,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:patched-shroud": {
       "path": "art/rendered/relics/patched-shroud.webp",
       "sha256": "4f3dcd2401f02287467f556aac6b24c31cc7d32111f51731aa3e230aca425135",
@@ -1712,52 +1470,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:pendant": {
-      "path": "art/rendered/relics/pendant.webp",
-      "sha256": "cd3aac740e9e69394dd104f9fa801495f4491db3a2c23cb8947ba75bb190312b",
-      "bytes": 9802,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:pilgrim-shoes": {
-      "path": "art/rendered/relics/pilgrim-shoes.webp",
-      "sha256": "9ee09ea90b0803b8c7feda355b87508b0ce6ea6a64db43373284a8de2c23e9c0",
-      "bytes": 11016,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:plate": {
-      "path": "art/rendered/relics/plate.webp",
-      "sha256": "09ccf60e77d8746c425c500a113002767e6aefdd864f16a9fafcc63ca124587d",
-      "bytes": 13740,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:quickstep": {
-      "path": "art/rendered/relics/quickstep.webp",
-      "sha256": "03496f67c7b44846e73b517107f54273511fe7e803b9dd46df8877b1c6360a65",
-      "bytes": 11454,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:quiet-bell": {
       "path": "art/rendered/relics/quiet-bell.webp",
       "sha256": "86856de76a9e0b9708df5085ad2d333dffdfab9436c2852a905cff83b2b67c30",
       "bytes": 12694,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:quiet-idol": {
-      "path": "art/rendered/relics/quiet-idol.webp",
-      "sha256": "b6326087120e57a1a6e8b5d87d7ad0f995e34d7d0a231f1a69681eeb133975ee",
-      "bytes": 12802,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:rapier": {
-      "path": "art/rendered/relics/rapier.webp",
-      "sha256": "76ac7ab94d3e35cc7fff16dc143cd44846a3a1b9bc04508599aff1aa3da81edc",
-      "bytes": 8354,
       "width": 384,
       "height": 384
     },
@@ -1803,45 +1519,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:salt-jar": {
-      "path": "art/rendered/relics/salt-jar.webp",
-      "sha256": "ebef36fafb9f837eb2069feccf24f0a16d48399eb4917c450d6b4687e7020b79",
-      "bytes": 14712,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:scarlet-opal": {
-      "path": "art/rendered/relics/scarlet-opal.webp",
-      "sha256": "0bc6125ef66107d404e54bd7628000b1f09c73ea61029a6e35db7084c1e2c96f",
-      "bytes": 14550,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:sealed-night": {
-      "path": "art/rendered/relics/sealed-night.webp",
-      "sha256": "e0305670a2a2e3d00c818bb4d0e44bae60b16ea42bfb297e7eaf3abec26c233f",
-      "bytes": 13498,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:shatter-script": {
       "path": "art/rendered/relics/shatter-script.webp",
       "sha256": "dae64c68f2fc955bd4b78675937f66114b51b9adff7e3af587ff730a0caed105",
       "bytes": 11860,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:sigil": {
-      "path": "art/rendered/relics/sigil.webp",
-      "sha256": "fd2a4675ac5f05b238410f77dea5e0d2c81900c523c5f1c7efebb6f8c53e0bd1",
-      "bytes": 11750,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:silverthread": {
-      "path": "art/rendered/relics/silverthread.webp",
-      "sha256": "9b46a8dd90dc9dad3d8bea43d3eeb749327a540d6e92c9900812c5c48f6d6e07",
-      "bytes": 10980,
       "width": 384,
       "height": 384
     },
@@ -1866,20 +1547,6 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:spurs": {
-      "path": "art/rendered/relics/spurs.webp",
-      "sha256": "7be3a6c82d38e945ad3d649f29f557e49cf6eb85ba1ffb9ab5374a5d0b34f6d7",
-      "bytes": 11450,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:starless": {
-      "path": "art/rendered/relics/starless.webp",
-      "sha256": "aa7d2dc692d82ba914c6390210bed7b565aec0497ed1323d1e66240599ec4380",
-      "bytes": 13998,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:starless-diamond": {
       "path": "art/rendered/relics/starless-diamond.webp",
       "sha256": "77985b9dc58c3271bead46cd5df6a53948c8e4e55d57495d5ed42ab706d37a8d",
@@ -1894,38 +1561,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:sundown-mail": {
-      "path": "art/rendered/relics/sundown-mail.webp",
-      "sha256": "b01f0c45facfe0d1637dbd26b986dc8284ebcb0afbae31fc362464398dea50ef",
-      "bytes": 13980,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:sunken-standard": {
       "path": "art/rendered/relics/sunken-standard.webp",
       "sha256": "1f0e61a1725978577bd1d9e22cccc795cd05f6865ddd211896c6453c35ccb8e2",
       "bytes": 7604,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:tome": {
-      "path": "art/rendered/relics/tome.webp",
-      "sha256": "c6d0f664d7a722e2a97e33b153dc9b08ebcfc0e56b5a45ec04342fca301016ca",
-      "bytes": 16720,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:treads": {
-      "path": "art/rendered/relics/treads.webp",
-      "sha256": "91e139126400a54e3fd13f7aaf356c792b768d5e03c0d1671ef266bb59cb761c",
-      "bytes": 9954,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:veil": {
-      "path": "art/rendered/relics/veil.webp",
-      "sha256": "e4acb96cf19cd41161bb8c77fc2986ef8affd4d1065d764c1e9a18d7d64fe707",
-      "bytes": 14304,
       "width": 384,
       "height": 384
     },
@@ -1982,13 +1621,6 @@
       "path": "art/rendered/relics/void-pearl.webp",
       "sha256": "8470e94d776842a94ef361113d254e36284878c01ed9fdbe1a5277647c8700c5",
       "bytes": 14656,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:wax-coat": {
-      "path": "art/rendered/relics/wax-coat.webp",
-      "sha256": "3625f5a1085d7aef88865061861a2474a1f3efcdc16ef81e70aa479e985aeb8b",
-      "bytes": 13586,
       "width": 384,
       "height": 384
     },

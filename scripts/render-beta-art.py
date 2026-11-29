@@ -102,10 +102,14 @@ def write_image(path,im):
     return {'path':path.relative_to(PUBLIC).as_posix(),'sha256':SHA(data),'bytes':len(data),'width':im.width,'height':im.height}
 def main():
     entries={}
+    painted=json.loads((ART/'painted/manifest.json').read_text())['entries'] if (ART/'painted/manifest.json').exists() else {}
     prior=json.loads((OUT/'manifest.json').read_text())['entries'] if (OUT/'manifest.json').exists() else {}
     for kind,folder in [('relic','relics'),('encounter','encounters'),('floor','floors')]:
         for path in sorted((ART/folder).glob('*.svg')):
             ident=path.stem
+            if kind=='relic' and f'relic:{ident}' in painted:
+                (OUT/folder/(ident+'.webp')).unlink(missing_ok=True)
+                continue
             old=prior.get(f'{kind}:{ident}')
             if old and old['sourceSha256']==SHA(path.read_bytes()) and (PUBLIC/old['path']).exists() and SHA((PUBLIC/old['path']).read_bytes())==old['sha256']:
                 entries[f'{kind}:{ident}']=old

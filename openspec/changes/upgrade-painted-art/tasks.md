@@ -14,3 +14,5 @@
 - [ ] Remaining 75 equipment paintings, 33 breed illustrations and individual encounter artwork.
 - [x] v0.36: fourteen additional painted relics and validated selective atlas import.
 - [ ] Remaining 61 relic paintings, 33 distinct breed images and special encounter artwork; optimize packaging before exceeding 6 MB runtime budget.
+- [x] v0.37: nine painted relics, retire redundant textured raster copies without changing painted quality, preserve vector fallback and enforce unchanged 6 MB budget in unit tests.
+- [ ] Remaining 52 relics, 33 breed images and individual encounter illustrations; continue checking runtime budget and full offline acceptance.

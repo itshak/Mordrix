@@ -46,6 +46,7 @@ if(existsSync(renderedPath)){
  const m=JSON.parse(readFileSync(renderedPath,'utf8'));
  if(m.version!==1)throw Error('Invalid rendered manifest');
  for(const [key,e] of Object.entries(m.entries) as [string,{path:string;sha256:string;bytes:number;width:number;height:number;source:string;sourceSha256:string}][]){
+  if(key.startsWith('relic:')&&entries['painted:'+key])throw Error('Redundant textured relic: '+key+'; run render-beta-art.py to retire it');
   const original=entries[key],scene=/^scene:(ashen|silted|veiled|silence)$/.exec(key);
   if(!original&&!scene)throw Error('Unknown rendered identity '+key);
   if(original&&!original.path.endsWith('.svg'))throw Error('Invalid rendered source '+key);

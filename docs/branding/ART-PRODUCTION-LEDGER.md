@@ -2,19 +2,10 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 50/111 painted. Base creatures: 22/22 painted. Runtime assets: 358, 5417784 bytes.
+Equipment: 59/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 4974146 bytes.
 
-## Missing equipment (61)
+## Missing equipment (52)
 
-- [ ] pilgrim-shoes — Pilgrim Shoes (boots)
-- [ ] mirror-buckler — Mirror Buckler (offhand)
-- [ ] moth-mask — Moth Mask (mask)
-- [ ] mire-chain — Mire Chain (necklace)
-- [ ] oath-thread — Oath Thread (necklace)
-- [ ] salt-jar — Salt Jar (jar)
-- [ ] ash-jar — Ash Jar (jar)
-- [ ] deep-vessel — Deep Vessel (jar)
-- [ ] sealed-night — Sealed Night (jar)
 - [ ] smoke-quartz — Smoke Quartz (gem)
 - [ ] blood-prism — Blood Prism (gem)
 - [ ] lunar-splinter — Lunar Splinter (gem)
