@@ -46,7 +46,7 @@ The UI SHALL present offers, replacement, costs, rarity, sacrifices and active t
 - **THEN** choices, costs and target controls remain readable, reachable and equivalent.
 
 ### Requirement: Hosted validation
-The project SHALL run deterministic fixtures, economy simulations, replay checks, accessibility tests, complete browser/OS matrix and comparable benchmarks on GitHub Actions.
+The project SHALL run deterministic fixtures, economy simulations, replay checks, accessibility tests, complete browser/OS correctness matrix on GitHub Actions; performance acceptance is deferred until the original asset-backed demo.
 #### Scenario: Release gate
 - **WHEN** any mandatory verification remains unpassed
 - **THEN** the reward milestone is not merged, archived or deployed as accepted.

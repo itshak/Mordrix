@@ -30,4 +30,4 @@ Stat choice records exact deltas for each offer. Standard positive, compromise p
 
 ### 6. Verification and sequencing
 
-Pure reducer transaction tests first, then item/active/stat integration, then UI, then economy simulation and hosted benchmarks. Keep M1 baselines and add explicit workloads for opening, reroll, replacement, target validation and replay mid-session; new metrics establish baselines and do not exempt existing regression gates. Run full GitHub OS/browser matrix before deployment, no merging or archival until validated. Preserve M1 branch while proposal review is pending.
+Pure reducer transaction tests first, then item/active/stat integration, then UI, then economy simulation and hosted correctness tests. Retain M1 baselines for the deferred performance phase and plan explicit workloads for opening, reroll, replacement, target validation and replay mid-session; new metrics establish baselines and do not exempt existing regression gates. Run full GitHub OS/browser correctness matrix before deployment, no merging or archival until validated. Preserve M1 branch while proposal review is pending.

@@ -2,7 +2,7 @@
 
 M1 establishes deterministic combat. M2 must make equipment choices and resource management the core of a build, not merely enlarge the current static item list. The source-linked reference progression and UI specs identify 15 slots, rarity-dependent treasure fees, two choices, stat trade-offs, and reusable/consumable effects. The four-room demo economy cannot adopt full-campaign prices without calibration.
 
-This is a draft prepared while M1 hosted acceptance is pending. Do not apply before M1 review and verified deployment.
+This is a draft prepared while M1 hosted acceptance is pending. Owner decision 2026-11-29: start M2 implementation in parallel with outstanding M1 correctness acceptance.
 
 ## What Changes
 
