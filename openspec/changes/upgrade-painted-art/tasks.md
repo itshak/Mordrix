@@ -8,3 +8,5 @@
 - [ ] Remaining 102 individually painted relics, distinct breed and encounter portraits; visual and device acceptance.
 - [x] v0.33: nine more painted equipment entries; default lantern, boots, hood, hands, legs, shield and mask. Preserve explicit grid provenance and verify crop/alpha conversion.
 - [ ] Complete remaining 93 painted relics and distinct creature variant/encounter art.
+- [x] v0.34: nine additional painted relics, including tome, sigil, Bloodsteel Edge and Moonward Shell; exact remaining registry ledger.
+- [ ] Remaining 84 individual equipment paintings, 33 breed illustrations, special encounter art and final visual review.
