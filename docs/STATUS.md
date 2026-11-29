@@ -82,3 +82,6 @@ v0.33 browser follow-up: desktop full asset decode passed; all four targeted des
 
 ### v0.34 — painted relics batch 03
 Nine new original paintings, now 27/111 equipment items and 22 base enemy portraits. Added an explicit production ledger of 84 remaining equipment IDs and 33 distinct breed images. 104 unit tests, eight Python artwork tests, four targeted Chromium desktop/mobile artwork checks, lint/build and 14 OpenSpec validations passed. Previous v0.33 matrix reported all 15 jobs successful. Five unsuitable generated overview/sprite-sheet outputs excluded; remaining artwork is not finished. No gameplay changes; 335 runtime assets, 4.70 MB.
+
+### v0.35 — painted relics batch 04
+Nine additional original equipment paintings, including Silver Thread, Nightweave Gloves, three weapons, three armor pieces and Moth Lantern. 36/111 equipment paintings; 75 remain, plus 33 breed illustrations. 104 game tests, eight Python artwork tests, four desktop/mobile browser artwork checks, lint/build and 14 OpenSpec validations passed. Runtime 4,946,044 bytes, below 6 MB budget; no gameplay changes. Two overview posters excluded. Automated production ledger added.

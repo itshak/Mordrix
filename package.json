@@ -21,7 +21,9 @@
     "modes:study": "node --experimental-strip-types scripts/mode-study.ts",
     "challenges:study": "node --experimental-strip-types scripts/challenge-study.ts",
     "assets:generate": "node --experimental-strip-types scripts/generate-assets.ts",
-    "bench:assets": "node --experimental-strip-types scripts/asset-performance.ts"
+    "bench:assets": "node --experimental-strip-types scripts/asset-performance.ts",
+    "assets:ledger": "node --experimental-strip-types scripts/art-production-ledger.ts",
+    "assets:ledger:check": "node --experimental-strip-types scripts/art-production-ledger.ts --check"
   },
   "dependencies": {
     "@react-spring/three": "10.1.2",

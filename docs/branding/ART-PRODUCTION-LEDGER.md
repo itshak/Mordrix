@@ -2,17 +2,10 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-## Missing equipment (84)
+Equipment: 36/111 painted. Base creatures: 22/22 painted. Runtime assets: 344, 4946044 bytes.
 
-- [ ] silverthread — Silver Thread (necklace)
-- [ ] nightglove — Nightweave Gloves (hands)
-- [ ] duskbrand — Duskbrand (weapon)
-- [ ] glass-needle — Glass Needle (weapon)
-- [ ] last-oath — Last Oath (weapon)
-- [ ] wax-coat — Waxen Coat (armor)
-- [ ] iron-vow — Iron Vow (armor)
-- [ ] sundown-mail — Sundown Mail (armor)
-- [ ] moth-lantern — Moth Lantern (light)
+## Missing equipment (75)
+
 - [ ] pale-beacon — Pale Beacon (light)
 - [ ] eclipse-lamp — Eclipse Lamp (light)
 - [ ] bramble-cowl — Bramble Cowl (head)

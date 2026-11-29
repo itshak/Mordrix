@@ -10,3 +10,5 @@
 - [ ] Complete remaining 93 painted relics and distinct creature variant/encounter art.
 - [x] v0.34: nine additional painted relics, including tome, sigil, Bloodsteel Edge and Moonward Shell; exact remaining registry ledger.
 - [ ] Remaining 84 individual equipment paintings, 33 breed illustrations, special encounter art and final visual review.
+- [x] v0.35: nine additional equipment paintings and reproducible registry-based art ledger.
+- [ ] Remaining 75 equipment paintings, 33 breed illustrations and individual encounter artwork.
