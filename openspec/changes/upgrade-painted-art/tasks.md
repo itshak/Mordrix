@@ -6,3 +6,5 @@
 
 - [x] v0.32: import nine original painted early-game relics, preserve source and explicit crop mapping, verify real offer/equipped art and layered fallback, retain 6 MB budget.
 - [ ] Remaining 102 individually painted relics, distinct breed and encounter portraits; visual and device acceptance.
+- [x] v0.33: nine more painted equipment entries; default lantern, boots, hood, hands, legs, shield and mask. Preserve explicit grid provenance and verify crop/alpha conversion.
+- [ ] Complete remaining 93 painted relics and distinct creature variant/encounter art.

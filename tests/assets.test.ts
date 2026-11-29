@@ -14,7 +14,7 @@ const manifest=JSON.parse(readFileSync('public/art/manifest.json','utf8')) as {v
 test('asset registry covers every creature, relic, encounter and cue, with verified bytes and no external references',()=>{
  const installed=existsSync('public/art/painted/manifest.json')?JSON.parse(readFileSync('public/art/painted/manifest.json','utf8')).entries:{};
  const rendered=JSON.parse(readFileSync('public/art/rendered/manifest.json','utf8')).entries;
- assert.equal(Object.keys(installed).filter(k=>k.startsWith('enemy:')).length,enemies.length);assert.equal(Object.keys(installed).filter(k=>k.startsWith('relic:')).length,9);
+ assert.equal(Object.keys(installed).filter(k=>k.startsWith('enemy:')).length,enemies.length);for(const id of ['knife','axe','rapier','hide','plate','mail','eye','bone','fang','treads','spurs','greaves','emberlight','hood','gauntlets','leggings','buckler','veil'])assert.ok(installed['relic:'+id],'Missing painted relic '+id);
  assert.equal(Object.keys(rendered).length,items.length+Object.keys(encounters).length+floors.length*2);
  const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);

@@ -35,6 +35,15 @@
         "sha256": "3d6377f53c58a152310e72dfb8b1b4acee8a86cc87fc64a0fb4e2bb3c2f3820a",
         "width": 1254
       }
+    },
+    "relics-02": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-02.png",
+        "sha256": "a2d42879c75ddd2cd15a0015528072c7872f53769b3bd56af3259eab700e6631",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -374,6 +383,34 @@
       ],
       "width": 384
     },
+    "relic:buckler": {
+      "batch": "relics-02",
+      "bytes": 26914,
+      "height": 384,
+      "path": "art/painted/relics/buckler.webp",
+      "sha256": "39c9db0ddea91321ea34b21b3e91f62251a82f04ee0564d4fddd3a5f852f0586",
+      "sourceCrop": [
+        420,
+        792,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:emberlight": {
+      "batch": "relics-02",
+      "bytes": 26302,
+      "height": 384,
+      "path": "art/painted/relics/emberlight.webp",
+      "sha256": "e666ef700b37731ff19682515f0b1e899954affa5782706f7fa34633434145ac",
+      "sourceCrop": [
+        2,
+        392,
+        416,
+        788
+      ],
+      "width": 384
+    },
     "relic:eye": {
       "batch": "relics-01",
       "bytes": 20486,
@@ -402,6 +439,34 @@
       ],
       "width": 384
     },
+    "relic:gauntlets": {
+      "batch": "relics-02",
+      "bytes": 44956,
+      "height": 384,
+      "path": "art/painted/relics/gauntlets.webp",
+      "sha256": "9511f327a82d42b52434c5a69022a9755abd08715990f990a613841b369d54c1",
+      "sourceCrop": [
+        838,
+        392,
+        1252,
+        788
+      ],
+      "width": 384
+    },
+    "relic:greaves": {
+      "batch": "relics-02",
+      "bytes": 42098,
+      "height": 384,
+      "path": "art/painted/relics/greaves.webp",
+      "sha256": "7dff17675e5139c03ff45be8a983354863abf9b2472e4c10e8c423348e875d5d",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        388
+      ],
+      "width": 384
+    },
     "relic:hide": {
       "batch": "relics-01",
       "bytes": 40798,
@@ -416,6 +481,20 @@
       ],
       "width": 384
     },
+    "relic:hood": {
+      "batch": "relics-02",
+      "bytes": 27764,
+      "height": 384,
+      "path": "art/painted/relics/hood.webp",
+      "sha256": "1cd2266e850021d31989605fca58c6fbd5c511776c5185801fb0a29b816b64f8",
+      "sourceCrop": [
+        420,
+        392,
+        834,
+        788
+      ],
+      "width": 384
+    },
     "relic:knife": {
       "batch": "relics-01",
       "bytes": 17906,
@@ -427,6 +506,20 @@
         2,
         416,
         416
+      ],
+      "width": 384
+    },
+    "relic:leggings": {
+      "batch": "relics-02",
+      "bytes": 35656,
+      "height": 384,
+      "path": "art/painted/relics/leggings.webp",
+      "sha256": "ce220a1235a6d0f9d36237a5b66b464c68ab1442c903509ccc92d83a92893858",
+      "sourceCrop": [
+        2,
+        792,
+        416,
+        1252
       ],
       "width": 384
     },
@@ -469,6 +562,48 @@
         2,
         1252,
         416
+      ],
+      "width": 384
+    },
+    "relic:spurs": {
+      "batch": "relics-02",
+      "bytes": 42564,
+      "height": 384,
+      "path": "art/painted/relics/spurs.webp",
+      "sha256": "3db9823bc30447745a44923b133f6a4c2a443a0d16b70ee36eefe10a039a54cf",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        388
+      ],
+      "width": 384
+    },
+    "relic:treads": {
+      "batch": "relics-02",
+      "bytes": 39686,
+      "height": 384,
+      "path": "art/painted/relics/treads.webp",
+      "sha256": "0dd9ac8518a1b663ee2edc9250b97b100fb11d245e86b76466d9dbd5f4cbf016",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        388
+      ],
+      "width": 384
+    },
+    "relic:veil": {
+      "batch": "relics-02",
+      "bytes": 28102,
+      "height": 384,
+      "path": "art/painted/relics/veil.webp",
+      "sha256": "ba500a2f0eae29a46d98f9c1fc0c0a61a5714749049b91ca2edd743126dd4232",
+      "sourceCrop": [
+        838,
+        792,
+        1252,
+        1252
       ],
       "width": 384
     }

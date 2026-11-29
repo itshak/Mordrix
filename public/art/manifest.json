@@ -912,6 +912,16 @@
       "sha256": "d1a755e9cb4b425080406373171cd9550813327ab360f92bc06ee99eab00f18f",
       "bytes": 22610
     },
+    "painted:relic:buckler": {
+      "path": "art/painted/relics/buckler.webp",
+      "sha256": "39c9db0ddea91321ea34b21b3e91f62251a82f04ee0564d4fddd3a5f852f0586",
+      "bytes": 26914
+    },
+    "painted:relic:emberlight": {
+      "path": "art/painted/relics/emberlight.webp",
+      "sha256": "e666ef700b37731ff19682515f0b1e899954affa5782706f7fa34633434145ac",
+      "bytes": 26302
+    },
     "painted:relic:eye": {
       "path": "art/painted/relics/eye.webp",
       "sha256": "3f0e23b2ffb1c80c2ef9b43449c9b74d6726bf0fe04e41a2e67a93b3ad3d426f",
@@ -922,15 +932,35 @@
       "sha256": "894d3000f8fb6811a53f01cc84610dc1780489af9b3e6ac952472af7364451f5",
       "bytes": 13802
     },
+    "painted:relic:gauntlets": {
+      "path": "art/painted/relics/gauntlets.webp",
+      "sha256": "9511f327a82d42b52434c5a69022a9755abd08715990f990a613841b369d54c1",
+      "bytes": 44956
+    },
+    "painted:relic:greaves": {
+      "path": "art/painted/relics/greaves.webp",
+      "sha256": "7dff17675e5139c03ff45be8a983354863abf9b2472e4c10e8c423348e875d5d",
+      "bytes": 42098
+    },
     "painted:relic:hide": {
       "path": "art/painted/relics/hide.webp",
       "sha256": "434631d8c5a29cab81adf45e354ce11ffd5007ea618253134b9439935e2e158c",
       "bytes": 40798
     },
+    "painted:relic:hood": {
+      "path": "art/painted/relics/hood.webp",
+      "sha256": "1cd2266e850021d31989605fca58c6fbd5c511776c5185801fb0a29b816b64f8",
+      "bytes": 27764
+    },
     "painted:relic:knife": {
       "path": "art/painted/relics/knife.webp",
       "sha256": "8d088b5a964c363145f66e84aaf7b61448c0872fdbac5f9fc7789af4808dd76a",
       "bytes": 17906
+    },
+    "painted:relic:leggings": {
+      "path": "art/painted/relics/leggings.webp",
+      "sha256": "ce220a1235a6d0f9d36237a5b66b464c68ab1442c903509ccc92d83a92893858",
+      "bytes": 35656
     },
     "painted:relic:mail": {
       "path": "art/painted/relics/mail.webp",
@@ -946,6 +976,21 @@
       "path": "art/painted/relics/rapier.webp",
       "sha256": "018b5fa3b819549852ef4264c6cf8451b52edeef7387b656ec035df59b06c7e3",
       "bytes": 14818
+    },
+    "painted:relic:spurs": {
+      "path": "art/painted/relics/spurs.webp",
+      "sha256": "3db9823bc30447745a44923b133f6a4c2a443a0d16b70ee36eefe10a039a54cf",
+      "bytes": 42564
+    },
+    "painted:relic:treads": {
+      "path": "art/painted/relics/treads.webp",
+      "sha256": "0dd9ac8518a1b663ee2edc9250b97b100fb11d245e86b76466d9dbd5f4cbf016",
+      "bytes": 39686
+    },
+    "painted:relic:veil": {
+      "path": "art/painted/relics/veil.webp",
+      "sha256": "ba500a2f0eae29a46d98f9c1fc0c0a61a5714749049b91ca2edd743126dd4232",
+      "bytes": 28102
     },
     "rendered:encounter:cache": {
       "path": "art/rendered/encounters/cache.webp",
