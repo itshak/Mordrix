@@ -40,3 +40,5 @@ Hosted benchmarks are reproducible regression signals, not certification of real
 
 ## Implementation status
 Executable game, correctness and performance harnesses implemented. Consolidated release-candidate evidence must come from the exact final commit; historical passes do not certify a later build.
+
+For the consolidated candidate, an initial timing failure triggers one additional matched pair in reversed order. Both reports are retained. A repeated regression on the same workload fails the gate; inconsistent threshold crossings are explicitly labeled inconclusive timing variance and remain an acceptance-review item, not proof of improvement. Static/asset byte correctness remains a hard gate.

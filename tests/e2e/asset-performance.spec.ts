@@ -24,6 +24,7 @@ test('asset-backed campaign production measurements',async({page,browser},info)=
   if(i)frames.push(...f);
   await expect.poll(async()=>Number(await canvas.getAttribute('data-textures')??0)).toBeGreaterThan(0);
   textures.push(Number(await canvas.getAttribute('data-textures')));geometries.push(Number(await canvas.getAttribute('data-geometries')));calls.push(Number(await canvas.getAttribute('data-draw-calls')));canvases.push(await page.locator('canvas').count());
+  await page.getByRole('button',{name:'Close detailed action controls'}).click();
   await page.getByRole('button',{name:/Settings/}).first().click();await page.getByRole('button',{name:'New run',exact:true}).click();
  }
  const bundle=readdirSync('dist/assets').map(f=>readFileSync('dist/assets/'+f));

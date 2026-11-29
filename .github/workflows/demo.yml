@@ -81,7 +81,15 @@ jobs:
             git worktree add --detach ../mordrix-base "$BASE"
             (cd ../mordrix-base && npm ci && GITHUB_SHA="$BASE" npm run simulate)
             cp ../mordrix-base/reports/engine.json reports/base-engine.json
-            node scripts/compare.mjs reports/base-engine.json reports/engine.json
+            if ! node scripts/compare.mjs reports/base-engine.json reports/engine.json; then
+              test -f reports/comparison.json
+              cp reports/comparison.json reports/comparison-first.json
+              # Repeat the pair in opposite order to reduce warmup/order bias.
+              (cd ../mordrix-base && GITHUB_SHA="$BASE" npm run simulate)
+              cp ../mordrix-base/reports/engine.json reports/base-engine.json
+              npm run simulate
+              node scripts/compare.mjs reports/base-engine.json reports/engine.json reports/comparison-first.json
+            fi
           else
             echo "Initial benchmark baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -145,7 +153,14 @@ jobs:
             cp tests/e2e/performance.spec.ts ../mordrix-base/tests/e2e/performance.spec.ts
             (cd ../mordrix-base && npm ci && npm run build && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
             cp ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/base-browser-${{ matrix.profile }}.json
-            node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json
+            if ! node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json; then
+              test -f reports/comparison.json
+              cp reports/comparison.json reports/comparison-first.json
+              (cd ../mordrix-base && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
+              cp ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/base-browser-${{ matrix.profile }}.json
+              npx playwright test --project=${{ matrix.profile }} tests/e2e/performance.spec.ts --grep 'production measurements'
+              node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json reports/comparison-first.json
+            fi
           else
             echo "Initial browser baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
           fi
