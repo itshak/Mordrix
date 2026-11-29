@@ -33,7 +33,7 @@
 - [ ] 6.4 Implement reproducible headless microbenchmarks and seeded end-to-end simulations, with fixed corpus, warmup, repeated samples, p50/p95 and throughput.
 - [ ] 6.5 Implement browser performance harness for production bundle size, startup, interaction/rotation frame timing and repeated-run resource retention; export JSON with platform/browser/seed/commit metadata.
 - [ ] 6.6 Run benchmark suite in GitHub Actions for every PR and main push; add paired baseline/candidate comparison, documented noise tolerances, baseline bootstrap policy and regression gates.
-- [ ] 6.7 Publish CI artifacts (coverage, benchmark data, comparison summaries, failure traces), configure scheduled full stress suites and verify real hosted runs; do not merge/archive before required evidence passes.
+- [ ] 6.7 Publish CI artifacts (coverage, correctness/simulation data, failure traces; performance reports deferred until asset-backed demo), configure scheduled full stress suites and verify real hosted runs; do not merge/archive before required evidence passes.
 - [ ] 6.8 Measure representative real-device GPU performance/resource disposal and resolve blockers; record gaps separately from hosted CI.
 - [ ] 6.9 Playtest complete runs, record real device and VoiceOver/NVDA/JAWS evidence or gaps.
-- [ ] 6.10 Final verification, confirm all mandatory GitHub CI checks and benchmark reports, update status/roadmap/provenance; archive only when accepted.
+- [ ] 6.10 Final verification, confirm all mandatory GitHub correctness checks (benchmark reports deferred by owner decision), update status/roadmap/provenance; archive only when accepted.

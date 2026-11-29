@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_performance:
+        description: Run deferred performance benchmarks (manual opt-in)
+        type: boolean
+        default: false
   schedule:
     - cron: '30 3 * * 1'
 permissions:
@@ -37,8 +42,10 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run simulate
         env:
+          VERIFY_ONLY: ${{ inputs.run_performance && '0' || '1' }}
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Compare comparable base
+        if: inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
@@ -93,8 +100,13 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run test:e2e -- --project=${{ matrix.profile }}
+      - name: Browser correctness
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep-invert "production measurements|static dungeon draw-call budget"
+      - name: Deferred browser performance collection
+        if: inputs.run_performance == true
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep "production measurements|static dungeon draw-call budget"
       - name: Compare comparable base
+        if: inputs.run_performance == true
         shell: bash
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
