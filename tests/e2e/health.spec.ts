@@ -10,8 +10,7 @@ test('reward preview shows actual health, never raw health bonus',async({page})=
  const offer=opened.reward!.offers[0],item=items.find(i=>i.id===offer.item)!;
  const h=equipmentHealth(opened,item);
  const comparison=dialog.locator('[data-health-comparison="'+item.id+'"]');
- await expect(comparison).toContainText('Current HP '+opened.hp+' / '+opened.maxHp);
- await expect(comparison).toContainText('After equipping '+h.hp+' / '+h.maxHp);
+ if(h.delta===0){await expect(comparison).toHaveCount(0);await expect(dialog.locator('.relic-heading + p')).toContainText('Health '+opened.hp+' / '+opened.maxHp)}else{await expect(comparison).toContainText('Current HP '+opened.hp+' / '+opened.maxHp);await expect(comparison).toContainText('After equipping '+h.hp+' / '+h.maxHp)}
  await expect(comparison.locator('.lethal-warning')).toHaveCount(0);
  await dialog.locator('[data-offer]').click();await expect(dialog).toHaveCount(0);
 });

@@ -1,3 +1,5 @@
+import {breed,baseBreed,rangedDistance} from './dungeon-design.ts';
+import {effectiveEnemy} from './modes.ts';
 import {bossHalf,scaleDamage} from './modes.ts';
 import {enemies} from '../content/index.ts';
 import type {Card,State} from './index.ts';
@@ -7,7 +9,8 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
  if(c.kind!=='enemy'||(c.hp??0)<=0)return;
  const behavior=enemies.find(x=>x.id===c.ref)?.behavior;
  const intent=(kind:EnemyIntent['kind'],reason:string,extra:Partial<EnemyIntent>={}):EnemyIntent=>({source:c.id,kind,reason,...extra});
- if(c.frozen&&(behavior||s.rules>=12))return intent('wait','Frozen'+(c.freezeTurns!==undefined?' · '+c.freezeTurns+' phases':''));
+ if(s.rules>=18&&(c.awaken??0)>0)return intent('wait','Awakens in '+c.awaken+' turns');
+ if(c.frozen&&(behavior||s.rules>=12))return intent('wait',s.rules>=17?'Frozen until struck':'Frozen'+(c.freezeTurns!==undefined?' · '+c.freezeTurns+' phases':''));
  if(!behavior)return;
  const n=s.ring.length,i=s.ring.findIndex(x=>x.id===c.id);
  if(i<0||!n)return;
@@ -17,7 +20,7 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   if(s.rules>=17&&c.ensnared)return intent('wait','Ensnared · cannot move');
   const next=offset+direction;if(next<0||next>=n)return intent('wait','At boundary');
   const to=(s.gap+next)%n,other=s.ring[to];
-  if(!['gear','heal','hazard','curse'].includes(other.kind)||other.options||other.shop)return intent('wait','Path blocked');
+  if(!(s.rules>=18?['gear','heal','hazard','curse','shrine'].includes(other.kind):['gear','heal','hazard','curse'].includes(other.kind))||(s.rules<18&&other.options)||other.shop)return intent('wait','Path blocked');
   return intent('move',reason,{to});
  };
  if(s.rules>=17&&c.elite==='farshot'){
@@ -54,11 +57,19 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   const targets=[s.gap,(s.gap+n-1)%n].filter(to=>['gear','heal','hazard','curse'].includes(s.ring[to].kind)&&!s.ring[to].options&&!s.ring[to].shop);
   return targets.length?intent('move','teleport',{to:targets[0]}):intent('wait','Teleport blocked');
  }
+ if(s.rules>=18&&c.breed==='sleeper')return front?intent('block','Awakened · cannot pass'):movement(toward,'pursuit');
  if(behavior==='blocker')return intent('block','Cannot pass');
+ if(s.rules>=18&&behavior==='ranged')return rangedDistance(s,c)===1?intent('ranged','Ranged shot',{amount:scaleDamage(s,breed(c)?.ranged??2)}):intent('wait',front?'Too close to fire':'Out of range');
  if(behavior==='ranged')return !front&&(s.rules>=17||turn%2===0)?intent('ranged','Ranged shot',{amount:scaleDamage(s,2)}):intent('wait',front?'Too close to fire':'Aiming');
  if(behavior==='bomber'){
   if(c.countdown!==undefined)return c.countdown<=1?intent('detonate','Detonates',{countdown:0}):intent('countdown','Fuse ticks',{countdown:c.countdown-1});
   if(front)return intent('arm','Arms fuse',{countdown:2});
+ }
+ if(s.rules>=18&&behavior==='flee'){
+  const gate=s.ring.findIndex(x=>x.kind==='exit'&&!x.ref);
+  if(gate<0||turn%3!==0)return intent('wait','Escapes toward exit every three turns');
+  const goal=(gate-s.gap+n)%n;if(Math.abs(goal-offset)<=1)return intent('escape','Escapes through gate');
+  return movement(goal<offset?-1:1,'flee');
  }
  if(behavior==='flee')return (c.fleeAge??0)>=2?intent('escape','Escapes with loot'):movement(-toward,'flee');
  return front?intent('wait','At front'):movement(toward,'pursuit');
@@ -68,4 +79,4 @@ export function intentText(i:EnemyIntent){
 }
 
 export function isNeutral(s:State,c:Card){return s.rules>=12&&c.kind==='enemy'&&enemies.find(e=>e.id===c.ref)?.behavior==='neutral'}
-export function enemyDefense(s:State,c:Card){const e=enemies.find(x=>x.id===c.ref);return (s.rules>=17&&c.bossAnchor?0:e?.armor??0)+(s.rules>=17&&c.ref==='dusk-oracle'&&s.campaign?.visit.type==='dusk'?(c.bossStun?-2:6):0)+(s.rules>=17?(c.eliteBoost??0)-(c.eliteWeakness??0):0)+(s.rules>=12&&e?.behavior==='stance'&&c.guarded&&!c.frozen?2:0)+(s.rules>=14&&e?.behavior==='dusk-boss'&&!c.frozen?Math.min(6,s.ring.filter(x=>x.id.startsWith(c.id+':court-')&&(x.hp??0)>0).length*2):0)}
+export function enemyDefense(s:State,c:Card){const original=enemies.find(x=>x.id===c.ref);const e=original&&s.rules>=18?effectiveEnemy(s,baseBreed(original,c)):original;return (s.rules>=17&&c.bossAnchor?0:e?.armor??0)+(s.rules>=17&&c.ref==='dusk-oracle'&&s.campaign?.visit.type==='dusk'?(c.bossStun?-2:6):0)+(s.rules>=17?(c.eliteBoost??0)-(c.eliteWeakness??0):0)+(s.rules>=12&&e?.behavior==='stance'&&c.guarded&&!c.frozen?2:0)+(s.rules>=14&&e?.behavior==='dusk-boss'&&!c.frozen?Math.min(6,s.ring.filter(x=>x.id.startsWith(c.id+':court-')&&(x.hp??0)>0).length*2):0)}

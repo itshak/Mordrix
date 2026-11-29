@@ -1,6 +1,7 @@
+import {breeds,bandFor,extraPaths,extraNames,pathRules,baseBreed,type BreedId} from './dungeon-design.ts';
 import {type EliteKind,eliteTitles} from './reference-effects.ts';
 import {primaryStats,type PrimaryStat} from './builds.ts';
-import {depthCount,scaledEnemyHp,hasModifier} from './modes.ts';
+import {depthCount,scaledEnemyHp,hasModifier,effectiveEnemy} from './modes.ts';
 import {enemies,items,availableItems,rarityOf,type Slot} from '../content/index.ts';
 import type {Card,State,Command} from './index.ts';
 import type {RewardRarity} from './rewards.ts';
@@ -8,7 +9,8 @@ export const campaignContentVersion=9;
 export const enrichedCampaignContentVersion=10;
 export const coreDepths=16;
 export const optionalTemplates=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'] as const;
-export type OptionalTemplate=typeof optionalTemplates[number];
+export const allOptionalTemplates=[...optionalTemplates,...extraPaths] as const;
+export type OptionalTemplate=typeof allOptionalTemplates[number];
 export type VisitType='core'|'merchant'|'reward'|OptionalTemplate|'dawn'|'dusk';
 export type Visit={id:number;depth:number;type:VisitType;stage?:number};
 export type Campaign={visit:Visit;history:Visit[];suspended?:{ring:Card[];gap:number};ending?:'dawn'|'dusk';finaleStage?:number};
@@ -18,11 +20,11 @@ export const regions=[
  {name:'Veiled Ossuary',pool:['thorn','leech','lancer','mirror-mantle','fractured-shell','veil-stepper']},
  {name:'The Last Silence',pool:['hollow-caller','twin-fang','mirror-mantle','fuse-moth','dusk-archer','grave-hound']}
 ] as const;
-export const visitNames:Record<VisitType,string>={core:'Core dungeon',merchant:'The Lantern Exchange',reward:'The Forgotten Reliquary',rest:'Quiet Hearth',crucible:'Crucible of Echoes',pilgrim:'Pilgrim’s Refuge',altar:'The Three Vows',curse:'Chalice Vault',ambush:'The Broken Watch',hoard:'Moonlit Hoard',forge:'The Ashen Forge',dawn:'Crown of Dawn',dusk:'Court of Dusk'};
-const risk:Record<OptionalTemplate,string>={rest:'Safe · restorative flasks',crucible:'Danger · defeat the guardians for an epic reward',pilgrim:'Safe · neutral blessing',altar:'Safe · permanent stat choice',curse:'Risk · cursed chalices',ambush:'Danger · defeat the ambush for a reward',hoard:'Safe · rare free reward',forge:'Safe · specialist choice and equipment'};
+export const visitNames:Record<VisitType,string>={core:'Core dungeon',merchant:'The Lantern Exchange',reward:'The Forgotten Reliquary',rest:'Quiet Hearth',crucible:'Crucible of Echoes',pilgrim:'Pilgrim’s Refuge',altar:'The Three Vows',curse:'Chalice Vault',ambush:'The Broken Watch',hoard:'Moonlit Hoard',forge:'The Ashen Forge',dawn:'Crown of Dawn',dusk:'Court of Dusk',...extraNames};
+const risk:Record<OptionalTemplate,string>={rest:'Safe · restorative flasks',crucible:'Danger · defeat the guardians for an epic reward',pilgrim:'Safe · neutral blessing',altar:'Safe · permanent stat choice',curse:'Risk · cursed chalices',ambush:'Danger · defeat the ambush for a reward',hoard:'Safe · rare free reward',forge:'Safe · specialist choice and equipment',...Object.fromEntries(extraPaths.map(p=>[p,pathRules[p].risk]))} as Record<OptionalTemplate,string>;
 export function campaignName(s:State){const v=s.campaign!.visit;if(s.rules>=17&&v.type==='dawn')return 'Trial '+((s.campaign!.finaleStage??0)+1)+' of 5 · '+eliteTitles[(['farshot','bond','attrition','thaw','veil'] as const)[s.campaign!.finaleStage??0]];return v.type==='core'?v.depth===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')?'The Last Decision':regions[Math.floor(v.depth/4)].name:visitNames[v.type]}
-export function gateText(ref?:string){if(ref==='dawn'||ref==='dusk')return visitNames[ref];if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return visitNames[ref as OptionalTemplate];return 'Descending Gate'}
-export function gateDescription(ref?:string,advanced=false){if(advanced&&ref==='dawn')return 'Dawn finale · defeat the Regent; avoid its charged radiance';if(advanced&&ref==='dusk')return 'Dusk finale · defeat the Oracle and its summoned court';if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&optionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
+export function gateText(ref?:string){if(ref==='dawn'||ref==='dusk')return visitNames[ref];if(ref&&allOptionalTemplates.includes(ref as OptionalTemplate))return visitNames[ref as OptionalTemplate];return 'Descending Gate'}
+export function gateDescription(ref?:string,advanced=false){if(advanced&&ref==='dawn')return 'Dawn finale · defeat the Regent; avoid its charged radiance';if(advanced&&ref==='dusk')return 'Dusk finale · defeat the Oracle and its summoned court';if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&allOptionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
 export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;if(s.rules>=17&&v==='core')return hasModifier(s,'relentless')&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim');if(s.rules>=17&&v==='dawn')return s.ring.some(c=>c.elite&&c.hp!>0);if(s.rules>=17&&v==='dusk')return s.ring.some(c=>c.ref==='dusk-oracle'&&c.hp!>0);return ((['crucible','ambush','dawn','dusk'].includes(v)||s.rules>=14&&v==='core'&&([3,7,11,14].includes(s.room)||hasModifier(s,'relentless')))&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim'))}
 export function createCampaign():Campaign{const visit:Visit={id:0,depth:0,type:'core'};return {visit,history:[visit]}}
 export function generateCampaign(s:State){
@@ -31,6 +33,7 @@ export function generateCampaign(s:State){
  const pick=<T>(pool:readonly T[])=>pool[Math.floor(random()*pool.length)]!;
  const card=(kind:Card['kind'],ref?:string):Card=>({id:'v'+visit.id+'-'+index++,kind,ref});
  const foe=(ref:string):Card=>({...card('enemy',ref),hp:scaledEnemyHp(s,enemies.find(e=>e.id===ref)!)});
+ const specimen=(id:BreedId):Card=>{const b=breeds[id],c:Card={...card('enemy',b.ref),breed:id};c.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===b.ref)!,c)).hp;if(id==='sleeper')c.awaken=9;return c};
  const catalogue=availableItems(s.rules,s.config?.unlocks).filter(i=>!hasModifier(s,'berserker')||!['spellbook','scroll'].includes(i.slot));
  const gear=(slot:Slot)=>card('gear',pick(catalogue.filter(i=>i.slot===slot&&rarityOf(i)==='common')).id);
  const reward=(rarity:RewardRarity,free=false,shop=false):Card=>{
@@ -46,7 +49,43 @@ export function generateCampaign(s:State){
  let ring:Card[];
  const tier:RewardRarity=depth<4?'common':depth<9?'rare':depth<13?'epic':'legendary';
  const equipment:Slot[]=['weapon','armor','head','hands','legs','boots','offhand','mask','necklace','charm','jar','gem'];
- switch(visit.type){
+ const shuffle=<T>(list:T[])=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
+ const tiers:RewardRarity[]=['common','rare','epic','legendary'];
+ const higher=tiers[Math.min(3,tiers.indexOf(tier)+1)];
+ const normalPaths:OptionalTemplate[]=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'];
+ const paths=()=>[...normalPaths.filter(p=>depth>=2||['rest','pilgrim','altar','ambush'].includes(p)),...extraPaths.filter(p=>depth>=pathRules[p].min&&depth<=pathRules[p].max)];
+ const populate=(pool:readonly BreedId[],count:number)=>Array.from({length:count},()=>specimen(pick(pool)));
+ if(s.rules>=18&&visit.type==='core'&&(depth<depthCount(s)-1||s.config?.mode==='daily')){
+  const band=bandFor(depth),count=band.foes[0]+Math.floor(random()*(band.foes[1]-band.foes[0]+1));
+  const monsters=populate(band.pool,count-1);
+  // At least one deliberate threat from the current tier; no random empty combat room.
+  monsters.push(specimen(depth<2?'hound':depth<6?'triad':depth<10?'brute':'hunter'));
+  const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
+  if(depth===0)rewards.push(gear('weapon'));
+  else if(depth<5)rewards.push(gear(equipment[(depth+1)%equipment.length]));
+  else rewards.push(reward(random()<.4?higher:tier,random()<.3));
+  if(depth>=9)rewards.push(reward(higher,random()<.2));
+  const resources=[{...card('heal'),potionSize:10 as const},card('heal'),altar(depth<6?'standard':'compromise')];
+  if(depth>=3)resources.push(altar(depth>=10?'specialist':'standard'));
+  if(depth>=4)resources.push(card('shrine','shuffle'));
+  if(depth>=7)resources.push(card('curse'));
+  const chosen=shuffle(paths()).slice(0,depth===0?1:random()<.48?2:1);
+  ring=shuffle([...monsters,...rewards,...resources,exit(),...chosen.map(exit)]);
+  if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&!c.options);[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];}
+ }else if(s.rules>=18&&extraPaths.includes(visit.type as typeof extraPaths[number])){
+  const kind=visit.type as typeof extraPaths[number],spec=pathRules[kind];
+  const foes=spec.foes.map(id=>specimen(depth>=10&&id==='bead'?'colossal':depth>=10&&id==='vessel'?'furnace':depth>=10&&id==='archer'?'sniper':id));
+  const loot=Array.from({length:spec.loot},(_,i)=>reward(i===0?higher:tier,i<2));
+  if(kind==='crossroads')ring=[exit(),...shuffle(paths().filter(p=>p!=='crossroads')).slice(0,3).map(exit)];
+  else if(kind==='fountain')ring=[{...card('shrine','bloodwell'),countdown:3},exit()];
+  else if(kind==='wishful')ring=[{...card('shrine','wish'),countdown:3},exit()];
+  else if(kind==='neglect')ring=[{...card('shrine','sacrifice'),countdown:3},...loot,exit()];
+  else if(kind==='patience')ring=[card('heal'),...loot.slice(0,2),foes[0],exit(),foes[1],...loot.slice(2),altar()];
+  else ring=shuffle([...foes,...loot,card('heal'),altar(),...(spec.foes.length?[card('shrine','shuffle')]:[]),exit()]);
+ }else if(s.rules>=18&&['ambush','crucible','curse'].includes(visit.type)){
+  const pool=bandFor(depth).pool;
+  ring=shuffle([...populate(pool,visit.type==='curse'?4:5),reward(higher,true),reward(tier),card('heal'),altar(),exit(),...(visit.type==='curse'?[card('hazard','grave'),card('hazard','grave'),card('hazard','grave')]:[])]);
+ }else switch(visit.type){
   case 'core':
    if(depth===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')){ring=s.rules>=17?[exit('dawn'),...Array.from({length:4},()=>({...card('shrine','pillar'),countdown:3})),card('heal'),exit('dusk')]:[exit('dawn'),card('heal'),exit('dusk')];break}
    ring=[gear(equipment[depth%equipment.length]),foe(pick(regions[Math.floor(depth/4)].pool)),card('heal'),gear(equipment[(depth+1)%equipment.length]),foe(pick(regions[Math.floor(depth/4)].pool)),reward(tier),exit()];
@@ -83,23 +122,24 @@ export function generateCampaign(s:State){
   if(s.rules>=17){
    const stage=s.campaign!.finaleStage??0;
    const kind:EliteKind=(['farshot','bond','attrition','thaw','veil'] as const)[stage];
-   const boss=foe(['dusk-archer','mirror-mantle','sentinel','mire','veil-stepper'][stage]);boss.elite=kind;boss.hp!+=12;
+   const boss=foe(['dusk-archer','mirror-mantle','sentinel','mire','veil-stepper'][stage]);boss.elite=kind;boss.hp!+=12;if(s.rules>=18){boss.breed=(['sniper','mantle','glacier','plague','phaser'] as const)[stage];boss.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===boss.ref)!,boss)).hp+12;}
    const guardA=foe(['stone-latch','fractured-shell','fuse-moth','twin-fang','thorn'][stage]),guardB=foe(['grave-hound','cinder','dusk-archer','lancer','fuse-moth'][stage]);
    if(stage===3){guardA.frozen=true;guardB.frozen=true;}
-   ring=[boss,card('heal'),guardA,reward('epic',true),guardB,card('heal'),exit()];break;
+   ring=[boss,card('heal'),guardA,reward('epic',true),guardB,card('heal'),exit()];if(s.rules>=18)ring.splice(3,0,specimen('furnace'),specimen('hunter'),reward('legendary'),altar('specialist'));break;
   }
   ring=s.rules>=14?[foe('dawn-regent'),card('heal'),foe('sentinel'),card('heal'),exit()]:[foe('warden'),card('heal'),foe('sentinel'),card('heal'),exit()];break;
   case 'dusk':ring=s.rules>=17?[foe('fuse-moth'),card('heal'),foe('stone-latch'),foe('dusk-oracle'),foe('cinder'),card('heal'),exit()]:s.rules>=14?[foe('dusk-oracle'),card('heal'),foe('twin-fang'),card('heal'),exit()]:[foe('mirror-mantle'),card('heal'),foe('twin-fang'),foe('hollow-caller'),card('heal'),exit()];break;
  }
- if(s.config?.difficulty==='harsh'&&['crucible','ambush','curse','hoard','forge'].includes(visit.type))ring.splice(ring.length-1,0,foe('dusk-archer'));
+ if(!ring!)throw Error('Unknown dungeon type '+visit.type);
+ if(s.rules<18&&s.config?.difficulty==='harsh'&&['crucible','ambush','curse','hoard','forge'].includes(visit.type))ring.splice(ring.length-1,0,foe('dusk-archer'));
  if(s.rules>=17){
   if(hasModifier(s,'vampire')||hasModifier(s,'bloodlust')||hasModifier(s,'giants-fall'))ring=ring.filter(c=>c.kind!=='heal'&&c.kind!=='curse');
   // Preserve an explicit exit if all shop choices are unaffordable or filtered.
   if(visit.type==='merchant'&&ring.some(c=>c.kind==='heal'))ring=ring.filter(c=>c.kind!=='exit');
   if(visit.type==='core'&&depth%3===2){const chest=ring.find(c=>c.kind==='gear'&&c.options);if(chest)chest.freeReward=true}
   if(hasModifier(s,'strong-brews')&&visit.type!=='merchant'){let index=0;ring=ring.filter(c=>c.kind!=='heal'&&c.kind!=='curse'||index++%2===0)}
-  for(const c of ring){if(c.kind==='heal'||c.kind==='curse')c.potionSize=visit.type==='merchant'?3:random()<.28?10:3;}
-  if(visit.type==='core'&&depth>0&&depth%3===1)ring.splice(Math.max(1,ring.length-1),0,card('shrine','shuffle'));
+  for(const c of ring){if(c.kind==='heal'||c.kind==='curse')c.potionSize=s.rules>=18&&c.potionSize?c.potionSize:visit.type==='merchant'?3:random()<.28?10:3;}
+  if(s.rules<18&&visit.type==='core'&&depth>0&&depth%3===1)ring.splice(Math.max(1,ring.length-1),0,card('shrine','shuffle'));
  }
  s.ring=ring;s.gap=0;
 }
@@ -116,7 +156,7 @@ export function advanceCampaign(s:State,c:Card,forecast:boolean){
  if(v.type==='core'&&v.depth===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')){
   if(s.rules>=17&&c.ref!=='dusk')campaign.finaleStage=0;go(v.depth,c.ref==='dusk'?'dusk':'dawn');return 'Entered '+campaignName(s);
  }
- if(v.type==='core'&&c.ref&&optionalTemplates.includes(c.ref as OptionalTemplate)){
+ if(v.type==='core'&&c.ref&&allOptionalTemplates.includes(c.ref as OptionalTemplate)){
   if(s.rules>=17){go(v.depth,c.ref as OptionalTemplate);return 'Entered '+campaignName(s)}
   const i=s.ring.findIndex(x=>x.id===c.id),ring=s.ring.filter(x=>x.id!==c.id);
   campaign.suspended={ring,gap:ring.length?((s.gap-(i<s.gap?1:0))%ring.length+ring.length)%ring.length:0};
@@ -129,10 +169,11 @@ export function advanceCampaign(s:State,c:Card,forecast:boolean){
   if(!forecast){s.ring=saved.ring;s.gap=saved.gap}
   return 'Returned to '+campaignName(s);
  }
- if(s.rules>=17&&optionalTemplates.includes(v.type as OptionalTemplate)){
+ if(s.rules>=18&&v.type==='crossroads'&&c.ref&&allOptionalTemplates.includes(c.ref as OptionalTemplate)&&c.ref!=='crossroads'){go(v.depth,c.ref as OptionalTemplate);return 'Entered '+campaignName(s)}
+ if(s.rules>=17&&allOptionalTemplates.includes(v.type as OptionalTemplate)){
   if(s.config?.mode==='daily'&&v.depth===depthCount(s)-1){s.status='won';return 'Completed daily dungeon after side path'}
   const depth=v.depth+1,daily=s.config?.mode==='daily',swapped=(s.seed&1)===1;
-  go(depth,(daily?[swapped?3:5]:[1,7]).includes(depth)?'reward':'core');return 'Entered '+campaignName(s);
+  go(depth,s.rules>=18&&(daily?[swapped?5:3]:[3,6,9,12]).includes(depth)?'merchant':(daily?[swapped?3:5]:[1,7]).includes(depth)?'reward':'core');return 'Entered '+campaignName(s);
  }
  if(v.type!=='core'){go(v.depth,'core');return 'Entered '+campaignName(s)}
  const depth=v.depth+1;
@@ -151,12 +192,12 @@ export function campaignPolicy(s:State,opts:Command[],detours=false,ending:'dawn
  const pending=opts.find(c=>c.action==='reward-choose')??opts.find(c=>c.action==='reward-abandon');
  if(pending)return pending;
  const v=s.campaign!.visit.type;
- const target=s.ring.find(c=>c.kind==='exit'&&(v==='core'&&s.room===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')?c.ref===ending:detours&&v==='core'&&c.ref&&optionalTemplates.includes(c.ref as OptionalTemplate)?true:!c.ref));
+ const target=s.ring.find(c=>c.kind==='exit'&&(v==='core'&&s.room===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')?c.ref===ending:detours&&v==='core'&&c.ref&&allOptionalTemplates.includes(c.ref as OptionalTemplate)?true:!c.ref));
  const useful=(s.rules>=17&&ending==='dusk'?opts.find(c=>c.action==='take'&&s.ring.find(x=>x.id===c.id)?.ref==='pillar'):undefined)??opts.find(c=>c.action==='stat-choose')??opts.find(c=>c.action==='reward-open'&&s.ring.some(x=>x.id===c.id&&(x.options||x.ref&&items.find(i=>i.id===x.ref)&&!s.gear[items.find(i=>i.id===x.ref)!.slot])))??opts.find(c=>c.action==='take'&&s.ring.some(x=>x.id===c.id&&(x.kind==='heal'||x.ref==='pale-pilgrim')));
  if(useful)return useful;
  const attack=(s.rules>=17&&v==='dusk'?opts.find(c=>c.action==='attack'&&s.ring.find(x=>x.id===c.id)?.bossAnchor):undefined)??opts.find(c=>c.action==='attack');if(attack)return attack;
  if(target){const enter=find(target.id,'exit');if(enter)return enter}
- const goal=s.rules>=17&&ending==='dusk'&&s.room===15&&s.ring.some(c=>c.ref==='pillar')?s.ring.find(c=>c.ref==='pillar'):campaignExitLocked(s)?(s.rules>=17&&v==='dawn'?s.ring.find(c=>c.elite):s.rules>=17&&v==='dusk'?s.ring.find(c=>c.bossAnchor)??s.ring.find(c=>c.ref==='dusk-oracle'):s.ring.find(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')):detours&&v==='core'?s.ring.find(c=>c.kind==='exit'&&c.ref&&optionalTemplates.includes(c.ref as OptionalTemplate))??target:target;
+ const goal=s.rules>=17&&ending==='dusk'&&s.room===15&&s.ring.some(c=>c.ref==='pillar')?s.ring.find(c=>c.ref==='pillar'):campaignExitLocked(s)?(s.rules>=17&&v==='dawn'?s.ring.find(c=>c.elite):s.rules>=17&&v==='dusk'?s.ring.find(c=>c.bossAnchor)??s.ring.find(c=>c.ref==='dusk-oracle'):s.ring.find(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim')):detours&&v==='core'?s.ring.find(c=>c.kind==='exit'&&c.ref&&allOptionalTemplates.includes(c.ref as OptionalTemplate))??target:target;
  if(goal){const n=s.ring.length,offset=(s.ring.indexOf(goal)-s.gap+n)%n;
   const right=s.ring[s.gap],left=s.ring[(s.gap+n-1)%n];
   const pass=find(offset<=n-1-offset?right.id:left.id,'pass')??find(offset<=n-1-offset?left.id:right.id,'pass');if(pass)return pass}

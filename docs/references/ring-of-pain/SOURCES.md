@@ -52,3 +52,5 @@ User's attached screenshot (conversation preceding v0.6) is an additional observ
 - R43 [Treasure](https://ring-of-pain.fandom.com/wiki/Treasure), directly consulted current rarity/price table; [PC Invasion](https://www.pcinvasion.com/RING-OF-PAIN-BEGINNERS-GUIDE-ON-HOW-TO-SURVIVE-THE-DEPTHS/) older account supports two-offer core loop but reports legendary 140 instead of later 160.
 - R44 [Endings](https://ring-of-pain.fandom.com/wiki/Endings), indexed ending overview and creature/boss behavior; more trace collection required.
 - Reconsulted [Status Effects](https://ring-of-pain.fandom.com/wiki/Status_Effects) and official [Steam announcements](https://steamcommunity.com/app/998740/announcements/) for version-sensitive rules.
+
+See DUNGEON-DESIGN.md R45–R52 for additional bestiary, complete room catalogue, developer balance notes, strategy and official product scope.

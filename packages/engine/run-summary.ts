@@ -52,7 +52,7 @@ export function summarizeRun(final:State){
     else if(e.credit==='player'){totals.damageDealt+=loss;if(e.critical)totals.criticalHits++}
    }else if(e.type==='heal'&&e.target==='player')totals.healing+=e.amount;
   }
-  if(final.rules>=17&&card?.ref==='grave'&&cmd.action==='take')earned+=Math.max(0,r.state.souls-before.souls-earned);totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);
+  if(final.rules>=17&&(card?.ref==='grave'||card?.ref==='sacrifice')&&cmd.action==='take')earned+=Math.max(0,r.state.souls-before.souls-earned);totals.soulsEarned+=earned;totals.soulsSpent+=Math.max(0,before.souls+earned-r.state.souls);
   for(const roll of r.rolls??[]){const t=chances[roll.kind];t.attempts++;if(roll.success)t.successes++}
   if(cmd.action==='attack')totals.attacks++;
   if(cmd.action==='pass')totals.passes++;
