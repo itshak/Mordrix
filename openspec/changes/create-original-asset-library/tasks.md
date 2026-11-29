@@ -1,0 +1,6 @@
+- [x] Specify art direction, provenance and integration boundary.
+- [ ] Author all 22 creature portraits, 66 relic illustrations and special encounter art.
+- [ ] Integrate card/inventory art and regional palettes, preserve accessible controls.
+- [ ] Add distinct action/outcome audio and ambient loop, independent persisted settings.
+- [ ] Verify manifest coverage, offline, desktop/mobile rendering and audio controls; hosted correctness.
+- [ ] Obtain owner visual review, refine final art/branding, verify deployment. Performance deferred.
