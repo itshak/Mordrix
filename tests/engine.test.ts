@@ -164,3 +164,30 @@ test('preview exposes distant poison explosion and chained target intents',()=>{
  assert.ok(p.intents.some(i=>i.source==='b'&&i.target==='c'&&i.kind==='explosion'&&!i.conditional));
  assert.ok(!p.intents.some(i=>i.target==='player'&&i.kind==='explosion'));
 });
+
+import {rewardAvailability,rewardInfo} from '../packages/engine/index.ts';
+test('v16 dice traces reflect real committed RNG and forecasts do not consume it',()=>{
+ const initial=start(42,16);let successes=0,attempts=0,failures=0;
+ for(let i=0;i<600;i++){
+  const s:State={...initial,rng:Math.imul(i+1,2654435761)>>>0,ring:[{id:'foe',kind:'enemy',ref:'husk',hp:4},{id:'exit',kind:'exit'}],gap:0};
+  const cmd:Command={id:'foe',action:'pass'};
+  const old=JSON.stringify(s);preview(s,cmd);assert.equal(JSON.stringify(s),old);
+  const r=transition(s,cmd),roll=r.rolls?.[0];
+  assert.ok(roll);assert.equal(roll.kind,'stealth');assert.equal(roll.chance,stats(s).stealth);
+  assert.equal(roll.value,((Math.imul(s.rng,1664525)+1013904223)>>>0)/4294967296*100);
+  assert.equal(roll.success,roll.value<roll.chance);
+  assert.deepEqual(transition(s,cmd),r);attempts++;
+  if(roll.success){successes++;assert.ok(r.outcomes.some(e=>e.type==='reaction'&&e.kind==='stealth'))}else failures++;
+ }
+ assert.ok(successes>0&&failures>0);assert.ok(Math.abs(successes/attempts-stats(initial).stealth/100)<.035);
+});
+test('v16 unaffordable chest inspection is free and affordable opening uses exact ledger',()=>{
+ const s=start(42,16),chest=s.ring.find(c=>c.options)!;s.gap=s.ring.indexOf(chest);
+ const before=JSON.stringify(s),cost=rewardInfo(s,chest).opening;
+ assert.ok(cost>0);assert.equal(rewardAvailability(s,chest).shortage,cost);
+ assert.match(rewardAvailability(s,chest).reason,/souls/);assert.equal(rewardAvailability(s,chest).canOpen,false);
+ assert.equal(transition(s,{id:chest.id,action:'reward-open'}).accepted,false);assert.equal(JSON.stringify(s),before);
+ s.souls=cost;assert.equal(rewardAvailability(s,chest).canOpen,true);
+ const r=transition(s,legal(s).find(c=>c.id===chest.id&&c.action==='reward-open')!);
+ assert.equal(r.accepted,true);assert.equal(r.state.souls,0);assert.equal(r.state.turn,s.turn);assert.equal(r.state.reward?.offers.length,2);
+});

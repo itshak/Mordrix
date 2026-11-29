@@ -14,6 +14,7 @@ export type DamageEvent={type:'damage';source:string;target:string;kind:DamageKi
 export type StatusEvent={type:'status';source:string;target:string;kind:'poison'|'shield'|'freeze';before:number;after:number};
 export type OutcomeEvent=DamageEvent|StatusEvent|{type:'boss-phase';source:string;target:string;stage:number;charge:number}|{type:'spawn';source:string;target:string;ref:string}|{type:'stance';source:string;target:string;guarded:boolean}|{type:'movement';source:string;target:string;from:number;to:number}|{type:'countdown';source:string;target:string;before:number;after:number}|{type:'escape';source:string;target:string}|{type:'death';source:string;target:string;credit:string;reward:number}|{type:'heal';source:string;target:string;amount:number;hpBefore:number;hpAfter:number}|{type:'reaction';source:string;target:string;kind:'dodge'|'parry'|'stealth'|'curse-resist'};
 export type Intent={source:string;target:string;kind:'strike'|'pass'|'explosion'|'poison'|'curse'|'reflect'|'hazard'|'cast'|'heal'|'move'|'countdown'|'escape'|'spawn'|'stance'|'boss-phase';conditional:boolean};
+export type ChanceRoll={kind:'stealth'|'dodge'|'parry'|'critical'|'curse-resist';source:string;target:string;chance:number;value:number;success:boolean};
 export type Preview={legal:boolean;action:Command;summary:string;intents:Intent[];outgoing?:{min:number;max:number;criticalChance:number};incoming?:{min:number;max:number};chances?:{stealth?:number;dodge?:number;parry?:number;curseResist?:number};poisonTick:number;lethalRisk:boolean|null;projectedHp?:{min:number;max:number};certainOutcomes?:OutcomeEvent[]};
 export const ruleProfile={version:6,curseBase:50,curseCap:90,cursePerClarity:1,speedTie:'player-first'} as const;
 export type Region="normal"|"sanctuary"|"trial";
@@ -88,6 +89,15 @@ export function rewardInfo(s:State,c:Card){
  const rarity:RewardRarity=c.rewardRarity??(kind==='stray'?rarityOf(itemById.get(c.ref)!):c.shop?'rare':s.rules>=8&&c.options?.every(id=>rarityOf(itemById.get(id)!)==='legendary')?'legendary':s.region==='trial'?'epic':s.rules>=8&&s.room===2?'rare':'common');
  return {kind:kind as 'shop'|'corpse'|'treasure'|'stray',rarity,opening:kind==='treasure'?economyForRules(s.rules,s.config?.difficulty)[rarity].opening:0};
 }
+// Inspecting a reward never changes RNG, turn, or the pending session.
+export function rewardAvailability(s:State,c:Card){
+ const info=rewardInfo(s,c),adjacent=neighbors(s).some(x=>x.id===c.id);
+ const shortage=Math.max(0,info.opening-s.souls);
+ const pending=!!pendingReward(s),resume=pending&&s.reward?.source===c.id;
+ const available=!pending&&rewardPool(s,c).length>0&&!s.openedRewards?.some(x=>x.source===c.id);
+ const reason=resume?'Resume existing reward':pending?'Finish or abandon the current reward first':!adjacent?'Move next to the treasure to open it':shortage?'Requires '+info.opening+' souls — you have '+s.souls+' (need '+shortage+' more)':!available?'No new relics available':'';
+ return {...info,adjacent,shortage,canOpen:adjacent&&!shortage&&available,reason};
+}
 export const isRewardCard=(s:State,c:Card)=>c.kind==='gear'&&(!!c.options||s.rules>=10);
 const pendingReward=(s:State)=>s.rules>=7&&s.reward&&!s.reward.closed?s.reward:undefined;
 function rewardPool(s:State,c:Card,reroll=false){
@@ -134,10 +144,16 @@ export function label(c:Card){if(c.kind==='exit'&&c.ref&&!['sanctuary','trial'].
 export function symbol(c:Card){return c.kind==='enemy'?enemyById.get(c.ref)!.symbol:c.kind==='gear'?'⚔':c.kind==='shrine'?'✧':c.kind==='curse'?'☽':c.kind==='heal'?'✚':c.kind==='hazard'?'✷':'◈'}
 function remove(s:State,id:string){const i=s.ring.findIndex(c=>c.id===id);if(i<0)return;s.ring.splice(i,1);if(i<s.gap)s.gap--;s.gap=s.ring.length?s.gap%s.ring.length:0}
 function pass(s:State,i:number){const n=s.ring.length;s.gap=i===s.gap?(s.gap+1)%n:(s.gap+n-1)%n}
-function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,internal?:{keepCard:boolean}):{state:State;events:string[];outcomes:OutcomeEvent[];accepted:boolean;rewardOutcomes?:RewardOutcome[]}{
+function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,internal?:{keepCard:boolean}):{state:State;events:string[];outcomes:OutcomeEvent[];accepted:boolean;rewardOutcomes?:RewardOutcome[];rolls?:ChanceRoll[]}{
  if(!decide&&!internal&&![...legal(state),...artifactActions(state)].some(c=>sameCommand(c,cmd)))return {state,events:['Illegal action'],outcomes:[],accepted:false};
  const s:State={...state,boons:{...state.boons},gear:{...state.gear},route:[...state.route],ring:state.ring.map(c=>({...c,...(c.options?{options:[...c.options]}:{})})),log:decide?state.log:[...state.log,{...cmd}]};const events:string[]=[],outcomes:OutcomeEvent[]=[],i=s.ring.findIndex(c=>c.id===cmd.id),c=s.ring[i],p=stats(s);s.turn++;
- const roll=(chance:number)=>decide?decide(chance):random(s)*100<chance;
+ const rolls:ChanceRoll[]=[];
+ const roll=(chance:number,kind:ChanceRoll['kind'],source:string,target:string)=>{
+  if(decide)return decide(chance);
+  const value=random(s)*100,success=value<chance;
+  if(s.rules>=16)rolls.push({kind,source,target,chance,value,success});
+  return success;
+ };
  const lethal=new Map<string,{source:string;credit:string}>();
  const damage=(source:string,target:Card|'player',kind:DamageKind,amount:number,credit=source,critical=false)=>{
   const isPlayer=target==='player',id=isPlayer?'player':target.id,before=isPlayer?s.hp:target.hp!;
@@ -162,8 +178,8 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,intern
  const react=(source:string,target:string,kind:Extract<OutcomeEvent,{type:'reaction'}>['kind'])=>outcomes.push({type:'reaction',source,target,kind});
  const singleStrike=(e:typeof enemies[number],target:Card)=>{
   if(target.frozen)return;
-  if(roll(p.dodge)){events.push('Dodged '+e.name);react(target.id,'player','dodge');return}
-  const piercing=enemyPiercing(e,s.turn),physical=Math.max(0,e.attack-p.armor),parried=piercing>0&&roll(parryChance(p.armor,e.attack,piercing));
+  if(roll(p.dodge,'dodge',target.id,'player')){events.push('Dodged '+e.name);react(target.id,'player','dodge');return}
+  const piercing=enemyPiercing(e,s.turn),physical=Math.max(0,e.attack-p.armor),parried=piercing>0&&roll(parryChance(p.armor,e.attack,piercing),'parry',target.id,'player');
   if(parried){events.push('Parried piercing');react(target.id,'player','parry')}
   const beforeHp=s.hp;damage(target.id,'player','physical',physical);if(piercing&&!parried)damage(target.id,'player','piercing',piercing);
   if(e.drain&&s.hp<beforeHp){const healed=heal(target.id,target,Math.min(e.drain,beforeHp-s.hp));if(healed>0)events.push(e.name+' drained '+healed+' HP')}
@@ -215,8 +231,8 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,intern
   else{drink(c.id,'player','normal',3);remove(s,c.id);events.push('Pilgrim offered a blessing')}
  }
  else if(c.kind==='enemy'){const e=effectiveEnemy(s,enemyById.get(c.ref)!);
- if(cmd.action==='pass'){if(c.frozen||roll(p.stealth)){events.push('Sneaked past '+e.name);react('player',c.id,'stealth')}else strike(e,c);pass(s,i)}
- else {const deal=(n:number,critical:boolean)=>damage('player',c,'physical',n,'player',critical);const hit=()=>{if(s.rules>=9&&s.gear.spellbook==='tome')s.spellCharge=Math.min(spellRecharge,(s.spellCharge??0)+1);const raw=p.attack-enemyDefense(s,c);const critical=raw>0&&roll(p.crit);const dealt=Math.max(1,raw)*(critical?2:1);const reflected=s.rules>=12&&e.behavior==='stance'&&c.guarded&&!c.frozen?2:0;deal(dealt,critical);trigger('hit',c);if(c.frozen&&c.hp!>0){delete c.frozen;const remaining=c.freezeTurns??1;delete c.freezeTurns;outcomes.push({type:'status',source:'player',target:c.id,kind:'freeze',before:remaining,after:0})}events.push('Struck '+e.name+' for '+dealt+(critical?' (critical)':''));if(e.thorns||reflected){const thorns=(e.thorns??0)+reflected;damage(c.id,'player','reflect',thorns);events.push((reflected?'Reflection ':'Thorns ')+thorns)}};if(p.speed>=e.speed){hit();if(c.hp!>0&&s.hp>0)strike(e,c)}else{strike(e,c);if(s.hp>0)hit()}deaths()}
+ if(cmd.action==='pass'){if(c.frozen||roll(p.stealth,'stealth','player',c.id)){events.push('Sneaked past '+e.name);react('player',c.id,'stealth')}else strike(e,c);pass(s,i)}
+ else {const deal=(n:number,critical:boolean)=>damage('player',c,'physical',n,'player',critical);const hit=()=>{if(s.rules>=9&&s.gear.spellbook==='tome')s.spellCharge=Math.min(spellRecharge,(s.spellCharge??0)+1);const raw=p.attack-enemyDefense(s,c);const critical=raw>0&&roll(p.crit,'critical','player',c.id);const dealt=Math.max(1,raw)*(critical?2:1);const reflected=s.rules>=12&&e.behavior==='stance'&&c.guarded&&!c.frozen?2:0;deal(dealt,critical);trigger('hit',c);if(c.frozen&&c.hp!>0){delete c.frozen;const remaining=c.freezeTurns??1;delete c.freezeTurns;outcomes.push({type:'status',source:'player',target:c.id,kind:'freeze',before:remaining,after:0})}events.push('Struck '+e.name+' for '+dealt+(critical?' (critical)':''));if(e.thorns||reflected){const thorns=(e.thorns??0)+reflected;damage(c.id,'player','reflect',thorns);events.push((reflected?'Reflection ':'Thorns ')+thorns)}};if(p.speed>=e.speed){hit();if(c.hp!>0&&s.hp>0)strike(e,c)}else{strike(e,c);if(s.hp>0)hit()}deaths()}
  }else if(cmd.action==='pass'){pass(s,i);events.push('Passed '+label(c))}
  else if(c.kind==='gear'){if(cmd.action==='equip'){const item=items.find(x=>x.id===(cmd.item??c.ref))!;if(c.shop&&!internal){const cost=itemPrice(item);s.souls-=cost;events.push('Spent '+cost+' souls')}s.gear[item.slot]=item.id;if(item.slot==='spellbook'){s.spellReady=s.turn;if(s.rules>=9)s.spellCharge=spellRecharge;}const updated=stats(s);const maxHp=Math.max(1,16+updated.health);s.hp=Math.max(0,Math.min(maxHp,s.hp+maxHp-s.maxHp));s.maxHp=maxHp;s.shield=Math.max(0,s.shield+updated.shield-p.shield);events.push('Equipped '+item.name)}else events.push('Declined '+label(c));if(!internal?.keepCard)remove(s,c.id)}
  else if(c.kind==='heal'){drink(c.id,'player','normal',potionAmount(p));events.push('Restored health');remove(s,c.id)}
@@ -227,7 +243,7 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,intern
   events.push('Permanent change: '+describeDelta(choice.delta));remove(s,c.id);
  }
  else if(c.kind==='shrine'){const stat=c.ref as keyof State['boons'];s.boons[stat]+=stat==='clarity'?2:1;events.push('Permanent blessing: +'+(stat==='clarity'?2:1)+' '+stat);for(const altar of s.ring.filter(x=>x.kind==='shrine'))remove(s,altar.id)}
- else if(c.kind==='curse'){const before=s.hp;const resisted=roll(curseChance(p));drink(c.id,'player','cursed',7,resisted);if(resisted)events.push('Curse resisted: healed up to 7');else{const lost=before-s.hp;events.push('Damage '+lost+' · curse','Curse: lost '+lost+' health')}remove(s,c.id)}
+ else if(c.kind==='curse'){const before=s.hp;const resisted=roll(curseChance(p),'curse-resist',c.id,'player');drink(c.id,'player','cursed',7,resisted);if(resisted)events.push('Curse resisted: healed up to 7');else{const lost=before-s.hp;events.push('Damage '+lost+' · curse','Curse: lost '+lost+' health')}remove(s,c.id)}
  else if(c.kind==='hazard'){damage(c.id,'player','hazard',3);events.push('Razor Bloom');remove(s,c.id)}
  else if(c.kind==='exit'){pendingExit=true}
  if(s.rules>=11&&!pendingExit&&s.hp>0){
@@ -274,7 +290,7 @@ function resolve(state:State,cmd:Command,decide?:(chance:number)=>boolean,intern
  for(const foe of s.ring.filter(x=>x.kind==='enemy'&&x.hp!>0&&(x.poison??0)>0)){const source=foe.poisonSource??'environment';const amount=foe.poison!;damage(source,foe,'poison',amount,source);events.push(label(foe)+' poison tick '+amount);poison(source,foe,amount-1)}deaths();
  if(s.hp<=0){s.status='lost';const cause=lethal.get('player')??{source:'environment',credit:'environment'};outcomes.push({type:'death',target:'player',...cause,reward:0});events.push('You fell in '+roomName(s))}
  else if(pendingExit){if(s.campaign){events.push(advanceCampaign(s,c,!!decide))}else if(s.room===3){s.status='won';events.push('Escaped the Hollow Crown')}else{s.room++;s.region=c.ref==='sanctuary'?'sanctuary':c.ref==='trial'?'trial':'normal';s.route.push(s.region);if(!decide)generate(s);events.push('Descended into '+roomName(s))}}
- s.message=events.join('. ');return {state:s,events,outcomes,accepted:true}
+ s.message=events.join('. ');return {state:s,events,outcomes,accepted:true,...(rolls.length?{rolls}:{})}
 }
 function resolveCommand(state:State,cmd:Command,decide?:(chance:number)=>boolean):ReturnType<typeof resolve>{
  if(!cmd.action.startsWith('reward-'))return resolve(state,cmd,decide);

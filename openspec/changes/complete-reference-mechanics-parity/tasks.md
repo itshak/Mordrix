@@ -1,0 +1,12 @@
+- [x] Audit rule 16 and expand sources into explicit RP01–RP15 conformance matrix.
+- [x] Equipped-artifact hover/focus/tap descriptions, live stats/effects and charge.
+- [x] Explicit chest cost, shortfall/adjacency and actual committed chance feedback.
+- [x] Local engine and browser validation of inspection, affordability and chance traces (82 engine/asset groups; six desktop/mobile tests).
+- [ ] New rules profile: RP01–RP04 stat/chance/free-action and ranged correction, random fresh runs; preserve historical replay.
+- [ ] RP05–RP07 potion and stat variants, complete status/trigger framework, exact preview.
+- [ ] RP08–RP09 reference-scale economy, loot families, missing cards and transactions.
+- [ ] RP10–RP12 hallway/shop/gift, alternate paths and finale progression.
+- [ ] RP13 versioned daily modifiers, finish and scoring.
+- [ ] RP14–RP15 expanded strategic effect/creature catalogue and detailed inspection.
+- [ ] Obtain missing reference traces; resolve uncertain formulas and priorities rather than assume equality.
+- [ ] Run consolidated conformance, correctness and performance matrix; verify deployment.

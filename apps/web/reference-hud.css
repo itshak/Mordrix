@@ -120,3 +120,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
 .visual-mode.large .arena-preview{font-size:clamp(.9rem,1.6vw,1.3rem);line-height:1.25}.visual-mode.large .impact-number strong{font-size:clamp(1.6rem,4vw,3rem)}
 .relic-dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 @media(max-width:420px){.visual-mode .game-brand .art-build{display:none}.settings-overlay{max-height:calc(100dvh - 64px)}}
+
+/* Inventory inspection is a portal so the clipped slot frame and ring cannot cut off its text. */
+.artifact-sr-description{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.equipped-artifact-tooltip{position:fixed;z-index:1100;pointer-events:none;width:310px;box-sizing:border-box;overflow:auto;padding:14px;border:2px solid #ac9777;border-radius:9px;background:#15131d;color:#f7ead4;box-shadow:0 8px 32px #000c;font:500 16px/1.4 system-ui,sans-serif;text-align:left}
+.equipped-artifact-tooltip.rarity-rare{border-color:#8dbadf}.equipped-artifact-tooltip.rarity-epic{border-color:#c29de1}.equipped-artifact-tooltip.rarity-legendary{border-color:#e7bd70}
+.artifact-tooltip-heading{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #746b62}.artifact-tooltip-heading .artifact-art{width:66px;height:66px;flex:none;object-fit:contain}.artifact-tooltip-heading strong{display:block;font-size:20px;line-height:1.15}.artifact-tooltip-heading small{display:block;color:#c7bdaf;font-size:14px;text-transform:capitalize;margin-top:5px}
+.equipped-artifact-tooltip dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:10px 0}.equipped-artifact-tooltip dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.equipped-artifact-tooltip .gain{color:#a3e4ae}.equipped-artifact-tooltip .loss{color:#ffb2a5}.equipped-artifact-tooltip p{margin:8px 0 0}.artifact-tooltip-muted{color:#c7bdaf}.tooltip-large{width:360px;font-size:19px}.tooltip-large .artifact-tooltip-heading strong{font-size:24px}
+
+.reward-inspection{padding:8px;border:1px solid #98794f;background:#201a17;border-radius:6px}.reward-inspection p{margin:4px 0}.reward-reason{color:#ffd6a4;font-weight:700}
+.dice-feedback{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;max-width:100%;font-size:clamp(.72rem,1.1vw,1rem);line-height:1.25}.dice-feedback span{border:1px solid #756858;background:#16131d;padding:3px 6px;border-radius:4px}.dice-feedback .roll-success{color:#a5e7b0}.dice-feedback .roll-failure{color:#ffbbac}.dice-feedback small{color:#d0c8bd}.large .dice-feedback{font-size:1rem}
