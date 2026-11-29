@@ -48,6 +48,10 @@ jobs:
         run: npm run economy
         env:
           STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Campaign correctness study
+        run: npm run campaign:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Compare comparable base
         if: inputs.run_performance == true
         shell: bash
