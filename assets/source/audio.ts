@@ -1,5 +1,5 @@
 // Original synthesized sound design. No sampled instruments or external recordings.
-const rate=22050, tau=2*Math.PI;
+const effectRate=22050, ambienceRate=8000, tau=2*Math.PI;
 const cues={
  move:{seconds:.26,low:140,high:680,decay:15,noise:.5},
  hit:{seconds:.31,low:82,high:330,decay:13,noise:.78},
@@ -15,7 +15,7 @@ const cues={
 };
 export const audioKeys=[...Object.keys(cues),'ambience'];
 export function synthesize(name:string):Buffer{
- const ambient=name==='ambience',p=cues[name as keyof typeof cues],duration=ambient?16:p.seconds;
+ const ambient=name==='ambience',p=cues[name as keyof typeof cues],duration=ambient?16:p.seconds,rate=ambient?ambienceRate:effectRate;
  const n=Math.round(rate*duration),out=Buffer.alloc(44+n*2);out.write('RIFF');out.writeUInt32LE(out.length-8,4);out.write('WAVEfmt ',8);out.writeUInt32LE(16,16);out.writeUInt16LE(1,20);out.writeUInt16LE(1,22);out.writeUInt32LE(rate,24);out.writeUInt32LE(rate*2,28);out.writeUInt16LE(2,32);out.writeUInt16LE(16,34);out.write('data',36);out.writeUInt32LE(n*2,40);
  let rng=0x57bca331,filtered=0;
  for(let i=0;i<n;i++){const t=i/rate;let v:number;

@@ -2,20 +2,11 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 101/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5913474 bytes.
+Equipment: 111/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5604782 bytes.
 
-## Missing equipment (10)
+## Missing equipment (0)
 
-- [ ] needle-visor — Needle Visor (mask)
-- [ ] veil-of-stars — Veil of Stars (mask)
-- [ ] copper-link — Copper Link (necklace)
-- [ ] leech-chain — Leech Chain (necklace)
-- [ ] soul-chime — Soul Chime (necklace)
-- [ ] moss-token — Moss Token (charm)
-- [ ] ember-token — Ember Token (charm)
-- [ ] brine-flask — Brine Flask (jar)
-- [ ] reed-agate — Reed Agate (gem)
-- [ ] void-pearl — Void Pearl (gem)
+
 
 ## Distinct creature breed illustrations (33)
 

@@ -24,3 +24,5 @@
 - [ ] Remaining 20 equipment paintings, 33 breed illustrations, special encounter art, further packaging optimization and hosted/offline acceptance.
 - [x] v0.41: ten more painted relics; all leg, footwear and offhand art complete; local checks passed.
 - [ ] Final ten relics, 33 breed illustrations, special encounter artwork and packaging/hosted performance acceptance.
+- [x] v0.42: all 111 equipment paintings installed; custom crop/mask support and full catalogue regression gate, compact ambience preserves duration and waveform.
+- [ ] Distinct creature breed images, encounter/environment artwork, full offline and hosted performance acceptance.

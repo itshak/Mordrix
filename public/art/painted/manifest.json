@@ -152,6 +152,24 @@
         "sha256": "efffd355ce3b00576e0575c5f50f34671bbbe79eab7271157005888ba60fda9d",
         "width": 1254
       }
+    },
+    "relics-15": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-15.png",
+        "sha256": "4ad8589e1c4775d05f37f3a0e153893d2f3e12e4c1378093e0e82533594d9959",
+        "width": 1254
+      }
+    },
+    "relics-16-pearl": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-16-pearl.png",
+        "sha256": "f1cd6d3811a4ae19771da3f3d9ee4cd0b87c184f76b3190cc7320018741859dc",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -645,6 +663,20 @@
       ],
       "width": 384
     },
+    "relic:brine-flask": {
+      "batch": "relics-15",
+      "bytes": 28984,
+      "height": 384,
+      "path": "art/painted/relics/brine-flask.webp",
+      "sha256": "760c4639e7e05ec7f6918a8f327fba9001a5bf067cd0e9b4ded4aface12271fc",
+      "sourceCrop": [
+        420,
+        826,
+        834,
+        1252
+      ],
+      "width": 384
+    },
     "relic:buckler": {
       "batch": "relics-02",
       "bytes": 26914,
@@ -670,6 +702,20 @@
         804,
         416,
         1252
+      ],
+      "width": 384
+    },
+    "relic:copper-link": {
+      "batch": "relics-15",
+      "bytes": 19318,
+      "height": 384,
+      "path": "art/painted/relics/copper-link.webp",
+      "sha256": "8e682c8b925534ec037baf92d348241c16387bb4677927c3fcf132dd36c676c2",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        413
       ],
       "width": 384
     },
@@ -767,6 +813,20 @@
         838,
         779,
         1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:ember-token": {
+      "batch": "relics-15",
+      "bytes": 20662,
+      "height": 384,
+      "path": "art/painted/relics/ember-token.webp",
+      "sha256": "fdc83a5c00b3f29ac8b53bc603aaa76aa3e37210602fc47fb9da467f87d6ebec",
+      "sourceCrop": [
+        2,
+        826,
+        416,
         1252
       ],
       "width": 384
@@ -1065,6 +1125,20 @@
       ],
       "width": 384
     },
+    "relic:leech-chain": {
+      "batch": "relics-15",
+      "bytes": 15030,
+      "height": 384,
+      "path": "art/painted/relics/leech-chain.webp",
+      "sha256": "4f9e95811ce503aa79fe26a323f24b3cb43450ba676dfb421de63b9461c4e203",
+      "sourceCrop": [
+        2,
+        417,
+        416,
+        822
+      ],
+      "width": 384
+    },
     "relic:leggings": {
       "batch": "relics-02",
       "bytes": 35656,
@@ -1191,6 +1265,20 @@
       ],
       "width": 384
     },
+    "relic:moss-token": {
+      "batch": "relics-15",
+      "bytes": 31386,
+      "height": 384,
+      "path": "art/painted/relics/moss-token.webp",
+      "sha256": "225745ccb9767d03932edc03317c2522e018c5e0e97cbcd8e4399507790450ba",
+      "sourceCrop": [
+        838,
+        417,
+        1252,
+        822
+      ],
+      "width": 384
+    },
     "relic:moth-lantern": {
       "batch": "relics-04",
       "bytes": 27014,
@@ -1230,6 +1318,20 @@
         421,
         834,
         800
+      ],
+      "width": 384
+    },
+    "relic:needle-visor": {
+      "batch": "relics-15",
+      "bytes": 35502,
+      "height": 384,
+      "path": "art/painted/relics/needle-visor.webp",
+      "sha256": "eb6f4c1cc34eac3a6fb2635a62779fcfbc10e816582e8ec3a7aea612a75b930a",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        413
       ],
       "width": 384
     },
@@ -1415,6 +1517,20 @@
       ],
       "width": 384
     },
+    "relic:reed-agate": {
+      "batch": "relics-15",
+      "bytes": 21670,
+      "height": 384,
+      "path": "art/painted/relics/reed-agate.webp",
+      "sha256": "c60ea68a10741ab44a0cd2bd98fe57c528f1fba8b2e7b7f9dcb7d38bcb3a685e",
+      "sourceCrop": [
+        838,
+        826,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
     "relic:reed-cap": {
       "batch": "relics-12",
       "bytes": 33144,
@@ -1583,6 +1699,20 @@
       ],
       "width": 384
     },
+    "relic:soul-chime": {
+      "batch": "relics-15",
+      "bytes": 20280,
+      "height": 384,
+      "path": "art/painted/relics/soul-chime.webp",
+      "sha256": "c4d08e60a2a4ecc423bdb2cccedcd55ea10af192a6d77e4b7696185954d0175b",
+      "sourceCrop": [
+        420,
+        417,
+        834,
+        822
+      ],
+      "width": 384
+    },
     "relic:spore-weave": {
       "batch": "relics-13",
       "bytes": 38448,
@@ -1723,6 +1853,20 @@
       ],
       "width": 384
     },
+    "relic:veil-of-stars": {
+      "batch": "relics-15",
+      "bytes": 51692,
+      "height": 384,
+      "path": "art/painted/relics/veil-of-stars.webp",
+      "sha256": "de7bd602d14adeff9719a2c18d06fe67ed0df5d3d2cfe2fae367913b8b7da967",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        413
+      ],
+      "width": 384
+    },
     "relic:veil-script": {
       "batch": "relics-10",
       "bytes": 31784,
@@ -1804,6 +1948,48 @@
         789,
         416,
         1252
+      ],
+      "width": 384
+    },
+    "relic:void-pearl": {
+      "batch": "relics-16-pearl",
+      "bytes": 22664,
+      "height": 384,
+      "path": "art/painted/relics/void-pearl.webp",
+      "sha256": "77fa175c9231294119103430e7d5ff8119919061d8e1a6c02aa7d1747ff95f66",
+      "sourceCrop": [
+        1010,
+        970,
+        1254,
+        1218
+      ],
+      "sourceMask": [
+        1015,
+        1058,
+        1040,
+        1012,
+        1085,
+        976,
+        1153,
+        974,
+        1203,
+        989,
+        1236,
+        1034,
+        1248,
+        1094,
+        1248,
+        1163,
+        1210,
+        1205,
+        1108,
+        1209,
+        1053,
+        1192,
+        1021,
+        1151,
+        1012,
+        1108
       ],
       "width": 384
     },
