@@ -27,6 +27,15 @@
         "width": 1254
       }
     },
+    "breeds-01": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1024,
+        "path": "assets/painted-source/breeds-01.png",
+        "sha256": "a93a8341669005324d1549b8331722a1c8653373f089c04cfd1e011a3ecf833c",
+        "width": 1536
+      }
+    },
     "relics-01": {
       "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
       "source": {
@@ -173,6 +182,104 @@
     }
   },
   "entries": {
+    "breed:glacier": {
+      "batch": "breeds-01",
+      "bytes": 28232,
+      "height": 384,
+      "path": "art/painted/breeds/glacier.webp",
+      "sha256": "3711e24abe894d93f5a8406a05b02056ee4c1644afa6b8cbd04d954088eb1832",
+      "sourceCrop": [
+        621,
+        343,
+        920,
+        671
+      ],
+      "width": 384
+    },
+    "breed:hound": {
+      "batch": "breeds-01",
+      "bytes": 19808,
+      "height": 384,
+      "path": "art/painted/breeds/hound.webp",
+      "sha256": "02e8cb11d3c7f8a9e99372a0b0449dda2da595ad2c5b2b8a51ac660ec29529da",
+      "sourceCrop": [
+        5,
+        5,
+        306,
+        331
+      ],
+      "width": 384
+    },
+    "breed:husk": {
+      "batch": "breeds-01",
+      "bytes": 20556,
+      "height": 384,
+      "path": "art/painted/breeds/husk.webp",
+      "sha256": "3fc7050b2a2eb3f0eaeb72154768296953c216a2a190f7930085b2b01933ecda",
+      "sourceCrop": [
+        1235,
+        5,
+        1531,
+        331
+      ],
+      "width": 384
+    },
+    "breed:phaser": {
+      "batch": "breeds-01",
+      "bytes": 20658,
+      "height": 384,
+      "path": "art/painted/breeds/phaser.webp",
+      "sha256": "8542c52941cee65b0c99c12abbdc31573d018f42c53bb0090c677cb1668d7ede",
+      "sourceCrop": [
+        5,
+        343,
+        306,
+        671
+      ],
+      "width": 384
+    },
+    "breed:thorn": {
+      "batch": "breeds-01",
+      "bytes": 24956,
+      "height": 384,
+      "path": "art/painted/breeds/thorn.webp",
+      "sha256": "2e7332b5d3c64993bc77cafc16b03e73603dfc4f127fd353febd96dd4ea2f242",
+      "sourceCrop": [
+        1235,
+        682,
+        1531,
+        1018
+      ],
+      "width": 384
+    },
+    "breed:venom": {
+      "batch": "breeds-01",
+      "bytes": 17136,
+      "height": 384,
+      "path": "art/painted/breeds/venom.webp",
+      "sha256": "92c81dbc281bca5cfad47c73938342f7726c9b09b2c5deb0aa6c0306a5a71015",
+      "sourceCrop": [
+        621,
+        5,
+        920,
+        331
+      ],
+      "width": 384
+    },
+    "breed:wisp": {
+      "batch": "breeds-01",
+      "bytes": 18330,
+      "height": 384,
+      "path": "art/painted/breeds/wisp.webp",
+      "sha256": "54c8e80b5be6a518168417424e828163639b56f44208b137120e908409772b2f",
+      "sourceCrop": [
+        5,
+        682,
+        306,
+        1018
+      ],
+      "width": 384
+    },
     "enemy:cinder": {
       "batch": "bestiary-01",
       "bytes": 30594,

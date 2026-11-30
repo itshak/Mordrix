@@ -2,29 +2,24 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 111/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5604782 bytes.
+Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 7/33 painted. Runtime assets: 315, 5754458 bytes.
 
 ## Missing equipment (0)
 
 
 
-## Distinct creature breed illustrations (33)
+## Distinct creature breed illustrations (26)
 
-- [ ] husk — Grave Husk (currently uses husk)
-- [ ] hound — Grave Hound (currently uses grave-hound)
-- [ ] wisp — Needle Wisp (currently uses wisp)
 - [ ] bead — Fuse Moth (currently uses fuse-moth)
 - [ ] vessel — Cinder Vessel (currently uses cinder)
 - [ ] scavenger — Coin Wraith (currently uses coin-wraith)
 - [ ] triad — Ravenous Husk (currently uses husk)
-- [ ] venom — Mire Weaver (currently uses mire)
 - [ ] archer — Dusk Archer (currently uses dusk-archer)
 - [ ] brute — Carrion Hound (currently uses grave-hound)
 - [ ] latch — Stone Latch (currently uses stone-latch)
 - [ ] spore — Spore Moth (currently uses fuse-moth)
 - [ ] hive — Venom Vessel (currently uses cinder)
 - [ ] shell — Fractured Shell (currently uses fractured-shell)
-- [ ] thorn — Briar Carapace (currently uses thorn)
 - [ ] leech — Vein Leech (currently uses leech)
 - [ ] mantle — Mirror Mantle (currently uses mirror-mantle)
 - [ ] lancer — Ash Lancer (currently uses lancer)
@@ -36,10 +31,8 @@ Equipment: 111/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 
 - [ ] spined — Crowned Carapace (currently uses thorn)
 - [ ] snare — Veiled Lancer (currently uses lancer)
 - [ ] sniper — Hollow Archer (currently uses dusk-archer)
-- [ ] phaser — Veil Stepper (currently uses veil-stepper)
 - [ ] caller — Hollow Caller (currently uses hollow-caller)
 - [ ] twin — Twin Fang (currently uses twin-fang)
-- [ ] glacier — Glacial Revenant (currently uses sentinel)
 - [ ] sleeper — Slumbering Colossus (currently uses stone-latch)
 - [ ] pulse — Resonant Caller (currently uses hollow-caller)
 - [ ] rage — Raging Husk (currently uses husk)

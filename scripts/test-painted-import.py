@@ -28,6 +28,13 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(painted.import_pack(p,self.root),(1,1))
         self.assertEqual(painted.import_pack(p,self.root),(1,1))
         self.assertEqual((self.root/"public"/self.path).read_bytes(),self.webp)
+    def test_breed_registry(self):
+        p=self.root/"public/art/manifest.json";m=json.loads(p.read_text());m["breedRefs"]={"hound":"grave-hound"};p.write_text(json.dumps(m))
+        self.path="art/painted/breeds/hound.webp"
+        e=self.manifest["entries"].pop("enemy:husk");e["path"]=self.path;self.manifest["entries"]["breed:hound"]=e
+        self.assertEqual(painted.import_pack(self.archive(),self.root),(1,1))
+        self.manifest["entries"]["breed:unknown"]=self.manifest["entries"].pop("breed:hound")
+        with self.assertRaises(ValueError):painted.import_pack(self.archive(),self.root)
     def test_invalid_hash(self):
         m=copy.deepcopy(self.manifest);m["entries"]["enemy:husk"]["sha256"]="0"*64
         with self.assertRaises(ValueError):painted.import_pack(self.archive(m),self.root)

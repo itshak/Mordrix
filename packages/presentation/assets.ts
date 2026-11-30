@@ -1,11 +1,16 @@
 import {useEffect,useState} from 'react';
 import {renderedIndex} from './rendered-index.ts';
+import {breedIndex} from './breed-index.ts';
+import {breeds} from '../engine/dungeon-design.ts';
 import {paintedIndex} from './painted-index.ts';
 import type {Card} from '../engine/index.ts';
 export const artEnabled=(rules:number)=>rules>=16&&new URLSearchParams(location.search).get('art')!=='legacy';
 export const assetUrl=(key:string)=>new URL('./art/'+key,document.baseURI).href;
 export function cardArtPath(card:Card){
- if(card.kind==='enemy')return 'enemies/'+card.ref+'.svg';
+ if(card.kind==='enemy'){
+  if(card.breed&&!card.elite&&!card.bossAnchor&&breeds[card.breed].ref===card.ref&&breedIndex[card.breed])return breedIndex[card.breed];
+  return 'enemies/'+card.ref+'.svg';
+ }
  if(card.kind==='gear')return card.shop?'encounters/merchant.svg':card.options?'encounters/cache.svg':'relics/'+card.ref+'.svg';
  if(card.kind==='exit'&&['dawn','dusk'].includes(card.ref??''))return 'encounters/'+card.ref+'.svg';
  return 'encounters/'+card.kind+'.svg';
@@ -25,9 +30,14 @@ function load(path:string){
  else{images.delete(path);images.set(path,pending)}
  return pending;
 }
+export function artCandidates(path:string):string[]{
+ const id=Object.keys(breedIndex).find(k=>breedIndex[k]===path);
+ const fallback=id?'enemies/'+breeds[id as keyof typeof breeds].ref+'.svg':path;
+ return [id?path:undefined,paintedIndex[fallback],renderedIndex[fallback],fallback].filter((v,i,a):v is string=>!!v&&a.indexOf(v)===i);
+}
 export function useAssetImage(path:string|undefined){
  const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();
- useEffect(()=>{let active=true;if(path){const choices=[paintedIndex[path],renderedIndex[path],path].filter((v,i,a):v is string=>!!v&&a.indexOf(v)===i);const selected=choices.slice(1).reduce((pending,next)=>pending.catch(()=>load(next)),load(choices[0]));selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
+ useEffect(()=>{let active=true;if(path){const choices=artCandidates(path);const selected=choices.slice(1).reduce((pending,next)=>pending.catch(()=>load(next)),load(choices[0]));selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
  return loaded?.path===path?loaded?.image:undefined;
 }
 export const regionalPalettes=[

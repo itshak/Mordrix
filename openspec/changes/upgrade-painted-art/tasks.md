@@ -26,3 +26,5 @@
 - [ ] Final ten relics, 33 breed illustrations, special encounter artwork and packaging/hosted performance acceptance.
 - [x] v0.42: all 111 equipment paintings installed; custom crop/mask support and full catalogue regression gate, compact ambience preserves duration and waveform.
 - [ ] Distinct creature breed images, encounter/environment artwork, full offline and hosted performance acceptance.
+- [x] v0.43: breed-specific manifest, importer validation and rendering with base-family fallback; seven distinct portraits and browser acceptance.
+- [ ] Remaining 26 breed portraits, special encounter/environment art, packaging optimization and full hosted/offline acceptance.

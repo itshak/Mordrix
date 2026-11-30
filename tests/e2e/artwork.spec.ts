@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results:boolean[]=[];for(let i=0;i<paths.length;i+=12)results.push(...await Promise.all(paths.slice(i,i+12).map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}})));
   return {count:paths.length,valid:results.filter(Boolean).length,painted:paths.filter(p=>p.path.includes('/painted/')).length};
  });
- expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(133);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(140);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
@@ -103,4 +103,33 @@ test.describe('painted asset network fallback',()=>{
  await page.route('**/art/painted/relics/rapier.webp',route=>route.abort());await page.reload();
  await expect(page.locator('.inventory-bar img[data-relic-art="rapier"]')).toHaveAttribute('src',/art\/relics\/rapier\.svg/);
 });
+});
+
+test.describe('breed-specific artwork',()=>{
+ test.use({serviceWorkers:'block'});
+ test('current breed portrait is inspected and falls back to base family without mutation',async({page})=>{
+  const s=start(1,19),idx=s.ring.findIndex(c=>c.breed==='hound');
+  await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
+  await page.goto('/?rules=19');
+  await page.locator('.ringlist button').nth(idx).click();
+  await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+  const dialog=page.locator('.inspect-scene');
+  await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/breeds\/hound\.webp/);
+  await page.keyboard.press('Escape');
+  await page.route('**/art/painted/breeds/hound.webp',route=>route.abort());
+  await page.reload();
+  await page.locator('.ringlist button').nth(idx).click();
+  await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+  await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/enemies\/grave-hound\.webp/);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(s)));
+ });
+ test('3D ring requests the distinct portrait',async({page},info)=>{
+  test.skip(!['chromium','mobile'].includes(info.project.name),'Supported WebGL profiles');
+  const s=start(1,19);
+  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v19',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
+  const portrait=page.waitForResponse(r=>r.url().endsWith('/art/painted/breeds/hound.webp')&&r.ok(),{timeout:20000});
+  await page.goto('/?rules=19&renderDiagnostics=1');
+  await portrait;
+  await expect(page.locator('canvas[data-renderer="three-webgl"]')).toBeVisible();
+ });
 });

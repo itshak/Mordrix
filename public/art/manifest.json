@@ -1,5 +1,40 @@
 {
   "version": 4,
+  "breedRefs": {
+    "husk": "husk",
+    "hound": "grave-hound",
+    "wisp": "wisp",
+    "bead": "fuse-moth",
+    "vessel": "cinder",
+    "scavenger": "coin-wraith",
+    "triad": "husk",
+    "venom": "mire",
+    "archer": "dusk-archer",
+    "brute": "grave-hound",
+    "latch": "stone-latch",
+    "spore": "fuse-moth",
+    "hive": "cinder",
+    "shell": "fractured-shell",
+    "thorn": "thorn",
+    "leech": "leech",
+    "mantle": "mirror-mantle",
+    "lancer": "lancer",
+    "colossal": "fuse-moth",
+    "furnace": "cinder",
+    "plague": "mire",
+    "hunter": "grave-hound",
+    "bastion": "stone-latch",
+    "spined": "thorn",
+    "snare": "lancer",
+    "sniper": "dusk-archer",
+    "phaser": "veil-stepper",
+    "caller": "hollow-caller",
+    "twin": "twin-fang",
+    "glacier": "sentinel",
+    "sleeper": "stone-latch",
+    "pulse": "hollow-caller",
+    "rage": "husk"
+  },
   "provenance": "Original Mordrix vector, painted portrait and textured raster artwork",
   "entries": {
     "enemy:husk": {
@@ -791,6 +826,55 @@
       "path": "art/audio/ambience.wav",
       "sha256": "bef21cebf9924fe1d1491f0832792536e67ed11fe9c31757054e394477102ee7",
       "bytes": 256044
+    },
+    "painted:breed:glacier": {
+      "path": "art/painted/breeds/glacier.webp",
+      "sha256": "3711e24abe894d93f5a8406a05b02056ee4c1644afa6b8cbd04d954088eb1832",
+      "bytes": 28232,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:hound": {
+      "path": "art/painted/breeds/hound.webp",
+      "sha256": "02e8cb11d3c7f8a9e99372a0b0449dda2da595ad2c5b2b8a51ac660ec29529da",
+      "bytes": 19808,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:husk": {
+      "path": "art/painted/breeds/husk.webp",
+      "sha256": "3fc7050b2a2eb3f0eaeb72154768296953c216a2a190f7930085b2b01933ecda",
+      "bytes": 20556,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:phaser": {
+      "path": "art/painted/breeds/phaser.webp",
+      "sha256": "8542c52941cee65b0c99c12abbdc31573d018f42c53bb0090c677cb1668d7ede",
+      "bytes": 20658,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:thorn": {
+      "path": "art/painted/breeds/thorn.webp",
+      "sha256": "2e7332b5d3c64993bc77cafc16b03e73603dfc4f127fd353febd96dd4ea2f242",
+      "bytes": 24956,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:venom": {
+      "path": "art/painted/breeds/venom.webp",
+      "sha256": "92c81dbc281bca5cfad47c73938342f7726c9b09b2c5deb0aa6c0306a5a71015",
+      "bytes": 17136,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:wisp": {
+      "path": "art/painted/breeds/wisp.webp",
+      "sha256": "54c8e80b5be6a518168417424e828163639b56f44208b137120e908409772b2f",
+      "bytes": 18330,
+      "width": 384,
+      "height": 384
     },
     "painted:enemy:cinder": {
       "path": "art/painted/enemies/cinder.webp",

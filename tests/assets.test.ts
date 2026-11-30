@@ -8,6 +8,9 @@ import {encounters} from '../assets/source/relics.ts';
 import {floors} from '../assets/source/regions.ts';
 import {audioKeys,synthesize} from '../assets/source/audio.ts';
 import {renderedIndex} from '../packages/presentation/rendered-index.ts';
+import {breedIndex} from '../packages/presentation/breed-index.ts';
+import {breeds} from '../packages/engine/dungeon-design.ts';
+import {cardArtPath,artCandidates} from '../packages/presentation/assets.ts';
 import {paintedIndex} from '../packages/presentation/painted-index.ts';
 import {actionCue,loadAudio,defaultAudio} from '../packages/presentation/audio.ts';
 const manifest=JSON.parse(readFileSync('public/art/manifest.json','utf8')) as {version:number;entries:Record<string,{path:string;sha256:string;bytes:number}>};
@@ -19,12 +22,12 @@ test('asset registry covers every creature, relic, encounter and cue, with verif
  for(const item of items){const key='relic:'+item.id;assert.equal(Number(Boolean(installed[key]))+Number(Boolean(rendered[key])),1,key+' must have exactly one primary raster');if(installed[key])assert.ok(!existsSync('public/art/rendered/relics/'+item.id+'.webp'),key+' unused duplicate raster');}
  const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);
- assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
+ assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).filter(k=>!k.startsWith('breed:')).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
  assert.deepEqual(renderedIndex,Object.fromEntries(Object.keys(rendered).map(k=>[k.startsWith('scene:')?'scenes/'+k.slice(6)+'.webp':manifest.entries[k].path.slice(4),manifest.entries['rendered:'+k].path.slice(4)])));
  assert.ok(Object.values(manifest.entries).reduce((n,e)=>n+e.bytes,0)<6_000_000,'runtime asset budget exceeded');
  const hashes=new Set<string>();
  for(const [key,e] of Object.entries(manifest.entries)){
-  assert.match(e.path,/^art\/(?:painted\/|rendered\/)?(enemies|relics|encounters|floors|audio|scenes)\/[a-z0-9-]+\.(svg|wav|webp)$/);
+  assert.match(e.path,/^art\/(?:painted\/|rendered\/)?(enemies|relics|encounters|floors|audio|scenes|breeds)\/[a-z0-9-]+\.(svg|wav|webp)$/);
   const data=readFileSync('public/'+e.path);assert.equal(data.length,e.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);
   assert.ok(!hashes.has(e.sha256),key+' duplicate asset');hashes.add(e.sha256);
   if(e.path.endsWith('.svg')){assert.match(data.toString(),/^<svg[^>]+viewBox="0 0 384 384"/);assert.ok(!/<script|<image|<foreignObject|href=|url\(https?:/i.test(data.toString()))}
@@ -54,4 +57,15 @@ test('compact ambient PCM preserves the sixteen-second loop and all effect rates
  const ambient=synthesize('ambience');assert.equal(ambient.readUInt32LE(24),8000);assert.equal(ambient.readUInt32LE(40),16*8000*2);
  for(let i=0;i<128000;i+=137){const a=i/128000;const tau=2*Math.PI;const expected=.16*Math.sin(tau*704*a)*(.65+.35*Math.cos(tau*a))+.07*Math.sin(tau*1056*a)+.04*Math.sin(tau*1409*a)*Math.cos(tau*3*a)+.025*Math.sin(tau*2111*a)*Math.sin(tau*2*a);assert.ok(Math.abs(ambient.readInt16LE(44+i*2)/32767-expected)<1/32767);}
  for(const id of audioKeys.filter(k=>k!=='ambience'))assert.equal(synthesize(id).readUInt32LE(24),22050);
+});
+
+test('breed portraits map to actual variants and retain base painted and vector fallback',()=>{
+ for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn'] as const)assert.ok(breedIndex[id]);
+ for(const [id,b] of Object.entries(breeds)){
+  const base='enemies/'+b.ref+'.svg',card={id:'fixture',kind:'enemy' as const,ref:b.ref,breed:id as keyof typeof breeds,hp:b.hp};
+  assert.equal(cardArtPath(card),breedIndex[id]??base);
+  if(breedIndex[id])assert.deepEqual(artCandidates(cardArtPath(card)),[breedIndex[id],paintedIndex[base],base]);
+  assert.equal(cardArtPath({...card,bossAnchor:true}),base);
+  assert.equal(cardArtPath({...card,ref:'dusk-oracle'}),'enemies/dusk-oracle.svg');
+ }
 });
