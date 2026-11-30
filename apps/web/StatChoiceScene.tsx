@@ -1,6 +1,7 @@
+import {cachedPreview as preview} from '../../packages/presentation/preview-cache.ts';
 import React,{useEffect,useRef,useState} from 'react';
 import {statChoices} from '../../packages/engine/builds.ts';
-import {preview,stats,type State,type Command} from '../../packages/engine/index.ts';
+import {stats,type State,type Command} from '../../packages/engine/index.ts';
 import {StatBadge,StatIcon,statLabels,type StatKey} from './StatIcon.tsx';
 export function StatChoiceScene({title,state,commands,onChoose,onClose}:{title:string;state:State;commands:Command[];onChoose:(c:Command)=>void;onClose:()=>void}){
  const [selected,setSelected]=useState(commands[0]?.item);

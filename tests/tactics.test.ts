@@ -56,3 +56,23 @@ test('threat introductions guaranteed in every seed; new saves replay and legacy
  }
  for(const rules of [19,20] as const){let s=start(42,rules);for(let i=0;i<20&&s.status==='playing';i++)s=transition(s,legal(s)[0]).state;assert.deepEqual(restore(JSON.stringify(s)),s);}
 });
+
+import {tacticalTelegraph,compactFeedback,impactLabel} from '../packages/presentation/tactical-feedback.ts';
+import {cachedPreview} from '../packages/presentation/preview-cache.ts';
+test('telegraph matches true attack window even away from player; hidden cards do not leak',()=>{
+ const s=fixture([heal('a'),foe('phaser'),heal('b'),heal('c')]);
+ assert.equal(tacticalTelegraph(s,s.ring[1])?.title,'Shield · 2 turns');
+ assert.equal(tacticalTelegraph({...s,turn:2},s.ring[1])?.title,'Vulnerable now');
+ assert.equal(tacticalTelegraph(s,{...s.ring[1],obscured:true}),undefined);
+ assert.equal(tacticalTelegraph(s,{...s.ring[1],frozen:true})?.title,'Frozen');
+ const imminent=fixture([{...foe('bead'),countdown:1},heal('a')]);
+ assert.equal(tacticalTelegraph(imminent,imminent.ring[0])?.title,'Detonates next');
+});
+test('feedback groups repeated damage without altering exact outcomes and shared preview cache is state-scoped',()=>{
+ const s=fixture([foe('phaser'),heal('a')]),cmd={id:'phaser',action:'attack'} as const;
+ const r=transition(s,cmd);const original=JSON.stringify(r.outcomes);
+ assert.ok(compactFeedback(r.outcomes).some(e=>impactLabel(e)==='BLOCKED'));
+ assert.equal(JSON.stringify(r.outcomes),original);
+ const p=cachedPreview(s,cmd);assert.equal(p,cachedPreview(s,{...cmd}));assert.deepEqual(p,preview(s,cmd));
+ assert.notEqual(cachedPreview({...s,turn:2},cmd),p);
+});

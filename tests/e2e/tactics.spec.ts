@@ -28,3 +28,43 @@ for(const reduced of [false,true])test('reward entrance motion is optional and t
  await dialog.locator('[data-offer="'+choose.offer+'"]').click();await expect(dialog).toHaveCount(0);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,choose).state)));
 });
+
+for(const reduced of [false,true])test('real explosion outcome effect settles without changing gameplay: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ test.setTimeout(60000);
+ let state=initial;for(let i=0;i<2;i++)state=transition(state,policy(state)).state;
+ const cmd=legal(state).find(c=>c.action==='attack'&&state.ring.find(x=>x.id===c.id)?.breed==='bead')!;
+ expect(cmd).toBeDefined();
+ const expected=transition(state,cmd);expect(expected.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion')).toBe(true);
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.getByRole('button',{name:/^Attack /i}).click();
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+ if(!reduced)await expect.poll(async()=>Number(await canvas.getAttribute('data-peak-effects')),{timeout:10000}).toBeGreaterThan(0);
+ else await expect(canvas).toHaveAttribute('data-peak-effects','0');
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ await expect(page.locator('canvas')).toHaveCount(1);
+});
+
+test('tactical HUD remains within viewport with separate mobile controls and one visible location',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Visual layout check');
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
+ await page.goto('/?renderDiagnostics=1');
+ await expect(page.locator('canvas')).toBeVisible();
+ await expect(page.locator('.arena-preview')).toBeVisible();
+ const geometry=await page.evaluate(()=>{const box=(s:string)=>{const r=document.querySelector(s)!.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
+ return {viewport:{width:innerWidth,height:innerHeight},header:box('.arena-hint'),duplicate:box('.ring-meta'),controls:box('.arena-preview'),left:box('.move.left'),right:box('.move.right'),inventory:box('.inventory-bar'),health:box('.health-stat'),status:box('.status-stat')}});
+ expect(geometry.duplicate.width).toBeLessThanOrEqual(1);
+ expect(geometry.inventory.bottom).toBeLessThanOrEqual(geometry.viewport.height+1);
+ expect(geometry.controls.x).toBeGreaterThanOrEqual(0);
+ expect(geometry.controls.right).toBeLessThanOrEqual(geometry.viewport.width+1);
+ if(geometry.viewport.width<=760){expect(geometry.left.right).toBeLessThanOrEqual(geometry.controls.x+1);expect(geometry.right.x).toBeGreaterThanOrEqual(geometry.controls.right-1);expect(geometry.health.height).toBeGreaterThanOrEqual(34);expect(geometry.status.height).toBeLessThanOrEqual(30);expect(geometry.health.y-geometry.status.bottom).toBeLessThanOrEqual(12);}
+ await page.screenshot({path:info.outputPath('tactical-hud.png')});
+});

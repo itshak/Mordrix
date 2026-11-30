@@ -114,3 +114,48 @@
 .reduced-motion .offer-card{transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.reward-scene .reward-pair,.stat-choice-scene .stat-choice-card,.inspect-scene .inspect-art,.run-summary .summary-header{animation:none!important}.offer-card{transform:none!important;transition:none!important}}
 .tactical-intent{color:#f5d4a1;font-weight:700;font-size:.85rem;text-shadow:0 1px 3px #000}
+.visual-mode.illustrated-ui .blocked-impact{color:#b9e2ff;font-size:clamp(1.1rem,3.3vh,2.3rem);text-shadow:0 2px 3px #000,0 0 10px #21406a}
+.visual-mode.illustrated-ui .countdown-impact,.visual-mode.illustrated-ui .stance-impact{font-size:clamp(1.1rem,2.8vh,2.1rem);color:#ffcd92}
+.tactical-intent{display:inline-flex;align-items:center;gap:.2em;padding:.12em .35em;border:1px solid #b9c6d238;border-radius:5px;background:#080d17c9}
+.tactical-intent.urgent{border-color:#d79e6e90}
+/* Current tactical HUD: one room header, readable controls, no duplicated
+   location text. Semantic announcements remain available to assistive tech. */
+.visual-mode.tactical-ui .ring-meta{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.visual-mode.tactical-ui .arena-hint{opacity:1;max-width:48%;background:linear-gradient(90deg,#080c15d4,transparent);padding:4px 8px 4px 3px}
+.visual-mode.tactical-ui .arena-hint>span{font-size:clamp(.95rem,1.4vw,1.25rem);color:#f6deb7}
+.visual-mode.tactical-ui .arena-hint>small{font-size:.72rem;line-height:1.3;color:#d7c8af}
+.visual-mode.tactical-ui .arena-preview{background:linear-gradient(120deg,#111b28ed,#080e17ed);border:1px solid #71828d;border-radius:7px;box-shadow:0 3px 12px #0007;opacity:1;padding:6px 44px 6px 9px}
+.visual-mode.tactical-ui .arena-preview b{display:block;line-height:1.15;color:#fff0d4}
+.visual-mode.tactical-ui .inspect-card-button{min-width:40px;min-height:40px}
+.visual-mode.tactical-ui .arena-controls .move:disabled{opacity:.38}
+.visual-mode.tactical-ui .arena-controls .move:not(:disabled):active{filter:brightness(1.45)}
+@media(max-width:760px) and (min-height:501px){
+ .visual-mode.tactical-ui .game-toolbar{padding:4px 5px}
+ .visual-mode.tactical-ui .toolbar-actions{max-width:calc(100% - 55px);gap:3px}
+ .visual-mode.tactical-ui .toolbar-actions button{min-height:44px;font-size:.72rem;padding:3px 6px}
+ .visual-mode.tactical-ui .game-brand{top:52px;right:7px}
+ .visual-mode.tactical-ui .game-brand .eyebrow{display:none}
+ .visual-mode.tactical-ui .arena-hint{top:54px;left:7px;max-width:calc(100% - 82px)}
+ .visual-mode.tactical-ui .arena-hint>span{font-size:1rem}
+ .visual-mode.tactical-ui .arena-hint>small{font-size:.74rem;letter-spacing:0}
+ .visual-mode.tactical-ui .arena-feedback{top:105px;left:7px;right:7px;text-align:center;font-size:.78rem;max-height:1.5em}
+ .visual-mode.tactical-ui .arena{--control-height:94px}
+ .visual-mode.tactical-ui .arena-controls .move{width:48px;height:64px;bottom:12px}
+ .visual-mode.tactical-ui .arena-preview{bottom:6px;max-height:82px;min-height:64px;width:calc(100% - 110px);padding:6px 44px 6px 8px;font-size:.8rem}
+ .visual-mode.tactical-ui .arena-preview b{font-size:1rem}
+ .visual-mode.tactical-ui .compact-outcomes{justify-content:flex-start;gap:4px}
+ .visual-mode.tactical-ui .compact-outcomes .corner-stat,.visual-mode.tactical-ui .compact-outcomes .projected-health,.visual-mode.tactical-ui .compact-outcomes .incoming-damage{font-size:.9rem}
+ .visual-mode.tactical-ui .tactical-intent{font-size:.8rem}
+ .visual-mode.tactical-ui .hud .health-stat{width:100%;min-height:34px}
+ .visual-mode.tactical-ui .health-stat strong{font-size:1.25rem}
+ .visual-mode.tactical-ui .hud .stat-token{gap:2px;padding:2px 1px}
+ .visual-mode.tactical-ui .stat-token strong{font-size:clamp(.88rem,3.5vw,1.25rem)}
+ .visual-mode.tactical-ui .hud .status-stat{position:static;order:-1;text-align:left;line-height:1}
+ .visual-mode.tactical-ui .hud .status-stat small{font-size:.74rem}
+ .visual-mode.tactical-ui .expanded-inventory .artifact-slot{height:clamp(42px,11vw,51px)}
+ .visual-mode.tactical-ui .impact-number{max-width:38%;font-size:clamp(1.65rem,5.4vh,3rem)}
+ .visual-mode.tactical-ui .impact-number small{font-size:.68rem;line-height:1.1}
+}
+@media(max-width:760px) and (min-height:501px){
+ .visual-mode.tactical-ui .hud .status-stat{flex:0 0 auto;min-height:0;padding:0 4px;align-items:flex-start}
+}

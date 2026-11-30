@@ -22,3 +22,6 @@ Default-rules Chromium production benchmark completed locally with five measured
 
 ## v0.48 follow-up
 v0.47 exact hosted suite passed 16/16. v0.48 changes default to rules 20 and adds tactical behaviors and motion choreography, with independent historical save keys. 114 unit and 16 targeted browser tests passed. Initial 240-run rules-20 study completed, but harsh policy won 0/40; do not certify harsh balance. Full hosted performance, full-motion 3D effects lifecycle acceptance and individual special artwork remain open; human gameplay and physical-device/screen-reader review deferred at owner's instruction. See refine-tactical-enemy-ecology OpenSpec.
+
+## v0.49 follow-up
+Tactical telegraph consistency, exact preview reuse, mobile HUD geometry, and transient explosion lifecycle now locally verified. 116 unit tests; 20 targeted browser checks plus two layout checks and a mobile layout recheck. All 1,800 previous hosted stress runs terminated, with 13,020 bounded forecasts across 376,618 actions; harsh 8/300 policy victories. Previous v0.48 hosted Windows simulation and Linux mobile interaction confirmed timing regressions, two macOS jobs canceled. Current performance acceptance pending; thresholds unchanged. No rules 20 replay changes. Human/device/screen-reader evaluation remains deferred to owner.

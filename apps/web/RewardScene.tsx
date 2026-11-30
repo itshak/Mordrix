@@ -1,6 +1,7 @@
+import {cachedPreview as preview} from '../../packages/presentation/preview-cache.ts';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {items,slots,slotNames,type Item,type Slot,type Stats} from '../../packages/content/index.ts';
-import {stats,equipmentHealth,preview,curseChance,type State,type Command} from '../../packages/engine/index.ts';
+import {stats,equipmentHealth,curseChance,type State,type Command} from '../../packages/engine/index.ts';
 import {economyForRules,rerollCost} from '../../packages/engine/rewards.ts';
 import {referenceItemStats} from '../../packages/engine/reference-effects.ts';
 import {ArtifactArt} from './ArtifactArt.tsx';

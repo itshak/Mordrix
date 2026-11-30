@@ -7,3 +7,6 @@
 - [ ] Improve harsh-mode automated policy/balance; initial 0/40 victories.
 - [ ] Dedicated full-motion 3D effect/resource lifecycle verification and remaining animation polish.
 - [ ] Human gameplay/physical-device acceptance deferred to owner.
+- [x] v0.49: shared telegraphs, blocked/absorbed feedback, exact preview reuse and portrait HUD geometry.
+- [x] Real explosion motion lifecycle acceptance in desktop/mobile Chromium, with reduced-motion suppression and exact saved state.
+- [ ] Latest hosted performance comparison, broader effect lifecycle and harsh difficulty tuning (prior stress 8/300 harsh wins).
