@@ -45,6 +45,15 @@
         "width": 1254
       }
     },
+    "breeds-03": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/breeds-03.png",
+        "sha256": "c7c8a12eb36d5f85f3250d4bd57dc65d68ea4dfa11e38766ec81dff2ca3296c4",
+        "width": 1254
+      }
+    },
     "relics-01": {
       "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
       "source": {
@@ -205,6 +214,20 @@
       ],
       "width": 384
     },
+    "breed:bastion": {
+      "batch": "breeds-03",
+      "bytes": 27948,
+      "height": 384,
+      "path": "art/painted/breeds/bastion.webp",
+      "sha256": "80d161e571cdbef6cc316d9dac5fe2fdbe43620f6d6be6b380b57b3037a1245b",
+      "sourceCrop": [
+        835,
+        802,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
     "breed:bead": {
       "batch": "breeds-02",
       "bytes": 29068,
@@ -230,6 +253,34 @@
         420,
         1245,
         827
+      ],
+      "width": 384
+    },
+    "breed:colossal": {
+      "batch": "breeds-03",
+      "bytes": 33020,
+      "height": 384,
+      "path": "art/painted/breeds/colossal.webp",
+      "sha256": "394b239412a8f8114645419387aa335ab589aee61193cacd16f75838cc0cd000",
+      "sourceCrop": [
+        420,
+        414,
+        829,
+        794
+      ],
+      "width": 384
+    },
+    "breed:furnace": {
+      "batch": "breeds-03",
+      "bytes": 29376,
+      "height": 384,
+      "path": "art/painted/breeds/furnace.webp",
+      "sha256": "15f525c4efc65b60255a81e16350915f6c9bf7a3933cd6b73678a98a19d7b9f4",
+      "sourceCrop": [
+        835,
+        414,
+        1251,
+        794
       ],
       "width": 384
     },
@@ -275,6 +326,20 @@
       ],
       "width": 384
     },
+    "breed:hunter": {
+      "batch": "breeds-03",
+      "bytes": 24960,
+      "height": 384,
+      "path": "art/painted/breeds/hunter.webp",
+      "sha256": "bc283cd274f13efc2e08734782b1a6c27a213bdccba763574ce5543a4db08d3d",
+      "sourceCrop": [
+        420,
+        802,
+        829,
+        1251
+      ],
+      "width": 384
+    },
     "breed:husk": {
       "batch": "breeds-01",
       "bytes": 20556,
@@ -286,6 +351,20 @@
         5,
         1531,
         331
+      ],
+      "width": 384
+    },
+    "breed:lancer": {
+      "batch": "breeds-03",
+      "bytes": 27792,
+      "height": 384,
+      "path": "art/painted/breeds/lancer.webp",
+      "sha256": "af5924d6717bc68f151bd861f2c7703f85cf0867ad6b1d893f82734f2eaad86e",
+      "sourceCrop": [
+        3,
+        414,
+        414,
+        794
       ],
       "width": 384
     },
@@ -303,6 +382,34 @@
       ],
       "width": 384
     },
+    "breed:leech": {
+      "batch": "breeds-03",
+      "bytes": 27568,
+      "height": 384,
+      "path": "art/painted/breeds/leech.webp",
+      "sha256": "edf385421e21964c43be2f6f4a7b9d7fa1c3f597a5e76e6b2d14e6a741a47579",
+      "sourceCrop": [
+        420,
+        3,
+        829,
+        407
+      ],
+      "width": 384
+    },
+    "breed:mantle": {
+      "batch": "breeds-03",
+      "bytes": 24538,
+      "height": 384,
+      "path": "art/painted/breeds/mantle.webp",
+      "sha256": "129ebfdae53cbf0e6ee012eb442024f59c1743af5974066423a92d8dfeaeeb64",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        407
+      ],
+      "width": 384
+    },
     "breed:phaser": {
       "batch": "breeds-01",
       "bytes": 20658,
@@ -317,6 +424,20 @@
       ],
       "width": 384
     },
+    "breed:plague": {
+      "batch": "breeds-03",
+      "bytes": 29774,
+      "height": 384,
+      "path": "art/painted/breeds/plague.webp",
+      "sha256": "485f8f665565234fe30388dd3fa313eee85cb5b3c7d091abf7081a28c64f8e04",
+      "sourceCrop": [
+        3,
+        802,
+        414,
+        1251
+      ],
+      "width": 384
+    },
     "breed:scavenger": {
       "batch": "breeds-02",
       "bytes": 31614,
@@ -328,6 +449,20 @@
         3,
         1245,
         414
+      ],
+      "width": 384
+    },
+    "breed:shell": {
+      "batch": "breeds-03",
+      "bytes": 33396,
+      "height": 384,
+      "path": "art/painted/breeds/shell.webp",
+      "sha256": "793e6d2e88394de01b61cb3f85e82e381dcaf8093e9eb531b4d0d69dae58b0e6",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        407
       ],
       "width": 384
     },

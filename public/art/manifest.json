@@ -35,6 +35,20 @@
     "pulse": "hollow-caller",
     "rage": "husk"
   },
+  "audioCues": [
+    "move",
+    "hit",
+    "guard",
+    "heal",
+    "equip",
+    "souls",
+    "blast",
+    "curse",
+    "gate",
+    "victory",
+    "defeat",
+    "ambience"
+  ],
   "provenance": "Original Mordrix vector, painted portrait and textured raster artwork",
   "entries": {
     "enemy:husk": {
@@ -767,70 +781,17 @@
       "sha256": "715cd12a747ee3ef7f13a9a874fbcd7768e33ad3df4a04913d5d44b2a6248ce3",
       "bytes": 2763
     },
-    "audio:move": {
-      "path": "art/audio/move.wav",
-      "sha256": "e43f895625ee1ecbef912fd125ca576ce62a9e017d825060bcc926049c1198e2",
-      "bytes": 11510
-    },
-    "audio:hit": {
-      "path": "art/audio/hit.wav",
-      "sha256": "51b575876ca785cd5434b360a403b405f3de02c27de1e2050882711a0f701aed",
-      "bytes": 13716
-    },
-    "audio:guard": {
-      "path": "art/audio/guard.wav",
-      "sha256": "bb5c9cdc4f355eac95a9d73f59e9cc7315220ccd14fb042883203f182054f86e",
-      "bytes": 15478
-    },
-    "audio:heal": {
-      "path": "art/audio/heal.wav",
-      "sha256": "042f178a39a16dcd353f25388f21f2614a366991623687f54f1198c327df82ea",
-      "bytes": 27386
-    },
-    "audio:equip": {
-      "path": "art/audio/equip.wav",
-      "sha256": "7bfce6244bf3a4ae483fadb711b4cf23d0c4a6cd79d060b84a9d9a1edc075230",
-      "bytes": 21212
-    },
-    "audio:souls": {
-      "path": "art/audio/souls.wav",
-      "sha256": "c4a713a6ca73be8bf79171c97e67614365a84c3593422e538bb0dfe163104fe3",
-      "bytes": 20330
-    },
-    "audio:blast": {
-      "path": "art/audio/blast.wav",
-      "sha256": "ed96b3bee910b6d1758243fdc1a9a9a9a89819357c378c4ddc9b0b3ffb52a7fd",
-      "bytes": 28710
-    },
-    "audio:curse": {
-      "path": "art/audio/curse.wav",
-      "sha256": "b7a983f335fcae7a3ee417d0f56c804fb4e0d4b690f5e4c415eb6b6c762cadf1",
-      "bytes": 23858
-    },
-    "audio:gate": {
-      "path": "art/audio/gate.wav",
-      "sha256": "53c11632381d73d1f2240df401d77ec3cd8c94b977c86c3f6dac3d9f50e423d4",
-      "bytes": 39734
-    },
-    "audio:victory": {
-      "path": "art/audio/victory.wav",
-      "sha256": "d14097416c15c566a0bab0cd895320ae681f774961017d6a7eaf2304a52c1a45",
-      "bytes": 61784
-    },
-    "audio:defeat": {
-      "path": "art/audio/defeat.wav",
-      "sha256": "3f164281a5e33484109dd2486efeb2ffe3e239a60ce1612f87fae2a68b91010f",
-      "bytes": 57374
-    },
-    "audio:ambience": {
-      "path": "art/audio/ambience.wav",
-      "sha256": "a9d6697592e8cb2f0b4c4b005b0cb79f22bf395360f3bc652e4eb95bd1ca8a5f",
-      "bytes": 128044
-    },
     "painted:breed:archer": {
       "path": "art/painted/breeds/archer.webp",
       "sha256": "177ab3f209e287e1f742586199ee65dfecad2a62f9f09f2cf9e08e826cea3a4c",
       "bytes": 33642,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:bastion": {
+      "path": "art/painted/breeds/bastion.webp",
+      "sha256": "80d161e571cdbef6cc316d9dac5fe2fdbe43620f6d6be6b380b57b3037a1245b",
+      "bytes": 27948,
       "width": 384,
       "height": 384
     },
@@ -845,6 +806,20 @@
       "path": "art/painted/breeds/brute.webp",
       "sha256": "c7693551ecdb3e6374d8f37497c0cae9c34b0662df34623d2de029714d455245",
       "bytes": 27480,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:colossal": {
+      "path": "art/painted/breeds/colossal.webp",
+      "sha256": "394b239412a8f8114645419387aa335ab589aee61193cacd16f75838cc0cd000",
+      "bytes": 33020,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:furnace": {
+      "path": "art/painted/breeds/furnace.webp",
+      "sha256": "15f525c4efc65b60255a81e16350915f6c9bf7a3933cd6b73678a98a19d7b9f4",
+      "bytes": 29376,
       "width": 384,
       "height": 384
     },
@@ -869,10 +844,24 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:hunter": {
+      "path": "art/painted/breeds/hunter.webp",
+      "sha256": "bc283cd274f13efc2e08734782b1a6c27a213bdccba763574ce5543a4db08d3d",
+      "bytes": 24960,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:husk": {
       "path": "art/painted/breeds/husk.webp",
       "sha256": "3fc7050b2a2eb3f0eaeb72154768296953c216a2a190f7930085b2b01933ecda",
       "bytes": 20556,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:lancer": {
+      "path": "art/painted/breeds/lancer.webp",
+      "sha256": "af5924d6717bc68f151bd861f2c7703f85cf0867ad6b1d893f82734f2eaad86e",
+      "bytes": 27792,
       "width": 384,
       "height": 384
     },
@@ -883,6 +872,20 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:leech": {
+      "path": "art/painted/breeds/leech.webp",
+      "sha256": "edf385421e21964c43be2f6f4a7b9d7fa1c3f597a5e76e6b2d14e6a741a47579",
+      "bytes": 27568,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:mantle": {
+      "path": "art/painted/breeds/mantle.webp",
+      "sha256": "129ebfdae53cbf0e6ee012eb442024f59c1743af5974066423a92d8dfeaeeb64",
+      "bytes": 24538,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:phaser": {
       "path": "art/painted/breeds/phaser.webp",
       "sha256": "8542c52941cee65b0c99c12abbdc31573d018f42c53bb0090c677cb1668d7ede",
@@ -890,10 +893,24 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:plague": {
+      "path": "art/painted/breeds/plague.webp",
+      "sha256": "485f8f665565234fe30388dd3fa313eee85cb5b3c7d091abf7081a28c64f8e04",
+      "bytes": 29774,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:scavenger": {
       "path": "art/painted/breeds/scavenger.webp",
       "sha256": "1a9175f0493893c0936c2cbbac37df157b3acc6e2e63792a57cc553ffb8ed591",
       "bytes": 31614,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:shell": {
+      "path": "art/painted/breeds/shell.webp",
+      "sha256": "793e6d2e88394de01b61cb3f85e82e381dcaf8093e9eb531b4d0d69dae58b0e6",
+      "bytes": 33396,
       "width": 384,
       "height": 384
     },

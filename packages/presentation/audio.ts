@@ -1,5 +1,5 @@
 import type {Command,OutcomeEvent} from '../engine/index.ts';
-import {assetUrl} from './assets.ts';
+import {synthesizeWav} from './sound-synthesis.ts';
 export type AudioPreferences={effects:boolean;ambience:boolean;effectsVolume:number;ambienceVolume:number};
 export const audioKey='mordrix-audio-v1';
 export const defaultAudio:AudioPreferences={effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28};
@@ -33,7 +33,7 @@ export class GameAudio{
  }
  private buffer(name:string,ctx:AudioContext){
   let pending=this.buffers.get(name);
-  if(!pending){pending=fetch(assetUrl('audio/'+name+'.wav')).then(r=>{if(!r.ok)throw Error('Missing cue');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b));this.buffers.set(name,pending);pending.catch(()=>this.buffers.delete(name))}
+  if(!pending){pending=Promise.resolve().then(()=>ctx.decodeAudioData(synthesizeWav(name)));this.buffers.set(name,pending);pending.catch(()=>this.buffers.delete(name))}
   return pending;
  }
  configure(p:AudioPreferences,gesture=false){

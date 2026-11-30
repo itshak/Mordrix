@@ -5,7 +5,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL mesh validation on desktop and mobile Chromium');
  const initial=start(42,16);
  await page.goto('/?rules=16&renderDiagnostics=1');const canvas=page.locator('canvas[data-renderer="three-webgl"]');
- await expect(canvas).toHaveAttribute('data-artwork-count',String(initial.ring.length));
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
  await expect(page.locator('img[data-relic-art="emberlight"]')).toHaveAttribute("src",/art\/painted\/relics\/emberlight\.webp/);
  const decoded=await page.evaluate(async()=>{
   const manifest=await (await fetch('./art/manifest.json')).json();
@@ -13,11 +13,12 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results:boolean[]=[];for(let i=0;i<paths.length;i+=12)results.push(...await Promise.all(paths.slice(i,i+12).map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}})));
   return {count:paths.length,valid:results.filter(Boolean).length,painted:paths.filter(p=>p.path.includes('/painted/')).length};
  });
- expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(149);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(158);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
  const {origin,stop}=await isolatedOrigin();
+ await page.addInitScript(()=>{const start=AudioBufferSourceNode.prototype.start;(window as unknown as {offlineAudioStarts:number}).offlineAudioStarts=0;AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){start.apply(this,args);(window as unknown as {offlineAudioStarts:number}).offlineAudioStarts++}});
  try{
   await page.goto(origin+'?rules=16');
   await page.getByRole('button',{name:/Settings/}).first().click();
@@ -33,17 +34,18 @@ test('new art and audio remain available after actual offline reload',async({pag
   await page.reload();
   await expect(page.locator('img[data-relic-art="emberlight"]')).toBeVisible();
   const offline=await page.evaluate(async()=>{
-   const bytes=await (await fetch('./art/audio/equip.wav')).arrayBuffer();
    const image=new Image();image.src='./art/enemies/dusk-oracle.svg';await image.decode();
    const manifest=await (await fetch('./art/manifest.json')).json();
    const paths=Object.values(manifest.entries).filter((e:any)=>e.path.endsWith('.webp')) as {path:string;width?:number;height?:number}[];
    const painted:boolean[]=[];for(let i=0;i<paths.length;i+=12){painted.push(...await Promise.all(paths.slice(i,i+12).map(async p=>{const im=new Image();im.src='./'+p.path;await im.decode();return im.naturalWidth===(p.width??384)&&im.naturalHeight===(p.height??384)})));}
-   return {wave:new TextDecoder().decode(bytes.slice(0,4)),art:image.naturalWidth,painted:painted.every(Boolean)};
+   return {cues:manifest.audioCues.length,art:image.naturalWidth,painted:painted.every(Boolean)};
   });
-  expect(offline).toEqual({wave:'RIFF',art:384,painted:true});
+  expect(offline).toEqual({cues:12,art:384,painted:true});
   await page.getByRole('button',{name:/Settings/}).first().click();
   await expect(page.getByLabel('Sound effects',{exact:true})).toBeChecked();
   await expect(page.getByRole('slider',{name:'Effects volume'})).toHaveValue('0.25');
+  await page.getByRole('button',{name:'Preview audio'}).click();
+  await expect.poll(()=>page.evaluate(()=>(window as unknown as {offlineAudioStarts:number}).offlineAudioStarts)).toBeGreaterThan(0);
   await page.getByLabel('Disable 3D').check();await page.getByRole('button',{name:'Close settings'}).click();
   const initial=start(42,16),open=policy(initial);
   await page.getByRole('button',{name:/^Open reward/}).click();

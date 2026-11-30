@@ -2,23 +2,14 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 16/33 painted. Runtime assets: 324, 5898034 bytes.
+Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 25/33 painted. Runtime assets: 321, 5707270 bytes.
 
 ## Missing equipment (0)
 
 
 
-## Distinct creature breed illustrations (17)
+## Distinct creature breed illustrations (8)
 
-- [ ] shell — Fractured Shell (currently uses fractured-shell)
-- [ ] leech — Vein Leech (currently uses leech)
-- [ ] mantle — Mirror Mantle (currently uses mirror-mantle)
-- [ ] lancer — Ash Lancer (currently uses lancer)
-- [ ] colossal — Colossal Fuse Moth (currently uses fuse-moth)
-- [ ] furnace — Furnace Vessel (currently uses cinder)
-- [ ] plague — Plague Weaver (currently uses mire)
-- [ ] hunter — Dread Hound (currently uses grave-hound)
-- [ ] bastion — Obsidian Latch (currently uses stone-latch)
 - [ ] spined — Crowned Carapace (currently uses thorn)
 - [ ] snare — Veiled Lancer (currently uses lancer)
 - [ ] sniper — Hollow Archer (currently uses dusk-archer)

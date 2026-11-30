@@ -30,3 +30,5 @@
 - [ ] Remaining 26 breed portraits, special encounter/environment art, packaging optimization and full hosted/offline acceptance.
 - [x] v0.44: nine additional distinct breed portraits; explosive/poison family identity tests and compact ambient waveform, eight browser checks.
 - [ ] Remaining 17 breed portraits, special encounter/environment art, further packaging optimization and hosted performance/offline acceptance.
+- [x] v0.45: nine advanced breed portraits, exact procedural audio synthesis with all twelve previous WAV hashes preserved and offline playback verified; unchanged runtime asset budget.
+- [ ] Eight remaining breed portraits, special encounter/environment illustrations and full hosted performance acceptance.

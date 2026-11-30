@@ -20,7 +20,7 @@ test('asset registry covers every creature, relic, encounter and cue, with verif
  assert.equal(Object.keys(installed).filter(k=>k.startsWith('enemy:')).length,enemies.length);for(const item of items)assert.ok(installed['relic:'+item.id],'Missing painted relic '+item.id);
  assert.equal(Object.keys(rendered).length,items.filter(i=>!installed['relic:'+i.id]).length+Object.keys(encounters).length+floors.length*2);
  for(const item of items){const key='relic:'+item.id;assert.equal(Number(Boolean(installed[key]))+Number(Boolean(rendered[key])),1,key+' must have exactly one primary raster');if(installed[key])assert.ok(!existsSync('public/art/rendered/relics/'+item.id+'.webp'),key+' unused duplicate raster');}
- const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id),...audioKeys.map(k=>'audio:'+k)].sort();
+ const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);
  assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).filter(k=>!k.startsWith('breed:')).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
  assert.deepEqual(renderedIndex,Object.fromEntries(Object.keys(rendered).map(k=>[k.startsWith('scene:')?'scenes/'+k.slice(6)+'.webp':manifest.entries[k].path.slice(4),manifest.entries['rendered:'+k].path.slice(4)])));
@@ -60,7 +60,7 @@ test('compact ambient PCM preserves the sixteen-second loop and all effect rates
 });
 
 test('breed portraits map to actual variants and retain base painted and vector fallback',()=>{
- for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn','bead','vessel','scavenger','triad','archer','brute','latch','spore','hive'] as const)assert.ok(breedIndex[id]);
+ for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn','bead','vessel','scavenger','triad','archer','brute','latch','spore','hive','shell','leech','mantle','lancer','colossal','furnace','plague','hunter','bastion'] as const)assert.ok(breedIndex[id]);
  for(const [id,b] of Object.entries(breeds)){
   const base='enemies/'+b.ref+'.svg',card={id:'fixture',kind:'enemy' as const,ref:b.ref,breed:id as keyof typeof breeds,hp:b.hp};
   assert.equal(cardArtPath(card),breedIndex[id]??base);
@@ -81,4 +81,13 @@ test('elemental variants retain distinct image paths without changing their unde
    assert.equal(artCandidates(cardArtPath(c))[1],paintedIndex['enemies/'+c.ref+'.svg']);
   }
  }
+});
+
+test('procedural audio reproduces every previously shipped WAV byte for byte',()=>{
+ const expected=JSON.parse(readFileSync('tests/fixtures/audio-waveform-sha256.json','utf8'));
+ assert.deepEqual(Object.keys(expected).sort(),[...audioKeys].sort());
+ for(const id of audioKeys)assert.equal(createHash('sha256').update(synthesize(id)).digest('hex'),expected[id],id);
+ const metadata=JSON.parse(readFileSync('public/art/manifest.json','utf8'));
+ assert.deepEqual(metadata.audioCues,audioKeys);
+ assert.ok(!Object.keys(metadata.entries).some(k=>k.startsWith('audio:')));
 });
