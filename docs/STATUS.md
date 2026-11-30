@@ -97,3 +97,6 @@ Thirteen new painted relics, 72/111 completed, 39 remaining. Nine exact atlas ma
 
 ### v0.39 — complete active-item paintings
 Ten new painted equipment illustrations, 82/111 completed, 29 remaining. Every spellbook and scroll has original painted art. Three armor pieces and Echo Vessel also upgraded. One entire mismatched atlas and eight mismatched cells of another excluded. 104 game tests, eight Python artwork tests, six desktop/mobile browser checks, lint/build, fourteen OpenSpec validations and ledger check passed. Previous v0.38 hosted matrix passed 15/15. Runtime assets 5,516,926 bytes under the unchanged 6 MB budget. No gameplay or save changes; remaining relics, breed/encounter illustrations and final packaging/offline acceptance remain open.
+
+### v0.40 — weapon, light and hand artwork complete
+Nine additional painted relics, 91/111 complete, 20 remaining. Two mismatched atlases excluded. 104 game tests, eight Python artwork tests, six desktop/mobile artwork browser tests, lint/build, fourteen OpenSpec validations and ledger check passed. Runtime assets 5,711,886 bytes under unchanged 6 MB budget; remaining paintings likely require further packaging optimization. Previous v0.39 hosted Chromium Linux and Windows jobs failed; failed log retrieval returned no diagnostic output. Hosted acceptance remains open. No gameplay or save changes.

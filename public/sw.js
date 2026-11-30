@@ -1,4 +1,4 @@
-const NAME='mordrix-v39-painted-arsenal';
+const NAME='mordrix-v40-painted-gear';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(NAME);
  const r=await fetch('./');const html=await r.clone().text();await c.put('./',r);

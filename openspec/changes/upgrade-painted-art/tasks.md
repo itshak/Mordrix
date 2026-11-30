@@ -20,3 +20,5 @@
 - [ ] Remaining 39 relics, 33 breed images, special encounter artwork and final packaging/offline acceptance.
 - [x] v0.39: complete spellbook and scroll paintings; ten additional relics, redundant raster retirement, local and prior hosted verification.
 - [ ] Remaining 29 equipment paintings, 33 breed illustrations, encounter artwork, final offline and visual acceptance.
+- [x] v0.40: nine additional paintings, including remaining weapons, lights, headgear and hands; local checks passed.
+- [ ] Remaining 20 equipment paintings, 33 breed illustrations, special encounter art, further packaging optimization and hosted/offline acceptance.

@@ -125,6 +125,15 @@
         "sha256": "3c49f11aec83bbbbd728f97949464f48f77048f343802f8cf783b47666f7d8f7",
         "width": 1254
       }
+    },
+    "relics-12": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-12.png",
+        "sha256": "33eee68e0ce88e9ddc21fdc6145053d5d0d2b9330b17595ab8da2a4928a89394",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -450,6 +459,20 @@
       ],
       "width": 384
     },
+    "relic:ashen-sun": {
+      "batch": "relics-12",
+      "bytes": 36506,
+      "height": 384,
+      "path": "art/painted/relics/ashen-sun.webp",
+      "sha256": "0afb1f0be6551b390cc7bec83ace1fd4d85c710a5fc8388f0a55717895d081f4",
+      "sourceCrop": [
+        420,
+        395,
+        834,
+        785
+      ],
+      "width": 384
+    },
     "relic:axe": {
       "batch": "relics-01",
       "bytes": 22106,
@@ -475,6 +498,20 @@
         421,
         1252,
         800
+      ],
+      "width": 384
+    },
+    "relic:bell-gloves": {
+      "batch": "relics-12",
+      "bytes": 40214,
+      "height": 384,
+      "path": "art/painted/relics/bell-gloves.webp",
+      "sha256": "f9d6cbf9dcf2eb8ad3f120758698a803875ddfefedad17f049926b380a8c3cdf",
+      "sourceCrop": [
+        838,
+        789,
+        1252,
+        1252
       ],
       "width": 384
     },
@@ -800,6 +837,34 @@
       ],
       "width": 384
     },
+    "relic:grave-mitts": {
+      "batch": "relics-12",
+      "bytes": 37376,
+      "height": 384,
+      "path": "art/painted/relics/grave-mitts.webp",
+      "sha256": "96bcf518d54db0de56d028eff46cc7fe21733c151c7f68e0deb104fa472564ac",
+      "sourceCrop": [
+        420,
+        789,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:grave-scythe": {
+      "batch": "relics-12",
+      "bytes": 21104,
+      "height": 384,
+      "path": "art/painted/relics/grave-scythe.webp",
+      "sha256": "9f5680f02db2ddeaf40f653a06930f25cf5e837d34cee508bc4333c2e854a58b",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        391
+      ],
+      "width": 384
+    },
     "relic:greaves": {
       "batch": "relics-02",
       "bytes": 42098,
@@ -923,6 +988,20 @@
         2,
         416,
         416
+      ],
+      "width": 384
+    },
+    "relic:lantern-of-reeds": {
+      "batch": "relics-12",
+      "bytes": 32058,
+      "height": 384,
+      "path": "art/painted/relics/lantern-of-reeds.webp",
+      "sha256": "775804320093cd3988a8000d7dc2f44123cbef7600ac4a3a419555bedc775691",
+      "sourceCrop": [
+        2,
+        395,
+        416,
+        785
       ],
       "width": 384
     },
@@ -1262,6 +1341,20 @@
       ],
       "width": 384
     },
+    "relic:reed-cap": {
+      "batch": "relics-12",
+      "bytes": 33144,
+      "height": 384,
+      "path": "art/painted/relics/reed-cap.webp",
+      "sha256": "2731c4bd8cd29faa6afee5babde122e9c37780623bcd922d04dd3f18efdfa4c1",
+      "sourceCrop": [
+        838,
+        395,
+        1252,
+        785
+      ],
+      "width": 384
+    },
     "relic:reed-coat": {
       "batch": "relics-10",
       "bytes": 48970,
@@ -1287,6 +1380,20 @@
         390,
         1252,
         780
+      ],
+      "width": 384
+    },
+    "relic:rust-hook": {
+      "batch": "relics-12",
+      "bytes": 24830,
+      "height": 384,
+      "path": "art/painted/relics/rust-hook.webp",
+      "sha256": "bfdd369b84950e2e00bab4f6938089a6cac7879771ddce0921dae7ab4ba90103",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        391
       ],
       "width": 384
     },
@@ -1556,6 +1663,20 @@
       ],
       "width": 384
     },
+    "relic:viper-grips": {
+      "batch": "relics-12",
+      "bytes": 41308,
+      "height": 384,
+      "path": "art/painted/relics/viper-grips.webp",
+      "sha256": "4641e0b1dfcad296ff00206d41cca657e9a1c4bb583cb730f6c45ded38f79afb",
+      "sourceCrop": [
+        2,
+        789,
+        416,
+        1252
+      ],
+      "width": 384
+    },
     "relic:wax-coat": {
       "batch": "relics-04",
       "bytes": 25410,
@@ -1567,6 +1688,20 @@
         420,
         1252,
         834
+      ],
+      "width": 384
+    },
+    "relic:wick-stone": {
+      "batch": "relics-12",
+      "bytes": 28126,
+      "height": 384,
+      "path": "art/painted/relics/wick-stone.webp",
+      "sha256": "864f5d45a3e3094ea3e0ac86f0d6473abc909ef543aba94e7ec2633f4ff7561e",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        391
       ],
       "width": 384
     },

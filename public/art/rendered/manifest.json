@@ -130,26 +130,6 @@
       "sourceSha256": "1f00ad4db66993fc2f275f0e3a4db28706b0a9a87d414c328993f4f8e35716dc",
       "width": 384
     },
-    "relic:ashen-sun": {
-      "bytes": 10726,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/ashen-sun.webp",
-      "sha256": "1feb1f6f404193b0c568bc6b18f925573eb5a980fb4e986a2d22c91a26198893",
-      "source": "public/art/relics/ashen-sun.svg",
-      "sourceSha256": "cd691ab4fea05ef34e964c715f43334f18eb9175bfa3decb219268adddb7ffcb",
-      "width": 384
-    },
-    "relic:bell-gloves": {
-      "bytes": 12464,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/bell-gloves.webp",
-      "sha256": "77ca3185891572c274a97803dc26302876b407816a637042ce0d579998dcdb0a",
-      "source": "public/art/relics/bell-gloves.svg",
-      "sourceSha256": "547a33bcd19b0f3985f818016aa42ff53eda79167de54db83c693b18c5d72297",
-      "width": 384
-    },
     "relic:brass-plates": {
       "bytes": 13134,
       "height": 384,
@@ -190,26 +170,6 @@
       "sourceSha256": "20f1c39e9394ed3eea06af9ca72aaa16cc8f8f3a2ad978b061416ca66ad580e2",
       "width": 384
     },
-    "relic:grave-mitts": {
-      "bytes": 12340,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/grave-mitts.webp",
-      "sha256": "3a73091a90bd19270b37e84c60df5b851aff9ce27c347428d16445b900d590c4",
-      "source": "public/art/relics/grave-mitts.svg",
-      "sourceSha256": "1f8b6af358d5bb6940e7c0e2a9e96a178bd771a166e22f79c77a4da0f0bd1f83",
-      "width": 384
-    },
-    "relic:grave-scythe": {
-      "bytes": 9144,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/grave-scythe.webp",
-      "sha256": "9f1581290507452d6e6dd4a6a7a55364bab24654a95d6dd9e685e8dfaa1ba957",
-      "source": "public/art/relics/grave-scythe.svg",
-      "sourceSha256": "b46d2b2e4cb22113931863dd784014fafee0a2acbffcdd876aaec64aa399c20c",
-      "width": 384
-    },
     "relic:grave-striders": {
       "bytes": 11802,
       "height": 384,
@@ -218,16 +178,6 @@
       "sha256": "cce0414eb817000be71e7d7a1dcb3982e8363844077e27316becf4fd78fea352",
       "source": "public/art/relics/grave-striders.svg",
       "sourceSha256": "cd39d73d61436c40d1f9fca9112c8cc135a7f9af47ac88be3c0098849e3499aa",
-      "width": 384
-    },
-    "relic:lantern-of-reeds": {
-      "bytes": 10944,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/lantern-of-reeds.webp",
-      "sha256": "4b54bf94a92c56193f2837f7f7624399cc05e9802210853a20b6f27d96e66959",
-      "source": "public/art/relics/lantern-of-reeds.svg",
-      "sourceSha256": "2cfa43f7b00408916f39f18d28839e557364787c9633970bb294aa216f42e3ee",
       "width": 384
     },
     "relic:leech-chain": {
@@ -290,16 +240,6 @@
       "sourceSha256": "cc65a65d98cd720e40805a0915ec120ef9c4cc67a45a5b713c5a90c0120c1b94",
       "width": 384
     },
-    "relic:reed-cap": {
-      "bytes": 11054,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/reed-cap.webp",
-      "sha256": "849242e2d7846cd9a1902175b35e5dd5cb149d5bd87e4b84187fed4f3d3f9917",
-      "source": "public/art/relics/reed-cap.svg",
-      "sourceSha256": "239dbceb59bbff4d2fa3205257a077e610955a40dc3db519c5eef35265006807",
-      "width": 384
-    },
     "relic:reed-sandals": {
       "bytes": 11038,
       "height": 384,
@@ -308,16 +248,6 @@
       "sha256": "2d4261b139f69be685a742e75fd7d2e6f5427ec5777672d36b0c0e21c47ecbd3",
       "source": "public/art/relics/reed-sandals.svg",
       "sourceSha256": "00daa028c3542ece81d89f1c24598b2965cccf9bcb025fe7d79c49185f118158",
-      "width": 384
-    },
-    "relic:rust-hook": {
-      "bytes": 8992,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/rust-hook.webp",
-      "sha256": "c1f91344a06be8c9de3c98a2c4042da2199fcc34171fa0d4cab0682434ab04d3",
-      "source": "public/art/relics/rust-hook.svg",
-      "sourceSha256": "2a1849664ee5c9fc271540d6a29943620b2f07d41b21a9f437bcb4e1709889a1",
       "width": 384
     },
     "relic:soul-chime": {
@@ -370,16 +300,6 @@
       "sourceSha256": "1a6e612dac7763c687659fd489ca1d63da7682c16bc438222d510bfbcc39b201",
       "width": 384
     },
-    "relic:viper-grips": {
-      "bytes": 13308,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/viper-grips.webp",
-      "sha256": "fcb817a4ea6fde72edcfb2b673100cc8df5da2f68ca4a5d292c67775982bcb04",
-      "source": "public/art/relics/viper-grips.svg",
-      "sourceSha256": "3a62348fdd8b202e52f5dd5714910b2e99ec74a1b8e443c094a851050e360b99",
-      "width": 384
-    },
     "relic:void-pearl": {
       "bytes": 14656,
       "height": 384,
@@ -398,16 +318,6 @@
       "sha256": "2395a0da67f3970f1ce172c03111a24d6344f652f39544dc2b9c242f9fc7f106",
       "source": "public/art/relics/wax-mask.svg",
       "sourceSha256": "555c137fcd4b753ae27e1572e32c0775b1b892711e60b021839e290a751a5f1f",
-      "width": 384
-    },
-    "relic:wick-stone": {
-      "bytes": 10734,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/wick-stone.webp",
-      "sha256": "52bcbeed655b700191da8b22ed51a6df31c296a980d0407fa6f68402c883d101",
-      "source": "public/art/relics/wick-stone.svg",
-      "sourceSha256": "055220db8c3ea39f4e6521ccc3eafc6161df99339ff4dd4c116ca18f94d9fb8b",
       "width": 384
     },
     "relic:wooden-aegis": {

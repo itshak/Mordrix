@@ -2,19 +2,10 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 82/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5516926 bytes.
+Equipment: 91/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5711886 bytes.
 
-## Missing equipment (29)
+## Missing equipment (20)
 
-- [ ] rust-hook — Rust Hook (weapon)
-- [ ] grave-scythe — Grave Scythe (weapon)
-- [ ] wick-stone — Wick Stone (light)
-- [ ] lantern-of-reeds — Lantern of Reeds (light)
-- [ ] ashen-sun — Ashen Sun (light)
-- [ ] reed-cap — Reed Cap (head)
-- [ ] viper-grips — Viper Grips (hands)
-- [ ] grave-mitts — Grave Mitts (hands)
-- [ ] bell-gloves — Bell Gloves (hands)
 - [ ] patched-shroud — Patched Shroud (legs)
 - [ ] brass-plates — Brass Plates (legs)
 - [ ] spore-weave — Spore Weave (legs)
