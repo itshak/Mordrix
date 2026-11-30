@@ -2,23 +2,14 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 7/33 painted. Runtime assets: 315, 5754458 bytes.
+Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 16/33 painted. Runtime assets: 324, 5898034 bytes.
 
 ## Missing equipment (0)
 
 
 
-## Distinct creature breed illustrations (26)
+## Distinct creature breed illustrations (17)
 
-- [ ] bead — Fuse Moth (currently uses fuse-moth)
-- [ ] vessel — Cinder Vessel (currently uses cinder)
-- [ ] scavenger — Coin Wraith (currently uses coin-wraith)
-- [ ] triad — Ravenous Husk (currently uses husk)
-- [ ] archer — Dusk Archer (currently uses dusk-archer)
-- [ ] brute — Carrion Hound (currently uses grave-hound)
-- [ ] latch — Stone Latch (currently uses stone-latch)
-- [ ] spore — Spore Moth (currently uses fuse-moth)
-- [ ] hive — Venom Vessel (currently uses cinder)
 - [ ] shell — Fractured Shell (currently uses fractured-shell)
 - [ ] leech — Vein Leech (currently uses leech)
 - [ ] mantle — Mirror Mantle (currently uses mirror-mantle)

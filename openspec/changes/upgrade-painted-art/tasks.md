@@ -28,3 +28,5 @@
 - [ ] Distinct creature breed images, encounter/environment artwork, full offline and hosted performance acceptance.
 - [x] v0.43: breed-specific manifest, importer validation and rendering with base-family fallback; seven distinct portraits and browser acceptance.
 - [ ] Remaining 26 breed portraits, special encounter/environment art, packaging optimization and full hosted/offline acceptance.
+- [x] v0.44: nine additional distinct breed portraits; explosive/poison family identity tests and compact ambient waveform, eight browser checks.
+- [ ] Remaining 17 breed portraits, special encounter/environment art, further packaging optimization and hosted performance/offline acceptance.

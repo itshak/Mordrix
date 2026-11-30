@@ -824,13 +824,41 @@
     },
     "audio:ambience": {
       "path": "art/audio/ambience.wav",
-      "sha256": "bef21cebf9924fe1d1491f0832792536e67ed11fe9c31757054e394477102ee7",
-      "bytes": 256044
+      "sha256": "a9d6697592e8cb2f0b4c4b005b0cb79f22bf395360f3bc652e4eb95bd1ca8a5f",
+      "bytes": 128044
+    },
+    "painted:breed:archer": {
+      "path": "art/painted/breeds/archer.webp",
+      "sha256": "177ab3f209e287e1f742586199ee65dfecad2a62f9f09f2cf9e08e826cea3a4c",
+      "bytes": 33642,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:bead": {
+      "path": "art/painted/breeds/bead.webp",
+      "sha256": "cc7f26168bfc82630eec91287b10166b0880b8687d5dc2c2b4c06b3d181ba262",
+      "bytes": 29068,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:brute": {
+      "path": "art/painted/breeds/brute.webp",
+      "sha256": "c7693551ecdb3e6374d8f37497c0cae9c34b0662df34623d2de029714d455245",
+      "bytes": 27480,
+      "width": 384,
+      "height": 384
     },
     "painted:breed:glacier": {
       "path": "art/painted/breeds/glacier.webp",
       "sha256": "3711e24abe894d93f5a8406a05b02056ee4c1644afa6b8cbd04d954088eb1832",
       "bytes": 28232,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:hive": {
+      "path": "art/painted/breeds/hive.webp",
+      "sha256": "d3bbe373f64ff42c382a2485465d0d51a4f76bb52e025e99a1dc466c5083486f",
+      "bytes": 27546,
       "width": 384,
       "height": 384
     },
@@ -848,10 +876,31 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:latch": {
+      "path": "art/painted/breeds/latch.webp",
+      "sha256": "1c963dd96fe6f95ca873237fd757d5b2371c62e2b95c803a7c4dae31e5712511",
+      "bytes": 33824,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:phaser": {
       "path": "art/painted/breeds/phaser.webp",
       "sha256": "8542c52941cee65b0c99c12abbdc31573d018f42c53bb0090c677cb1668d7ede",
       "bytes": 20658,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:scavenger": {
+      "path": "art/painted/breeds/scavenger.webp",
+      "sha256": "1a9175f0493893c0936c2cbbac37df157b3acc6e2e63792a57cc553ffb8ed591",
+      "bytes": 31614,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:spore": {
+      "path": "art/painted/breeds/spore.webp",
+      "sha256": "d086da09e077c49d672c6ce50d7a63316532b8113a1dcdb0362d54e24fa885ae",
+      "bytes": 34130,
       "width": 384,
       "height": 384
     },
@@ -862,10 +911,24 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:triad": {
+      "path": "art/painted/breeds/triad.webp",
+      "sha256": "034be618cfab44157e0d2672fd33369d286c2b3a2951f758dad6472a77f24183",
+      "bytes": 25050,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:venom": {
       "path": "art/painted/breeds/venom.webp",
       "sha256": "92c81dbc281bca5cfad47c73938342f7726c9b09b2c5deb0aa6c0306a5a71015",
       "bytes": 17136,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:vessel": {
+      "path": "art/painted/breeds/vessel.webp",
+      "sha256": "ac3de1b7523a1b27a7e27d6d78bb672642bb6bc13e5b01a30343a7a348c1e642",
+      "bytes": 29222,
       "width": 384,
       "height": 384
     },

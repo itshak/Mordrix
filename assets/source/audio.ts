@@ -1,5 +1,5 @@
 // Original synthesized sound design. No sampled instruments or external recordings.
-const effectRate=22050, ambienceRate=8000, tau=2*Math.PI;
+const effectRate=22050, ambienceRate=4000, tau=2*Math.PI;
 const cues={
  move:{seconds:.26,low:140,high:680,decay:15,noise:.5},
  hit:{seconds:.31,low:82,high:330,decay:13,noise:.78},

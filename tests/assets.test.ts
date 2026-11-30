@@ -54,18 +54,31 @@ test('every rendered illustration retains source provenance and exact authored b
 });
 
 test('compact ambient PCM preserves the sixteen-second loop and all effect rates',()=>{
- const ambient=synthesize('ambience');assert.equal(ambient.readUInt32LE(24),8000);assert.equal(ambient.readUInt32LE(40),16*8000*2);
- for(let i=0;i<128000;i+=137){const a=i/128000;const tau=2*Math.PI;const expected=.16*Math.sin(tau*704*a)*(.65+.35*Math.cos(tau*a))+.07*Math.sin(tau*1056*a)+.04*Math.sin(tau*1409*a)*Math.cos(tau*3*a)+.025*Math.sin(tau*2111*a)*Math.sin(tau*2*a);assert.ok(Math.abs(ambient.readInt16LE(44+i*2)/32767-expected)<1/32767);}
+ const ambient=synthesize('ambience');assert.equal(ambient.readUInt32LE(24),4000);assert.equal(ambient.readUInt32LE(40),16*4000*2);
+ for(let i=0;i<64000;i+=137){const a=i/64000;const tau=2*Math.PI;const expected=.16*Math.sin(tau*704*a)*(.65+.35*Math.cos(tau*a))+.07*Math.sin(tau*1056*a)+.04*Math.sin(tau*1409*a)*Math.cos(tau*3*a)+.025*Math.sin(tau*2111*a)*Math.sin(tau*2*a);assert.ok(Math.abs(ambient.readInt16LE(44+i*2)/32767-expected)<1/32767);}
  for(const id of audioKeys.filter(k=>k!=='ambience'))assert.equal(synthesize(id).readUInt32LE(24),22050);
 });
 
 test('breed portraits map to actual variants and retain base painted and vector fallback',()=>{
- for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn'] as const)assert.ok(breedIndex[id]);
+ for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn','bead','vessel','scavenger','triad','archer','brute','latch','spore','hive'] as const)assert.ok(breedIndex[id]);
  for(const [id,b] of Object.entries(breeds)){
   const base='enemies/'+b.ref+'.svg',card={id:'fixture',kind:'enemy' as const,ref:b.ref,breed:id as keyof typeof breeds,hp:b.hp};
   assert.equal(cardArtPath(card),breedIndex[id]??base);
   if(breedIndex[id])assert.deepEqual(artCandidates(cardArtPath(card)),[breedIndex[id],paintedIndex[base],base]);
   assert.equal(cardArtPath({...card,bossAnchor:true}),base);
   assert.equal(cardArtPath({...card,ref:'dusk-oracle'}),'enemies/dusk-oracle.svg');
+ }
+});
+
+test('elemental variants retain distinct image paths without changing their underlying families',()=>{
+ const pairs=[['bead','spore'],['vessel','hive']] as const;
+ for(const [a,b] of pairs){
+  assert.equal(breeds[a].ref,breeds[b].ref);
+  assert.notEqual(breedIndex[a],breedIndex[b]);
+  for(const id of [a,b]){
+   const c={id:'fixture',kind:'enemy' as const,ref:breeds[id].ref,breed:id,hp:breeds[id].hp};
+   assert.equal(cardArtPath(c),breedIndex[id]);
+   assert.equal(artCandidates(cardArtPath(c))[1],paintedIndex['enemies/'+c.ref+'.svg']);
+  }
  }
 });
