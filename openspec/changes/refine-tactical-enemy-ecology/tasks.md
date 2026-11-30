@@ -10,3 +10,6 @@
 - [x] v0.49: shared telegraphs, blocked/absorbed feedback, exact preview reuse and portrait HUD geometry.
 - [x] Real explosion motion lifecycle acceptance in desktop/mobile Chromium, with reduced-motion suppression and exact saved state.
 - [ ] Latest hosted performance comparison, broader effect lifecycle and harsh difficulty tuning (prior stress 8/300 harsh wins).
+- [x] v0.49 exact hosted matrix 16/16 including comparable-base Windows and mobile performance.
+- [x] v0.50 bounded region-colored combat particles and distinct outcome-driven synthesized sounds, preserving old cues and reduced-motion support.
+- [ ] v0.50 exact-commit hosted validation; owner visual/audio/device acceptance and harsh difficulty refinement.

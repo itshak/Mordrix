@@ -25,3 +25,7 @@ v0.47 exact hosted suite passed 16/16. v0.48 changes default to rules 20 and add
 
 ## v0.49 follow-up
 Tactical telegraph consistency, exact preview reuse, mobile HUD geometry, and transient explosion lifecycle now locally verified. 116 unit tests; 20 targeted browser checks plus two layout checks and a mobile layout recheck. All 1,800 previous hosted stress runs terminated, with 13,020 bounded forecasts across 376,618 actions; harsh 8/300 policy victories. Previous v0.48 hosted Windows simulation and Linux mobile interaction confirmed timing regressions, two macOS jobs canceled. Current performance acceptance pending; thresholds unchanged. No rules 20 replay changes. Human/device/screen-reader evaluation remains deferred to owner.
+
+## v0.50 follow-up
+v0.49 full hosted matrix passed 16/16, clearing its previously reported comparison failures. v0.50 adds bounded particle choreography, static regional floor accents and seven new synthesized tactical cues; all twelve original PCM hashes preserved, no asset payload increase. 118 unit tests and strict OpenSpec/build/ledger checks passed. Current hosted performance acceptance and physical-device/aesthetic review remain open. No change to rules 20 balance or journal semantics.
+All 12 targeted desktop/mobile Chromium checks passed on v0.50, including actual offline reload, distinct real-action ranged cue, explosion lifecycle and reduced-motion suppression.

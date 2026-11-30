@@ -76,3 +76,22 @@ test('feedback groups repeated damage without altering exact outcomes and shared
  const p=cachedPreview(s,cmd);assert.equal(p,cachedPreview(s,{...cmd}));assert.deepEqual(p,preview(s,cmd));
  assert.notEqual(cachedPreview({...s,turn:2},cmd),p);
 });
+
+import {burstStyle,particleOffsets} from '../packages/presentation/motion-design.ts';
+import {actionCue} from '../packages/presentation/audio.ts';
+import {synthesizeWav} from '../packages/presentation/sound-synthesis.ts';
+test('distinct bounded combat particles are deterministic and finite',()=>{
+ for(const k of Object.keys(burstStyle) as (keyof typeof burstStyle)[]){
+  const a=particleOffsets(k);assert.deepEqual(a,particleOffsets(k));assert.equal(a.length,burstStyle[k].count*3);assert.ok(a.every(Number.isFinite));assert.ok(a.length<=84);assert.ok(burstStyle[k].duration<700);
+ }
+});
+test('tactical audio distinguishes resolved outcomes without modifying historical cue selection',()=>{
+ const shield=fixture([foe('phaser'),heal('a')]),cmd={id:'phaser',action:'attack'} as const;
+ const r=transition(shield,cmd);
+ assert.equal(actionCue(cmd,r.outcomes,r.state.status,20),'shield');
+ assert.equal(actionCue(cmd,r.outcomes,r.state.status,19),'guard');
+ const kinds=['arrow','critical','shield','fuse','pulse','dodge','venom'];
+ const signals=kinds.map(k=>new Int16Array(synthesizeWav(k),44));
+ for(const samples of signals){assert.ok(samples.length>1000);assert.ok(samples.some(x=>x!==0));assert.ok(samples.every(x=>Math.abs(x)<32767))}
+ assert.equal(new Set(signals.map(a=>a.length)).size,7);
+});

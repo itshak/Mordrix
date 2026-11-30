@@ -68,3 +68,22 @@ test('tactical HUD remains within viewport with separate mobile controls and one
  if(geometry.viewport.width<=760){expect(geometry.left.right).toBeLessThanOrEqual(geometry.controls.x+1);expect(geometry.right.x).toBeGreaterThanOrEqual(geometry.controls.right-1);expect(geometry.health.height).toBeGreaterThanOrEqual(34);expect(geometry.status.height).toBeLessThanOrEqual(30);expect(geometry.health.y-geometry.status.bottom).toBeLessThanOrEqual(12);}
  await page.screenshot({path:info.outputPath('tactical-hud.png')});
 });
+
+test('actual ranged action plays the distinct tactical cue only after input',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Web Audio instrumentation');
+ let state=initial;for(let i=0;i<56;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=legal(state).find(c=>c.id==='v3-9'&&c.action==='pass')!;
+ expect(cmd).toBeDefined();const expected=transition(state,cmd);
+ expect(expected.outcomes.some(e=>e.type==='damage'&&e.kind==='ranged'&&e.hpAfter<e.hpBefore)).toBe(true);
+ await page.addInitScript(raw=>{
+  localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:true,ambience:false,effectsVolume:.65,ambienceVolume:.28}));
+  const durations:number[]=[];(window as unknown as {durations:number[]}).durations=durations;const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){start.apply(this,args);durations.push(this.buffer?.duration??0)};
+ },JSON.stringify(state));
+ await page.goto('/');
+ const durations=()=>page.evaluate(()=>(window as unknown as {durations:number[]}).durations);
+ expect(await durations()).toEqual([]);
+ await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^Pass/i}).first().click();
+ await expect.poll(async()=>(await durations()).some(d=>Math.abs(d-.28)<.005)).toBe(true);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

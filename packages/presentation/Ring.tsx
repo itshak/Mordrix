@@ -1,3 +1,4 @@
+import {burstStyle,particleOffsets,type BurstKind} from './motion-design.ts';
 import {tacticalTelegraph} from './tactical-feedback.ts';
 import {encounterVisual} from './encounter-visuals.ts';
 import {statShapes,statColors,type StatKey} from './stat-icons.ts';
@@ -121,7 +122,7 @@ function DrawCallProbe({turn}:{turn:number}){
 function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
 export function rearLift(angle:number){return 1.35*Math.pow(Math.max(0,(Math.cos(.31)-Math.cos(angle))/2),1.2)}
 export function cardPosition(i:number,gap:number,count:number,elevated=false):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5+(elevated?rearLift(a):0),Math.cos(a)*radius]}
-export type ThreatEffect={id:number;kind:'ranged'|'explosion'|'poison'|'soul';from:[number,number,number];to:[number,number,number]};
+export type ThreatEffect={id:number;kind:BurstKind;from:[number,number,number];to:[number,number,number]};
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,onDone,state}:{impact:Impact;onDone:()=>void;state:State}){
  const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
@@ -139,14 +140,19 @@ function ImpactSlash({impact,onDone}:{impact:Impact;onDone:()=>void}){
  </animated.group>
 }
 function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
- const {kind,from,to:destination}=effect;
- const projectile=kind==='ranged',color=kind==='poison'?'#94d96c':kind==='soul'?'#bbadff':kind==='explosion'?'#ffad63':'#ffe4b0';
- const spring=useSpring({from:{t:0},to:{t:1},config:{duration:projectile?280:450,easing:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
- const material=useRef<THREE.MeshBasicMaterial>(null);
- useFrame(()=>{if(material.current)material.current.opacity=.8*(1-spring.t.get())});
- const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t) as [number,number,number]:from);
- return <animated.group userData={{mordrixEffect:true}} position={position} scale={spring.t.to(t=>projectile?1:.25+2*t)}>
-  <mesh raycast={()=>{}} rotation={projectile?[0,0,0]:[-Math.PI/2,0,0]}><ringGeometry args={projectile?[.07,.16,12]:[.7,.87,28]}/><meshBasicMaterial ref={material} color={color} side={THREE.DoubleSide} transparent opacity={.8} depthWrite={false}/></mesh>
+ const {kind,from,to:destination}=effect,style=burstStyle[kind],projectile=kind==='ranged';
+ const spring=useSpring({from:{t:0},to:{t:1},config:{duration:style.duration,easing:projectile?easings.easeInOutCubic:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
+ const material=useRef<THREE.MeshBasicMaterial>(null),sparks=useRef<THREE.PointsMaterial>(null),positions=useRef<THREE.BufferAttribute>(null);
+ const offsets=useMemo(()=>particleOffsets(kind),[kind]),buffer=useMemo(()=>new Float32Array(offsets.length),[offsets]);
+ useFrame(()=>{const t=spring.t.get();if(material.current)material.current.opacity=.65*(1-t);if(sparks.current)sparks.current.opacity=Math.min(1,t*6)*(1-t);
+  if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t-(kind==='explosion'?.35*t*t:0);buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
+ });
+ const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t+(i===1?.4*Math.sin(Math.PI*t):0)) as [number,number,number]:from);
+ return <animated.group userData={{mordrixEffect:true}} position={position}>
+  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>projectile?.7+Math.sin(Math.PI*t)*.3:.18+2.3*t)} rotation={projectile?[0,0,0]:[-Math.PI/2,0,0]}>
+   <ringGeometry args={projectile?[.035,.15,16]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
+  </animated.mesh>
+  <points raycast={()=>{}} frustumCulled={false}><bufferGeometry><bufferAttribute ref={positions} attach="attributes-position" args={[buffer,3]} usage={THREE.DynamicDrawUsage}/></bufferGeometry><pointsMaterial ref={sparks} color={style.color} size={projectile?.09:.075} transparent depthWrite={false} opacity={0} toneMapped={false}/></points>
  </animated.group>
 }
 type Placement={position:[number,number,number];rotation:[number,number,number];scale:[number,number,number]};
@@ -156,7 +162,7 @@ function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placeme
  useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const dummy=new THREE.Object3D();for(let i=0;i<placements.length;i++){const p=placements[i];dummy.position.set(...p.position);dummy.rotation.set(...p.rotation);dummy.scale.set(...p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()},[placements]);
  return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
 }
-const Dungeon=memo(function Dungeon({room,regionArt,quiet=false}:{room:number;regionArt?:number;quiet?:boolean}){
+const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false}:{room:number;regionArt?:number;quiet?:boolean;polished?:boolean}){
  const floorImage=useAssetImage(regionArt!==undefined?'floors/'+['ashen','silted','veiled','silence'][regionArt]+'.svg':undefined);
  const floorTexture=useMemo(()=>{if(!floorImage)return;const t=new THREE.Texture(floorImage);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t},[floorImage]);
  useEffect(()=>()=>floorTexture?.dispose(),[floorTexture]);
@@ -167,13 +173,19 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false}:{room:number;re
   const ticks=Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return placement([Math.sin(a)*5.3,-.12,Math.cos(a)*5.3],[0,a,0])});
   const columns=[[],[],[]] as Placement[][],caps:Placement[]=[];
   for(let i=0;i<13;i++){const a=Math.PI*.34+i*Math.PI*1.32/12,x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;columns[i%3].push(placement([x,1.35,z],[0,a,0]));const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,a,0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,.2)));const rot=new THREE.Euler().setFromQuaternion(q);caps.push(placement([x,2.9,z],[rot.x,rot.y,rot.z]))}
-  return {stones:[...stones.entries()],ticks,columns,caps};
+   const glyphs=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return placement([Math.sin(a)*4.4,-.145,Math.cos(a)*4.4],[0,a+(i%2?.55:-.55),0],[1,1,i%3===0?1.8:1])});
+  return {stones:[...stones.entries()],ticks,columns,caps,glyphs};
  },[]);
  return <>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={regionArt!==undefined?regionalPalettes[regionArt].floor:"#0b100c"} roughness={1}/></mesh>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet?'#24232c':stone} roughness={.96}/></mesh>{floorTexture&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
  {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
+ {polished&&regionArt!==undefined&&<>
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.153,0]}><ringGeometry args={[4.19,4.22,96]}/><meshBasicMaterial color={regionalPalettes[regionArt].lamp} transparent opacity={.32} depthWrite={false}/></mesh>
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.152,0]}><ringGeometry args={[4.57,4.60,96]}/><meshBasicMaterial color={regionalPalettes[regionArt].lamp} transparent opacity={.24} depthWrite={false}/></mesh>
+  <StaticBatch placements={groups.glyphs} geometry={<boxGeometry args={[.045,.018,.19]}/>} color={regionalPalettes[regionArt].rim}/>
+ </>}
  <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
  {!quiet&&groups.columns.map((p,i)=><StaticBatch key={i} placements={p} geometry={<cylinderGeometry args={[.45,.66,2.9+i*.3,5]}/>} color={stone}/>)}
  {!quiet&&<StaticBatch placements={groups.caps} geometry={<dodecahedronGeometry args={[.65,0]}/>} color="#282630"/>}
@@ -210,7 +222,7 @@ export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,r
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
  const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const colors=regionArt!==undefined?regionalPalettes[regionArt]:undefined;const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/><TurnRender turn={state.turn}/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
- <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19}/>
+ <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}
  {!reduced&&impact?.action==="attack"&&(state.rules<20||impact.damage>0)&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} onDone={()=>setSlashDone(impact)}/>}

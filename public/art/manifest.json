@@ -47,6 +47,13 @@
     "gate",
     "victory",
     "defeat",
+    "arrow",
+    "critical",
+    "shield",
+    "fuse",
+    "pulse",
+    "dodge",
+    "venom",
     "ambience"
   ],
   "provenance": "Original Mordrix vector, painted portrait and textured raster artwork",

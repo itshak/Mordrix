@@ -11,7 +11,14 @@ const cues={
  curse:{seconds:.54,low:110,high:263,decay:6,noise:.19},
  gate:{seconds:.9,low:72,high:216,decay:4,noise:.36},
  victory:{seconds:1.4,low:220,high:440,decay:2.4,noise:.03},
- defeat:{seconds:1.3,low:55,high:165,decay:2.6,noise:.08}
+ defeat:{seconds:1.3,low:55,high:165,decay:2.6,noise:.08},
+ arrow:{seconds:.28,low:510,high:2100,decay:12,noise:.62},
+ critical:{seconds:.42,low:120,high:960,decay:8,noise:.44},
+ shield:{seconds:.38,low:390,high:1560,decay:8,noise:.12},
+ fuse:{seconds:.32,low:175,high:720,decay:7,noise:.29},
+ pulse:{seconds:.70,low:92,high:277,decay:4,noise:.09},
+ dodge:{seconds:.23,low:260,high:1600,decay:16,noise:.64},
+ venom:{seconds:.55,low:135,high:430,decay:6,noise:.4}
 };
 export const audioKeys=[...Object.keys(cues),'ambience'];
 export function synthesizeWav(name:string):ArrayBuffer{
