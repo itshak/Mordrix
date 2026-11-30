@@ -60,7 +60,7 @@ test('compact ambient PCM preserves the sixteen-second loop and all effect rates
 });
 
 test('breed portraits map to actual variants and retain base painted and vector fallback',()=>{
- for(const id of ['hound','husk','phaser','glacier','wisp','venom','thorn','bead','vessel','scavenger','triad','archer','brute','latch','spore','hive','shell','leech','mantle','lancer','colossal','furnace','plague','hunter','bastion'] as const)assert.ok(breedIndex[id]);
+ assert.deepEqual(Object.keys(breedIndex).sort(),Object.keys(breeds).sort(),'Every breed must have its own painting');
  for(const [id,b] of Object.entries(breeds)){
   const base='enemies/'+b.ref+'.svg',card={id:'fixture',kind:'enemy' as const,ref:b.ref,breed:id as keyof typeof breeds,hp:b.hp};
   assert.equal(cardArtPath(card),breedIndex[id]??base);

@@ -54,6 +54,15 @@
         "width": 1254
       }
     },
+    "breeds-04": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/breeds-04.png",
+        "sha256": "9b69f4fbb111cded41dbc8e62e28b73878e74baeadb74f7f2cc5729d65e08992",
+        "width": 1254
+      }
+    },
     "relics-01": {
       "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
       "source": {
@@ -256,6 +265,20 @@
       ],
       "width": 384
     },
+    "breed:caller": {
+      "batch": "breeds-04",
+      "bytes": 35318,
+      "height": 384,
+      "path": "art/painted/breeds/caller.webp",
+      "sha256": "7d7b8fdc4c68ac702d337b5a2a8d6eabc9c8007313474f0232300c17668438ce",
+      "sourceCrop": [
+        3,
+        415,
+        414,
+        823
+      ],
+      "width": 384
+    },
     "breed:colossal": {
       "batch": "breeds-03",
       "bytes": 33020,
@@ -438,6 +461,34 @@
       ],
       "width": 384
     },
+    "breed:pulse": {
+      "batch": "breeds-04",
+      "bytes": 35648,
+      "height": 384,
+      "path": "art/painted/breeds/pulse.webp",
+      "sha256": "8a126296b153930d6f24fc54d696867a2940f5e6e5707a7ab831f7de1c8af604",
+      "sourceCrop": [
+        3,
+        830,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:rage": {
+      "batch": "breeds-04",
+      "bytes": 34894,
+      "height": 384,
+      "path": "art/painted/breeds/rage.webp",
+      "sha256": "e9b527572beb64f97f2cfbd0610a27ed074a32b468b9f083484ff322ebba73d7",
+      "sourceCrop": [
+        420,
+        830,
+        829,
+        1251
+      ],
+      "width": 384
+    },
     "breed:scavenger": {
       "batch": "breeds-02",
       "bytes": 31614,
@@ -463,6 +514,62 @@
         3,
         414,
         407
+      ],
+      "width": 384
+    },
+    "breed:sleeper": {
+      "batch": "breeds-04",
+      "bytes": 36110,
+      "height": 384,
+      "path": "art/painted/breeds/sleeper.webp",
+      "sha256": "15e0b34915d3987a78fcae54b370676d9b164ee76f91ba857d5e3d72654f7bc4",
+      "sourceCrop": [
+        835,
+        415,
+        1251,
+        823
+      ],
+      "width": 384
+    },
+    "breed:snare": {
+      "batch": "breeds-04",
+      "bytes": 31868,
+      "height": 384,
+      "path": "art/painted/breeds/snare.webp",
+      "sha256": "f087e05522fcb29ad63f0756d6ad0e2584ea11669c996d9bf7bd64814917d62f",
+      "sourceCrop": [
+        420,
+        3,
+        829,
+        408
+      ],
+      "width": 384
+    },
+    "breed:sniper": {
+      "batch": "breeds-04",
+      "bytes": 29372,
+      "height": 384,
+      "path": "art/painted/breeds/sniper.webp",
+      "sha256": "8861ee4338fbac7a01b82ffd57fd7d087c32914c5ea2b50a37125734968b5ec6",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        408
+      ],
+      "width": 384
+    },
+    "breed:spined": {
+      "batch": "breeds-04",
+      "bytes": 34666,
+      "height": 384,
+      "path": "art/painted/breeds/spined.webp",
+      "sha256": "7bace3dc2c4a59545dc2f1555739a31d0e1ba512702e5dec7787d67c674d3b8e",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        408
       ],
       "width": 384
     },
@@ -505,6 +612,20 @@
         420,
         414,
         827
+      ],
+      "width": 384
+    },
+    "breed:twin": {
+      "batch": "breeds-04",
+      "bytes": 31354,
+      "height": 384,
+      "path": "art/painted/breeds/twin.webp",
+      "sha256": "5da1b0229cab8e70a6781f18ccd6b0d50b5e715539d3023e0fc48c5077fe9b63",
+      "sourceCrop": [
+        420,
+        415,
+        829,
+        823
       ],
       "width": 384
     },

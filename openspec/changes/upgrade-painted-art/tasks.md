@@ -32,3 +32,5 @@
 - [ ] Remaining 17 breed portraits, special encounter/environment art, further packaging optimization and hosted performance/offline acceptance.
 - [x] v0.45: nine advanced breed portraits, exact procedural audio synthesis with all twelve previous WAV hashes preserved and offline playback verified; unchanged runtime asset budget.
 - [ ] Eight remaining breed portraits, special encounter/environment illustrations and full hosted performance acceptance.
+- [x] v0.46: complete all 33 distinct breed portraits, enforce full registry coverage, validate real 3D and inspection artwork.
+- [ ] Special encounter/environment artwork, packaging optimization, full hosted performance and physical-device acceptance.

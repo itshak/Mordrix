@@ -809,6 +809,13 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:caller": {
+      "path": "art/painted/breeds/caller.webp",
+      "sha256": "7d7b8fdc4c68ac702d337b5a2a8d6eabc9c8007313474f0232300c17668438ce",
+      "bytes": 35318,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:colossal": {
       "path": "art/painted/breeds/colossal.webp",
       "sha256": "394b239412a8f8114645419387aa335ab589aee61193cacd16f75838cc0cd000",
@@ -900,6 +907,20 @@
       "width": 384,
       "height": 384
     },
+    "painted:breed:pulse": {
+      "path": "art/painted/breeds/pulse.webp",
+      "sha256": "8a126296b153930d6f24fc54d696867a2940f5e6e5707a7ab831f7de1c8af604",
+      "bytes": 35648,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:rage": {
+      "path": "art/painted/breeds/rage.webp",
+      "sha256": "e9b527572beb64f97f2cfbd0610a27ed074a32b468b9f083484ff322ebba73d7",
+      "bytes": 34894,
+      "width": 384,
+      "height": 384
+    },
     "painted:breed:scavenger": {
       "path": "art/painted/breeds/scavenger.webp",
       "sha256": "1a9175f0493893c0936c2cbbac37df157b3acc6e2e63792a57cc553ffb8ed591",
@@ -911,6 +932,34 @@
       "path": "art/painted/breeds/shell.webp",
       "sha256": "793e6d2e88394de01b61cb3f85e82e381dcaf8093e9eb531b4d0d69dae58b0e6",
       "bytes": 33396,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:sleeper": {
+      "path": "art/painted/breeds/sleeper.webp",
+      "sha256": "15e0b34915d3987a78fcae54b370676d9b164ee76f91ba857d5e3d72654f7bc4",
+      "bytes": 36110,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:snare": {
+      "path": "art/painted/breeds/snare.webp",
+      "sha256": "f087e05522fcb29ad63f0756d6ad0e2584ea11669c996d9bf7bd64814917d62f",
+      "bytes": 31868,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:sniper": {
+      "path": "art/painted/breeds/sniper.webp",
+      "sha256": "8861ee4338fbac7a01b82ffd57fd7d087c32914c5ea2b50a37125734968b5ec6",
+      "bytes": 29372,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:spined": {
+      "path": "art/painted/breeds/spined.webp",
+      "sha256": "7bace3dc2c4a59545dc2f1555739a31d0e1ba512702e5dec7787d67c674d3b8e",
+      "bytes": 34666,
       "width": 384,
       "height": 384
     },
@@ -932,6 +981,13 @@
       "path": "art/painted/breeds/triad.webp",
       "sha256": "034be618cfab44157e0d2672fd33369d286c2b3a2951f758dad6472a77f24183",
       "bytes": 25050,
+      "width": 384,
+      "height": 384
+    },
+    "painted:breed:twin": {
+      "path": "art/painted/breeds/twin.webp",
+      "sha256": "5da1b0229cab8e70a6781f18ccd6b0d50b5e715539d3023e0fc48c5077fe9b63",
+      "bytes": 31354,
       "width": 384,
       "height": 384
     },
