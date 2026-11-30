@@ -62,7 +62,7 @@ test('stat upgrades use enlarged visual options from accessible controls',async(
 test('default opens current beta and enlarged inspection does not mutate a run',async({page})=>{
  const s=start(1,19),old=start(42,16);
  await page.addInitScript(({current,old})=>{if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',current);if(!localStorage.getItem('mordrix-save-v16'))localStorage.setItem('mordrix-save-v16',old);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},{current:JSON.stringify(s),old:JSON.stringify(old)});
- await page.goto('/');
+ await page.goto('/?rules=19');
  await expect(page.getByText('ARSENAL RULES 19',{exact:true})).toBeVisible();
  const idx=s.ring.findIndex(c=>c.kind==='enemy'),foe=s.ring[idx];
  await page.locator('.ringlist button').nth(idx).click();

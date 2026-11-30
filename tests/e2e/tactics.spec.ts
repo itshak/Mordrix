@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+import {start,transition,legal,policy,label,dungeonPolicy,type State} from '../../packages/engine/index.ts';
+import {phaseShielded} from '../../packages/engine/encounters.ts';
+const initial=start(1,20);
+test('latest tactical rules default, explicit historical save, read-only enemy inspection',async({page})=>{
+ const old=start(42,19);
+ await page.addInitScript(({current,old})=>{if(!localStorage.getItem('mordrix-save-v20'))localStorage.setItem('mordrix-save-v20',current);if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',old);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},{current:JSON.stringify(initial),old:JSON.stringify(old)});
+ await page.goto('/');
+ await expect(page.getByText('TACTICAL RULES 20',{exact:true})).toBeVisible();
+ const idx=initial.ring.findIndex(c=>c.breed==='bead');
+ await page.locator('.ringlist button').nth(idx).click();
+ await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+ const dialog=page.locator('.inspect-scene');await expect(dialog).toBeVisible();
+ await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/breeds\/bead\.webp/);
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(initial)));
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(old)));
+});
+for(const reduced of [false,true])test('reward entrance motion is optional and transaction remains immediate: reduced='+reduced,async({page})=>{
+ const opened=transition(initial,policy(initial)).state;
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(opened),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/');
+ const dialog=page.locator('.reward-scene');await expect(dialog).toBeVisible();
+ const pair=dialog.locator('.reward-pair').first();
+ expect(await pair.evaluate(el=>getComputedStyle(el).animationName)).toBe(reduced?'none':'reveal-relic');
+ const choose=legal(opened).find(c=>c.action==='reward-choose')!;
+ await dialog.locator('[data-offer="'+choose.offer+'"]').click();await expect(dialog).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,choose).state)));
+});

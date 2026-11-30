@@ -60,6 +60,9 @@ export function generateCampaign(s:State){
   const monsters=populate(band.pool,count-1);
   // At least one deliberate threat from the current tier; no random empty combat room.
   monsters.push(specimen(depth<2?'hound':depth<6?'triad':depth<10?'brute':'hunter'));
+  if(s.rules>=20){const required:BreedId[]=depth===0?['bead']:depth===1?['vessel']:depth===2?['archer']:depth===3?['rage']:depth===4?['spore']:depth===5?['latch']:depth===6?['mantle']:depth===7?['phaser']:depth===8?['pulse']:depth===9?['venom']:depth===10?['sniper']:['phaser','colossal'];
+   required.forEach((id,j)=>{if(!monsters.some(c=>c.breed===id))monsters[j]=specimen(id)})}
+
   const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
   if(depth===0)rewards.push(gear('weapon'));
   else if(depth<5)rewards.push(gear(equipment[(depth+1)%equipment.length]));

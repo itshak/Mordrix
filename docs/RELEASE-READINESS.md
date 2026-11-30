@@ -19,3 +19,6 @@ This is a candidate, not v1.0 or a claim of exact Ring of Pain conformance.
 - Deployment verification on exact candidate commit; merge/archive only after mandatory gates or explicit owner-approved exceptions.
 
 Default-rules Chromium production benchmark completed locally with five measured repetitions after correcting the test's collapsed-list selector; the earlier invocation was stopped because it could not reach the hidden list. This is a new software-rendered baseline, not a hardware-performance claim. Dependency audit reported zero vulnerabilities.
+
+## v0.48 follow-up
+v0.47 exact hosted suite passed 16/16. v0.48 changes default to rules 20 and adds tactical behaviors and motion choreography, with independent historical save keys. 114 unit and 16 targeted browser tests passed. Initial 240-run rules-20 study completed, but harsh policy won 0/40; do not certify harsh balance. Full hosted performance, full-motion 3D effects lifecycle acceptance and individual special artwork remain open; human gameplay and physical-device/screen-reader review deferred at owner's instruction. See refine-tactical-enemy-ecology OpenSpec.

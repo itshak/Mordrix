@@ -1,0 +1,9 @@
+- [x] Versioned rule 20 and historical profile preservation.
+- [x] Progressive threat introductions and distinct pursuit, ranged, explosive, poison, periodic and phase mechanics.
+- [x] Visible next intent, shield countdown, inspection explanation and exact forecast tests.
+- [x] React Spring transient 3D effects and optional compositor UI entrance choreography.
+- [x] 114 unit tests, 16 targeted browser checks, production build.
+- [ ] Exact-commit hosted performance and stress acceptance.
+- [ ] Improve harsh-mode automated policy/balance; initial 0/40 victories.
+- [ ] Dedicated full-motion 3D effect/resource lifecycle verification and remaining animation polish.
+- [ ] Human gameplay/physical-device acceptance deferred to owner.

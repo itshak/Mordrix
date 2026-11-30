@@ -140,7 +140,7 @@ test('painted encounters and side-route inspection are informative and read-only
  const s=start(1,19),idx=s.ring.findIndex(c=>c.kind==='exit'&&c.ref!==undefined),gate=s.ring[idx];
  expect(gate).toBeDefined();
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v19',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
- await page.goto('/');
+ await page.goto('/?rules=19');
  await page.locator('.ringlist button').nth(idx).click();
  await page.getByRole('button',{name:'Inspect card',exact:true}).click();
  const dialog=page.locator('.inspect-scene');

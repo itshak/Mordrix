@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {start,transition,preview,legal,restore,creatureStats,neighbors,type Card,type State} from '../packages/engine/index.ts';
+import {breeds,type BreedId} from '../packages/engine/dungeon-design.ts';
+import {nextEnemyIntent,phaseShielded} from '../packages/engine/encounters.ts';
+import {generateCampaign} from '../packages/engine/campaign.ts';
+const foe=(id:BreedId,name:string=id):Card=>({id:name,kind:'enemy',breed:id,ref:breeds[id].ref,hp:breeds[id].hp});
+const heal=(id:string):Card=>({id,kind:'heal',potionSize:3});
+const fixture=(ring:Card[],turn=0):State=>({...start(5,20),ring,gap:0,turn,hp:80,maxHp:80,gear:{weapon:'knife'},permanent:{health:64,armor:12,speed:30},poison:0});
+test('every third action opens phase shield, preview and actual melee agree; rules 19 unchanged',()=>{
+ const cmd={id:'phaser',action:'attack'} as const;
+ for(const turn of [0,1,2,3,4,5]){
+  const s=fixture([foe('phaser'),heal('a'),heal('b')],turn),r=transition(s,cmd),p=preview(s,cmd);
+  assert.ok(r.accepted);const before=s.ring[0].hp!,after=r.state.ring.find(c=>c.id==='phaser')?.hp??0;
+  assert.equal(phaseShielded(s,s.ring[0]),(turn+1)%3!==0);
+  if((turn+1)%3!==0){assert.equal(after,before);assert.equal(p.outgoing?.max,0);assert.equal(p.outgoing?.min,0)}
+  else {assert.ok(after<before);assert.ok(p.outgoing!.max>0)}
+ }
+ const old={...fixture([foe('phaser'),heal('a')]),rules:19 as const};assert.ok(transition(old,cmd).state.ring[0].hp!<old.ring[0].hp!);
+ const frozen=fixture([{...foe('phaser'),frozen:true},heal('a')]);assert.ok(transition(frozen,cmd).state.ring[0].hp!<frozen.ring[0].hp!);
+});
+test('ranged attacks occur every in-range turn, but never from the front',()=>{
+ const s=fixture([heal('a'),foe('archer'),heal('b'),heal('c')]);
+ assert.equal(nextEnemyIntent(s,s.ring[1],1)?.kind,'ranged');
+ assert.equal(nextEnemyIntent(s,s.ring[1],2)?.kind,'ranged');
+ const front=fixture([foe('archer'),heal('a'),heal('b')]);assert.equal(nextEnemyIntent(front,front.ring[0],1)?.kind,'wait');
+ const far=fixture([heal('a'),heal('b'),foe('sniper'),heal('c'),heal('d'),heal('e')]);assert.equal(nextEnemyIntent(far,far.ring[2],1)?.kind,'ranged');
+ const r=transition(s,{id:'c',action:'take'});assert.ok(r.outcomes.some(e=>e.source==='archer'&&(e.type==='damage'&&e.kind==='ranged'||e.type==='reaction'&&e.kind==='dodge')));
+});
+test('pursuer moves across an empty object while stationary vessels never arm; roaming fuse arms on arrival and chain detonates',()=>{
+ const s=fixture([heal('a'),foe('bead'),heal('b'),heal('c'),heal('d')]);
+ assert.equal(nextEnemyIntent(s,s.ring[1],1)?.kind,'move');
+ const r=transition(s,{id:'d',action:'take'});assert.equal(r.state.ring.find(c=>c.id==='bead')?.countdown,2);
+ const vessel=fixture([foe('vessel'),heal('a'),heal('b')]);assert.equal(nextEnemyIntent(vessel,vessel.ring[0],1)?.kind,'wait');
+ const chain=fixture([{...foe('bead'),countdown:1},{...foe('vessel'),hp:1},foe('hound'),heal('b')]);
+ const hit=transition(chain,{id:'b',action:'pass'});
+ assert.ok(hit.outcomes.some(e=>e.type==='death'&&e.target==='bead'));
+ assert.ok(hit.outcomes.some(e=>e.type==='death'&&e.target==='vessel'));
+ assert.ok(hit.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'&&e.source==='vessel'));
+});
+test('poison fuse and periodic pulse advertise and resolve their behavior',()=>{
+ const spore=fixture([{...foe('spore'),countdown:1},heal('a'),heal('b')]);
+ assert.equal(nextEnemyIntent(spore,spore.ring[0],1)?.kind,'detonate');
+ const r=transition(spore,{id:'b',action:'take'});assert.ok(r.outcomes.some(e=>e.type==='status'&&e.kind==='poison'&&e.source==='spore'));
+ const pulse=fixture([foe('pulse'),heal('a'),foe('husk'),heal('b')],2);
+ assert.equal(nextEnemyIntent(pulse,pulse.ring[0],3)?.kind,'pulse');
+ const result=transition(pulse,{id:'b',action:'take'});
+ assert.ok(result.outcomes.some(e=>e.type==='damage'&&e.source==='pulse'&&e.target==='player'));
+ const rage=fixture([foe('rage'),heal('a'),heal('b')],3);assert.equal(nextEnemyIntent(rage,rage.ring[0],4)?.kind,'periodic-strike');
+});
+test('threat introductions guaranteed in every seed; new saves replay and legacy rules stay independent',()=>{
+ const required=['bead','vessel','archer','rage','spore','latch','mantle','phaser','pulse','venom','sniper'];
+ for(let depth=0;depth<required.length;depth++)for(let seed=0;seed<25;seed++){
+  const s=start(seed,20);s.room=depth;s.campaign!.visit={id:depth+1,depth,type:'core'};generateCampaign(s);
+  assert.ok(s.ring.some(c=>c.breed===required[depth]),depth+' '+seed);
+ }
+ for(const rules of [19,20] as const){let s=start(42,rules);for(let i=0;i<20&&s.status==='playing';i++)s=transition(s,legal(s)[0]).state;assert.deepEqual(restore(JSON.stringify(s)),s);}
+});
