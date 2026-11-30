@@ -150,16 +150,6 @@
       "sourceSha256": "547a33bcd19b0f3985f818016aa42ff53eda79167de54db83c693b18c5d72297",
       "width": 384
     },
-    "relic:bone-carapace": {
-      "bytes": 13838,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/bone-carapace.webp",
-      "sha256": "680b09376ca8359ffa4d0c91138411429acdd914aca3db97266227563c704f7f",
-      "source": "public/art/relics/bone-carapace.svg",
-      "sourceSha256": "a31c233cf1c0156f8b10dab931b01dbf99be3cd1e9a90921c67bce316b6318f9",
-      "width": 384
-    },
     "relic:brass-plates": {
       "bytes": 13134,
       "height": 384,
@@ -188,26 +178,6 @@
       "sha256": "fdf2d71854a5408a61b031e4aa8eb4c9a2a6e705e59a7d82691e9f8c0099d730",
       "source": "public/art/relics/copper-link.svg",
       "sourceSha256": "1de1d8d95fc31ce6f3a454286375ef5199d968ce31d73278984cb777cddf9adf",
-      "width": 384
-    },
-    "relic:echo-vessel": {
-      "bytes": 14376,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/echo-vessel.webp",
-      "sha256": "d0afe26f88a330fa2c2bf0827fe0d78c4458412e402936221618805cd2f59eb5",
-      "source": "public/art/relics/echo-vessel.svg",
-      "sourceSha256": "5f3dd7a8bbc86814462b5cfad080d3fadb8759aed41157ffa8aef89c0721c123",
-      "width": 384
-    },
-    "relic:ember-shell": {
-      "bytes": 13354,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/ember-shell.webp",
-      "sha256": "008e800053d01c9b7aee8cc449497ca99a782da8b7dd3bea8934847bb50d062b",
-      "source": "public/art/relics/ember-shell.svg",
-      "sourceSha256": "846a02cae6cd135646ec863cc8a856a33d786f7887b36423c519153ad6868148",
       "width": 384
     },
     "relic:ember-token": {
@@ -270,26 +240,6 @@
       "sourceSha256": "0ce41e19e4836f4cfe872c91e8f6c9f43aebdcca2637707681ec5cda05b4c9e9",
       "width": 384
     },
-    "relic:mending-pages": {
-      "bytes": 16938,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/mending-pages.webp",
-      "sha256": "041ee703ab48b7161847aacc637118004c6080853dccd632610bf71d9dedf142",
-      "source": "public/art/relics/mending-pages.svg",
-      "sourceSha256": "a875eec4f3096c50f6a6645be7e84aea001e01d432f49d335e3dfb24d5fff1c3",
-      "width": 384
-    },
-    "relic:mercy-script": {
-      "bytes": 11424,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/mercy-script.webp",
-      "sha256": "48b96d632f26ebd9b7127cfb185e1247441f23bf0eca18f3e550ddf853848609",
-      "source": "public/art/relics/mercy-script.svg",
-      "sourceSha256": "7c666395c55b14f1fcf7b81d9e0c6f93c100bf123a8b1d82663da70cd2d3cd1f",
-      "width": 384
-    },
     "relic:moss-token": {
       "bytes": 12478,
       "height": 384,
@@ -350,16 +300,6 @@
       "sourceSha256": "239dbceb59bbff4d2fa3205257a077e610955a40dc3db519c5eef35265006807",
       "width": 384
     },
-    "relic:reed-coat": {
-      "bytes": 13428,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/reed-coat.webp",
-      "sha256": "d00a77fdf3ec095467494d8d397fa59c6754ed5e46ef604836744893490c99d9",
-      "source": "public/art/relics/reed-coat.svg",
-      "sourceSha256": "6ee1bfd1e110a70ec6e19a2bf7744e4d4fdfc8d17233848d5066a73b0f61e6fa",
-      "width": 384
-    },
     "relic:reed-sandals": {
       "bytes": 11038,
       "height": 384,
@@ -378,16 +318,6 @@
       "sha256": "c1f91344a06be8c9de3c98a2c4042da2199fcc34171fa0d4cab0682434ab04d3",
       "source": "public/art/relics/rust-hook.svg",
       "sourceSha256": "2a1849664ee5c9fc271540d6a29943620b2f07d41b21a9f437bcb4e1709889a1",
-      "width": 384
-    },
-    "relic:shatter-script": {
-      "bytes": 11860,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/shatter-script.webp",
-      "sha256": "dae64c68f2fc955bd4b78675937f66114b51b9adff7e3af587ff730a0caed105",
-      "source": "public/art/relics/shatter-script.svg",
-      "sourceSha256": "d9304dda42e741e42ed7d4daf08575489974e2529979363d03d234bf875d0485",
       "width": 384
     },
     "relic:soul-chime": {
@@ -430,16 +360,6 @@
       "sourceSha256": "17935544bd34d8f04b1ca225a341848b39e7539a9d05fa4f87c343b3ede624a5",
       "width": 384
     },
-    "relic:veil-script": {
-      "bytes": 11542,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/veil-script.webp",
-      "sha256": "c47caf7eb05256c7bfb2f00862eb4606382fcde4e1973c0f61849aad26d7b3a7",
-      "source": "public/art/relics/veil-script.svg",
-      "sourceSha256": "52f45e53df4a27e57ee7a5c0f7ecd1d8d3938f8f603faeace3ae7ad4b7983475",
-      "width": 384
-    },
     "relic:venom-aegis": {
       "bytes": 15238,
       "height": 384,
@@ -448,16 +368,6 @@
       "sha256": "c5c5647103326b140444beb66c6ef4a22a3070d5a0ff9000e149fe9fe9a679cf",
       "source": "public/art/relics/venom-aegis.svg",
       "sourceSha256": "1a6e612dac7763c687659fd489ca1d63da7682c16bc438222d510bfbcc39b201",
-      "width": 384
-    },
-    "relic:venom-pages": {
-      "bytes": 16772,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/venom-pages.webp",
-      "sha256": "7604c7c6e4c355fa3ac50b17b6e510c641cf9e5f7481df11aa9cf6619899c648",
-      "source": "public/art/relics/venom-pages.svg",
-      "sourceSha256": "a613695304068d065462d1d49856469bcb0589e09fae9b8e1ac47f34d92b2308",
       "width": 384
     },
     "relic:viper-grips": {
@@ -498,16 +408,6 @@
       "sha256": "52bcbeed655b700191da8b22ed51a6df31c296a980d0407fa6f68402c883d101",
       "source": "public/art/relics/wick-stone.svg",
       "sourceSha256": "055220db8c3ea39f4e6521ccc3eafc6161df99339ff4dd4c116ca18f94d9fb8b",
-      "width": 384
-    },
-    "relic:winter-pages": {
-      "bytes": 17188,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/winter-pages.webp",
-      "sha256": "26ce6f836e4060da3a6b697bffc8514e4bfa504a5b84751ade117733358ff736",
-      "source": "public/art/relics/winter-pages.svg",
-      "sourceSha256": "40bd937df18bfbbef876d0b76654e126231c55665e7f1d8e6517a19176d0c4b7",
       "width": 384
     },
     "relic:wooden-aegis": {

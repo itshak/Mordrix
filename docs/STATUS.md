@@ -94,3 +94,6 @@ Nine additional original equipment paintings, including Silver Thread, Nightweav
 
 ### v0.38 — gems and advanced equipment paintings
 Thirteen new painted relics, 72/111 completed, 39 remaining. Nine exact atlas matches and four visually matching selected cells; five unrelated objects excluded. Runtime asset library 5,248,300 bytes under 6 MB budget. 104 game tests, eight Python artwork tests, six desktop/mobile browser checks, lint/build, fourteen OpenSpec validations and ledger check passed. No gameplay or save changes. Distinct breed/encounter illustrations, hosted CI and offline acceptance remain outstanding.
+
+### v0.39 — complete active-item paintings
+Ten new painted equipment illustrations, 82/111 completed, 29 remaining. Every spellbook and scroll has original painted art. Three armor pieces and Echo Vessel also upgraded. One entire mismatched atlas and eight mismatched cells of another excluded. 104 game tests, eight Python artwork tests, six desktop/mobile browser checks, lint/build, fourteen OpenSpec validations and ledger check passed. Previous v0.38 hosted matrix passed 15/15. Runtime assets 5,516,926 bytes under the unchanged 6 MB budget. No gameplay or save changes; remaining relics, breed/encounter illustrations and final packaging/offline acceptance remain open.

@@ -2,15 +2,12 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 72/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5248300 bytes.
+Equipment: 82/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5516926 bytes.
 
-## Missing equipment (39)
+## Missing equipment (29)
 
 - [ ] rust-hook — Rust Hook (weapon)
 - [ ] grave-scythe — Grave Scythe (weapon)
-- [ ] reed-coat — Reed Coat (armor)
-- [ ] bone-carapace — Bone Carapace (armor)
-- [ ] ember-shell — Ember Shell (armor)
 - [ ] wick-stone — Wick Stone (light)
 - [ ] lantern-of-reeds — Lantern of Reeds (light)
 - [ ] ashen-sun — Ashen Sun (light)
@@ -36,15 +33,8 @@ Equipment: 72/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5
 - [ ] ember-token — Ember Token (charm)
 - [ ] quiet-bell — Quiet Bell (charm)
 - [ ] brine-flask — Brine Flask (jar)
-- [ ] echo-vessel — Echo Vessel (jar)
 - [ ] reed-agate — Reed Agate (gem)
 - [ ] void-pearl — Void Pearl (gem)
-- [ ] mending-pages — Mending Pages (spellbook)
-- [ ] winter-pages — Winter Pages (spellbook)
-- [ ] venom-pages — Venom Pages (spellbook)
-- [ ] mercy-script — Mercy Script (scroll)
-- [ ] shatter-script — Shatter Script (scroll)
-- [ ] veil-script — Veil Script (scroll)
 
 ## Distinct creature breed illustrations (33)
 

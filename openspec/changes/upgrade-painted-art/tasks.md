@@ -18,3 +18,5 @@
 - [ ] Remaining 52 relics, 33 breed images and individual encounter illustrations; continue checking runtime budget and full offline acceptance.
 - [x] v0.38: thirteen additional painted relics and corresponding redundant-raster retirement; local verification passed.
 - [ ] Remaining 39 relics, 33 breed images, special encounter artwork and final packaging/offline acceptance.
+- [x] v0.39: complete spellbook and scroll paintings; ten additional relics, redundant raster retirement, local and prior hosted verification.
+- [ ] Remaining 29 equipment paintings, 33 breed illustrations, encounter artwork, final offline and visual acceptance.
