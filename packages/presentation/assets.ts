@@ -1,3 +1,5 @@
+import {specialArtFamilies,specialArtId,type SpecialArtId} from './special-art.ts';
+import {specialIndex} from './special-index.ts';
 import {useEffect,useState} from 'react';
 import {renderedIndex} from './rendered-index.ts';
 import {breedIndex} from './breed-index.ts';
@@ -6,7 +8,8 @@ import {paintedIndex} from './painted-index.ts';
 import type {Card} from '../engine/index.ts';
 export const artEnabled=(rules:number)=>rules>=16&&new URLSearchParams(location.search).get('art')!=='legacy';
 export const assetUrl=(key:string)=>new URL('./art/'+key,document.baseURI).href;
-export function cardArtPath(card:Card){
+export function cardArtPath(card:Card,rules=20){
+ const id=rules>=20?specialArtId(card):undefined;if(id&&specialIndex[id])return specialIndex[id];
  if(card.kind==='enemy'){
   if(card.breed&&!card.elite&&!card.bossAnchor&&breeds[card.breed].ref===card.ref&&breedIndex[card.breed])return breedIndex[card.breed];
   return 'enemies/'+card.ref+'.svg';
@@ -32,8 +35,9 @@ function load(path:string){
 }
 export function artCandidates(path:string):string[]{
  const id=Object.keys(breedIndex).find(k=>breedIndex[k]===path);
- const fallback=id?'enemies/'+breeds[id as keyof typeof breeds].ref+'.svg':path;
- return [id?path:undefined,paintedIndex[fallback],renderedIndex[fallback],fallback].filter((v,i,a):v is string=>!!v&&a.indexOf(v)===i);
+ const special=Object.keys(specialIndex).find(k=>specialIndex[k]===path) as SpecialArtId|undefined;
+ const fallback=special?'encounters/'+specialArtFamilies[special]+'.svg':id?'enemies/'+breeds[id as keyof typeof breeds].ref+'.svg':path;
+ return [id||special?path:undefined,paintedIndex[fallback],renderedIndex[fallback],fallback].filter((v,i,a):v is string=>!!v&&a.indexOf(v)===i);
 }
 export function useAssetImage(path:string|undefined){
  const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();

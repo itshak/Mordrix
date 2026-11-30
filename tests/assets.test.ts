@@ -24,12 +24,12 @@ test('asset registry covers every creature, relic, encounter and cue, with verif
  for(const item of items){const key='relic:'+item.id;assert.equal(Number(Boolean(installed[key]))+Number(Boolean(rendered[key])),1,key+' must have exactly one primary raster');if(installed[key])assert.ok(!existsSync('public/art/rendered/relics/'+item.id+'.webp'),key+' unused duplicate raster');}
  const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);
- assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).filter(k=>!k.startsWith('breed:')).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
+ assert.deepEqual(paintedIndex,Object.fromEntries(Object.keys(installed).filter(k=>!k.startsWith('breed:')&&!k.startsWith('special:')).map(k=>[manifest.entries[k].path.slice(4),manifest.entries['painted:'+k].path.slice(4)])));assert.equal(Object.keys(bestiary).length,enemies.length);
  assert.deepEqual(renderedIndex,Object.fromEntries(Object.keys(rendered).map(k=>[k.startsWith('scene:')?'scenes/'+k.slice(6)+'.webp':manifest.entries[k].path.slice(4),manifest.entries['rendered:'+k].path.slice(4)])));
- assert.ok(Object.values(manifest.entries).reduce((n,e)=>n+e.bytes,0)<6_000_000,'runtime asset budget exceeded');
+ const core=Object.entries(manifest.entries).filter(([k])=>!k.startsWith('painted:special:')).reduce((n,[,e])=>n+e.bytes,0),extra=Object.entries(manifest.entries).filter(([k])=>k.startsWith('painted:special:')).reduce((n,[,e])=>n+e.bytes,0);assert.ok(core<6_000_000,'core artwork budget exceeded');assert.ok(extra<=1_500_000,'supplemental artwork budget exceeded');assert.ok(core+extra<=7_500_000,'offline artwork budget exceeded');
  const hashes=new Set<string>();
  for(const [key,e] of Object.entries(manifest.entries)){
-  assert.match(e.path,/^art\/(?:painted\/|rendered\/)?(enemies|relics|encounters|floors|audio|scenes|breeds)\/[a-z0-9-]+\.(svg|wav|webp)$/);
+  assert.match(e.path,/^art\/(?:painted\/|rendered\/)?(enemies|relics|encounters|floors|audio|scenes|breeds|specials)\/[a-z0-9-]+\.(svg|wav|webp)$/);
   const data=readFileSync('public/'+e.path);assert.equal(data.length,e.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);
   assert.ok(!hashes.has(e.sha256),key+' duplicate asset');hashes.add(e.sha256);
   if(e.path.endsWith('.svg')){assert.match(data.toString(),/^<svg[^>]+viewBox="0 0 384 384"/);assert.ok(!/<script|<image|<foreignObject|href=|url\(https?:/i.test(data.toString()))}
@@ -103,4 +103,13 @@ test('all primary encounters are painted and every side route has a truthful vis
  for(const ref of allOptionalTemplates)assert.ok(encounterVisual({id:'gate',kind:'exit',ref})?.caption,ref);
  for(const ref of ['bloodwell','wish','sacrifice','shuffle','pillar'])assert.ok(encounterVisual({id:'event',kind:'shrine',ref}));
  assert.equal(encounterVisual({id:'hidden',kind:'exit',ref:'volatile',obscured:true}),undefined);
+});
+
+import {specialArtFamilies,specialArtId} from '../packages/presentation/special-art.ts';
+import {specialIndex} from '../packages/presentation/special-index.ts';
+test('all special interaction paintings have exact registry identities and family fallbacks',()=>{
+ const fixtures=[{id:'b',kind:'shrine',ref:'bloodwell'},{id:'w',kind:'shrine',ref:'wish'},{id:'s',kind:'shrine',ref:'sacrifice'},{id:'r',kind:'shrine',ref:'shuffle'},{id:'g',kind:'hazard',ref:'grave'},{id:'p',kind:'shrine',ref:'pillar'},{id:'h',kind:'heal',potionSize:10},{id:'c',kind:'shrine',statChoice:'compromise'},{id:'d',kind:'shrine',statChoice:'specialist'}] as const;
+ assert.deepEqual(Object.keys(specialIndex).sort(),Object.keys(specialArtFamilies).sort());
+ for(const c of fixtures){const id=specialArtId(c)!;const base='encounters/'+specialArtFamilies[id]+'.svg';
+  assert.equal(cardArtPath(c,20),specialIndex[id]);assert.deepEqual(artCandidates(cardArtPath(c,20)),[specialIndex[id],paintedIndex[base],base]);assert.equal(cardArtPath(c,19),base);assert.equal(cardArtPath({...c,obscured:true},20),base);}
 });

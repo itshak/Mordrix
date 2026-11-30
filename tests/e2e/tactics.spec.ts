@@ -87,3 +87,27 @@ test('actual ranged action plays the distinct tactical cue only after input',asy
  await expect.poll(async()=>(await durations()).some(d=>Math.abs(d-.28)<.005)).toBe(true);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+test.describe('special interaction paintings',()=>{
+ test.use({serviceWorkers:'block'});
+ test('large healing flask uses its own illustration and safe fallback',async({page})=>{
+  const state=start(1,20),idx=state.ring.findIndex(c=>c.kind==='heal'&&c.potionSize===10);
+  expect(idx).toBeGreaterThanOrEqual(0);
+  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
+  const inspect=async()=>{await page.locator('.ringlist button').nth(idx).click();await page.getByRole('button',{name:'Inspect card',exact:true}).click()};
+  await page.goto('/');await inspect();
+  await expect(page.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/specials\/large-heal\.webp/);
+  await page.keyboard.press('Escape');
+  await page.route('**/art/painted/specials/large-heal.webp',r=>r.abort());
+  await page.reload();await inspect();
+  await expect(page.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/encounters\/heal\.webp/);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
+ });
+ test('3D ring requests the real special painting',async({page},info)=>{
+  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL profile');
+  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
+  const loaded=page.waitForResponse(r=>r.url().endsWith('/art/painted/specials/large-heal.webp')&&r.ok(),{timeout:30000});
+  await page.goto('/?renderDiagnostics=1');await loaded;
+  await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
+ });
+});

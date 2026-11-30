@@ -6,7 +6,7 @@ from io import BytesIO
 from PIL import Image
 def sha(data):return hashlib.sha256(data).hexdigest()
 def pack(source,output,batch,crops,kind="breed",quality=85):
-    if kind not in ('breed','encounter') or not 70<=quality<=90:raise ValueError('Invalid kind or encoding quality')
+    if kind not in ('breed','encounter','special') or not 70<=quality<=90:raise ValueError('Invalid kind or encoding quality')
     if not re.fullmatch(r'[a-z0-9-]+',batch) or not crops:raise ValueError('Invalid batch or empty crops')
     raw=source.read_bytes()
     with Image.open(BytesIO(raw)) as im:
@@ -22,9 +22,9 @@ def pack(source,output,batch,crops,kind="breed",quality=85):
                 scale=384/max(crop.size);crop=crop.resize(tuple(round(d*scale) for d in crop.size),Image.Resampling.LANCZOS)
                 tile=Image.new('RGB',(384,384),(8,9,13));tile.paste(crop,((384-crop.width)//2,(384-crop.height)//2))
                 buf=BytesIO();tile.save(buf,'WEBP',quality=quality,method=4);data=buf.getvalue()
-                path='art/painted/'+('breeds' if kind=='breed' else 'encounters')+'/'+ident+'.webp'
+                path='art/painted/'+({'breed':'breeds','encounter':'encounters','special':'specials'}[kind])+'/'+ident+'.webp'
                 z.writestr('public/'+path,data)
                 manifest['entries'][kind+':'+ident]={'batch':batch,'path':path,'sha256':sha(data),'bytes':len(data),'width':384,'height':384,'sourceCrop':bounds}
             z.writestr('public/art/painted/manifest.json',json.dumps(manifest,indent=2,sort_keys=True))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('batch');p.add_argument('crops',type=Path);p.add_argument('--kind',choices=['breed','encounter'],default='breed');p.add_argument('--quality',type=int,default=85);a=p.parse_args();pack(a.source,a.output,a.batch,json.loads(a.crops.read_text()),a.kind,a.quality)
+    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('batch');p.add_argument('crops',type=Path);p.add_argument('--kind',choices=['breed','encounter','special'],default='breed');p.add_argument('--quality',type=int,default=85);a=p.parse_args();pack(a.source,a.output,a.batch,json.loads(a.crops.read_text()),a.kind,a.quality)

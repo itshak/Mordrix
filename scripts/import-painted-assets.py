@@ -8,8 +8,8 @@ from PIL import Image
 MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_IMAGE = 256 * 1024
 PACK = "public/art/painted/manifest.json"
-KEY = re.compile(r"^(enemy|relic|encounter|floor|breed):([a-z0-9-]+)$")
-GROUP = {"enemy":"enemies","relic":"relics","encounter":"encounters","floor":"floors","breed":"breeds"}
+KEY = re.compile(r"^(enemy|relic|encounter|floor|breed|special):([a-z0-9-]+)$")
+GROUP = {"enemy":"enemies","relic":"relics","encounter":"encounters","floor":"floors","breed":"breeds","special":"specials"}
 SOURCE = re.compile(r"^assets/painted-source/[a-z0-9-]+\.png$")
 BATCH = re.compile(r"^[a-z0-9-]+$")
 def need(condition, message):
@@ -46,7 +46,7 @@ def decoded_size(data, expected_format):
 def import_pack(archive, root, dry=False):
     root=Path(root).resolve()
     registry=json.loads((root/"public/art/manifest.json").read_text())
-    known={**registry["entries"],**{"breed:"+k:v for k,v in registry.get("breedRefs",{}).items()}}
+    known={**registry["entries"],**{"breed:"+k:v for k,v in registry.get("breedRefs",{}).items()},**{"special:"+k:v for k,v in registry.get("specialRefs",{}).items()}}
     manifest_path=root/PACK
     merged=json.loads(manifest_path.read_text()) if manifest_path.exists() else {"version":2,"batches":{},"entries":{}}
     need(merged["version"]==2,"Invalid installed painted manifest")

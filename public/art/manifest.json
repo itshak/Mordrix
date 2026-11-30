@@ -35,6 +35,23 @@
     "pulse": "hollow-caller",
     "rage": "husk"
   },
+  "specialRefs": {
+    "bloodwell": "shrine",
+    "wish": "shrine",
+    "sacrifice": "shrine",
+    "shuffle": "shrine",
+    "grave": "hazard",
+    "pillar": "shrine",
+    "large-heal": "heal",
+    "compromise": "shrine",
+    "specialist": "shrine"
+  },
+  "budgets": {
+    "coreBytes": 5976698,
+    "supplementalBytes": 326416,
+    "coreLimit": 6000000,
+    "supplementalLimit": 1500000
+  },
   "audioCues": [
     "move",
     "hit",
@@ -1728,6 +1745,69 @@
       "path": "art/painted/relics/wooden-aegis.webp",
       "sha256": "d00b3949ee2920c0a45bb872e74492127b642387343c5b33a945cd1734b45703",
       "bytes": 33146
+    },
+    "painted:special:bloodwell": {
+      "path": "art/painted/specials/bloodwell.webp",
+      "sha256": "6e3667861bbafb38859b878625c2f8c77acb2a5d723ef48a99f4e52f360cf302",
+      "bytes": 39240,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:compromise": {
+      "path": "art/painted/specials/compromise.webp",
+      "sha256": "eb8ac0ea012885e4aac836f64fa510db40e9146a3468a8d025ea6aad74c0e819",
+      "bytes": 35206,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:grave": {
+      "path": "art/painted/specials/grave.webp",
+      "sha256": "4fd7b1eddaf2009359abf311a9292979f40336bff3b4565eacb89465aef8d2ff",
+      "bytes": 44256,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:large-heal": {
+      "path": "art/painted/specials/large-heal.webp",
+      "sha256": "60104294b54492c3746e446c1dd6213a3f55fad281a92365062764480616f803",
+      "bytes": 32980,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:pillar": {
+      "path": "art/painted/specials/pillar.webp",
+      "sha256": "7c390337f5bcb22f75781b1eace216efb5ffa416dbe7d64e0d019155e64ae619",
+      "bytes": 32302,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:sacrifice": {
+      "path": "art/painted/specials/sacrifice.webp",
+      "sha256": "36dc6451b0a0c64cfda422f556e83098791907a9046e05910627794e1dd2a57f",
+      "bytes": 27020,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:shuffle": {
+      "path": "art/painted/specials/shuffle.webp",
+      "sha256": "aa8730e299d26f5c3ac2fd46165922767cf2f85eb661bdf6d10afb4756bb9d97",
+      "bytes": 32720,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:specialist": {
+      "path": "art/painted/specials/specialist.webp",
+      "sha256": "d364cfb7aae6add0111cf928c2c310d06f99cfd8efdba85e8c6218a1dc25b998",
+      "bytes": 41530,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:wish": {
+      "path": "art/painted/specials/wish.webp",
+      "sha256": "c69b078c6a3082a1cef79222351e1a86349c26b8b8af7c3f84cba9b6c9b07c66",
+      "bytes": 41162,
+      "width": 384,
+      "height": 384
     },
     "rendered:floor:ashen": {
       "path": "art/rendered/floors/ashen.webp",

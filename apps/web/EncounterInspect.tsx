@@ -12,7 +12,7 @@ import {artifactDetails} from './EquippedArtifact.tsx';
 import {StatBadge,StatIcon} from './StatIcon.tsx';
 export function EncounterInspect({state,card,onClose}:{state:State;card:Card;onClose:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null);
- const image=useAssetImage(card.obscured?undefined:cardArtPath(card));
+ const image=useAssetImage(card.obscured?undefined:cardArtPath(card,state.rules));
  useEffect(()=>{const d=dialog.current;d?.showModal();return()=>d?.close()},[]);
  const enemy=!card.obscured&&card.kind==='enemy'&&!isNeutral(state,card)?creatureStats(state,card):undefined;
  const special=state.rules>=19?encounterVisual(card):undefined;

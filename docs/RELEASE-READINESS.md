@@ -29,3 +29,6 @@ Tactical telegraph consistency, exact preview reuse, mobile HUD geometry, and tr
 ## v0.50 follow-up
 v0.49 full hosted matrix passed 16/16, clearing its previously reported comparison failures. v0.50 adds bounded particle choreography, static regional floor accents and seven new synthesized tactical cues; all twelve original PCM hashes preserved, no asset payload increase. 118 unit tests and strict OpenSpec/build/ledger checks passed. Current hosted performance acceptance and physical-device/aesthetic review remain open. No change to rules 20 balance or journal semantics.
 All 12 targeted desktop/mobile Chromium checks passed on v0.50, including actual offline reload, distinct real-action ranged cue, explosion lifecycle and reduced-motion suppression.
+
+## v0.51 follow-up
+Nine independent special interaction paintings and registry/fallback pipeline verified. 119 unit tests, ten Python artwork tests, eight targeted desktop/mobile browser checks and 15 OpenSpec validations passed. Original 6 MB core artwork cap preserved; separately bounded 1.5 MB supplemental artwork tier, both fully precached (6.303 MB combined actual). Prior v0.50 Windows hosted startup/frame timing regressions remain open; no performance timing thresholds changed. Current hosted and owner acceptance pending. Independent side-route gate art and harsh-mode tuning remain open.

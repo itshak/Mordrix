@@ -215,6 +215,15 @@
         "sha256": "f1cd6d3811a4ae19771da3f3d9ee4cd0b87c184f76b3190cc7320018741859dc",
         "width": 1254
       }
+    },
+    "specials-01": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/specials-01.png",
+        "sha256": "013675ae80a15261367410e9ee7fc1d859ce5ddb8bdbd99a4bbe7cbfc8470fd6",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -2693,6 +2702,132 @@
         418,
         1252,
         798
+      ],
+      "width": 384
+    },
+    "special:bloodwell": {
+      "batch": "specials-01",
+      "bytes": 39240,
+      "height": 384,
+      "path": "art/painted/specials/bloodwell.webp",
+      "sha256": "6e3667861bbafb38859b878625c2f8c77acb2a5d723ef48a99f4e52f360cf302",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        414
+      ],
+      "width": 384
+    },
+    "special:compromise": {
+      "batch": "specials-01",
+      "bytes": 35206,
+      "height": 384,
+      "path": "art/painted/specials/compromise.webp",
+      "sha256": "eb8ac0ea012885e4aac836f64fa510db40e9146a3468a8d025ea6aad74c0e819",
+      "sourceCrop": [
+        421,
+        835,
+        829,
+        1251
+      ],
+      "width": 384
+    },
+    "special:grave": {
+      "batch": "specials-01",
+      "bytes": 44256,
+      "height": 384,
+      "path": "art/painted/specials/grave.webp",
+      "sha256": "4fd7b1eddaf2009359abf311a9292979f40336bff3b4565eacb89465aef8d2ff",
+      "sourceCrop": [
+        421,
+        421,
+        829,
+        829
+      ],
+      "width": 384
+    },
+    "special:large-heal": {
+      "batch": "specials-01",
+      "bytes": 32980,
+      "height": 384,
+      "path": "art/painted/specials/large-heal.webp",
+      "sha256": "60104294b54492c3746e446c1dd6213a3f55fad281a92365062764480616f803",
+      "sourceCrop": [
+        3,
+        835,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:pillar": {
+      "batch": "specials-01",
+      "bytes": 32302,
+      "height": 384,
+      "path": "art/painted/specials/pillar.webp",
+      "sha256": "7c390337f5bcb22f75781b1eace216efb5ffa416dbe7d64e0d019155e64ae619",
+      "sourceCrop": [
+        835,
+        421,
+        1251,
+        829
+      ],
+      "width": 384
+    },
+    "special:sacrifice": {
+      "batch": "specials-01",
+      "bytes": 27020,
+      "height": 384,
+      "path": "art/painted/specials/sacrifice.webp",
+      "sha256": "36dc6451b0a0c64cfda422f556e83098791907a9046e05910627794e1dd2a57f",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        414
+      ],
+      "width": 384
+    },
+    "special:shuffle": {
+      "batch": "specials-01",
+      "bytes": 32720,
+      "height": 384,
+      "path": "art/painted/specials/shuffle.webp",
+      "sha256": "aa8730e299d26f5c3ac2fd46165922767cf2f85eb661bdf6d10afb4756bb9d97",
+      "sourceCrop": [
+        3,
+        421,
+        414,
+        829
+      ],
+      "width": 384
+    },
+    "special:specialist": {
+      "batch": "specials-01",
+      "bytes": 41530,
+      "height": 384,
+      "path": "art/painted/specials/specialist.webp",
+      "sha256": "d364cfb7aae6add0111cf928c2c310d06f99cfd8efdba85e8c6218a1dc25b998",
+      "sourceCrop": [
+        835,
+        835,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "special:wish": {
+      "batch": "specials-01",
+      "bytes": 41162,
+      "height": 384,
+      "path": "art/painted/specials/wish.webp",
+      "sha256": "c69b078c6a3082a1cef79222351e1a86349c26b8b8af7c3f84cba9b6c9b07c66",
+      "sourceCrop": [
+        421,
+        3,
+        829,
+        414
       ],
       "width": 384
     }

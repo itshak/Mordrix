@@ -32,7 +32,8 @@ test('asset-backed campaign production measurements',async({page,browser},info)=
  const assetBytes=Object.values(manifest.entries).reduce((n,e)=>n+statSync('dist/'+e.path).size,0);
  const report={version:2,workload:'asset-backed-browser-v1',rules:16,commit:process.env.GITHUB_SHA??'local',os:process.platform,cpu:os.cpus()[0]?.model,browser:browser.version(),profile:info.project.name,seed:42,startup:quant(startup),interaction:quant(interaction),frames:quant(frames),textures,geometries,canvases,calls,assets:{count:Object.keys(manifest.entries).length,bytes:assetBytes},bundle:{raw:bundle.reduce((s,b)=>s+b.length,0),gzip:bundle.reduce((s,b)=>s+gzipSync(b).length,0)},rendering:'virtual/software GPU; not physical certification'};
  mkdirSync('reports',{recursive:true});writeFileSync('reports/asset-browser-'+info.project.name+'.json',JSON.stringify(report,null,2));
- expect(Math.max(...canvases)).toBe(1);expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThan(6000000);
+ expect(Math.max(...canvases)).toBe(1);expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThanOrEqual(7500000);
+ const budgets=JSON.parse(readFileSync('dist/art/manifest.json','utf8')).budgets;expect(budgets.coreBytes).toBeLessThan(6000000);expect(budgets.supplementalBytes).toBeLessThanOrEqual(1500000);expect(assetBytes).toBe(budgets.coreBytes+budgets.supplementalBytes);
  expect(textures.at(-1)!).toBeLessThanOrEqual(Math.max(...textures.slice(0,3))+4);expect(geometries.at(-1)!).toBeLessThanOrEqual(Math.max(...geometries.slice(0,3))+4);
 });
 
@@ -67,6 +68,7 @@ test('default rules 20 production measurements',async({page,browser},info)=>{
  const assetBytes=Object.values(JSON.parse(readFileSync('dist/art/manifest.json','utf8')).entries as Record<string,{path:string}>).reduce((n,e)=>n+statSync('dist/'+e.path).size,0);
  const report={version:3,workload:'default-rules20-browser-v1',rules:20,commit:process.env.GITHUB_SHA??'local',os:process.platform,cpu:os.cpus()[0]?.model,browser:browser.version(),profile:info.project.name,seed:1,startup:quant(startup),interaction:quant(interaction),frames:quant(frames),textures,geometries,calls,assets:{bytes:assetBytes},bundle:{raw:bundle.reduce((s,b)=>s+b.length,0),gzip:bundle.reduce((s,b)=>s+gzipSync(b).length,0)},rendering:'virtual/software GPU; new baseline, not physical certification'};
  mkdirSync('reports',{recursive:true});writeFileSync('reports/default-browser-'+info.project.name+'.json',JSON.stringify(report,null,2));
- expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThan(6000000);
+ expect(report.bundle.gzip).toBeLessThan(600000);expect(assetBytes).toBeLessThanOrEqual(7500000);
+ const budgets=JSON.parse(readFileSync('dist/art/manifest.json','utf8')).budgets;expect(budgets.coreBytes).toBeLessThan(6000000);expect(budgets.supplementalBytes).toBeLessThanOrEqual(1500000);expect(assetBytes).toBe(budgets.coreBytes+budgets.supplementalBytes);
  expect(textures.at(-1)!).toBeLessThanOrEqual(Math.max(...textures.slice(0,3))+4);expect(geometries.at(-1)!).toBeLessThanOrEqual(Math.max(...geometries.slice(0,3))+4);
 });

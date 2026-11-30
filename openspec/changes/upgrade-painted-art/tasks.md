@@ -21,3 +21,5 @@
 - [x] v0.46: complete all 33 distinct breed portraits, enforce full registry coverage, validate real 3D and inspection artwork.
 - [x] v0.47: nine primary encounter paintings, 142 pixel-identical compacted SVG fallbacks, semantic route/special interaction cues and local offline/cache acceptance.
 - [ ] Independent special interaction/path paintings, environment/animation polish, final hosted performance and physical-device/human acceptance.
+- [x] v0.51: nine individual special interaction paintings, registry validation, real ring/inspection/fallback and offline decode; explicit core and supplemental artwork budgets.
+- [ ] Independent side-route gate paintings and remaining special artwork, hosted timing and owner visual/device acceptance.
