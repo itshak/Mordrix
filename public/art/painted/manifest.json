@@ -134,6 +134,24 @@
         "sha256": "33eee68e0ce88e9ddc21fdc6145053d5d0d2b9330b17595ab8da2a4928a89394",
         "width": 1254
       }
+    },
+    "relics-13": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-13.png",
+        "sha256": "3ea0a7eceb04a1d94f487a4f6259c0be25c8f157e91f720fc56bbc7ea7407f64",
+        "width": 1254
+      }
+    },
+    "relics-14-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-14-select.png",
+        "sha256": "efffd355ce3b00576e0575c5f50f34671bbbe79eab7271157005888ba60fda9d",
+        "width": 1254
+      }
     }
   },
   "entries": {
@@ -613,6 +631,20 @@
       ],
       "width": 384
     },
+    "relic:brass-plates": {
+      "batch": "relics-13",
+      "bytes": 30638,
+      "height": 384,
+      "path": "art/painted/relics/brass-plates.webp",
+      "sha256": "af32749ac8cb7ea0f50a08208af523da0f9bed51cdc527a61d2d7013c228422c",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        414
+      ],
+      "width": 384
+    },
     "relic:buckler": {
       "batch": "relics-02",
       "bytes": 26914,
@@ -862,6 +894,20 @@
         2,
         834,
         391
+      ],
+      "width": 384
+    },
+    "relic:grave-striders": {
+      "batch": "relics-13",
+      "bytes": 41710,
+      "height": 384,
+      "path": "art/painted/relics/grave-striders.webp",
+      "sha256": "0a34627ba0e351f3467f85f9576a556bdca49d60ded4cb595f3ee74a1d99eff8",
+      "sourceCrop": [
+        420,
+        418,
+        834,
+        798
       ],
       "width": 384
     },
@@ -1257,6 +1303,20 @@
       ],
       "width": 384
     },
+    "relic:patched-shroud": {
+      "batch": "relics-13",
+      "bytes": 43884,
+      "height": 384,
+      "path": "art/painted/relics/patched-shroud.webp",
+      "sha256": "05b3e02fdcfedc7b2c320ac8d21e4516e7f88925a7aa310f6d6b05e35d7dacd7",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        414
+      ],
+      "width": 384
+    },
     "relic:pendant": {
       "batch": "relics-03",
       "bytes": 27258,
@@ -1313,6 +1373,20 @@
       ],
       "width": 384
     },
+    "relic:quiet-bell": {
+      "batch": "relics-14-select",
+      "bytes": 28894,
+      "height": 384,
+      "path": "art/painted/relics/quiet-bell.webp",
+      "sha256": "2cbf2f1a19a83954a381e7fe90c31595c75c4797d6dd8262da0702488f5ab750",
+      "sourceCrop": [
+        838,
+        799,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
     "relic:quiet-idol": {
       "batch": "relics-06-select",
       "bytes": 31304,
@@ -1366,6 +1440,20 @@
         779,
         416,
         1252
+      ],
+      "width": 384
+    },
+    "relic:reed-sandals": {
+      "batch": "relics-13",
+      "bytes": 35064,
+      "height": 384,
+      "path": "art/painted/relics/reed-sandals.webp",
+      "sha256": "08fa5ab31bea5afcb488363e3508636b4d83d004612e32a0e600e3fb3b737f74",
+      "sourceCrop": [
+        2,
+        418,
+        416,
+        798
       ],
       "width": 384
     },
@@ -1495,6 +1583,20 @@
       ],
       "width": 384
     },
+    "relic:spore-weave": {
+      "batch": "relics-13",
+      "bytes": 38448,
+      "height": 384,
+      "path": "art/painted/relics/spore-weave.webp",
+      "sha256": "9a62effe4882a974fc41886c0b0951aa924db275766a73db5a308b621593328f",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        414
+      ],
+      "width": 384
+    },
     "relic:spurs": {
       "batch": "relics-02",
       "bytes": 42564,
@@ -1534,6 +1636,20 @@
         390,
         416,
         780
+      ],
+      "width": 384
+    },
+    "relic:sun-disc": {
+      "batch": "relics-13",
+      "bytes": 33962,
+      "height": 384,
+      "path": "art/painted/relics/sun-disc.webp",
+      "sha256": "db3b9eeb4e42488ef771fcb80433be33f36fef11ddd223468bcacbf0fb1013bc",
+      "sourceCrop": [
+        420,
+        802,
+        834,
+        1252
       ],
       "width": 384
     },
@@ -1635,6 +1751,20 @@
       ],
       "width": 384
     },
+    "relic:venom-aegis": {
+      "batch": "relics-13",
+      "bytes": 26010,
+      "height": 384,
+      "path": "art/painted/relics/venom-aegis.webp",
+      "sha256": "b81111231602a6ee23f31556dde191e1b19dcfaa5b57a4343d87c1c7118db5cd",
+      "sourceCrop": [
+        2,
+        802,
+        416,
+        1252
+      ],
+      "width": 384
+    },
     "relic:venom-pages": {
       "batch": "relics-10",
       "bytes": 46050,
@@ -1691,6 +1821,20 @@
       ],
       "width": 384
     },
+    "relic:wax-mask": {
+      "batch": "relics-13",
+      "bytes": 22556,
+      "height": 384,
+      "path": "art/painted/relics/wax-mask.webp",
+      "sha256": "439c79ec62f80084e3203848c32a1a972574065e861d873db5e592b53e355e24",
+      "sourceCrop": [
+        838,
+        802,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
     "relic:wick-stone": {
       "batch": "relics-12",
       "bytes": 28126,
@@ -1716,6 +1860,20 @@
         2,
         834,
         411
+      ],
+      "width": 384
+    },
+    "relic:wooden-aegis": {
+      "batch": "relics-13",
+      "bytes": 33146,
+      "height": 384,
+      "path": "art/painted/relics/wooden-aegis.webp",
+      "sha256": "d00b3949ee2920c0a45bb872e74492127b642387343c5b33a945cd1734b45703",
+      "sourceCrop": [
+        838,
+        418,
+        1252,
+        798
       ],
       "width": 384
     }

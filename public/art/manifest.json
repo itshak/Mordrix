@@ -962,6 +962,11 @@
       "sha256": "40fbb743d968b99deb7bab5baa63d2623fa9b8a22e8b9d83a84440836aab30a2",
       "bytes": 35016
     },
+    "painted:relic:brass-plates": {
+      "path": "art/painted/relics/brass-plates.webp",
+      "sha256": "af32749ac8cb7ea0f50a08208af523da0f9bed51cdc527a61d2d7013c228422c",
+      "bytes": 30638
+    },
     "painted:relic:buckler": {
       "path": "art/painted/relics/buckler.webp",
       "sha256": "39c9db0ddea91321ea34b21b3e91f62251a82f04ee0564d4fddd3a5f852f0586",
@@ -1051,6 +1056,11 @@
       "path": "art/painted/relics/grave-scythe.webp",
       "sha256": "9f5680f02db2ddeaf40f653a06930f25cf5e837d34cee508bc4333c2e854a58b",
       "bytes": 21104
+    },
+    "painted:relic:grave-striders": {
+      "path": "art/painted/relics/grave-striders.webp",
+      "sha256": "0a34627ba0e351f3467f85f9576a556bdca49d60ded4cb595f3ee74a1d99eff8",
+      "bytes": 41710
     },
     "painted:relic:greaves": {
       "path": "art/painted/relics/greaves.webp",
@@ -1192,6 +1202,11 @@
       "sha256": "3ba73b1bd2f0a19b11b541d401d39cfc8724786e544315a04c60ccc558efc944",
       "bytes": 24572
     },
+    "painted:relic:patched-shroud": {
+      "path": "art/painted/relics/patched-shroud.webp",
+      "sha256": "05b3e02fdcfedc7b2c320ac8d21e4516e7f88925a7aa310f6d6b05e35d7dacd7",
+      "bytes": 43884
+    },
     "painted:relic:pendant": {
       "path": "art/painted/relics/pendant.webp",
       "sha256": "89d89befa360eb861dfc27188c6776b5b2c11d44e1f97dc682f8750b4847712b",
@@ -1212,6 +1227,11 @@
       "sha256": "fb6d094fc35f244a8dbb2ba72f7552cbcc8daa8e4855b446c6369776ee610e0a",
       "bytes": 40940
     },
+    "painted:relic:quiet-bell": {
+      "path": "art/painted/relics/quiet-bell.webp",
+      "sha256": "2cbf2f1a19a83954a381e7fe90c31595c75c4797d6dd8262da0702488f5ab750",
+      "bytes": 28894
+    },
     "painted:relic:quiet-idol": {
       "path": "art/painted/relics/quiet-idol.webp",
       "sha256": "53f2beb4d49265fc3efdbe4dd73f1b1899de436b0b0a749f825381a925d18c10",
@@ -1231,6 +1251,11 @@
       "path": "art/painted/relics/reed-coat.webp",
       "sha256": "c9a4cfd88c49e04bef039030a8774d219a4e2cf2b4bb2eb4ef18b520927086a7",
       "bytes": 48970
+    },
+    "painted:relic:reed-sandals": {
+      "path": "art/painted/relics/reed-sandals.webp",
+      "sha256": "08fa5ab31bea5afcb488363e3508636b4d83d004612e32a0e600e3fb3b737f74",
+      "bytes": 35064
     },
     "painted:relic:regent-ashes": {
       "path": "art/painted/relics/regent-ashes.webp",
@@ -1277,6 +1302,11 @@
       "sha256": "55ebc64bae153befbe45cc9168f3fe873427c457def27f2fef957aec47109c6f",
       "bytes": 30874
     },
+    "painted:relic:spore-weave": {
+      "path": "art/painted/relics/spore-weave.webp",
+      "sha256": "9a62effe4882a974fc41886c0b0951aa924db275766a73db5a308b621593328f",
+      "bytes": 38448
+    },
     "painted:relic:spurs": {
       "path": "art/painted/relics/spurs.webp",
       "sha256": "3db9823bc30447745a44923b133f6a4c2a443a0d16b70ee36eefe10a039a54cf",
@@ -1291,6 +1321,11 @@
       "path": "art/painted/relics/starless-diamond.webp",
       "sha256": "f5b78c4fbdcd2d5cdf7e378e5f2474d2f51b396469001748304cd23c010393ec",
       "bytes": 22764
+    },
+    "painted:relic:sun-disc": {
+      "path": "art/painted/relics/sun-disc.webp",
+      "sha256": "db3b9eeb4e42488ef771fcb80433be33f36fef11ddd223468bcacbf0fb1013bc",
+      "bytes": 33962
     },
     "painted:relic:sundown-mail": {
       "path": "art/painted/relics/sundown-mail.webp",
@@ -1327,6 +1362,11 @@
       "sha256": "4bf77a5c0a329d46690e905638deba4d3b94361d876a648e666ea05e73d5fb8e",
       "bytes": 36780
     },
+    "painted:relic:venom-aegis": {
+      "path": "art/painted/relics/venom-aegis.webp",
+      "sha256": "b81111231602a6ee23f31556dde191e1b19dcfaa5b57a4343d87c1c7118db5cd",
+      "bytes": 26010
+    },
     "painted:relic:venom-pages": {
       "path": "art/painted/relics/venom-pages.webp",
       "sha256": "40954468241b7b1a55d2900c0800701d6ad32e2442f7c938f38d91803ed74a3f",
@@ -1347,6 +1387,11 @@
       "sha256": "4a6cfed030254595ef9c884e2930e144681ff71476dff8bebcb65965f5fbba2c",
       "bytes": 25410
     },
+    "painted:relic:wax-mask": {
+      "path": "art/painted/relics/wax-mask.webp",
+      "sha256": "439c79ec62f80084e3203848c32a1a972574065e861d873db5e592b53e355e24",
+      "bytes": 22556
+    },
     "painted:relic:wick-stone": {
       "path": "art/painted/relics/wick-stone.webp",
       "sha256": "864f5d45a3e3094ea3e0ac86f0d6473abc909ef543aba94e7ec2633f4ff7561e",
@@ -1356,6 +1401,11 @@
       "path": "art/painted/relics/winter-pages.webp",
       "sha256": "f26ff8279854da5b93bf9dc2cad45c4f85ce25ad41c349b5d7c931bd4343ddd8",
       "bytes": 44946
+    },
+    "painted:relic:wooden-aegis": {
+      "path": "art/painted/relics/wooden-aegis.webp",
+      "sha256": "d00b3949ee2920c0a45bb872e74492127b642387343c5b33a945cd1734b45703",
+      "bytes": 33146
     },
     "rendered:encounter:cache": {
       "path": "art/rendered/encounters/cache.webp",
@@ -1448,13 +1498,6 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:brass-plates": {
-      "path": "art/rendered/relics/brass-plates.webp",
-      "sha256": "f653710dbf84f9e41a6338c7c2511aab51c7af0ad9938a3479478f663456ebf3",
-      "bytes": 13134,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:brine-flask": {
       "path": "art/rendered/relics/brine-flask.webp",
       "sha256": "7721bca6f9067be937fc9bdf82feb2dd9c7f6139b96cfbc6ed7573762b2254da",
@@ -1473,13 +1516,6 @@
       "path": "art/rendered/relics/ember-token.webp",
       "sha256": "d8f4f92de82f415d00d104613443f39dbda6e85919b955faf2b89d252eeafc7e",
       "bytes": 13048,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:grave-striders": {
-      "path": "art/rendered/relics/grave-striders.webp",
-      "sha256": "cce0414eb817000be71e7d7a1dcb3982e8363844077e27316becf4fd78fea352",
-      "bytes": 11802,
       "width": 384,
       "height": 384
     },
@@ -1504,31 +1540,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:patched-shroud": {
-      "path": "art/rendered/relics/patched-shroud.webp",
-      "sha256": "4f3dcd2401f02287467f556aac6b24c31cc7d32111f51731aa3e230aca425135",
-      "bytes": 12338,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:quiet-bell": {
-      "path": "art/rendered/relics/quiet-bell.webp",
-      "sha256": "86856de76a9e0b9708df5085ad2d333dffdfab9436c2852a905cff83b2b67c30",
-      "bytes": 12694,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:reed-agate": {
       "path": "art/rendered/relics/reed-agate.webp",
       "sha256": "1aa16f047d9ba7ca496bf4b2d1d613609fbaacf19ee9837d158fb335b44e22fd",
       "bytes": 14446,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:reed-sandals": {
-      "path": "art/rendered/relics/reed-sandals.webp",
-      "sha256": "2d4261b139f69be685a742e75fd7d2e6f5427ec5777672d36b0c0e21c47ecbd3",
-      "bytes": 11038,
       "width": 384,
       "height": 384
     },
@@ -1539,20 +1554,6 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:spore-weave": {
-      "path": "art/rendered/relics/spore-weave.webp",
-      "sha256": "399dc1a4518028b986622f509f33a789d8a7b9502515cfeb16056c4681c4913c",
-      "bytes": 12616,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:sun-disc": {
-      "path": "art/rendered/relics/sun-disc.webp",
-      "sha256": "3532d5cb5bcfa495f47e8644b10bde390afbc3fe94cd74d97dd80cc07d7762a1",
-      "bytes": 15178,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:veil-of-stars": {
       "path": "art/rendered/relics/veil-of-stars.webp",
       "sha256": "dea98afbe125d2c4d62d9d30dc085f6778d8b62487dadcab02af0b520a86f225",
@@ -1560,31 +1561,10 @@
       "width": 384,
       "height": 384
     },
-    "rendered:relic:venom-aegis": {
-      "path": "art/rendered/relics/venom-aegis.webp",
-      "sha256": "c5c5647103326b140444beb66c6ef4a22a3070d5a0ff9000e149fe9fe9a679cf",
-      "bytes": 15238,
-      "width": 384,
-      "height": 384
-    },
     "rendered:relic:void-pearl": {
       "path": "art/rendered/relics/void-pearl.webp",
       "sha256": "8470e94d776842a94ef361113d254e36284878c01ed9fdbe1a5277647c8700c5",
       "bytes": 14656,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:wax-mask": {
-      "path": "art/rendered/relics/wax-mask.webp",
-      "sha256": "2395a0da67f3970f1ce172c03111a24d6344f652f39544dc2b9c242f9fc7f106",
-      "bytes": 13866,
-      "width": 384,
-      "height": 384
-    },
-    "rendered:relic:wooden-aegis": {
-      "path": "art/rendered/relics/wooden-aegis.webp",
-      "sha256": "2d909d3b2daba20fc07bf306e2fea47d41a5238fb8959c6a3df5eb01ceee2c22",
-      "bytes": 14820,
       "width": 384,
       "height": 384
     },

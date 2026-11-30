@@ -2,19 +2,10 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 91/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5711886 bytes.
+Equipment: 101/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5913474 bytes.
 
-## Missing equipment (20)
+## Missing equipment (10)
 
-- [ ] patched-shroud — Patched Shroud (legs)
-- [ ] brass-plates — Brass Plates (legs)
-- [ ] spore-weave — Spore Weave (legs)
-- [ ] reed-sandals — Reed Sandals (boots)
-- [ ] grave-striders — Grave Striders (boots)
-- [ ] wooden-aegis — Wooden Aegis (offhand)
-- [ ] venom-aegis — Venom Aegis (offhand)
-- [ ] sun-disc — Sun Disc (offhand)
-- [ ] wax-mask — Wax Mask (mask)
 - [ ] needle-visor — Needle Visor (mask)
 - [ ] veil-of-stars — Veil of Stars (mask)
 - [ ] copper-link — Copper Link (necklace)
@@ -22,7 +13,6 @@ Equipment: 91/111 painted. Base creatures: 22/22 painted. Runtime assets: 308, 5
 - [ ] soul-chime — Soul Chime (necklace)
 - [ ] moss-token — Moss Token (charm)
 - [ ] ember-token — Ember Token (charm)
-- [ ] quiet-bell — Quiet Bell (charm)
 - [ ] brine-flask — Brine Flask (jar)
 - [ ] reed-agate — Reed Agate (gem)
 - [ ] void-pearl — Void Pearl (gem)

@@ -22,3 +22,5 @@
 - [ ] Remaining 29 equipment paintings, 33 breed illustrations, encounter artwork, final offline and visual acceptance.
 - [x] v0.40: nine additional paintings, including remaining weapons, lights, headgear and hands; local checks passed.
 - [ ] Remaining 20 equipment paintings, 33 breed illustrations, special encounter art, further packaging optimization and hosted/offline acceptance.
+- [x] v0.41: ten more painted relics; all leg, footwear and offhand art complete; local checks passed.
+- [ ] Final ten relics, 33 breed illustrations, special encounter artwork and packaging/hosted performance acceptance.

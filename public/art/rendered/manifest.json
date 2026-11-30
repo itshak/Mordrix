@@ -130,16 +130,6 @@
       "sourceSha256": "1f00ad4db66993fc2f275f0e3a4db28706b0a9a87d414c328993f4f8e35716dc",
       "width": 384
     },
-    "relic:brass-plates": {
-      "bytes": 13134,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/brass-plates.webp",
-      "sha256": "f653710dbf84f9e41a6338c7c2511aab51c7af0ad9938a3479478f663456ebf3",
-      "source": "public/art/relics/brass-plates.svg",
-      "sourceSha256": "603ec834067dcadbfad869440d9162632898e47138f2a47f46a14a5673b77b68",
-      "width": 384
-    },
     "relic:brine-flask": {
       "bytes": 13544,
       "height": 384,
@@ -168,16 +158,6 @@
       "sha256": "d8f4f92de82f415d00d104613443f39dbda6e85919b955faf2b89d252eeafc7e",
       "source": "public/art/relics/ember-token.svg",
       "sourceSha256": "20f1c39e9394ed3eea06af9ca72aaa16cc8f8f3a2ad978b061416ca66ad580e2",
-      "width": 384
-    },
-    "relic:grave-striders": {
-      "bytes": 11802,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/grave-striders.webp",
-      "sha256": "cce0414eb817000be71e7d7a1dcb3982e8363844077e27316becf4fd78fea352",
-      "source": "public/art/relics/grave-striders.svg",
-      "sourceSha256": "cd39d73d61436c40d1f9fca9112c8cc135a7f9af47ac88be3c0098849e3499aa",
       "width": 384
     },
     "relic:leech-chain": {
@@ -210,26 +190,6 @@
       "sourceSha256": "bce9e50583c5fe07ce8ab5d6f01e663d832371b4fe8e246c69d2625b047bf538",
       "width": 384
     },
-    "relic:patched-shroud": {
-      "bytes": 12338,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/patched-shroud.webp",
-      "sha256": "4f3dcd2401f02287467f556aac6b24c31cc7d32111f51731aa3e230aca425135",
-      "source": "public/art/relics/patched-shroud.svg",
-      "sourceSha256": "2e30278ea08c9b6b8d7dabf3f0eedf305d1f99896087b712e17cf8e1c9ddaa96",
-      "width": 384
-    },
-    "relic:quiet-bell": {
-      "bytes": 12694,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/quiet-bell.webp",
-      "sha256": "86856de76a9e0b9708df5085ad2d333dffdfab9436c2852a905cff83b2b67c30",
-      "source": "public/art/relics/quiet-bell.svg",
-      "sourceSha256": "917e107151ba11744d9402f6feac5285ee613a076c398fca5769a9ed32a241e0",
-      "width": 384
-    },
     "relic:reed-agate": {
       "bytes": 14446,
       "height": 384,
@@ -238,16 +198,6 @@
       "sha256": "1aa16f047d9ba7ca496bf4b2d1d613609fbaacf19ee9837d158fb335b44e22fd",
       "source": "public/art/relics/reed-agate.svg",
       "sourceSha256": "cc65a65d98cd720e40805a0915ec120ef9c4cc67a45a5b713c5a90c0120c1b94",
-      "width": 384
-    },
-    "relic:reed-sandals": {
-      "bytes": 11038,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/reed-sandals.webp",
-      "sha256": "2d4261b139f69be685a742e75fd7d2e6f5427ec5777672d36b0c0e21c47ecbd3",
-      "source": "public/art/relics/reed-sandals.svg",
-      "sourceSha256": "00daa028c3542ece81d89f1c24598b2965cccf9bcb025fe7d79c49185f118158",
       "width": 384
     },
     "relic:soul-chime": {
@@ -260,26 +210,6 @@
       "sourceSha256": "baaa9a69c7042cd975019a56730f35937da6064a6791b1c79697d442195d5c3b",
       "width": 384
     },
-    "relic:spore-weave": {
-      "bytes": 12616,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/spore-weave.webp",
-      "sha256": "399dc1a4518028b986622f509f33a789d8a7b9502515cfeb16056c4681c4913c",
-      "source": "public/art/relics/spore-weave.svg",
-      "sourceSha256": "abfbbdf643525dd8d5918d9ee1b8cff8039fa45fd805f01564351c7bcf64fa9f",
-      "width": 384
-    },
-    "relic:sun-disc": {
-      "bytes": 15178,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/sun-disc.webp",
-      "sha256": "3532d5cb5bcfa495f47e8644b10bde390afbc3fe94cd74d97dd80cc07d7762a1",
-      "source": "public/art/relics/sun-disc.svg",
-      "sourceSha256": "e2b7f93ee0c5bb480b87ea8ed75817acc0973cd7b18bf695e55dfbbe19d1db51",
-      "width": 384
-    },
     "relic:veil-of-stars": {
       "bytes": 13812,
       "height": 384,
@@ -290,16 +220,6 @@
       "sourceSha256": "17935544bd34d8f04b1ca225a341848b39e7539a9d05fa4f87c343b3ede624a5",
       "width": 384
     },
-    "relic:venom-aegis": {
-      "bytes": 15238,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/venom-aegis.webp",
-      "sha256": "c5c5647103326b140444beb66c6ef4a22a3070d5a0ff9000e149fe9fe9a679cf",
-      "source": "public/art/relics/venom-aegis.svg",
-      "sourceSha256": "1a6e612dac7763c687659fd489ca1d63da7682c16bc438222d510bfbcc39b201",
-      "width": 384
-    },
     "relic:void-pearl": {
       "bytes": 14656,
       "height": 384,
@@ -308,26 +228,6 @@
       "sha256": "8470e94d776842a94ef361113d254e36284878c01ed9fdbe1a5277647c8700c5",
       "source": "public/art/relics/void-pearl.svg",
       "sourceSha256": "71e6941110e5a16c90f3b74b7632847f81493634dd09ef92f8d0ebcf080ec256",
-      "width": 384
-    },
-    "relic:wax-mask": {
-      "bytes": 13866,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/wax-mask.webp",
-      "sha256": "2395a0da67f3970f1ce172c03111a24d6344f652f39544dc2b9c242f9fc7f106",
-      "source": "public/art/relics/wax-mask.svg",
-      "sourceSha256": "555c137fcd4b753ae27e1572e32c0775b1b892711e60b021839e290a751a5f1f",
-      "width": 384
-    },
-    "relic:wooden-aegis": {
-      "bytes": 14820,
-      "height": 384,
-      "method": "original textured engraved-object raster",
-      "path": "art/rendered/relics/wooden-aegis.webp",
-      "sha256": "2d909d3b2daba20fc07bf306e2fea47d41a5238fb8959c6a3df5eb01ceee2c22",
-      "source": "public/art/relics/wooden-aegis.svg",
-      "sourceSha256": "6d90e17f695b8c7d80e73f74c391b2f78702e572e87b68a3030dc0824d249513",
       "width": 384
     },
     "scene:ashen": {
