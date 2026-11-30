@@ -23,3 +23,5 @@
 - [ ] Independent special interaction/path paintings, environment/animation polish, final hosted performance and physical-device/human acceptance.
 - [x] v0.51: nine individual special interaction paintings, registry validation, real ring/inspection/fallback and offline decode; explicit core and supplemental artwork budgets.
 - [ ] Independent side-route gate paintings and remaining special artwork, hosted timing and owner visual/device acceptance.
+- [x] v0.52: eight side-route paintings; all 25 identities derived from authoritative registry, exact missing-art ledger, real ring/inspection/fallback/offline checks.
+- [ ] Remaining 17 side-route paintings and final environmental acceptance.

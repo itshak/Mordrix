@@ -72,6 +72,15 @@
         "width": 1254
       }
     },
+    "gates-01": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/gates-01.png",
+        "sha256": "eba8a7a7feb3f1f1653f8b0b4fc345b196b84318c405cce2318b0eb92c1d97e9",
+        "width": 1254
+      }
+    },
     "relics-01": {
       "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
       "source": {
@@ -2730,6 +2739,118 @@
         835,
         829,
         1251
+      ],
+      "width": 384
+    },
+    "special:gate-altar": {
+      "batch": "gates-01",
+      "bytes": 40408,
+      "height": 384,
+      "path": "art/painted/specials/gate-altar.webp",
+      "sha256": "4630183d892959f8b5a6fda57cd55fa21ff0d1016fc302fe690ba63314d64b1e",
+      "sourceCrop": [
+        3,
+        417,
+        414,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-ambush": {
+      "batch": "gates-01",
+      "bytes": 38854,
+      "height": 384,
+      "path": "art/painted/specials/gate-ambush.webp",
+      "sha256": "3622cf5273cc14a4b80c57ca71d6ab4e422f21d319deb8ee7ad456e2a35e3aac",
+      "sourceCrop": [
+        837,
+        417,
+        1251,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-crucible": {
+      "batch": "gates-01",
+      "bytes": 39306,
+      "height": 384,
+      "path": "art/painted/specials/gate-crucible.webp",
+      "sha256": "64351d72bf8e21def66bc609e75f42f7fe508826a1fdcb4d617f7d19c3b562f3",
+      "sourceCrop": [
+        420,
+        3,
+        831,
+        410
+      ],
+      "width": 384
+    },
+    "special:gate-curse": {
+      "batch": "gates-01",
+      "bytes": 35324,
+      "height": 384,
+      "path": "art/painted/specials/gate-curse.webp",
+      "sha256": "c202d21fc573cc685a51f27cd821b02a517b249491d7cfd2d9da0f6913e65fa5",
+      "sourceCrop": [
+        420,
+        417,
+        831,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-forge": {
+      "batch": "gates-01",
+      "bytes": 41380,
+      "height": 384,
+      "path": "art/painted/specials/gate-forge.webp",
+      "sha256": "99584097f93d8fa2992e42e21008e6c3fe2b33903d76eb9d9bfb3fc36b7343a3",
+      "sourceCrop": [
+        420,
+        837,
+        831,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-hoard": {
+      "batch": "gates-01",
+      "bytes": 42204,
+      "height": 384,
+      "path": "art/painted/specials/gate-hoard.webp",
+      "sha256": "759cf69bd623d500e75d8a83056f6702c9e780790e07d9fa46b8544e0ca793a0",
+      "sourceCrop": [
+        3,
+        837,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-pilgrim": {
+      "batch": "gates-01",
+      "bytes": 38710,
+      "height": 384,
+      "path": "art/painted/specials/gate-pilgrim.webp",
+      "sha256": "d981dad2c05282a1837d994ec556cd0883fa2db50e4df21e5d2cc7b2c470e839",
+      "sourceCrop": [
+        837,
+        3,
+        1251,
+        410
+      ],
+      "width": 384
+    },
+    "special:gate-rest": {
+      "batch": "gates-01",
+      "bytes": 44998,
+      "height": 384,
+      "path": "art/painted/specials/gate-rest.webp",
+      "sha256": "cfdcfa6fc27b00ecabeb7853b3df5d3fc92ab4cd9178b19143dee1cee6666187",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        410
       ],
       "width": 384
     },

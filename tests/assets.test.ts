@@ -105,11 +105,26 @@ test('all primary encounters are painted and every side route has a truthful vis
  assert.equal(encounterVisual({id:'hidden',kind:'exit',ref:'volatile',obscured:true}),undefined);
 });
 
-import {specialArtFamilies,specialArtId} from '../packages/presentation/special-art.ts';
+import {specialArtFamilies,interactionArtFamilies,gateArtFamilies,specialArtId} from '../packages/presentation/special-art.ts';
 import {specialIndex} from '../packages/presentation/special-index.ts';
 test('all special interaction paintings have exact registry identities and family fallbacks',()=>{
  const fixtures=[{id:'b',kind:'shrine',ref:'bloodwell'},{id:'w',kind:'shrine',ref:'wish'},{id:'s',kind:'shrine',ref:'sacrifice'},{id:'r',kind:'shrine',ref:'shuffle'},{id:'g',kind:'hazard',ref:'grave'},{id:'p',kind:'shrine',ref:'pillar'},{id:'h',kind:'heal',potionSize:10},{id:'c',kind:'shrine',statChoice:'compromise'},{id:'d',kind:'shrine',statChoice:'specialist'}] as const;
- assert.deepEqual(Object.keys(specialIndex).sort(),Object.keys(specialArtFamilies).sort());
+ assert.ok(Object.keys(interactionArtFamilies).every(k=>specialIndex[k]));
  for(const c of fixtures){const id=specialArtId(c)!;const base='encounters/'+specialArtFamilies[id]+'.svg';
   assert.equal(cardArtPath(c,20),specialIndex[id]);assert.deepEqual(artCandidates(cardArtPath(c,20)),[specialIndex[id],paintedIndex[base],base]);assert.equal(cardArtPath(c,19),base);assert.equal(cardArtPath({...c,obscured:true},20),base);}
+});
+
+test('all side routes have an explicit artwork identity, with a family fallback until painted',()=>{
+ assert.equal(Object.keys(gateArtFamilies).length,25);
+ const accepted=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'];
+ for(const ref of allOptionalTemplates){
+  const c={id:'gate',kind:'exit' as const,ref},id=specialArtId(c)!;
+  assert.equal(id,'gate-'+ref);
+  const base='encounters/exit.svg';
+  if(accepted.includes(ref))assert.ok(specialIndex[id],ref);
+  assert.equal(cardArtPath(c,20),specialIndex[id]??base);
+  assert.deepEqual(artCandidates(cardArtPath(c,20)),specialIndex[id]?[specialIndex[id],paintedIndex[base],base]:[paintedIndex[base],base]);
+  assert.equal(cardArtPath(c,19),base);
+  assert.equal(cardArtPath({...c,obscured:true},20),base);
+ }
 });

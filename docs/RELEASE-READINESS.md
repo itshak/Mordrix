@@ -32,3 +32,6 @@ All 12 targeted desktop/mobile Chromium checks passed on v0.50, including actual
 
 ## v0.51 follow-up
 Nine independent special interaction paintings and registry/fallback pipeline verified. 119 unit tests, ten Python artwork tests, eight targeted desktop/mobile browser checks and 15 OpenSpec validations passed. Original 6 MB core artwork cap preserved; separately bounded 1.5 MB supplemental artwork tier, both fully precached (6.303 MB combined actual). Prior v0.50 Windows hosted startup/frame timing regressions remain open; no performance timing thresholds changed. Current hosted and owner acceptance pending. Independent side-route gate art and harsh-mode tuning remain open.
+
+## v0.52 follow-up
+Eight of 25 side-route gate paintings integrated, registry/fallback coverage for all 25. 120 unit, ten Python artwork and eight desktop/mobile targeted browser checks passed. 192 total paintings, 6.624 MB offline artwork within both tier budgets. Previous v0.51 Windows engine comparison failed while hosted matrix still running; current exact-commit performance acceptance pending. 17 route paintings, environmental and difficulty refinements remain open; human review deferred.

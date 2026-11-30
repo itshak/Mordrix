@@ -44,11 +44,36 @@
     "pillar": "shrine",
     "large-heal": "heal",
     "compromise": "shrine",
-    "specialist": "shrine"
+    "specialist": "shrine",
+    "gate-rest": "exit",
+    "gate-crucible": "exit",
+    "gate-pilgrim": "exit",
+    "gate-altar": "exit",
+    "gate-curse": "exit",
+    "gate-ambush": "exit",
+    "gate-hoard": "exit",
+    "gate-forge": "exit",
+    "gate-volatile": "exit",
+    "gate-overwhelm": "exit",
+    "gate-reckless": "exit",
+    "gate-maneuver": "exit",
+    "gate-aggression": "exit",
+    "gate-patience": "exit",
+    "gate-chills": "exit",
+    "gate-instability": "exit",
+    "gate-crossroads": "exit",
+    "gate-fountain": "exit",
+    "gate-neglect": "exit",
+    "gate-wishful": "exit",
+    "gate-separation": "exit",
+    "gate-quick": "exit",
+    "gate-positioned": "exit",
+    "gate-chaos": "exit",
+    "gate-ravaged": "exit"
   },
   "budgets": {
     "coreBytes": 5976698,
-    "supplementalBytes": 326416,
+    "supplementalBytes": 647600,
     "coreLimit": 6000000,
     "supplementalLimit": 1500000
   },
@@ -1757,6 +1782,62 @@
       "path": "art/painted/specials/compromise.webp",
       "sha256": "eb8ac0ea012885e4aac836f64fa510db40e9146a3468a8d025ea6aad74c0e819",
       "bytes": 35206,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-altar": {
+      "path": "art/painted/specials/gate-altar.webp",
+      "sha256": "4630183d892959f8b5a6fda57cd55fa21ff0d1016fc302fe690ba63314d64b1e",
+      "bytes": 40408,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-ambush": {
+      "path": "art/painted/specials/gate-ambush.webp",
+      "sha256": "3622cf5273cc14a4b80c57ca71d6ab4e422f21d319deb8ee7ad456e2a35e3aac",
+      "bytes": 38854,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-crucible": {
+      "path": "art/painted/specials/gate-crucible.webp",
+      "sha256": "64351d72bf8e21def66bc609e75f42f7fe508826a1fdcb4d617f7d19c3b562f3",
+      "bytes": 39306,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-curse": {
+      "path": "art/painted/specials/gate-curse.webp",
+      "sha256": "c202d21fc573cc685a51f27cd821b02a517b249491d7cfd2d9da0f6913e65fa5",
+      "bytes": 35324,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-forge": {
+      "path": "art/painted/specials/gate-forge.webp",
+      "sha256": "99584097f93d8fa2992e42e21008e6c3fe2b33903d76eb9d9bfb3fc36b7343a3",
+      "bytes": 41380,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-hoard": {
+      "path": "art/painted/specials/gate-hoard.webp",
+      "sha256": "759cf69bd623d500e75d8a83056f6702c9e780790e07d9fa46b8544e0ca793a0",
+      "bytes": 42204,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-pilgrim": {
+      "path": "art/painted/specials/gate-pilgrim.webp",
+      "sha256": "d981dad2c05282a1837d994ec556cd0883fa2db50e4df21e5d2cc7b2c470e839",
+      "bytes": 38710,
+      "width": 384,
+      "height": 384
+    },
+    "painted:special:gate-rest": {
+      "path": "art/painted/specials/gate-rest.webp",
+      "sha256": "cfdcfa6fc27b00ecabeb7853b3df5d3fc92ab4cd9178b19143dee1cee6666187",
+      "bytes": 44998,
       "width": 384,
       "height": 384
     },

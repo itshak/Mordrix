@@ -111,3 +111,29 @@ test.describe('special interaction paintings',()=>{
   await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
  });
 });
+
+test.describe('painted side-route gates',()=>{
+ test.use({serviceWorkers:'block'});
+ test('pilgrim gate uses unique art and correct description with family fallback',async({page})=>{
+  const idx=initial.ring.findIndex(c=>c.kind==='exit'&&c.ref==='pilgrim');
+  expect(idx).toBeGreaterThanOrEqual(0);
+  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(initial));
+  const inspect=async()=>{await page.locator('.ringlist button').nth(idx).click();await page.getByRole('button',{name:'Inspect card',exact:true}).click()};
+  await page.goto('/');await inspect();
+  const dialog=page.locator('.inspect-scene');
+  await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/specials\/gate-pilgrim\.webp/);
+  await expect(dialog).toContainText('neutral blessing');
+  await page.keyboard.press('Escape');
+  await page.route('**/art/painted/specials/gate-pilgrim.webp',r=>r.abort());
+  await page.reload();await inspect();
+  await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/encounters\/exit\.webp/);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(initial)));
+ });
+ test('3D ring loads the route-specific gate painting',async({page},info)=>{
+  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL profile');
+  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
+  const loaded=page.waitForResponse(r=>r.url().endsWith('/art/painted/specials/gate-pilgrim.webp')&&r.ok(),{timeout:30000});
+  await page.goto('/?renderDiagnostics=1');await loaded;
+  await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
+ });
+});
