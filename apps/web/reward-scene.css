@@ -101,3 +101,5 @@
 @keyframes mordrix-impact{0%{opacity:0;translate:0 7px;scale:.88}7%{opacity:1;translate:0 0;scale:1.06}14%{scale:1}75%{opacity:1;translate:0 -8px}100%{opacity:0;translate:0 -27px}}
 .visual-mode.illustrated-ui.reduced-motion .impact-number{animation:none;opacity:1;translate:none;scale:1}
 @media(prefers-reduced-motion:reduce){.visual-mode.illustrated-ui .impact-number{animation:none;opacity:1;translate:none;scale:1}}
+
+.inspect-special-mark{position:absolute;left:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;font:700 1.6rem system-ui;background:#0b111be8;border:2px solid;border-radius:50%;text-shadow:0 1px 2px #000}

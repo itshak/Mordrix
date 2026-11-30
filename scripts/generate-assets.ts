@@ -12,7 +12,7 @@ function save(key:string,path:string,data:string|Buffer){
  const bytes=readFileSync(path);entries[key]={path:path.slice('public/'.length),sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
 }
 function svg({tone,art}:{tone:string;art:string}){
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384"><defs>
+ const original=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384"><defs>
  <linearGradient id="body" x2=".9" y2="1"><stop stop-color="${tone}"/><stop offset=".25" stop-color="#514252"/><stop offset=".62" stop-color="#232331"/><stop offset="1" stop-color="#0d0e17"/></linearGradient>
  <linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#f5dfb9"/><stop offset=".28" stop-color="${tone}"/><stop offset=".6" stop-color="#67544e"/><stop offset="1" stop-color="#211b29"/></linearGradient>
  <linearGradient id="bone" x2=".8" y2="1"><stop stop-color="#fff0cf"/><stop offset=".45" stop-color="#c1ad93"/><stop offset="1" stop-color="#675052"/></linearGradient>
@@ -20,6 +20,11 @@ function svg({tone,art}:{tone:string;art:string}){
  <radialGradient id="ember"><stop stop-color="#fff7d8"/><stop offset=".42" stop-color="${tone}"/><stop offset="1" stop-color="#684038"/></radialGradient>
  <radialGradient id="halo"><stop stop-color="${tone}" stop-opacity=".28"/><stop offset="1" stop-color="${tone}" stop-opacity="0"/></radialGradient>
  </defs><circle cx="192" cy="192" r="191" fill="url(#halo)"/>${art}</svg>`;
+ // Keep only referenced gradients and group inherited styles on consecutive paths.
+ return original.replace(/<(linearGradient|radialGradient) id="([^"]+)"[^>]*>[\s\S]*?<\/\1>/g,(definition,_tag,id)=>original.includes('url(#'+id+')')?definition:'')
+ .replace(/>\s+</g,'><')
+ .replace(/((?:<path\b[^>]*stroke-linejoin="round" stroke-linecap="round"[^>]*\/>){2,})/g,paths=>'<g stroke-linejoin="round" stroke-linecap="round">'+paths.replaceAll(' stroke-linejoin="round" stroke-linecap="round"','')+'</g>')
+ .replace(/((?:<path d="[^"]+" fill="(#[0-9a-fA-F]+)" opacity="\.75"\/>)(?:<path d="[^"]+" fill="\2" opacity="\.75"\/>)+)/g,(paths,_whole,fill)=>'<g fill="'+fill+'">'+paths.replaceAll(' fill="'+fill+'"','')+'</g>');
 }
 for(const e of enemies){const art=bestiary[e.id];if(!art)throw Error('Missing creature art '+e.id);save('enemy:'+e.id,root+'/enemies/'+e.id+'.svg',svg(art))}
 for(const i of items)save('relic:'+i.id,root+'/relics/'+i.id+'.svg',svg(relic(i)));
@@ -54,7 +59,7 @@ if(existsSync(renderedPath)){
  const m=JSON.parse(readFileSync(renderedPath,'utf8'));
  if(m.version!==1)throw Error('Invalid rendered manifest');
  for(const [key,e] of Object.entries(m.entries) as [string,{path:string;sha256:string;bytes:number;width:number;height:number;source:string;sourceSha256:string}][]){
-  if(key.startsWith('relic:')&&entries['painted:'+key])throw Error('Redundant textured relic: '+key+'; run render-beta-art.py to retire it');
+  if((key.startsWith('relic:')||key.startsWith('encounter:'))&&entries['painted:'+key])throw Error('Redundant textured asset: '+key+'; run render-beta-art.py to retire it');
   const original=entries[key],scene=/^scene:(ashen|silted|veiled|silence)$/.exec(key);
   if(!original&&!scene)throw Error('Unknown rendered identity '+key);
   if(original&&!original.path.endsWith('.svg'))throw Error('Invalid rendered source '+key);

@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results:boolean[]=[];for(let i=0;i<paths.length;i+=12)results.push(...await Promise.all(paths.slice(i,i+12).map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}})));
   return {count:paths.length,valid:results.filter(Boolean).length,painted:paths.filter(p=>p.path.includes('/painted/')).length};
  });
- expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(166);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(175);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
@@ -134,4 +134,18 @@ test.describe('breed-specific artwork',()=>{
   await portrait;
   await expect(page.locator('canvas[data-renderer="three-webgl"]')).toBeVisible();
  });
+});
+
+test('painted encounters and side-route inspection are informative and read-only',async({page})=>{
+ const s=start(1,19),idx=s.ring.findIndex(c=>c.kind==='exit'&&c.ref!==undefined),gate=s.ring[idx];
+ expect(gate).toBeDefined();
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v19',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
+ await page.goto('/');
+ await page.locator('.ringlist button').nth(idx).click();
+ await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+ const dialog=page.locator('.inspect-scene');
+ await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/encounters\/exit\.webp/);
+ await expect(dialog.locator('.inspect-special-mark')).toBeVisible();
+ await expect(dialog.locator('.inspect-intent')).not.toBeEmpty();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(s)));
 });

@@ -2,7 +2,7 @@
 
 Generated from current content registry and verified painted manifest. All outstanding entries remain explicit.
 
-Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 33/33 painted. Runtime assets: 329, 5976500 bytes.
+Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 33/33 painted. Encounter families: 9/9 painted. Runtime assets: 329, 5976698 bytes.
 
 ## Missing equipment (0)
 
@@ -14,5 +14,7 @@ Equipment: 111/111 painted. Base creatures: 22/22 painted. Distinct breeds: 33/3
 
 ## Encounter artwork
 
-- [ ] Distinct painted illustrations for special path cards, traps, shrines, rewards and healing variants.
+
+- [x] Primary encounter families painted; all side paths and special interactions have semantic sigils.
+- [ ] Independent paintings for individual special interactions and paths (currently share painted families).
 - [ ] Verify final environmental and boss presentation in the game.

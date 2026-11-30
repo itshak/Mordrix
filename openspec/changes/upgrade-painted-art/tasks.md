@@ -5,32 +5,19 @@
 - [ ] Record final visual/playtest/device acceptance and deployment separately.
 
 - [x] v0.32: import nine original painted early-game relics, preserve source and explicit crop mapping, verify real offer/equipped art and layered fallback, retain 6 MB budget.
-- [ ] Remaining 102 individually painted relics, distinct breed and encounter portraits; visual and device acceptance.
 - [x] v0.33: nine more painted equipment entries; default lantern, boots, hood, hands, legs, shield and mask. Preserve explicit grid provenance and verify crop/alpha conversion.
-- [ ] Complete remaining 93 painted relics and distinct creature variant/encounter art.
 - [x] v0.34: nine additional painted relics, including tome, sigil, Bloodsteel Edge and Moonward Shell; exact remaining registry ledger.
-- [ ] Remaining 84 individual equipment paintings, 33 breed illustrations, special encounter art and final visual review.
 - [x] v0.35: nine additional equipment paintings and reproducible registry-based art ledger.
-- [ ] Remaining 75 equipment paintings, 33 breed illustrations and individual encounter artwork.
 - [x] v0.36: fourteen additional painted relics and validated selective atlas import.
-- [ ] Remaining 61 relic paintings, 33 distinct breed images and special encounter artwork; optimize packaging before exceeding 6 MB runtime budget.
 - [x] v0.37: nine painted relics, retire redundant textured raster copies without changing painted quality, preserve vector fallback and enforce unchanged 6 MB budget in unit tests.
-- [ ] Remaining 52 relics, 33 breed images and individual encounter illustrations; continue checking runtime budget and full offline acceptance.
 - [x] v0.38: thirteen additional painted relics and corresponding redundant-raster retirement; local verification passed.
-- [ ] Remaining 39 relics, 33 breed images, special encounter artwork and final packaging/offline acceptance.
 - [x] v0.39: complete spellbook and scroll paintings; ten additional relics, redundant raster retirement, local and prior hosted verification.
-- [ ] Remaining 29 equipment paintings, 33 breed illustrations, encounter artwork, final offline and visual acceptance.
 - [x] v0.40: nine additional paintings, including remaining weapons, lights, headgear and hands; local checks passed.
-- [ ] Remaining 20 equipment paintings, 33 breed illustrations, special encounter art, further packaging optimization and hosted/offline acceptance.
 - [x] v0.41: ten more painted relics; all leg, footwear and offhand art complete; local checks passed.
-- [ ] Final ten relics, 33 breed illustrations, special encounter artwork and packaging/hosted performance acceptance.
 - [x] v0.42: all 111 equipment paintings installed; custom crop/mask support and full catalogue regression gate, compact ambience preserves duration and waveform.
-- [ ] Distinct creature breed images, encounter/environment artwork, full offline and hosted performance acceptance.
 - [x] v0.43: breed-specific manifest, importer validation and rendering with base-family fallback; seven distinct portraits and browser acceptance.
-- [ ] Remaining 26 breed portraits, special encounter/environment art, packaging optimization and full hosted/offline acceptance.
 - [x] v0.44: nine additional distinct breed portraits; explosive/poison family identity tests and compact ambient waveform, eight browser checks.
-- [ ] Remaining 17 breed portraits, special encounter/environment art, further packaging optimization and hosted performance/offline acceptance.
 - [x] v0.45: nine advanced breed portraits, exact procedural audio synthesis with all twelve previous WAV hashes preserved and offline playback verified; unchanged runtime asset budget.
-- [ ] Eight remaining breed portraits, special encounter/environment illustrations and full hosted performance acceptance.
 - [x] v0.46: complete all 33 distinct breed portraits, enforce full registry coverage, validate real 3D and inspection artwork.
-- [ ] Special encounter/environment artwork, packaging optimization, full hosted performance and physical-device acceptance.
+- [x] v0.47: nine primary encounter paintings, 142 pixel-identical compacted SVG fallbacks, semantic route/special interaction cues and local offline/cache acceptance.
+- [ ] Independent special interaction/path paintings, environment/animation polish, final hosted performance and physical-device/human acceptance.

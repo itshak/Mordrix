@@ -107,7 +107,7 @@ def main():
     for kind,folder in [('relic','relics'),('encounter','encounters'),('floor','floors')]:
         for path in sorted((ART/folder).glob('*.svg')):
             ident=path.stem
-            if kind=='relic' and f'relic:{ident}' in painted:
+            if kind in ('relic','encounter') and f'{kind}:{ident}' in painted:
                 (OUT/folder/(ident+'.webp')).unlink(missing_ok=True)
                 continue
             old=prior.get(f'{kind}:{ident}')

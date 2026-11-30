@@ -1,3 +1,4 @@
+import {encounterVisual} from './encounter-visuals.ts';
 import {statShapes,statColors,type StatKey} from './stat-icons.ts';
 import {referenceItemStats} from '../engine/reference-effects.ts';
 import {breed} from '../engine/dungeon-design.ts';
@@ -16,7 +17,8 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
  const item=card.kind==='gear'&&!card.options?items.find(i=>i.id===card.ref):undefined;
  const rarity=item?rarityOf(item):card.rewardRarity;
  const creature=card.kind==='enemy'&&!isNeutral(state,card);
- const accent=card.kind==='gear'?(rarity==='legendary'?'#e9bc67':rarity==='epic'?'#be94ef':rarity==='rare'?'#76b9e8':'#b5c8d0'):palette[card.kind][1];
+ const special=encounterVisual(card);
+ const accent=special?.tone??(card.kind==='gear'?(rarity==='legendary'?'#e9bc67':rarity==='epic'?'#be94ef':rarity==='rare'?'#76b9e8':'#b5c8d0'):palette[card.kind][1]);
  const frame=(inset:number)=>{x.beginPath();x.moveTo(inset+28,inset);x.lineTo(512-inset-28,inset);x.lineTo(512-inset,inset+28);x.lineTo(512-inset,704-inset-28);x.lineTo(512-inset-28,704-inset);x.lineTo(inset+28,704-inset);x.lineTo(inset,704-inset-28);x.lineTo(inset,inset+28);x.closePath()};
  const background=x.createRadialGradient(256,40,0,256,160,580);background.addColorStop(0,creature?'#291d2a':palette[card.kind][0]);background.addColorStop(.6,'#101923');background.addColorStop(1,'#080c14');frame(4);x.fillStyle=background;x.fill();x.strokeStyle=accent;x.lineWidth=6;x.stroke();frame(17);x.strokeStyle='#536775';x.lineWidth=3;x.stroke();
  const badge=(key:StatKey,value:string|number,px:number,py:number,width=112)=>{
@@ -52,11 +54,12 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
   for(const key of ['attack','armor','speed','clarity','health','shield','crit','dodge','stealth'] as StatKey[]){const value=key==='stealth'?(values.stealth??0)+(values.evade??0):values[key as keyof typeof values]??0;if(value)badge(key,(value>0?'+':'')+value,382,24+row++*55);}
  }else if(!card.obscured&&card.kind==='gear'){badge('souls',rewardInfo(state,card).opening,22,24,120)}
  else if(!card.obscured&&card.kind==='heal'){badge('health','+'+potionFor(state,card),376,24,120)}
+ if(special){x.fillStyle='#0b111be8';x.strokeStyle=special.tone;x.lineWidth=4;x.beginPath();x.arc(72,72,42,0,Math.PI*2);x.fill();x.stroke();x.font='bold 48px system-ui';x.textAlign='center';x.fillStyle=special.tone;x.fillText(special.mark,72,88);}
  const ribbon=x.createLinearGradient(20,0,492,0);ribbon.addColorStop(0,'#896039');ribbon.addColorStop(.16,'#eed19b');ribbon.addColorStop(.84,'#dfb985');ribbon.addColorStop(1,'#896039');
  x.fillStyle=ribbon;x.fillRect(12,537,488,67);x.fillStyle='#241a12';x.font='bold 35px Georgia';x.textAlign='center';x.fillText(card.obscured?'Veiled encounter':label(card),256,582,455);
  x.fillStyle='#0a111a';x.fillRect(20,607,472,77);x.fillStyle='#ebd4ae';x.font='bold 27px Georgia';
  const e=creature?creatureStats(state,card):undefined;
- const caption=card.obscured?'':creature?(card.frozen?'Frozen':intent||((e?.blast??0)>0?'Explosion '+e!.blast:breed(card)?.poisonBurst?'Poison burst '+breed(card)!.poisonBurst:e?.poison?'Poison '+e.poison:'')):card.kind==='gear'?(card.shop?'Trade':card.options?(rewardInfo(state,card).opening?'Open':'Free choice'):'Equip'):card.kind==='heal'?'Restore health':card.kind==='exit'?'Enter':card.kind==='shrine'?'Choose boon':card.kind==='curse'?'Cursed':'Interact';
+ const caption=card.obscured?'':special?.caption??(creature?(card.frozen?'Frozen':intent||((e?.blast??0)>0?'Explosion '+e!.blast:breed(card)?.poisonBurst?'Poison burst '+breed(card)!.poisonBurst:e?.poison?'Poison '+e.poison:'')):card.kind==='gear'?(card.shop?'Trade':card.options?(rewardInfo(state,card).opening?'Open':'Free choice'):'Equip'):card.kind==='heal'?'Restore health':card.kind==='exit'?'Enter':card.kind==='shrine'?'Choose boon':card.kind==='curse'?'Cursed':'Interact');
  x.fillText(caption,256,652,438);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
@@ -104,6 +107,7 @@ export function ringAngle(i:number,gap:number,count:number){
  return .31+offset*(Math.PI*2-.62)/(count-1);
 }
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
+function TurnRender({turn}:{turn:number}){const invalidate=useThree(s=>s.invalidate);useLayoutEffect(()=>{invalidate()},[turn,invalidate]);return null}
 function DrawCallProbe({turn}:{turn:number}){
  const {gl,scene}=useThree();const frames=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
@@ -162,7 +166,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false}:{room:number;re
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.18:0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:290,friction:28},immediate:reduced});
@@ -188,7 +192,7 @@ function RegionalBackdrop({region,fallback,quiet=false}:{region?:number;fallback
 export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact}){
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
  const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const colors=regionArt!==undefined?regionalPalettes[regionArt]:undefined;const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
- <FitCamera/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
+ <FitCamera/><TurnRender turn={state.turn}/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}

@@ -1,3 +1,5 @@
+import {encounterVisual} from '../../packages/presentation/encounter-visuals.ts';
+import {gateDescription} from '../../packages/engine/campaign.ts';
 import React,{useEffect,useRef,useMemo} from 'react';
 import {cardArtPath,useAssetImage} from '../../packages/presentation/assets.ts';
 import {label,creatureStats,legal,preview,rewardAvailability,potionFor,type State,type Card} from '../../packages/engine/index.ts';
@@ -11,6 +13,7 @@ export function EncounterInspect({state,card,onClose}:{state:State;card:Card;onC
  const image=useAssetImage(card.obscured?undefined:cardArtPath(card));
  useEffect(()=>{const d=dialog.current;d?.showModal();return()=>d?.close()},[]);
  const enemy=!card.obscured&&card.kind==='enemy'&&!isNeutral(state,card)?creatureStats(state,card):undefined;
+ const special=state.rules>=19?encounterVisual(card):undefined;
  const intent=enemy?nextEnemyIntent(state,card,state.turn+1):undefined;
  const item=!card.obscured&&card.kind==='gear'&&!card.options?items.find(i=>i.id===card.ref):undefined;
  const actions=useMemo(()=>legal(state).filter(c=>c.id===card.id&&!card.obscured).map(c=>({c,p:preview(state,c)})),[state,card.id,card.obscured]);
@@ -19,10 +22,11 @@ export function EncounterInspect({state,card,onClose}:{state:State;card:Card;onC
  return <dialog ref={dialog} className="inspect-scene" aria-labelledby="inspect-name" onCancel={e=>{e.preventDefault();onClose()}}>
  <button className="scene-close" aria-label="Close card inspection" onClick={onClose}>×</button>
  <div className="inspect-art"><div className="inspect-portrait">{image?<img src={image.src} alt=""/>:<span>?</span>}</div>
+ {special&&<span className="inspect-special-mark" style={{color:special.tone,borderColor:special.tone}} aria-hidden="true">{special.mark}</span>}
  {enemy&&<><div className="inspect-health"><div style={{width:Math.min(100,(card.hp??0)/Math.max(1,enemy.hp)*100)+'%'}}/><b>{card.hp} / {enemy.hp}</b></div><div className="inspect-corner"><StatBadge kind="attack" value={enemy.attack}/><StatBadge kind="armor" value={enemyDefense(state,card)}/><StatBadge kind="speed" value={enemy.speed}/>{card.poison?<StatBadge kind="poison" value={card.poison}/>:null}</div></>}
  </div>
  <div className="inspect-info"><h2 id="inspect-name">{card.obscured?'Veiled encounter':label(card)}</h2>
- {!card.obscured&&<>{intent&&<p className="inspect-intent">{intentText(intent)}</p>}{enemy&&<div className="inspect-traits">{enemy.blast>0&&<p><StatBadge kind="blast" value={enemy.blast}/> · affects adjacent targets.</p>}{breed(card)?.poisonBurst&&<p><b>Poison burst {breed(card)!.poisonBurst}</b> · on defeat.</p>}{enemy.poison>0&&<p>Poison {enemy.poison} on hit.</p>}{(enemy.thorns??0)>0&&<p>Thorns {enemy.thorns}.</p>}{(enemy.piercing??0)>0&&<p><StatBadge kind="piercing" value={enemy.piercing??0}/></p>}</div>}
+ {!card.obscured&&<>{special&&<p className="inspect-intent">{special.caption}</p>}{card.kind==='exit'&&state.campaign&&<p>{gateDescription(card.ref,state.rules>=17)}</p>}{intent&&<p className="inspect-intent">{intentText(intent)}</p>}{enemy&&<div className="inspect-traits">{enemy.blast>0&&<p><StatBadge kind="blast" value={enemy.blast}/> · affects adjacent targets.</p>}{breed(card)?.poisonBurst&&<p><b>Poison burst {breed(card)!.poisonBurst}</b> · on defeat.</p>}{enemy.poison>0&&<p>Poison {enemy.poison} on hit.</p>}{(enemy.thorns??0)>0&&<p>Thorns {enemy.thorns}.</p>}{(enemy.piercing??0)>0&&<p><StatBadge kind="piercing" value={enemy.piercing??0}/></p>}</div>}
  {reward&&<p><StatIcon kind="souls"/> {reward.opening||'Free'} {reward.reason??''}</p>}
  {card.kind==='heal'&&<p><StatBadge kind="health" value={'+'+potionFor(state,card)}/></p>}
  {effects&&<><div className="inspect-item-stats">{effects.values.map(v=><span key={v.label}>{v.label} <b>{v.value}</b></span>)}</div>{effects.effects.map(e=><p key={e}>{e}</p>)}</>}</>}

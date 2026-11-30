@@ -1,12 +1,26 @@
-const NAME='mordrix-v46-complete-bestiary';
+const NAME='mordrix-v47-encounters';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(NAME);
- const r=await fetch('./');const html=await r.clone().text();await c.put('./',r);
+ const r=await fetch('./',{cache:'reload'});if(!r.ok)throw Error('Missing app shell');const html=await r.clone().text();await c.put('./',r);
  const files=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(x=>x.startsWith('./'));
- const manifest=await fetch('./art/manifest.json');if(!manifest.ok)throw Error('Missing bundled art manifest');
+ const manifest=await fetch('./art/manifest.json',{cache:'reload'});if(!manifest.ok)throw Error('Missing bundled art manifest');
  const entries=await manifest.clone().json();await c.put('./art/manifest.json',manifest);
- await c.addAll([...new Set([...files,'./icon.svg','./manifest.webmanifest',...Object.values(entries.entries).map(x=>'./'+x.path)])]);
+ const paths=[...new Set([...files,'./icon.svg','./manifest.webmanifest',...Object.values(entries.entries).map(x=>'./'+x.path)])];
+ for(let i=0;i<paths.length;i+=12)await c.addAll(paths.slice(i,i+12));
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(NAME);try{const r=await fetch(e.request);if(r.status===200&&!e.request.headers.has('range'))await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./'):undefined)||Response.error()}})())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim();
+ for(const key of await caches.keys())if(key.startsWith('mordrix-v')&&key!==NAME)await caches.delete(key);
+})()));
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url);
+ if(e.request.method!=='GET'||url.origin!==self.location.origin||e.request.headers.has('range'))return;
+ e.respondWith((async()=>{
+  const c=await caches.open(NAME);
+  const immutable=e.request.mode!=='navigate'&&(url.pathname.includes('/art/')||url.pathname.includes('/assets/'));
+  if(immutable){const cached=await c.match(e.request);if(cached)return cached;}
+  try{const r=await fetch(e.request);if(r.status===200)await c.put(e.request,r.clone());return r}
+  catch{return await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./'):undefined)||Response.error()}
+ })());
+});

@@ -1,1 +1,2 @@
-import {defineConfig} from 'vite';export default defineConfig({base:'./'});
+import {defineConfig} from 'vite';
+export default defineConfig({base:'./',build:{minify:'terser',terserOptions:{compress:{passes:2},format:{comments:false}}}});

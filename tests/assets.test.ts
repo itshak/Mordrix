@@ -1,3 +1,5 @@
+import {encounterVisual} from '../packages/presentation/encounter-visuals.ts';
+import {allOptionalTemplates} from '../packages/engine/campaign.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -18,7 +20,7 @@ test('asset registry covers every creature, relic, encounter and cue, with verif
  const installed=existsSync('public/art/painted/manifest.json')?JSON.parse(readFileSync('public/art/painted/manifest.json','utf8')).entries:{};
  const rendered=JSON.parse(readFileSync('public/art/rendered/manifest.json','utf8')).entries;
  assert.equal(Object.keys(installed).filter(k=>k.startsWith('enemy:')).length,enemies.length);for(const item of items)assert.ok(installed['relic:'+item.id],'Missing painted relic '+item.id);
- assert.equal(Object.keys(rendered).length,items.filter(i=>!installed['relic:'+i.id]).length+Object.keys(encounters).length+floors.length*2);
+ assert.equal(Object.keys(rendered).length,items.filter(i=>!installed['relic:'+i.id]).length+Object.keys(encounters).filter(id=>!installed['encounter:'+id]).length+floors.length*2);
  for(const item of items){const key='relic:'+item.id;assert.equal(Number(Boolean(installed[key]))+Number(Boolean(rendered[key])),1,key+' must have exactly one primary raster');if(installed[key])assert.ok(!existsSync('public/art/rendered/relics/'+item.id+'.webp'),key+' unused duplicate raster');}
  const expected=[...Object.keys(rendered).map(k=>'rendered:'+k),...Object.keys(installed).map(k=>'painted:'+k),...enemies.map(e=>'enemy:'+e.id),...items.map(i=>'relic:'+i.id),...Object.keys(encounters).map(k=>'encounter:'+k),...floors.map(f=>'floor:'+f.id)].sort();
  assert.deepEqual(Object.keys(manifest.entries).sort(),expected);
@@ -90,4 +92,15 @@ test('procedural audio reproduces every previously shipped WAV byte for byte',()
  const metadata=JSON.parse(readFileSync('public/art/manifest.json','utf8'));
  assert.deepEqual(metadata.audioCues,audioKeys);
  assert.ok(!Object.keys(metadata.entries).some(k=>k.startsWith('audio:')));
+});
+
+test('all primary encounters are painted and every side route has a truthful visual cue',()=>{
+ const installed=JSON.parse(readFileSync('public/art/painted/manifest.json','utf8')).entries;
+ for(const id of Object.keys(encounters)){
+  assert.ok(installed['encounter:'+id],id);
+  assert.deepEqual(artCandidates('encounters/'+id+'.svg'),['painted/encounters/'+id+'.webp','encounters/'+id+'.svg']);
+ }
+ for(const ref of allOptionalTemplates)assert.ok(encounterVisual({id:'gate',kind:'exit',ref})?.caption,ref);
+ for(const ref of ['bloodwell','wish','sacrifice','shuffle','pillar'])assert.ok(encounterVisual({id:'event',kind:'shrine',ref}));
+ assert.equal(encounterVisual({id:'hidden',kind:'exit',ref:'volatile',obscured:true}),undefined);
 });

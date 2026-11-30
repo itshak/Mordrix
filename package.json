@@ -23,7 +23,8 @@
     "assets:generate": "node --experimental-strip-types scripts/generate-assets.ts",
     "bench:assets": "node --experimental-strip-types scripts/asset-performance.ts",
     "assets:ledger": "node --experimental-strip-types scripts/art-production-ledger.ts",
-    "assets:ledger:check": "node --experimental-strip-types scripts/art-production-ledger.ts --check"
+    "assets:ledger:check": "node --experimental-strip-types scripts/art-production-ledger.ts --check",
+    "release:study": "node --experimental-strip-types scripts/release-study.ts"
   },
   "dependencies": {
     "@react-spring/three": "10.1.2",
@@ -39,6 +40,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@types/three": "0.181.0",
+    "terser": "5.44.1",
     "typescript": "5.9.3",
     "vite": "7.3.8"
   },

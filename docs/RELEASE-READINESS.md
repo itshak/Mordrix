@@ -1,0 +1,21 @@
+# Mordrix release readiness — v0.47 candidate
+This is a candidate, not v1.0 or a claim of exact Ring of Pain conformance.
+
+## Implemented and locally verified
+- Default rules 19: 16-depth campaign, 25 side-dungeon templates, both endings, 7-floor daily, 111 relics and 33 distinct creature breeds. Preserve historical replay profiles.
+- 175 original paintings: 111 relics, 22 base creatures, 33 breeds, nine primary encounter families. All 25 side routes and special interaction types have semantic visual cues with readable inspection. Individual special-route paintings still share families; four existing painted/concept-crop regional backdrops and textured floors retained.
+- 142 compacted vector fallbacks rasterized pixel-identically using FFmpeg/librsvg. Nine obsolete textured encounter images retired. 5,976,698 runtime asset bytes, unchanged 6,000,000-byte gate.
+- Versioned offline cache with bounded precache batches, cache-first immutable art/hashed bundles, network-first navigation and old Mordrix cache cleanup. Offline assets and locally synthesized audio work after actual server shutdown.
+- Terser production minification replaces esbuild minification; combined compressed JS/CSS 387,755 bytes locally, vs 398,867 bytes from previous hosted candidate and 362,035 from hosted reference. 10% comparison ceiling unchanged (398,238.5 bytes for that reference).
+- Turn-change demand-render invalidation; current-rule production browser benchmark added as new baseline, not a claimed speedup.
+- 109 local unit tests, nine Python importer tests, 26 targeted desktop/mobile browser checks on the candidate before final turn-invalidation change, 14 strict OpenSpec validations and production build.
+- Permanent default-rule release study: 240 local runs, 59,669 actions, 2,040 matching sampled bounded forecasts, no stalls or replay/summary-currency mismatches. Both endings reached; normal main 21/40 wins per ending, normal detours 17/40 each, harsh detours 4/40, daily 24/40. These are automated-policy outcomes, not human win rates. Extended 1,800-run release study added to hosted stress matrix.
+
+## Mandatory open acceptance
+- Exact final commit hosted matrix and comparable-base performance results. Prior v0.46 six browser comparison failures traced to gzip size, and Windows asset-backed performance collection failed waiting for rendered turn. Candidate fixes target those causes; no timing regression thresholds relaxed. Functional readiness wait now 30 seconds, actual measured latency retained. Historical and new baseline workloads both retained.
+- Actual human complete-run playtest and representative physical device/assistive-technology acceptance. Software rendering cannot certify physical hardware.
+- Reference mechanics black-box traces for undocumented formulas, status/priority ordering, generation weights, boss exceptions and scoring/time bonus (see reference PARITY-AUDIT.md). Do not call exact parity established.
+- Individual special-interaction/path art and final environmental/animation polish. Primary families are painted and special cues work, but generated mockup posters are not real game screenshots/assets.
+- Deployment verification on exact candidate commit; merge/archive only after mandatory gates or explicit owner-approved exceptions.
+
+Default-rules Chromium production benchmark completed locally with five measured repetitions after correcting the test's collapsed-list selector; the earlier invocation was stopped because it could not reach the hidden list. This is a new software-rendered baseline, not a hardware-performance claim. Dependency audit reported zero vulnerabilities.
