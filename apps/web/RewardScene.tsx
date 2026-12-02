@@ -35,16 +35,16 @@ export function RewardScene({state,commands,onAction,onClose,error}:Props){
  const title=session.kind==='shop'?'Wandering Merchant':session.kind==='corpse'?'Free Relic Reward':session.kind==='stray'?'Stray Relic':'Relic Treasure';
  const canReroll=session.kind!=='shop'&&session.kind!=='stray'&&!state.config?.modifiers?.some(m=>m==='sealed'||m==='one-choice');
  const differences=order.filter(k=>k!=='health'&&k!=='shield').map(k=>({kind:k,before:current[k as keyof Stats],after:after[k as keyof Stats]}));
- return <dialog ref={ref} className="reward-scene" aria-labelledby="reward-scene-title" onCancel={e=>{e.preventDefault();onClose()}}>
+ return <dialog ref={ref} className={'reward-scene'+(state.rules>=20?' rarity-discovery discovery-'+session.rarity:'')} aria-labelledby="reward-scene-title" onCancel={e=>{e.preventDefault();onClose()}}>
  <header className="reward-scene-header"><button className="scene-close" aria-label="Return to ring" onClick={onClose}>×</button><div className="scene-souls"><StatIcon kind="souls"/><strong>{state.souls}</strong></div><h2 id="reward-scene-title">{title}</h2><span className={'scene-rarity rarity-'+session.rarity}>{session.rarity}</span>{canReroll&&<button className="scene-reroll" disabled={!reroll} onClick={()=>reroll&&onAction(reroll)}><span aria-hidden="true">↻</span> Reroll <StatIcon kind="souls"/>{rerollCost(session,economyForRules(state.rules,state.config?.difficulty))}</button>}</header>
- <div className="reward-stage">
+ <div className="reward-stage">{state.rules>=20&&<div key={session.id+':'+session.revision} className="discovery-halo" aria-hidden="true"/>}
  {error&&<p className="scene-error" role="alert">{error}</p>}
  <div className={'reward-offers count-'+session.offers.length}>
  {session.offers.map(o=>{const item=items.find(i=>i.id===o.item)!,old=items.find(i=>i.id===state.gear[item.slot]),c=commands.find(c=>c.action==='reward-choose'&&c.offer===o.id),h=equipmentHealth(state,item),sold=session.consumed.includes(o.id),effects=artifactDetails(item,state).effects.filter(e=>!e.startsWith('Charge:'));
  return <div key={o.id} className={'reward-pair '+(selected===o.id?'is-selected':'')} data-selected={selected===o.id} onPointerEnter={()=>setSelected(o.id)}>
  <CurrentRelic item={old} slot={item.slot} state={state}/><span className="replacement-arrow" aria-hidden="true">↶</span>
  <button className={'offer-card rarity-'+(item.rarity??'common')} data-offer={o.id} aria-label={(session.kind==='shop'?'Buy ':'Choose ')+item.name} disabled={!c} onFocus={()=>setSelected(o.id)} onClick={()=>c&&onAction(c)}>
- <SlotMedallion slot={item.slot}/><div className="offer-illustration"><ArtifactArt slot={item.slot} itemId={item.id}/></div>
+ <SlotMedallion slot={item.slot}/><div className="offer-illustration">{state.rules>=20&&item.rarity&&item.rarity!=='common'&&<span className="relic-glimmer" aria-hidden="true"/>}<ArtifactArt slot={item.slot} itemId={item.id}/></div>
  <div className="offer-corners">{itemValues(item,state).map(v=><StatBadge key={v.kind} {...v} signed/>)}</div>
  <div className="offer-name">{item.name}</div>
  <div className="offer-effects">{effects.map((e,i)=><span key={i}>{e}</span>)}</div>

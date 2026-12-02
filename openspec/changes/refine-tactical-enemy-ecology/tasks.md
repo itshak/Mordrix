@@ -33,3 +33,6 @@
 - [x] Stabilize resting angle targets and add explicit spring precision to prevent perpetual sub-ULP oscillations.
 - [x] Eliminate redundant rules-6 command transformation; pin 400 legacy terminal journals and measure paired local timings.
 - [ ] Confirm Linux simulation improvement and resolve native macOS startup performance regression against unchanged hosted baseline.
+
+- [x] v0.61: six regional soundscapes with bounded crossfades, five rarity/outcome flourishes and rarity discovery choreography; actual journal, mute, reduced-motion and immediate reward acceptance checks.
+- [ ] Investigate hosted legacy Chromium interaction regression without relaxing comparison thresholds.

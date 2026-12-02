@@ -58,7 +58,7 @@ test('every rendered illustration retains source provenance and exact authored b
 test('compact ambient PCM preserves the sixteen-second loop and all effect rates',()=>{
  const ambient=synthesize('ambience');assert.equal(ambient.readUInt32LE(24),4000);assert.equal(ambient.readUInt32LE(40),16*4000*2);
  for(let i=0;i<64000;i+=137){const a=i/64000;const tau=2*Math.PI;const expected=.16*Math.sin(tau*704*a)*(.65+.35*Math.cos(tau*a))+.07*Math.sin(tau*1056*a)+.04*Math.sin(tau*1409*a)*Math.cos(tau*3*a)+.025*Math.sin(tau*2111*a)*Math.sin(tau*2*a);assert.ok(Math.abs(ambient.readInt16LE(44+i*2)/32767-expected)<1/32767);}
- for(const id of audioKeys.filter(k=>k!=='ambience'))assert.equal(synthesize(id).readUInt32LE(24),22050);
+ for(const id of audioKeys.filter(k=>!k.startsWith('ambience')))assert.equal(synthesize(id).readUInt32LE(24),22050);
 });
 
 test('breed portraits map to actual variants and retain base painted and vector fallback',()=>{
@@ -127,4 +127,38 @@ test('all side routes have an explicit artwork identity, with a family fallback 
   assert.equal(cardArtPath(c,19),base);
   assert.equal(cardArtPath({...c,obscured:true},20),base);
  }
+});
+
+
+import {ambienceCue,actionSoundscape} from '../packages/presentation/audio.ts';
+import {isAmbience} from '../packages/presentation/sound-synthesis.ts';
+import {start,transition,dungeonPolicy} from '../packages/engine/index.ts';
+test('original ambience loops and rarity flourishes are distinct, bounded and deterministic',()=>{
+ const hashes=new Set<string>();
+ for(const name of audioKeys){
+  const data=synthesize(name),rate=data.readUInt32LE(24),count=data.readUInt32LE(40)/2;
+  assert.equal(rate,isAmbience(name)?4000:22050);
+  const hash=createHash('sha256').update(data).digest('hex');assert.ok(!hashes.has(hash),name);hashes.add(hash);
+  assert.deepEqual(data,synthesize(name));
+  let peak=0;for(let i=0;i<count;i++)peak=Math.max(peak,Math.abs(data.readInt16LE(44+i*2)));
+  assert.ok(peak>100&&peak<32767,name);
+  if(isAmbience(name)){assert.equal(count,16*rate);assert.ok(Math.abs(data.readInt16LE(44)-data.readInt16LE(data.length-2))<6500,name+' loop seam');}
+  else assert.ok(count<=Math.round(rate*1.4));
+ }
+ assert.equal(ambienceCue(start(1,6)),'ambience');
+ let s=start(1,20);
+ const heard=new Set<string>(),rarities=new Set<string>();
+ for(let i=0;i<364;i++){
+  heard.add(ambienceCue(s));const c=dungeonPolicy(s),r=transition(s,c);
+  const sounds=actionSoundscape(c,r.outcomes,r.state.status,s.rules,r.state.reward?.rarity);
+  assert.ok(sounds.length<=2);assert.ok(sounds.every(x=>audioKeys.includes(x.name)&&x.volume<=1&&x.delay<=.2));
+  assert.equal(sounds[0].name,actionCue(c,r.outcomes,r.state.status,s.rules));
+  if(c.action==='reward-open'&&r.state.reward?.rarity!=='common')for(const cue of sounds.slice(1))rarities.add(cue.name);
+  s=r.state;
+ }
+ heard.add(ambienceCue(s));
+ assert.deepEqual([...heard],['ambience-ashen','ambience-silted','ambience-veiled','ambience-silence','ambience-dawn']);
+ for(const rarity of ['rare','epic','legendary'])assert.ok(rarities.has('relic-'+rarity));
+ assert.deepEqual(actionSoundscape({id:'x',action:'reward-open'},[],'playing',19,'legendary'),[{name:'souls',volume:1,delay:0}]);
+ assert.deepEqual(actionSoundscape({id:'x',action:'exit'},[],'won',20,'legendary'),[{name:'victory',volume:1,delay:0}]);
 });

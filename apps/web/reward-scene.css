@@ -171,3 +171,22 @@
 @keyframes critical-arrival{0%{opacity:0;translate:0 7px;scale:.74}8%{opacity:1;translate:0 -2px;scale:1.16}17%{scale:1}76%{opacity:1;translate:0 -9px}100%{opacity:0;translate:0 -30px}}
 .reduced-motion .room-arrival{display:none}
 @media(prefers-reduced-motion:reduce){.room-arrival{display:none}}
+
+/* Rarity-driven discovery ceremony: existing portraits, no overlay on text
+   or controls, finite motion and no additional GPU loop in the arena. */
+.rarity-discovery{--discovery:#b4c6c9}
+.rarity-discovery.discovery-rare{--discovery:#7fc8f5}
+.rarity-discovery.discovery-epic{--discovery:#c69ef8}
+.rarity-discovery.discovery-legendary{--discovery:#f4c575}
+.rarity-discovery .reward-stage{isolation:isolate}
+.discovery-halo{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--discovery) 25%,transparent),transparent 67%);opacity:0;animation:discovery-light .9s ease-out both}
+.discovery-common .discovery-halo{display:none}
+@keyframes discovery-light{0%{opacity:0;scale:.94}24%{opacity:.86;scale:1.02}100%{opacity:.36;scale:1}}
+.rarity-discovery .offer-illustration{isolation:isolate}
+.rarity-discovery .relic-glimmer{position:absolute;inset:4px 24px 5px 4px;pointer-events:none;z-index:1;border-radius:12px;background:linear-gradient(115deg,transparent 25%,color-mix(in srgb,var(--accent) 26%,transparent) 48%,transparent 70%);background-size:260% 100%;animation:relic-glimmer .9s .12s ease-out both;mix-blend-mode:screen}
+.rarity-discovery .rarity-legendary .relic-glimmer{animation-duration:1.25s}
+@keyframes relic-glimmer{0%{background-position:100% 0;opacity:0}24%{opacity:.85}100%{background-position:0 0;opacity:0}}
+.rarity-discovery .offer-card.rarity-legendary{box-shadow:inset 0 0 0 4px #0b131e,0 0 26px #dba74945,0 12px 40px #000b}
+.rarity-discovery .offer-card.rarity-epic{box-shadow:inset 0 0 0 4px #0b131e,0 0 20px #a47adb38,0 12px 40px #000b}
+.reduced-motion .discovery-halo,.reduced-motion .relic-glimmer{animation:none!important;display:none}
+@media(prefers-reduced-motion:reduce){.discovery-halo,.relic-glimmer{animation:none!important;display:none}}

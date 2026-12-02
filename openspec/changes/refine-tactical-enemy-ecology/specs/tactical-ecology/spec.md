@@ -30,3 +30,8 @@ Presentation SHALL animate actual resolved outcomes, retain accessible controls 
 #### Scenario: Exact rest after ring movement
 - **WHEN** a creature teleports or a ring card is removed
 - **THEN** angle normalization and spring rest precision prevent numerical-noise animations, and the renderer reaches zero idle frames after visible effects settle.
+
+#### Scenario: Regional ambience and rarity discoveries
+- **WHEN** a rules-20 run changes region or the player opens a rare, epic or legendary reward
+- **THEN** the presentation selects the corresponding original soundscape or rarity flourish, at most one secondary audio cue per action, and finite non-intercepting visual discovery decoration.
+- **AND** audio starts only after player interaction, mute stops ambience, reduced motion suppresses decoration, and all reward and travel commands retain immediate authoritative resolution.

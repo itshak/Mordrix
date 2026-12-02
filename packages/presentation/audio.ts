@@ -1,4 +1,5 @@
-import type {Command,OutcomeEvent} from '../engine/index.ts';
+import {items} from '../content/index.ts';
+import type {Command,OutcomeEvent,State} from '../engine/index.ts';
 import {synthesizeWav} from './sound-synthesis.ts';
 export type AudioPreferences={effects:boolean;ambience:boolean;effectsVolume:number;ambienceVolume:number};
 export const audioKey='mordrix-audio-v1';
@@ -27,10 +28,28 @@ export function actionCue(cmd:Command,outcomes:OutcomeEvent[],status:string,rule
  if(cmd.action==='attack'||cmd.action==='cast')return outcomes.some(e=>e.type==='damage'&&e.amount>0)?'hit':'guard';
  return 'move';
 }
+export function ambienceCue(state:State){
+ if(state.rules<20)return 'ambience';
+ const visit=state.campaign?.visit.type;
+ if(visit==='dawn'||visit==='dusk')return 'ambience-'+visit;
+ return 'ambience-'+['ashen','silted','veiled','silence'][Math.min(3,Math.max(0,Math.floor(state.room/4)))];
+}
+/** A primary outcome plus at most one quieter, informative secondary layer. */
+export function actionSoundscape(cmd:Command,outcomes:OutcomeEvent[],status:string,rules:number,rewardRarity?:string){
+ const primary=actionCue(cmd,outcomes,status,rules);
+ if(rules<20||status!=='playing')return [{name:primary,volume:1,delay:0}];
+ const rarity=cmd.action==='reward-open'||cmd.action==='reward-reroll'?rewardRarity:cmd.action==='reward-choose'||cmd.action==='equip'?items.find(i=>i.id===cmd.item)?.rarity:undefined;
+ const secondary=rarity&&['rare','epic','legendary'].includes(rarity)?'relic-'+rarity:
+ outcomes.some(e=>e.type==='boss-phase'&&e.stage===2&&e.charge===0)?'boss-phase':
+ outcomes.some(e=>e.type==='spawn')?'enemy-summon':
+ outcomes.some(e=>e.type==='heal'&&e.hpAfter>e.hpBefore)&&primary!=='heal'?'heal':
+ outcomes.some(e=>e.type==='death'&&e.reward>0)&&primary!=='souls'?'souls':undefined;
+ return [{name:primary,volume:1,delay:0},...(secondary&&secondary!==primary?[{name:secondary,volume:.4,delay:.075}]:[])];
+}
 export class GameAudio{
  private context?:AudioContext;private effects?:GainNode;private ambientGain?:GainNode;
- private ambient?:AudioBufferSourceNode;private ambientPending=false;
- private buffers=new Map<string,Promise<AudioBuffer>>();private voices=new Set<AudioBufferSourceNode>();
+ private ambient?:{source:AudioBufferSourceNode;gain:GainNode;name:string};private ambientRequest=0;private ambientName='ambience';private ambientPending?:string;private retiring=new Set<{source:AudioBufferSourceNode;gain:GainNode;name:string}>();
+ private buffers=new Map<string,Promise<AudioBuffer>>();private voices=new Map<AudioBufferSourceNode,GainNode>();
  private preferences:AudioPreferences={...defaultAudio};private closed=false;
  private activate(){
   if(!this.context){
@@ -45,28 +64,39 @@ export class GameAudio{
   if(!pending){pending=Promise.resolve().then(()=>ctx.decodeAudioData(synthesizeWav(name)));this.buffers.set(name,pending);pending.catch(()=>this.buffers.delete(name))}
   return pending;
  }
- configure(p:AudioPreferences,gesture=false){
-  this.preferences=p;
+ private retireAmbient(old:NonNullable<GameAudio['ambient']>,fade:boolean){
+  const ctx=this.context;if(!ctx)return;
+  this.retiring.add(old);old.source.onended=()=>{old.source.disconnect();old.gain.disconnect();this.retiring.delete(old)};
+  if(fade){const t=ctx.currentTime;old.gain.gain.cancelScheduledValues(t);old.gain.gain.setTargetAtTime(0,t,.09);try{old.source.stop(t+.45)}catch{}}
+  else{try{old.source.stop()}catch{}old.source.disconnect();old.gain.disconnect();this.retiring.delete(old)}
+ }
+ configure(p:AudioPreferences,gesture=false,name=this.ambientName){
+  this.preferences=p;this.ambientName=name;
   if(this.effects)this.effects.gain.setTargetAtTime(p.effects?p.effectsVolume:0,this.context!.currentTime,.025);
-  if(this.ambientGain)this.ambientGain.gain.setTargetAtTime(p.ambienceVolume,this.context!.currentTime,.05);
-  if(!p.ambience&&this.ambient){try{this.ambient.stop()}catch{}this.ambient.disconnect();this.ambient=undefined}
-  if(!gesture||!p.ambience||this.ambient||this.ambientPending||this.closed)return;
+  if(this.ambientGain)this.ambientGain.gain.setTargetAtTime(p.ambience?p.ambienceVolume:0,this.context!.currentTime,.05);
+  if(!p.ambience){this.ambientRequest++;this.ambientPending=undefined;if(this.ambient){this.retireAmbient(this.ambient,false);this.ambient=undefined}for(const old of this.retiring)this.retireAmbient(old,false);return}
+  if(!gesture||this.closed||this.ambient?.name===name||this.ambientPending===name)return;
   try{
-   const ctx=this.activate(),gain=this.ambientGain!;
-   gain.gain.value=p.ambienceVolume;this.ambientPending=true;
-   void this.buffer('ambience',ctx).then(buffer=>{
-    if(this.closed||!this.preferences.ambience||this.ambient)return;
-    const source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(gain);source.start();this.ambient=source;
-   }).catch(()=>{}).finally(()=>{this.ambientPending=false});
+   const ctx=this.activate(),gain=this.ambientGain!,request=++this.ambientRequest;
+   gain.gain.value=p.ambienceVolume;this.ambientPending=name;
+   void this.buffer(name,ctx).then(buffer=>{
+    if(this.closed||!this.preferences.ambience||request!==this.ambientRequest||this.ambientName!==name)return;
+    const source=ctx.createBufferSource(),channel=ctx.createGain();source.buffer=buffer;source.loop=true;source.connect(channel);channel.connect(gain);
+    channel.gain.value=0;channel.gain.setTargetAtTime(1,ctx.currentTime,.12);source.start();
+    for(const old of this.retiring)this.retireAmbient(old,false);
+    if(this.ambient)this.retireAmbient(this.ambient,true);
+    this.ambient={source,gain:channel,name};
+   }).catch(()=>{}).finally(()=>{if(request===this.ambientRequest)this.ambientPending=undefined});
   }catch{}
  }
- cue(name:string){
+ cue(name:string,volume=1,delay=0){
   if(this.closed||!this.preferences.effects)return;
   try{
    const ctx=this.activate(),gain=this.effects!;gain.gain.value=this.preferences.effectsVolume;
-   void this.buffer(name,ctx).then(buffer=>{if(this.closed||!this.preferences.effects)return;const source=ctx.createBufferSource();source.buffer=buffer;while(this.voices.size>=4){const old=this.voices.values().next().value!;this.voices.delete(old);try{old.stop()}catch{}old.disconnect()}
-    source.connect(gain);this.voices.add(source);source.onended=()=>{this.voices.delete(source);source.disconnect()};source.start()}).catch(()=>{});
+   void this.buffer(name,ctx).then(buffer=>{if(this.closed||!this.preferences.effects)return;const source=ctx.createBufferSource(),channel=ctx.createGain();source.buffer=buffer;while(this.voices.size>=4){const [old,oldGain]=this.voices.entries().next().value!;this.voices.delete(old);try{old.stop()}catch{}old.disconnect();oldGain.disconnect()}
+    channel.gain.value=Math.max(0,Math.min(1,volume));source.connect(channel);channel.connect(gain);this.voices.set(source,channel);source.onended=()=>{this.voices.delete(source);source.disconnect();channel.disconnect()};source.start(ctx.currentTime+Math.max(0,Math.min(.2,delay)))}).catch(()=>{});
   }catch{}
  }
- close(){this.closed=true;for(const voice of this.voices){try{voice.stop()}catch{}voice.disconnect()}this.voices.clear();if(this.ambient){try{this.ambient.stop()}catch{}this.ambient.disconnect();this.ambient=undefined}void this.context?.close().catch(()=>{});this.buffers.clear()}
+
+ close(){this.closed=true;this.ambientRequest++;for(const [voice,gain] of this.voices){try{voice.stop()}catch{}voice.disconnect();gain.disconnect()}this.voices.clear();if(this.ambient){this.retireAmbient(this.ambient,false);this.ambient=undefined}for(const old of this.retiring)this.retireAmbient(old,false);void this.context?.close().catch(()=>{});this.buffers.clear()}
 }

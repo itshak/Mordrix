@@ -244,3 +244,49 @@ for(const [kind,step,reduced] of [['lunge',4,false],['advance',12,false],['arm',
  await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+for(const reduced of [false,true])test('legendary discovery is immediately actionable: reduced='+reduced,async({page})=>{
+ let s=start(1,20);for(let i=0;i<271;i++)s=transition(s,dungeonPolicy(s)).state;
+ const opened=transition(s,dungeonPolicy(s)).state;expect(opened.reward?.rarity).toBe('legendary');
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(opened),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/');
+ const dialog=page.locator('.reward-scene.discovery-legendary');await expect(dialog).toBeVisible();
+ const halo=dialog.locator('.discovery-halo');expect(await halo.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
+ if(reduced)await expect(halo).toBeHidden();
+ else expect(await halo.evaluate(el=>getComputedStyle(el).animationName)).toBe('discovery-light');
+ const choose=legal(opened).find(c=>c.action==='reward-choose')!;
+ expect(choose).toBeDefined();
+ await dialog.locator('[data-offer="'+choose.offer+'"]').click();await expect(dialog).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,choose).state)));
+});
+
+test('regional ambience switches on a resolved exit and mute stops both loops',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Web Audio instrumentation');
+ let s=start(1,20);for(let i=0;i<77;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),expected=transition(s,cmd);expect(cmd.action).toBe('exit');
+ await page.addInitScript(raw=>{
+  localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}));
+  const log:{starts:number[];stops:number}={starts:[],stops:0};
+  (window as unknown as {ambientLog:typeof log}).ambientLog=log;
+  const start=AudioBufferSourceNode.prototype.start,stop=AudioBufferSourceNode.prototype.stop;
+  AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){if(this.loop)log.starts.push(this.buffer?.getChannelData(0)[1234]??0);start.apply(this,args)};
+  AudioBufferSourceNode.prototype.stop=function(...args:Parameters<typeof stop>){if(this.loop)log.stops++;stop.apply(this,args)};
+ },JSON.stringify(s));
+ await page.goto('/');
+ const log=()=>page.evaluate(()=>(window as unknown as {ambientLog:{starts:number[];stops:number}}).ambientLog);
+ expect((await log()).starts).toEqual([]);
+ await page.getByRole('button',{name:/Settings/}).click();
+ const ambient=page.getByRole('checkbox',{name:'Ambient sound',exact:true});await ambient.check();
+ await expect.poll(async()=>(await log()).starts.length).toBe(1);
+ await page.getByRole('button',{name:'Close settings',exact:true}).click();
+ await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^Exit/i}).first().click();
+ await expect.poll(async()=>(await log()).starts.length).toBe(2);
+ expect(new Set((await log()).starts).size).toBe(2);
+ await expect.poll(async()=>(await log()).stops).toBeGreaterThanOrEqual(1);
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await ambient.uncheck();
+ await expect.poll(async()=>(await log()).stops).toBeGreaterThanOrEqual(2);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

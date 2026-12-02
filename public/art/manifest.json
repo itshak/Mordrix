@@ -96,7 +96,18 @@
     "pulse",
     "dodge",
     "venom",
-    "ambience"
+    "ambience",
+    "ambience-ashen",
+    "ambience-silted",
+    "ambience-veiled",
+    "ambience-silence",
+    "ambience-dawn",
+    "ambience-dusk",
+    "relic-rare",
+    "relic-epic",
+    "relic-legendary",
+    "enemy-summon",
+    "boss-phase"
   ],
   "provenance": "Original Mordrix vector, painted portrait and textured raster artwork",
   "entries": {
