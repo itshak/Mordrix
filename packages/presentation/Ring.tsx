@@ -170,28 +170,50 @@ function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placeme
 }
 // Original finale architecture: static silhouettes behind the ring, with
 // two instanced draw batches per theme rather than individual meshes.
+// Carved profiles instead of block-and-diamond silhouettes. The complete
+// arrangement still costs exactly two instanced draw calls.
+const carvedColumn=(dawn:boolean)=> (dawn?
+ [[.62,0],[.62,.045],[.46,.065],[.46,.11],[.34,.13],[.29,.22],[.25,.72],[.34,.81],[.43,.85],[.43,.91],[.60,.94],[.60,1]]:
+ [[.64,0],[.58,.09],[.42,.13],[.39,.22],[.31,.64],[.35,.72],[.46,.79],[.40,.85],[.27,1]]
+).map(([r,y])=>new THREE.Vector2(r,y-.5));
+const carvedCrown=(dawn:boolean)=>(dawn?
+ [[.52,0],[.52,.08],[.38,.12],[.32,.25],[.46,.34],[.36,.49],[.23,.65],[.13,.84],[0,1]]:
+ [[.54,0],[.54,.09],[.42,.16],[.46,.28],[.32,.46],[.19,.65],[.08,.87],[0,1]]
+).map(([r,y])=>new THREE.Vector2(r,y-.5));
 const FinaleArchitecture=memo(function FinaleArchitecture({theme}:{theme:Exclude<ArenaTheme,'regional'>}){
  const dawn=theme==='dawn';
  const formations=useMemo(()=>{
   const pillars:Placement[]=[],crowns:Placement[]=[];
   for(let i=0;i<9;i++){
    const a=-Math.PI*.44+i*Math.PI*.88/8,x=Math.sin(a)*7.7,z=-Math.cos(a)*7.7;
-   const h=1.25+1.7*(1-Math.abs(i-4)/4);
-   pillars.push(placement([x,h*.5-.2,z],[0,-a,dawn?0:(i%2?.12:-.12)],[dawn?.38:.48,h,dawn?.38:.48]));
-   crowns.push(placement([x,h-.1,z],[0,-a,0],[dawn?.48:.62,dawn?.65:1.05,dawn?.48:.62]));
+   const h=1.55+1.8*(1-Math.abs(i-4)/4);
+   pillars.push(placement([x,h*.5-.2,z],[0,-a,dawn?0:(i%2?.12:-.12)],[dawn?.82:.94,h,dawn?.82:.94]));
+   crowns.push(placement([x,h+.18,z],[0,-a,0],[dawn?.76:.88,dawn?.76:.98,dawn?.76:.88]));
   }
   return {pillars,crowns};
  },[dawn]);
  return <group userData={{mordrixFinaleArchitecture:theme}} raycast={()=>{}}>
-  <StaticBatch placements={formations.pillars} geometry={<boxGeometry args={[1,1,1]}/>} color={dawn?'#675039':'#31243d'}/>
-  <StaticBatch placements={formations.crowns} geometry={dawn?<octahedronGeometry args={[1]}/>:<coneGeometry args={[.8,1.6,4]}/>} color={dawn?'#bc9050':'#785399'}/>
+  <StaticBatch placements={formations.pillars} geometry={<latheGeometry args={[carvedColumn(dawn),dawn?10:5]}/>} color={dawn?'#524536':'#2e253c'}/>
+  <StaticBatch placements={formations.crowns} geometry={<latheGeometry args={[carvedCrown(dawn),dawn?10:5]}/>} color={dawn?'#927248':'#68517f'}/>
  </group>
 });
+// A softly fading ground replaces the oversized opaque plane in the modern
+// arena. The existing painted environment is visible beyond its outer edge.
+const groundAtmosphere=(color:string)=>{
+ const c=document.createElement('canvas');c.width=c.height=128;
+ const x=c.getContext('2d')!,g=x.createRadialGradient(64,64,21,64,64,64);
+ g.addColorStop(0,color);g.addColorStop(.47,color);g.addColorStop(.79,color+'b0');g.addColorStop(1,color+'00');
+ x.fillStyle=g;x.fillRect(0,0,128,128);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+};
 const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,theme='regional'}:{room:number;regionArt?:number;quiet?:boolean;polished?:boolean;theme?:ArenaTheme}){
  const floorImage=useAssetImage(regionArt!==undefined?'floors/'+['ashen','silted','veiled','silence'][regionArt]+'.svg':undefined);
  const floorTexture=useMemo(()=>{if(!floorImage)return;const t=new THREE.Texture(floorImage);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t},[floorImage]);
  useEffect(()=>()=>floorTexture?.dispose(),[floorTexture]);
  const colors=['#3c4629','#344b32','#38384b','#542d39'];const tint=arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const stone=tint?.stone??colors[room]??colors[0];
+ const groundColor=tint?.floor??'#0b100c';
+ const groundTexture=useMemo(()=>polished?groundAtmosphere(groundColor):undefined,[polished,groundColor]);
+ useEffect(()=>()=>groundTexture?.dispose(),[groundTexture]);
  const groups=useMemo(()=>{
   // All stones of one color share a unit circle. Instance scaling preserves
   // their original silhouettes while eliminating radius-specific draw calls.
@@ -204,8 +226,8 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
   return {stones:[...stones.entries()],ticks,columns,caps,glyphs};
  },[]);
  return <>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={tint?.floor??"#0b100c"} roughness={1}/></mesh>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet&&theme==='regional'?'#24232c':stone} roughness={.96}/></mesh>{floorTexture&&<mesh userData={{mordrixFloor:true}} rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}>{groundTexture?<><planeGeometry args={[29,29]}/><meshBasicMaterial map={groundTexture} transparent depthWrite={false} toneMapped={false}/></>:<><planeGeometry args={[80,80]}/><meshStandardMaterial color={groundColor} roughness={1}/></>}</mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet?(theme==='regional'?'#24232c':theme==='dawn'?'#34302d':'#292437'):stone} roughness={.96}/></mesh>{floorTexture&&<mesh userData={{mordrixFloor:true}} rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
  {groups.stones.map(([color,p])=><StaticBatch key={color} placements={p} geometry={<circleGeometry args={[1,5]}/>} color={color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
  {polished&&regionArt!==undefined&&<>
@@ -234,7 +256,7 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
  },[actor,reduced,performanceApi]);
  const frame=(t:number)=>acting?actorFrame(acting.kind,t,acting.direction):actorFrame('lunge',1);
  const position=to([spring.angle,spring.lift,hit.jolt,performance.t],(angle,lift,jolt,t)=>{const f=frame(t),r=radius-jolt+f.radial;return [Math.sin(angle)*r,1.5+lift+f.lift+(state.rules>=19?rearLift(angle):0),Math.cos(angle)*r] as [number,number,number]});
- return <animated.group userData={{mordrixActorMotion:acting?.kind,motionDebug:()=>({id:card.id,active:Object.entries({...spring,...hit,performance:performance.t}).filter(([,v])=>!v.idle).map(([k,v])=>[k,v.get(),v.goal])})}} position={position} rotation-x={performance.t.to(t=>-.12+frame(t).pitch)} rotation-y={spring.tilt} rotation-z={to([hit.roll,performance.t],(r,t)=>r+frame(t).roll)} scale={to([spring.scale,performance.t],(v,t)=>v*frame(t).scale)}
+ return <animated.group userData={{mordrixActorMotion:acting?.kind,motionDebug:new URLSearchParams(window.location.search).has('renderDiagnostics')?()=>({id:card.id,active:Object.entries({...spring,...hit,performance:performance.t}).filter(([,v])=>!v.idle).map(([k,v])=>[k,v.get(),v.goal])}):undefined}} position={position} rotation-x={performance.t.to(t=>-.12+frame(t).pitch)} rotation-y={spring.tilt} rotation-z={to([hit.roll,performance.t],(r,t)=>r+frame(t).roll)} scale={to([spring.scale,performance.t],(v,t)=>v*frame(t).scale)}
  onPointerOver={e=>{e.stopPropagation();setHover(true);onHover(card.id);document.body.style.cursor=active?'pointer':'help'}}
  onPointerOut={()=>{setHover(false);document.body.style.cursor=''}}
  onClick={e=>{e.stopPropagation();onActivate(card.id)}}

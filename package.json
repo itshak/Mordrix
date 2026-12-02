@@ -16,6 +16,8 @@
     "coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts tests/modes.test.ts tests/assets.test.ts tests/reference.test.ts tests/dungeon-design.test.ts tests/arsenal.test.ts tests/tactics.test.ts",
     "simulate": "node --experimental-strip-types scripts/bench.ts",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test --config=playwright.visual.config.ts",
+    "visual:gallery": "node scripts/visual-gallery.mjs",
     "economy": "node --experimental-strip-types scripts/economy.ts",
     "campaign:study": "node --experimental-strip-types scripts/campaign-study.ts",
     "modes:study": "node --experimental-strip-types scripts/mode-study.ts",

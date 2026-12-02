@@ -45,3 +45,6 @@ For the consolidated candidate, an initial timing failure triggers one additiona
 
 ## v0.47 candidate
 The prior v0.46 hosted artifacts identified a confirmed gzip-only regression (398,867 bytes vs 362,035 baseline) on six browser comparisons; local Terser build is 387,755 bytes, below the unchanged 10% ceiling. Windows asset-backed collection failed its 5-second rendered-turn assertion, not a correctness job; explicit scene invalidation and a 30-second functional readiness bound preserve actual measured latency. New rules-19 workload records artwork-ready startup, actual reward transaction, frame intervals and resource counts as a new baseline. Default-rules release study runs 240 cases on each engine job and 1,800 on the isolated stress job. Existing comparisons and thresholds remain unchanged.
+
+### Visual review gallery
+The independent visual-review job generates actual Chromium production-build screenshots and geometry/replay reports for desktop, phone and compact profiles; artifacts include a browsable index, results and failure traces. Run npm run test:visual then npm run visual:gallery locally. No pixel-difference thresholds replace gameplay correctness or performance gates. See VISUAL-REVIEW.md.

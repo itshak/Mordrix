@@ -13,7 +13,7 @@ function itemValues(item:Item,state:State){
  const v=referenceItemStats(item,state.rules);
  return order.flatMap(k=>{const n=k==='stealth'?(v.stealth??0)+(v.evade??0):v[k as keyof Stats]??0;return n?[{kind:k,value:n}]:[]});
 }
-function SlotMedallion({slot}:{slot:Slot}){return <span className="slot-medallion" title={slotNames[slot]}><ArtifactArt slot={slot}/></span>}
+function SlotMedallion({slot}:{slot:Slot}){return <span className="slot-medallion" title={slotNames[slot]}><ArtifactArt slot={slot} emphasized/></span>}
 function CurrentRelic({item,slot,state}:{item?:Item;slot:Slot;state:State}){
  return <div className={'current-relic '+(item?'rarity-'+(item.rarity??'common'):'empty-relic')} aria-label={item?'Currently equipped '+item.name:'Empty '+slotNames[slot]+' slot'}>
  <div className="current-caption">Equipped</div><div className="current-relic-face"><ArtifactArt slot={slot} itemId={item?.id}/>{item&&<div className="current-stats">{itemValues(item,state).map(v=><StatBadge key={v.kind} {...v} signed/>)}</div>}</div><strong>{item?.name??'Empty'}</strong>
@@ -46,10 +46,10 @@ export function RewardScene({state,commands,onAction,onClose,error}:Props){
  <button className={'offer-card rarity-'+(item.rarity??'common')} data-offer={o.id} aria-label={(session.kind==='shop'?'Buy ':'Choose ')+item.name} disabled={!c} onFocus={()=>setSelected(o.id)} onClick={()=>c&&onAction(c)}>
  <SlotMedallion slot={item.slot}/><div className="offer-illustration">{state.rules>=20&&item.rarity&&item.rarity!=='common'&&<span className="relic-glimmer" aria-hidden="true"/>}<ArtifactArt slot={item.slot} itemId={item.id}/></div>
  <div className="offer-corners">{itemValues(item,state).map(v=><StatBadge key={v.kind} {...v} signed/>)}</div>
- <div className="offer-name">{item.name}</div>
+ <div className="offer-name">{item.name}</div>{state.rules>=20&&<span className="offer-rarity-name">{item.rarity??'common'} · {slotNames[item.slot]}</span>}
  <div className="offer-effects">{effects.map((e,i)=><span key={i}>{e}</span>)}</div>
- {h.delta!==0&&<div className={'offer-health '+(h.lethal?'fatal':'')} data-health-comparison={item.id} aria-label={'Current HP '+state.hp+' / '+state.maxHp+'; After equipping '+h.hp+' / '+h.maxHp}><StatIcon kind="health"/>{state.hp}/{state.maxHp} → {h.hp}/{h.maxHp}{h.lethal&&<strong> FATAL</strong>}</div>}
- <div className="offer-accept">{sold?'Purchased':!c?'Unavailable':session.kind==='shop'?'Buy':'Equip'}{o.price>0&&<span><StatIcon kind="souls"/> {o.price}</span>}</div>
+ {(h.delta!==0||state.rules>=20)&&<div className={'offer-health '+(h.lethal?'fatal':h.delta===0?'unchanged':'')} data-health-comparison={item.id} aria-label={'Current HP '+state.hp+' / '+state.maxHp+'; After equipping '+h.hp+' / '+h.maxHp}><StatIcon kind="health"/>{h.delta===0?'Health unchanged':state.hp+'/'+state.maxHp+' → '+h.hp+'/'+h.maxHp}{h.lethal&&<strong> FATAL</strong>}</div>}
+ <div className="offer-accept">{sold?'Purchased':!c?(session.kind==='shop'&&o.price>state.souls?'Need '+(o.price-state.souls)+' more':'Unavailable'):session.kind==='shop'?'Buy':'Equip'}{o.price>0&&<span><StatIcon kind="souls"/> {o.price}</span>}</div>
  </button></div>})}
  </div>
  <div className="scene-choice"><span className="choice-signpost" aria-hidden="true">{session.offers.length>1?'‹ Choose ›':'Choose'}</span><button className="scene-discard" disabled={!abandon} onClick={()=>abandon&&onAction(abandon)} aria-label="Abandon reward"><b aria-hidden="true">×</b><span>{session.offers.length===2?'Discard both':'Discard'}</span></button>{active&&<div className="selected-note" aria-live="polite">{health?.lethal?'Fatal equipment change — ends your run':projected?.lethalRisk?'Danger — this turn could kill you':!command?'Offer unavailable':<>{slotNames[active.slot]} · {state.gear[active.slot]?'Replace':'Fill slot'}</>}</div>}</div>

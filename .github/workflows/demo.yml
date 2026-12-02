@@ -177,6 +177,34 @@ jobs:
             test-results/
           retention-days: 30
 
+  visual-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Deterministic visual review gallery
+        run: npm run test:visual
+      - name: Assemble review index
+        if: always()
+        run: node scripts/visual-gallery.mjs
+      - name: Publish screenshots and geometry reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mordrix-visual-review
+          path: |
+            reports/visual/
+            reports/visual-results.json
+            reports/visual-test-results/
+          retention-days: 30
+
   final-stress:
     if: github.event_name == 'pull_request' && github.head_ref == 'openspec/finish-playable-campaign'
     strategy:

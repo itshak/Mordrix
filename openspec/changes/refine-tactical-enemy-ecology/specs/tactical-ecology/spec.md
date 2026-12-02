@@ -35,3 +35,10 @@ Presentation SHALL animate actual resolved outcomes, retain accessible controls 
 - **WHEN** a rules-20 run changes region or the player opens a rare, epic or legendary reward
 - **THEN** the presentation selects the corresponding original soundscape or rarity flourish, at most one secondary audio cue per action, and finite non-intercepting visual discovery decoration.
 - **AND** audio starts only after player interaction, mute stops ambience, reduced motion suppresses decoration, and all reward and travel commands retain immediate authoritative resolution.
+
+### Requirement: Reproducible visual review
+The system SHALL capture real seeded gameplay screenshots and geometry/replay metadata in a dedicated hosted Chromium job, without changing authoritative game state or replacing correctness/performance gates.
+#### Scenario: Multi-viewport review
+- **WHEN** the visual-review suite runs on a production build
+- **THEN** opening, tactical, reward, inspection, finale and end-of-run scenes are captured across desktop and phone profiles, with opening/reward/victory compact viewport checks.
+- **AND** ordinary comparison cards are aligned, the inventory fits the reviewed compact merchant viewport, review-only interactions do not alter the save, and screenshots and reports are retained as CI artifacts.

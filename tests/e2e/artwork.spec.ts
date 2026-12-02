@@ -1,3 +1,4 @@
+import {audioKeys} from '../../packages/presentation/sound-synthesis.ts';
 import {test,expect} from '@playwright/test';
 import {start,policy,legal,transition} from '../../packages/engine/index.ts';
 import {isolatedOrigin} from './isolated-origin.ts';
@@ -38,9 +39,9 @@ test('new art and audio remain available after actual offline reload',async({pag
    const manifest=await (await fetch('./art/manifest.json')).json();
    const paths=Object.values(manifest.entries).filter((e:any)=>e.path.endsWith('.webp')) as {path:string;width?:number;height?:number}[];
    const painted:boolean[]=[];for(let i=0;i<paths.length;i+=12){painted.push(...await Promise.all(paths.slice(i,i+12).map(async p=>{const im=new Image();im.src='./'+p.path;await im.decode();return im.naturalWidth===(p.width??384)&&im.naturalHeight===(p.height??384)})));}
-   return {cues:manifest.audioCues.length,art:image.naturalWidth,painted:painted.every(Boolean)};
+   return {cues:manifest.audioCues,art:image.naturalWidth,painted:painted.every(Boolean)};
   });
-  expect(offline).toEqual({cues:19,art:384,painted:true});
+  expect(offline).toEqual({cues:audioKeys,art:384,painted:true});
   await page.getByRole('button',{name:/Settings/}).first().click();
   await expect(page.getByLabel('Sound effects',{exact:true})).toBeChecked();
   await expect(page.getByRole('slider',{name:'Effects volume'})).toHaveValue('0.25');

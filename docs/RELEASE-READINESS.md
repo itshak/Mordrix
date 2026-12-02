@@ -63,3 +63,6 @@ Ten distinct actor animations on existing card geometry, limited to visible reso
 
 ## v0.61 follow-up
 Six original regional ambience beds, bounded crossfade/mute and rarity/outcome sound layers; finite rarity discovery decoration with reduced-motion alternative. 127 unit tests and 16 distinct browser cases passed across corrected split runs; prior audio test label timeout corrected without loosening assertions. Existing waveform bytes, save replay and artwork budget preserved. Hosted engines for v0.60 passed across Linux, macOS and Windows; legacy Linux Chromium interaction comparison and native macOS startup performance still require investigation. Human visual/audio acceptance remains outstanding; remote screenshot viewing restricted.
+
+## v0.62 follow-up
+Screenshot-led reward, HUD, environment, inspection and ending presentation refinement. Local gallery 21/21 twice, four targeted final cases, 22/22 browser regressions and 127 unit tests passed. CI now captures and publishes real journal screenshots and geometry metadata with HTML index. Fixed stale offline audio-registry assertion. Exact hosted matrix and physical-device aesthetic/audio acceptance remain pending.

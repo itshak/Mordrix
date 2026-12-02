@@ -22,7 +22,7 @@ export function EncounterInspect({state,card,onClose}:{state:State;card:Card;onC
  const actions=useMemo(()=>legal(state).filter(c=>c.id===card.id&&!card.obscured).map(c=>({c,p:preview(state,c)})),[state,card.id,card.obscured]);
  const reward=!card.obscured&&card.kind==='gear'?rewardAvailability(state,card):undefined;
  const effects=item?artifactDetails(item,state):undefined;
- return <dialog ref={dialog} className="inspect-scene" aria-labelledby="inspect-name" onCancel={e=>{e.preventDefault();onClose()}}>
+ return <dialog ref={dialog} className={"inspect-scene"+(state.rules>=20?" cinematic-inspection":"")} aria-labelledby="inspect-name" onCancel={e=>{e.preventDefault();onClose()}}>
  <button className="scene-close" aria-label="Close card inspection" onClick={onClose}>×</button>
  <div className="inspect-art"><div className="inspect-portrait">{image?<img src={image.src} alt=""/>:<span>?</span>}</div>
  {special&&<span className="inspect-special-mark" style={{color:special.tone,borderColor:special.tone}} aria-hidden="true">{special.mark}</span>}
@@ -33,6 +33,6 @@ export function EncounterInspect({state,card,onClose}:{state:State;card:Card;onC
  {reward&&<p><StatIcon kind="souls"/> {reward.opening||'Free'} {reward.reason??''}</p>}
  {card.kind==='heal'&&<p><StatBadge kind="health" value={'+'+potionFor(state,card)}/></p>}
  {effects&&<><div className="inspect-item-stats">{effects.values.map(v=><span key={v.label}>{v.label} <b>{v.value}</b></span>)}</div>{effects.effects.map(e=><p key={e}>{e}</p>)}</>}</>}
- <div className="inspect-predictions">{card.obscured?<p>Hidden characteristics.</p>:actions.length?actions.map(({c,p},i)=><p key={i}><b>{c.action==='reward-open'?'Open reward':c.action}</b> · {p.summary}</p>):<p>Move closer to interact.</p>}</div>
+ <div className="inspect-predictions">{state.rules>=20&&!card.obscured&&<h3>Action forecast</h3>}{card.obscured?<p>Hidden characteristics.</p>:actions.length?actions.map(({c,p},i)=>state.rules>=20?<div key={i} className="forecast-card"><div className="forecast-heading"><b>{c.action==='reward-open'?'Open reward':c.action}</b>{p.lethalRisk===true&&<span className="loss">Lethal risk</span>}</div><div className="forecast-emblems">{p.outgoing&&<StatBadge kind="attack" value={p.outgoing.min===p.outgoing.max?p.outgoing.min:p.outgoing.min+'–'+p.outgoing.max}/>}{p.incoming&&p.incoming.max>0&&<span className="incoming-damage"><StatIcon kind="health"/> −{p.incoming.min===p.incoming.max?p.incoming.max:p.incoming.min+'–'+p.incoming.max}</span>}{p.projectedHp&&<StatBadge kind="health" value={p.projectedHp.min===p.projectedHp.max?p.projectedHp.min:p.projectedHp.min+'–'+p.projectedHp.max}/>}{p.chances?.stealth!==undefined&&<StatBadge kind="stealth" value={p.chances.stealth+'%'}/>}{p.chances?.parry!==undefined&&<StatBadge kind="parry" value={p.chances.parry+'%'}/>}</div><small>{p.summary}</small></div>:<p key={i}><b>{c.action==='reward-open'?'Open reward':c.action}</b> · {p.summary}</p>):<p>Move closer to interact.</p>}</div>
  </div></dialog>
 }

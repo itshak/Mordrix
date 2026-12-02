@@ -20,8 +20,8 @@ const silhouettes:Record<Slot,string>={
 };
 const colors=['#f5c45b','#55b6e6','#8ed0d7','#f0b68a','#9a8bdc','#65b5da','#a0ccd2','#60c9ff','#b7a7f3','#e0a76f','#a9d58d','#93c8ae','#d6b3f8','#d38bdc','#ead1a0'];
 const order=Object.keys(silhouettes);
-export function ArtifactArt({slot,itemId}:{slot:Slot;itemId?:string}){
- const id=useId(),color=colors[order.indexOf(slot)],equipped=!!itemId;
+export function ArtifactArt({slot,itemId,emphasized=false}:{slot:Slot;itemId?:string;emphasized?:boolean}){
+ const id=useId(),color=colors[order.indexOf(slot)],equipped=!!itemId||emphasized;
  const shape=silhouettes[slot];
  const rule=Number(new URLSearchParams(location.search).get('rules')??19);
  const file=itemId&&artEnabled(rule)?'relics/'+itemId+'.svg':undefined;

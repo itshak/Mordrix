@@ -36,3 +36,8 @@
 
 - [x] v0.61: six regional soundscapes with bounded crossfades, five rarity/outcome flourishes and rarity discovery choreography; actual journal, mute, reduced-motion and immediate reward acceptance checks.
 - [ ] Investigate hosted legacy Chromium interaction regression without relaxing comparison thresholds.
+
+- [x] v0.62 screenshot-led bulk refinement: reward alignment/contrast, mobile HUD, compact viewport, environment, structured inspection and illustrated ending; two complete local gallery runs, final targeted checks and 22 browser regressions.
+- [x] Independent GitHub Actions visual-review job with deterministic PNG gallery, geometry/replay JSON, HTML index, and failure artifacts.
+- [x] Correct stale offline audio-count gate to assert exact cue registry.
+- [ ] Review hosted v0.62 screenshot artifact and full matrix; retain performance thresholds and owner physical-device/aesthetic acceptance.
