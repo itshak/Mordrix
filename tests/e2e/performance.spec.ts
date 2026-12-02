@@ -30,11 +30,19 @@ test('stationary dungeon stops drawing and interaction wakes the renderer',async
  const {start,legal,neighbors,transition,dungeonPolicy}=await import('../../packages/engine/index.ts');
  let seeded=start(1,20);for(let i=0;i<10&&!legal(seeded).some(c=>c.action==='attack');i++)seeded=transition(seeded,dungeonPolicy(seeded)).state;
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(seeded));
+ // Simulate a slow background asset on a fresh browser context. No
+ // change to measured idle interval or zero-extra-frame requirement.
+ await page.route('**/art/rendered/scenes/ashen.webp',async route=>{await new Promise(resolve=>setTimeout(resolve,1500));await route.continue()});
  await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toBeVisible();
  const count=async()=>Number(await canvas.getAttribute('data-render-frames')??0);
  await expect.poll(count).toBeGreaterThan(0);
+ // Initial texture uploads can invalidate the demand-rendered scene even
+ // without user input. Require the actual rendered artwork and environment
+ // before measuring a DOM-only interaction, not just an arbitrary delay.
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(seeded.ring.length),{timeout:30000});
+ await expect(canvas).toHaveAttribute('data-environment-ready','true',{timeout:30000});
  // Wait for initial springs to settle, then require a genuinely idle interval.
  await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
  const idle=await count();

@@ -23,3 +23,5 @@
 
 - [x] v0.57: Oracle phase entry animation and accessible exact marked-position warnings; real saved-journal and reduced-motion browser tests.
 - [x] Bound experimental policy overrides per visit; 600 research runs completed without stalls. Standard policy and difficulty values unchanged.
+
+- [x] v0.58: dedicated finale instanced geometry and render-ready diagnostics; actual finale scenes and delayed-art idle gate pass on desktop/mobile Chromium without threshold changes.

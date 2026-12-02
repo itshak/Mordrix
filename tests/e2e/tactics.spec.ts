@@ -147,6 +147,8 @@ for(const ending of ['dawn','dusk'] as const)test('actual finale has distinct ar
  await page.goto('/?renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-scene-theme',ending);
+ await expect(canvas).toHaveAttribute('data-finale-architecture',ending);
+ await expect(canvas).toHaveAttribute('data-environment-ready','true',{timeout:30000});
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
  await page.screenshot({path:info.outputPath(ending+'-arena.png')});

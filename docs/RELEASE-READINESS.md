@@ -51,3 +51,6 @@ Distinct Dawn/Dusk environmental grading verified in four actual finale browser 
 
 ## v0.57 follow-up
 Oracle phase flourish and explicit marked-position warnings validated against real journal transitions on desktop/mobile Chromium with and without reduced motion. 122 unit tests, six targeted browser checks, unchanged draw budget. Research-only bounded tactical guard eliminates the observed stall on 600 runs (29/300 Harsh and 133/300 Normal wins), without changing game rules. Full hosted CI and owner visual acceptance pending.
+
+## v0.58 follow-up
+Distinct two-batch 3D finale architecture verified on desktop/mobile; current ordinary scene remains at 43 calls. Idle-renderer test now requires complete artwork readiness and passes with deliberately delayed background loading (zero idle/DOM-only extra frames unchanged). Prior hosted one-extra-frame failure not proven to have been caused by delayed art; exact hosted acceptance remains pending. No new paintings or changes to gameplay.

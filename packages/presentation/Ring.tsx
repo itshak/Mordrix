@@ -117,7 +117,7 @@ function TurnRender({turn,theme}:{turn:number;theme:ArenaTheme}){const {invalida
 function DrawCallProbe({turn}:{turn:number}){
  const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
- useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0,oracle=0;scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixEffect)effects++;if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current)}});
+ useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0,oracle=0,floor=false,architecture='regional';scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixFloor)floor=true;if(o.userData.mordrixFinaleArchitecture)architecture=o.userData.mordrixFinaleArchitecture;if(o.userData.mordrixEffect)effects++;if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.environmentReady=String(floor&&scene.background instanceof THREE.Texture);gl.domElement.dataset.finaleArchitecture=architecture;gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current)}});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
@@ -165,6 +165,25 @@ function StaticBatch({placements,geometry,color,roughness=1}:{placements:Placeme
  useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const dummy=new THREE.Object3D();for(let i=0;i<placements.length;i++){const p=placements[i];dummy.position.set(...p.position);dummy.rotation.set(...p.rotation);dummy.scale.set(...p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()},[placements]);
  return <instancedMesh ref={ref} args={[undefined,undefined,placements.length]}>{geometry}<meshStandardMaterial color={color} roughness={roughness}/></instancedMesh>
 }
+// Original finale architecture: static silhouettes behind the ring, with
+// two instanced draw batches per theme rather than individual meshes.
+const FinaleArchitecture=memo(function FinaleArchitecture({theme}:{theme:Exclude<ArenaTheme,'regional'>}){
+ const dawn=theme==='dawn';
+ const formations=useMemo(()=>{
+  const pillars:Placement[]=[],crowns:Placement[]=[];
+  for(let i=0;i<9;i++){
+   const a=-Math.PI*.44+i*Math.PI*.88/8,x=Math.sin(a)*7.7,z=-Math.cos(a)*7.7;
+   const h=1.25+1.7*(1-Math.abs(i-4)/4);
+   pillars.push(placement([x,h*.5-.2,z],[0,-a,dawn?0:(i%2?.12:-.12)],[dawn?.38:.48,h,dawn?.38:.48]));
+   crowns.push(placement([x,h-.1,z],[0,-a,0],[dawn?.48:.62,dawn?.65:1.05,dawn?.48:.62]));
+  }
+  return {pillars,crowns};
+ },[dawn]);
+ return <group userData={{mordrixFinaleArchitecture:theme}} raycast={()=>{}}>
+  <StaticBatch placements={formations.pillars} geometry={<boxGeometry args={[1,1,1]}/>} color={dawn?'#675039':'#31243d'}/>
+  <StaticBatch placements={formations.crowns} geometry={dawn?<octahedronGeometry args={[1]}/>:<coneGeometry args={[.8,1.6,4]}/>} color={dawn?'#bc9050':'#785399'}/>
+ </group>
+});
 const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,theme='regional'}:{room:number;regionArt?:number;quiet?:boolean;polished?:boolean;theme?:ArenaTheme}){
  const floorImage=useAssetImage(regionArt!==undefined?'floors/'+['ashen','silted','veiled','silence'][regionArt]+'.svg':undefined);
  const floorTexture=useMemo(()=>{if(!floorImage)return;const t=new THREE.Texture(floorImage);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t},[floorImage]);
@@ -183,7 +202,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
  },[]);
  return <>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={tint?.floor??"#0b100c"} roughness={1}/></mesh>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet&&theme==='regional'?'#24232c':stone} roughness={.96}/></mesh>{floorTexture&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
+ <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet&&theme==='regional'?'#24232c':stone} roughness={.96}/></mesh>{floorTexture&&<mesh userData={{mordrixFloor:true}} rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
  {groups.stones.map(([color,p])=><StaticBatch key={color} placements={p} geometry={<circleGeometry args={[1,5]}/>} color={color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
  {polished&&regionArt!==undefined&&<>
@@ -192,6 +211,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
   <StaticBatch placements={groups.glyphs} geometry={<boxGeometry args={[.045,.018,.19]}/>} color={tint!.rim}/>
  </>}
  <StaticBatch placements={groups.ticks} geometry={<boxGeometry args={[.08,.06,.32]}/>} color="#79614e"/>
+ {theme!=='regional'&&<FinaleArchitecture theme={theme}/>}
  {!quiet&&groups.columns.map((p,i)=><StaticBatch key={i} placements={p} geometry={<cylinderGeometry args={[.45,.66,2.9+i*.3,5]}/>} color={stone}/>)}
  {!quiet&&<StaticBatch placements={groups.caps} geometry={<dodecahedronGeometry args={[.65,0]}/>} color="#282630"/>}
  {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={regionArt!==undefined?tint!.lamp:room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={regionArt!==undefined?tint!.lamp:room===1?'#58a99a':'#d08045'} intensity={quiet?4:12} distance={5}/></group>)}
