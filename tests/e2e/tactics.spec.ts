@@ -368,3 +368,20 @@ for(const reduced of [false,true])test('rules 22 real chain explosion and collat
  await expect(canvas).toHaveAttribute('data-artwork-count',String(expected.state.ring.length),{timeout:30000});
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v22')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+
+for(const reduced of [false,true])test('rules 22 heavy hit feedback is bounded and optional: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let state=start(3,22);for(let i=0;i<166;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ expect(expected.outcomes.reduce((n,e)=>n+(e.type==='damage'&&e.target==='player'?e.hpBefore-e.hpAfter:0),0)).toBe(7);
+ expect(state.hp-expected.state.hp).toBe(6); // A simultaneous heal offsets one point.
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v22',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Move right',exact:true}).click();
+ const pulse=page.locator('.player-hit-vignette.heavy');await expect(pulse).toHaveCount(reduced?0:1);
+ await expect(page.locator('.impact-number[data-target=player][data-outcome=damage]').first()).toBeAttached();
+ if(!reduced)await expect.poll(async()=>await pulse.evaluate(el=>getComputedStyle(el).opacity)).toBe('0');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v22')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

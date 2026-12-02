@@ -268,3 +268,29 @@ test('real rules 22 three-enemy chain has ordered shockwaves, collateral deaths 
  assert.ok(collateralCues(hidden,r.state,r.outcomes,cmd.id).every(c=>c.id!==blasts[0].source));
  assert.deepEqual(collateralCues({...s,rules:21},r.state,r.outcomes),[]);
 });
+
+
+import {packFeedback,feedbackMetrics,playerHitLevel} from '../packages/presentation/feedback-layout.ts';
+test('crowded impact labels pack deterministically without overlap at desktop and phone sizes',()=>{
+ for(const [width,height] of [[1280,620],[390,490],[320,330],[800,300]]){
+  const anchors=Array.from({length:8},(_,i)=>({id:i,left:68+i*.4,top:22+i*.5,priority:i===0?4:2}));
+  const pos=packFeedback(anchors,width,height),m=feedbackMetrics(width,height);
+  assert.deepEqual(pos,packFeedback(anchors,width,height));assert.equal(pos.size,anchors.length);
+  const boxes=[...pos.values()].map(p=>({x:p.left/100*width,y:p.top/100*height}));
+  for(let i=0;i<boxes.length;i++){
+   const a=boxes[i];assert.ok(a.x>=m.boxWidth/2&&a.x<=width-m.boxWidth/2&&a.y>=0&&a.y+m.boxHeight<=height);
+   for(const b of boxes.slice(0,i))assert.ok(Math.abs(a.x-b.x)>=m.boxWidth||Math.abs(a.y-b.y)>=m.boxHeight);
+  }
+ }
+ assert.equal(playerHitLevel(0,20),'none');assert.equal(playerHitLevel(4,20),'hit');assert.equal(playerHitLevel(5,20),'heavy');
+});
+test('real campaign phase changes, poison application and dodged arrows have distinct finite cues',()=>{
+ const targets=new Map([[135,'phase'],[217,'dodge'],[254,'venom']]);let s=start(3,22);
+ for(let i=0;i<=254;i++){
+  const cmd=dungeonPolicy(s),r=transition(s,cmd),wanted=targets.get(i);
+  if(wanted==='phase'||wanted==='venom')assert.ok(actorCues(s,r.state,r.outcomes).some(c=>c.kind===wanted));
+  if(wanted==='venom')assert.ok(motionCues(s,r.state,r.outcomes).some(c=>c.kind==='poison'));
+  if(wanted==='dodge'){assert.ok(r.outcomes.some(e=>e.type==='reaction'&&e.kind==='dodge'));assert.ok(motionCues(s,r.state,r.outcomes).some(c=>c.kind==='ranged'))}
+  s=r.state;
+ }
+});

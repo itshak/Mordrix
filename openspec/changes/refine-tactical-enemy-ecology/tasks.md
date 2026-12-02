@@ -62,3 +62,8 @@
 - [x] Stage visible chain detonations, collateral defeat motion, directional ranged projectiles and projected impact labels.
 - [x] Verify real three-moth chain in unit and desktop/mobile browser tests with both motion settings.
 - [ ] Human review of effect timing and dense rear-card label overlap.
+
+- [x] Pack crowded impact labels; clear old batches at room transitions.
+- [x] Distinct venom and phase motions, dodged arrow effects, heavy-hit vignette and low-health rail.
+- [x] Validate 141 unit tests, desktop/mobile chain and heavy-hit tests, production build.
+- [ ] Human review of dense rear-card feedback and effect intensity.

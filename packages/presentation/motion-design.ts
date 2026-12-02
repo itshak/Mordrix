@@ -1,4 +1,4 @@
-import {nextEnemyIntent} from '../engine/encounters.ts';
+import {nextEnemyIntent,phaseShielded} from '../engine/encounters.ts';
 import type {OutcomeEvent,State} from '../engine/index.ts';
 // Deterministic, bounded particles. Presentation never uses the engine RNG.
 export type BurstKind='ranged'|'explosion'|'poison'|'soul'|'oracle'|'critical'|'guard'|'heal'|'summon';
@@ -42,6 +42,11 @@ export function motionCues(before:State,after:State,events:readonly OutcomeEvent
   }else if(e.type==='heal'&&e.hpAfter>e.hpBefore)cues.push({kind:'heal',source:e.target,target:e.target});
   else if(e.type==='spawn')cues.push({kind:'summon',source:e.target,target:e.target});
   else if(e.type==='reaction'&&e.kind==='parry')cues.push({kind:'guard',source:e.target,target:e.target});
+  else if(before.rules>=22&&e.type==='status'&&e.kind==='poison'&&e.after>e.before)cues.push({kind:'poison',source:e.target,target:e.target});
+  else if(before.rules>=22&&e.type==='reaction'&&e.kind==='dodge'&&e.target==='player'){
+   const source=before.ring.find(c=>c.id===e.source);
+   if(source&&nextEnemyIntent(before,source,after.turn)?.kind==='ranged')cues.push({kind:'ranged',source:e.source,target:e.target});
+  }
  }
  if(before.rules>=22){
   // Detonations follow the resolved journal, not target order or RNG. Each
@@ -75,9 +80,9 @@ export function defeatFrame(t:number){
 
 
 /** Card acting is derived from resolved events, not predictions of future attacks. */
-export type ActorMotionKind='lunge'|'fire'|'advance'|'retreat'|'blink'|'arm'|'guard'|'open'|'summon'|'stagger';
+export type ActorMotionKind='lunge'|'fire'|'advance'|'retreat'|'blink'|'arm'|'guard'|'open'|'summon'|'stagger'|'venom'|'phase';
 export type ActorCue={id:string;kind:ActorMotionKind;direction:1|-1};
-const actorPriority:Record<ActorMotionKind,number>={lunge:0,fire:1,arm:2,blink:3,summon:4,guard:5,open:6,stagger:7,advance:8,retreat:9};
+const actorPriority:Record<ActorMotionKind,number>={lunge:0,fire:1,arm:2,blink:3,summon:4,guard:5,open:6,stagger:7,advance:8,retreat:9,venom:-1,phase:6};
 export function actorCues(before:State,after:State,events:readonly OutcomeEvent[]):ActorCue[]{
  if(before.rules<20||before.campaign?.visit.id!==after.campaign?.visit.id)return [];
  const candidates:ActorCue[]=[];
@@ -95,17 +100,22 @@ export function actorCues(before:State,after:State,events:readonly OutcomeEvent[
    if(e.target==='player'&&(e.kind==='physical'||e.kind==='piercing'))add(e.source,'lunge');
    if(e.target==='player'&&e.kind==='ranged')add(e.source,'fire');
    if(e.hpAfter<e.hpBefore&&e.source!=='player')add(e.target,'stagger');
-  }else if(e.type==='reaction'&&e.target==='player'){
+  }else if(before.rules>=22&&e.type==='status'&&e.kind==='poison'&&e.after>e.before)add(e.source,'venom');
+  else if(e.type==='reaction'&&e.target==='player'){
    if(e.kind==='dodge'){const c=before.ring.find(x=>x.id===e.source);const intent=c&&nextEnemyIntent(before,c,after.turn);add(e.source,intent?.kind==='ranged'?'fire':'lunge');}
    if(e.kind==='parry')add(e.source,'lunge');
   }else if(e.type==='countdown'&&e.before===0&&e.after>0)add(e.source,'arm');
   else if(e.type==='stance')add(e.source,e.guarded?'guard':'open');
   else if(e.type==='spawn')add(e.source,'summon');
  }
+ if(before.rules>=22&&after.turn>before.turn)for(const c of before.ring){
+  const next=after.ring.find(x=>x.id===c.id);
+  if(next&&c.breed==='phaser'&&phaseShielded(before,c)!==phaseShielded(after,next))add(c.id,'phase');
+ }
  const seen=new Set<string>();
  return candidates.sort((a,b)=>actorPriority[a.kind]-actorPriority[b.kind]).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true}).slice(0,5);
 }
-export const actorDuration:Record<ActorMotionKind,number>={lunge:440,fire:360,advance:360,retreat:360,blink:410,arm:560,guard:380,open:380,summon:570,stagger:320};
+export const actorDuration:Record<ActorMotionKind,number>={lunge:440,fire:360,advance:360,retreat:360,blink:410,arm:560,guard:380,open:380,summon:570,stagger:320,venom:440,phase:420};
 export function actorFrame(kind:ActorMotionKind,t:number,direction:1|-1=1){
  t=Math.max(0,Math.min(1,t));
  const pulse=Math.sin(Math.PI*t),snap=Math.sin(Math.PI*Math.min(1,t*1.65))*(1-t),wobble=Math.sin(t*Math.PI*4)*(1-t)*pulse;
@@ -118,6 +128,8 @@ export function actorFrame(kind:ActorMotionKind,t:number,direction:1|-1=1){
  if(kind==='arm'){result.scale=1+.075*pulse+.035*wobble;result.roll=.12*wobble;result.glow=.65*pulse}
  if(kind==='guard'||kind==='open'){result.pitch=(kind==='guard'?-1:1)*.14*pulse;result.scale=1+(kind==='guard'?.045:-.045)*pulse;result.glow=kind==='guard'?.32*pulse:0}
  if(kind==='summon'){result.lift=.32*pulse;result.scale=1+.065*pulse;result.glow=.48*pulse}
+ if(kind==='venom'){result.radial=-.38*pulse;result.pitch=.14*pulse;result.roll=.075*wobble;result.glow=.45*pulse}
+ if(kind==='phase'){result.scale=1-.12*pulse;result.lift=.20*pulse;result.roll=.04*wobble;result.glow=.55*pulse}
  if(kind==='stagger'){result.radial=.19*snap;result.roll=.12*wobble}
  return result;
 }

@@ -102,3 +102,12 @@
 /* Keep inaccessible encounters legible without implying every distant card is locked. */
 .visual-first .encounter-unavailable{display:inline-flex;align-items:center;min-height:24px;color:#e5d1ac}
 .visual-first .encounter-unavailable .visual-glyph svg{width:1.35em;height:1.35em}
+
+/* Resolved-hit feedback is peripheral, short and never shakes controls. */
+.visual-mode .canvas-stage>.player-hit-vignette{position:absolute!important;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,#8c142b80 100%);animation:player-hit-fade .48s ease-out both}
+.visual-mode .canvas-stage>.player-hit-vignette.heavy{background:radial-gradient(ellipse at center,transparent 35%,#a82a478c 72%,#8b112ac7 100%);animation-duration:.72s}
+@keyframes player-hit-fade{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+.visual-mode .hud .health-stat.critical-health{border-color:#e48b9b;background:linear-gradient(#48202f,#24131e 45%,#120b13)}
+.health-stat.critical-health progress::-webkit-progress-value{background:linear-gradient(#f6a9b5,#c74060)}
+.health-stat.critical-health progress::-moz-progress-bar{background:linear-gradient(#f6a9b5,#c74060)}
+@media(prefers-reduced-motion:reduce){.visual-mode .canvas-stage>.player-hit-vignette{display:none}}
