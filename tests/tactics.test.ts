@@ -146,3 +146,41 @@ test('motion cue priority, hidden-information boundary, and finite choreography'
  }
  assert.equal(defeatFrame(0).scale,1);assert.equal(defeatFrame(1).scale,0);assert.equal(defeatFrame(1).opacity,0);
 });
+
+import {actorCues,actorDuration,actorFrame,type ActorMotionKind} from '../packages/presentation/motion-design.ts';
+test('real enemy acting follows resolved outcomes and returns exactly to rest',()=>{
+ const wanted=new Map<number,ActorMotionKind>([[4,'lunge'],[12,'advance'],[80,'arm'],[123,'guard'],[124,'open'],[147,'blink'],[169,'stagger'],[194,'retreat'],[240,'fire'],[309,'summon']]);
+ let state=start(1,20);
+ for(let i=0;i<=309;i++){
+  const result=transition(state,dungeonPolicy(state));
+  assert.equal(result.accepted,true);
+  const cues=actorCues(state,result.state,result.outcomes);
+  assert.ok(cues.length<=5);
+  assert.equal(new Set(cues.map(c=>c.id)).size,cues.length);
+  if(wanted.has(i))assert.ok(cues.some(c=>c.kind===wanted.get(i)),i+': '+JSON.stringify(cues));
+  state=result.state;
+ }
+ for(const kind of Object.keys(actorDuration) as ActorMotionKind[]){
+  assert.deepEqual(actorFrame(kind,0),actorFrame(kind,1));
+  assert.deepEqual(actorFrame(kind,1),{radial:0,lift:0,roll:0,pitch:0,scale:1,glow:0});
+  assert.ok(actorDuration[kind]<=600);
+  for(let i=0;i<=20;i++){const f=actorFrame(kind,i/20);assert.ok(Object.values(f).every(Number.isFinite));assert.ok(Math.abs(f.radial)<=.62&&Math.abs(f.roll)<=.12&&f.scale>=.84&&f.scale<=1.12);}
+ }
+ const before=start(1,20),id=before.ring.find(c=>c.kind==='enemy')!.id;
+ const hidden={...before,ring:before.ring.map(c=>c.id===id?{...c,obscured:true}:c)};
+ const event={type:'countdown' as const,source:id,target:id,before:0,after:2};
+ assert.equal(actorCues(before,before,[event]).length,1);
+ assert.deepEqual(actorCues(before,hidden,[event]),[]);
+ assert.deepEqual(actorCues({...before,rules:19},before,[event]),[]);
+});
+
+import {unwrapCardAngle} from '../packages/presentation/motion-design.ts';
+test('card angles preserve exact resting targets and choose shortest arc across wrap',()=>{
+ const previous=-1.253864217863266,goal=-1.2538642178632653;
+ assert.equal(unwrapCardAngle(previous,goal),previous);
+ let target=3.1;
+ target=unwrapCardAngle(target,-3.1);
+ assert.ok(target>3.1&&target<3.3);
+ for(let i=0;i<100;i++)assert.equal(unwrapCardAngle(target,-3.1),target);
+ assert.ok(Math.abs(unwrapCardAngle(0,1)-1)<1e-12);
+});

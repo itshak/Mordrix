@@ -1,3 +1,4 @@
+import {nextEnemyIntent} from '../engine/encounters.ts';
 import type {OutcomeEvent,State} from '../engine/index.ts';
 // Deterministic, bounded particles. Presentation never uses the engine RNG.
 export type BurstKind='ranged'|'explosion'|'poison'|'soul'|'oracle'|'critical'|'guard'|'heal'|'summon';
@@ -60,4 +61,63 @@ export function defeatFrame(t:number){
  // Small recoil, then lift, tip and dissolve. No timing dependency on gameplay.
  return {scale:t<.16?1+.07*Math.sin(t/.16*Math.PI):Math.max(0,1-((t-.16)/.84)**1.4),
   opacity:Math.min(1,(1-t)*1.8),lift:.85*t,tilt:-.12-.36*t,roll:.20*Math.sin(Math.PI*t)};
+}
+
+
+/** Card acting is derived from resolved events, not predictions of future attacks. */
+export type ActorMotionKind='lunge'|'fire'|'advance'|'retreat'|'blink'|'arm'|'guard'|'open'|'summon'|'stagger';
+export type ActorCue={id:string;kind:ActorMotionKind;direction:1|-1};
+const actorPriority:Record<ActorMotionKind,number>={lunge:0,fire:1,arm:2,blink:3,summon:4,guard:5,open:6,stagger:7,advance:8,retreat:9};
+export function actorCues(before:State,after:State,events:readonly OutcomeEvent[]):ActorCue[]{
+ if(before.rules<20||before.campaign?.visit.id!==after.campaign?.visit.id)return [];
+ const candidates:ActorCue[]=[];
+ const add=(id:string,kind:ActorMotionKind,direction:1|-1=1)=>{
+  const a=before.ring.find(c=>c.id===id),b=after.ring.find(c=>c.id===id);
+  if(a?.kind==='enemy'&&b&&!a.obscured&&!b.obscured)candidates.push({id,kind,direction});
+ };
+ for(const e of events){
+  if(e.type==='movement'){
+   const c=before.ring.find(x=>x.id===e.source);
+   const i=c&&nextEnemyIntent(before,c,after.turn);
+   const n=before.ring.length,direction=(e.to-e.from+n)%n===1?1:-1;
+   add(e.source,i?.reason==='teleport'?'blink':i?.reason==='flee'||i?.reason==='retreat'||i?.reason==='Retreating'?'retreat':'advance',direction);
+  }else if(e.type==='damage'){
+   if(e.target==='player'&&(e.kind==='physical'||e.kind==='piercing'))add(e.source,'lunge');
+   if(e.target==='player'&&e.kind==='ranged')add(e.source,'fire');
+   if(e.hpAfter<e.hpBefore&&e.source!=='player')add(e.target,'stagger');
+  }else if(e.type==='reaction'&&e.target==='player'){
+   if(e.kind==='dodge'){const c=before.ring.find(x=>x.id===e.source);const intent=c&&nextEnemyIntent(before,c,after.turn);add(e.source,intent?.kind==='ranged'?'fire':'lunge');}
+   if(e.kind==='parry')add(e.source,'lunge');
+  }else if(e.type==='countdown'&&e.before===0&&e.after>0)add(e.source,'arm');
+  else if(e.type==='stance')add(e.source,e.guarded?'guard':'open');
+  else if(e.type==='spawn')add(e.source,'summon');
+ }
+ const seen=new Set<string>();
+ return candidates.sort((a,b)=>actorPriority[a.kind]-actorPriority[b.kind]).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true}).slice(0,5);
+}
+export const actorDuration:Record<ActorMotionKind,number>={lunge:440,fire:360,advance:360,retreat:360,blink:410,arm:560,guard:380,open:380,summon:570,stagger:320};
+export function actorFrame(kind:ActorMotionKind,t:number,direction:1|-1=1){
+ t=Math.max(0,Math.min(1,t));
+ const pulse=Math.sin(Math.PI*t),snap=Math.sin(Math.PI*Math.min(1,t*1.65))*(1-t),wobble=Math.sin(t*Math.PI*4)*(1-t)*pulse;
+ const result={radial:0,lift:0,roll:0,pitch:0,scale:1,glow:0};
+ if(t===0||t===1)return result;
+ if(kind==='lunge'){result.radial=t<.23?.25*Math.sin(t/.23*Math.PI):-.62*Math.sin((t-.23)/.77*Math.PI)*(1-t*.35);result.pitch=.17*pulse;result.roll=.035*wobble}
+ if(kind==='fire'){result.radial=.26*snap;result.pitch=-.14*snap;result.glow=.38*pulse}
+ if(kind==='advance'||kind==='retreat'){result.lift=.18*pulse;result.roll=direction*.095*pulse;result.pitch=kind==='advance'?.07*pulse:-.05*pulse}
+ if(kind==='blink'){result.scale=1-.16*pulse;result.lift=.29*pulse;result.glow=.42*pulse}
+ if(kind==='arm'){result.scale=1+.075*pulse+.035*wobble;result.roll=.12*wobble;result.glow=.65*pulse}
+ if(kind==='guard'||kind==='open'){result.pitch=(kind==='guard'?-1:1)*.14*pulse;result.scale=1+(kind==='guard'?.045:-.045)*pulse;result.glow=kind==='guard'?.32*pulse:0}
+ if(kind==='summon'){result.lift=.32*pulse;result.scale=1+.065*pulse;result.glow=.48*pulse}
+ if(kind==='stagger'){result.radial=.19*snap;result.roll=.12*wobble}
+ return result;
+}
+
+
+/** Preserve the exact prior target when the shortest arc is numerical noise.
+ * React Spring's distance-relative precision can otherwise be smaller than a
+ * representable double increment, leaving a stationary card perpetually awake.
+ */
+export function unwrapCardAngle(previous:number,angle:number){
+ const delta=Math.atan2(Math.sin(angle-previous),Math.cos(angle-previous));
+ return Math.abs(delta)<1e-9?previous:previous+delta;
 }

@@ -136,8 +136,9 @@ export function legal(s:State):Command[]{
   return [...session.offers.filter(o=>!session.consumed.includes(o.id)&&o.price<=s.souls).map(o=>({...base,action:'reward-choose' as const,offer:o.id,item:o.item})),
    ...(!hasModifier(s,'sealed')&&!hasModifier(s,'one-choice')&&session.kind!=='shop'&&session.kind!=='stray'&&s.souls>=rerollCost(session,economyForRules(s.rules,s.config?.difficulty))&&rewardPool(s,c,true).some(i=>!session.offers.some(o=>o.item===i))?[{...base,action:'reward-reroll' as const}]:[]),{...base,action:'reward-abandon'}];
  }
+ // Rules 6 has no reward transformation; avoid rebuilding its complete command list.
+ if(s.rules<7)return legacyLegal(s);
  return legacyLegal(s).flatMap(c=>{
-  if(s.rules<7)return [c];
   if(s.rules>=9&&s.ring.find(x=>x.id===c.id)?.statChoice&&c.action==='take')return statChoices(s.ring.find(x=>x.id===c.id)!.statChoice!,s.ring.find(x=>x.id===c.id)!.statOptions,s.ring.find(x=>x.id===c.id)!.statAmount).map(choice=>({id:c.id,action:'stat-choose' as const,item:choice.id}));
   const card=s.ring.find(x=>x.id===c.id);
   if(s.rules>=18&&card?.ref==='wish'&&c.action==='take'&&s.souls<10)return [];if(!card||!isRewardCard(s,card))return [c];

@@ -57,3 +57,6 @@ Distinct two-batch 3D finale architecture verified on desktop/mobile; current or
 
 ## v0.59 follow-up
 Distinct bounded combat motion, sweeping strike/recoil, defeat dissolve, room arrival and richer reward choreography. 123 unit tests, 28 distinct desktop/mobile cases passed across split runs (initial 180s timeout after 23 passes; remaining cases completed). Unchanged standard draw/idle budgets and no rule/save changes. Full exact-commit hosted validation and human visual acceptance pending.
+
+## v0.60 follow-up
+Ten distinct actor animations on existing card geometry, limited to visible resolved outcomes, bounded concurrent motion and reduced-motion suppression. Reproduced and corrected numerical-noise angle spring causing persistent drawing after a teleport; four repeat cases passed after root-cause fix. Legacy rules-6 optimization preserves all 400 seeded terminal states, with pinned journal digests. Local paired elapsed-time improvement 29.2% simulation / 31.0% branch simulation; full hosted Linux engine performance and macOS startup gates remain open. 126 unit tests, strict OpenSpec 15/15. No new art or game mechanics.

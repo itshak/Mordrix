@@ -217,3 +217,13 @@ test('reachable lethal relic acquisition resolves once, closes session, and repl
  assert.equal(transition(result.state,command).accepted,false);
  assert.deepEqual(restore(JSON.stringify(result.state)),result.state);
 });
+
+
+import {createHash as hashLegacyRuns} from 'node:crypto';
+import {simulate as simulateLegacyRun,simulateBranch as simulateLegacyBranch} from '../packages/engine/index.ts';
+test('legacy rules-six command-list optimization preserves complete seeded terminal journals',()=>{
+ for(const [run,expected] of [[simulateLegacyRun,'42d1371a48bdfc2d116f83fd5ba135405ff7394d7ec579bce8fb95e911527fae'],[simulateLegacyBranch,'55f358bbb554f902eb0b5ebf93a607cbc54765be50c918c975a51df205afe804']] as const){
+  const states=Array.from({length:200},(_,seed)=>run(seed,6));
+  assert.equal(hashLegacyRuns('sha256').update(JSON.stringify(states)).digest('hex'),expected);
+ }
+});

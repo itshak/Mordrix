@@ -23,3 +23,10 @@ Presentation SHALL animate actual resolved outcomes, retain accessible controls 
 - **WHEN** an encounter is removed or the player enters another room
 - **THEN** the presentation uses finite motion, transient effects do not intercept pointer input, and the renderer returns to its demand-driven idle state.
 - **AND** reduced motion suppresses these transitions without hiding game state or changing replay.
+
+#### Scenario: Creature-specific acting
+- **WHEN** resolved outcomes include a visible creature attacking, moving, arming a fuse, changing stance, summoning, or suffering damage from another creature
+- **THEN** the presentation selects a finite actor motion on existing card geometry with at most five actors per action, and suppresses acting for obscured cards and reduced-motion mode.
+#### Scenario: Exact rest after ring movement
+- **WHEN** a creature teleports or a ring card is removed
+- **THEN** angle normalization and spring rest precision prevent numerical-noise animations, and the renderer reaches zero idle frames after visible effects settle.

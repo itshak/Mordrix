@@ -28,3 +28,8 @@
 
 - [x] v0.59: outcome-specific bounded particles, sweeping melee, recoil/dissolve, nonblocking room arrival and reward choreography. Real journal browser motion lifecycle tests passed on desktop/mobile, reduced-motion and unchanged idle/draw-call gates.
 - [ ] Exact final hosted macOS jobs, owner visual/audio acceptance and dedicated finale paintings.
+
+- [x] v0.60: creature-specific finite acting, five-actor cap, hidden-card and reduced-motion boundaries; real seeded outcome and repeated teleportation idle checks.
+- [x] Stabilize resting angle targets and add explicit spring precision to prevent perpetual sub-ULP oscillations.
+- [x] Eliminate redundant rules-6 command transformation; pin 400 legacy terminal journals and measure paired local timings.
+- [ ] Confirm Linux simulation improvement and resolve native macOS startup performance regression against unchanged hosted baseline.

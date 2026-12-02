@@ -217,3 +217,30 @@ for(const reduced of [false,true])test('room arrival does not delay legal action
  else expect(await arrival.evaluate(el=>getComputedStyle(el).animationName)).toBe('room-arrival');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+for(const [kind,step,reduced] of [['lunge',4,false],['advance',12,false],['arm',80,false],['blink',147,false],['fire',240,false],['arm',80,true]] as const)test('enemy acting: '+kind+' reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Actual 3D actor motion workload');
+ let state=start(1,20);for(let i=0;i<step;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:new RegExp('^'+cmd.action,'i')}).first().click();
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
+ if(reduced)await expect(canvas).toHaveAttribute('data-seen-actors','');
+ else await expect.poll(async()=>(await canvas.getAttribute('data-seen-actors'))?.split(' ').includes(kind)).toBe(true);
+ await expect(canvas).toHaveAttribute('data-active-actors','0',{timeout:10000});
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(expected.state.ring.length),{timeout:30000});
+ // The idle workload must not have the pointer over a moving card.
+ const heading=await page.getByRole('heading',{name:'MORDRIX'}).boundingBox();
+ if(heading)await page.mouse.move(heading.x+heading.width/2,heading.y+heading.height/2);
+ const count=async()=>Number(await canvas.getAttribute('data-render-frames')??0);
+ await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});
