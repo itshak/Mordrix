@@ -91,7 +91,7 @@ test('v10 stray relic opens without spending and keyboard cancellation restores 
  expect(await saved()).toEqual(JSON.parse(JSON.stringify(opened)));
  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
  const resume=page.getByRole('button',{name:'Resume reward'});
- await expect(resume).toBeVisible();expect(await saved()).toEqual(JSON.parse(JSON.stringify(opened)));
+ await expect(resume).toBeVisible();await expect(resume).toBeFocused();expect(await saved()).toEqual(JSON.parse(JSON.stringify(opened)));
  await resume.focus();await page.keyboard.press('Enter');await expect(dialog).toBeVisible();
  await dialog.getByRole('button',{name:'Return to ring'}).click();await expect(resume).toBeFocused();
  await resume.click();

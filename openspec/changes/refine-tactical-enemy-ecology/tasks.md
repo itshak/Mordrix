@@ -46,3 +46,8 @@
 - [x] Persist detailed-label preference; preserve flat and large-text accessibility, exact descriptions and independent nonmutating inspection.
 - [x] Catalogue recipe coverage, 24 distinct targeted browser checks and repeated visual review; fix nested Escape handling.
 - [ ] Owner comprehension and physical-device acceptance of glyph vocabulary; exact hosted v0.63 matrix.
+
+- [x] v0.64: constrain pinned renderer registration to the actual scene catalogue, with JSX verification and fail-closed build checks; compressed production application below existing comparable-base bundle gate.
+- [x] Verify actual production WebGL raycasts, mouse-only victory, artwork, offline reload, threat animation, draw-call and zero-idle gates on Chromium desktop/mobile.
+- [x] Restore reward focus at React commit, with pending reward fallback; three repeated local WebKit keyboard regressions passed.
+- [ ] Confirm exact-commit hosted browser timing comparisons and cross-platform keyboard correctness.
