@@ -16,3 +16,7 @@
 
 - [x] v0.55: reduce actual rules-20 static draw calls from 51 to 43 on desktop and mobile with geometry-preserving instancing; retain 45-call gate and verify idle/wake.
 - [ ] Resolve confirmed hosted legacy simulation timing regression and complete hosted matrix.
+
+- [x] v0.56: distinct rules-20 finale environmental palettes and actual saved-journal desktop/mobile acceptance; preserve legacy and draw budget.
+- [x] Quantify forecast-guard policy improvement on 300 seeds per strategy and retain reproducible research script.
+- [ ] Resolve research-policy cycles before promotion; assess human difficulty independently.

@@ -95,3 +95,17 @@ test('tactical audio distinguishes resolved outcomes without modifying historica
  for(const samples of signals){assert.ok(samples.length>1000);assert.ok(samples.some(x=>x!==0));assert.ok(samples.every(x=>Math.abs(x)<32767))}
  assert.equal(new Set(signals.map(a=>a.length)).size,7);
 });
+
+import {arenaTheme,arenaPalette,backdropTint} from '../packages/presentation/scene-design.ts';
+test('finale lighting follows actual visit, with distinct palettes and legacy preservation',()=>{
+ const state=start(1,20);
+ assert.equal(arenaTheme(state),'regional');
+ for(const ending of ['dawn','dusk'] as const){
+  const finale={...state,campaign:{...state.campaign!,visit:{...state.campaign!.visit,type:ending}}};
+  assert.equal(arenaTheme(finale),ending);
+  assert.equal(arenaTheme({...finale,rules:19}),'regional');
+ }
+ assert.notEqual(arenaPalette('dawn')!.lamp,arenaPalette('dusk')!.lamp);
+ assert.notEqual(backdropTint('dawn'),backdropTint('dusk'));
+ assert.equal(arenaPalette('regional'),undefined);
+});

@@ -45,3 +45,6 @@ All 25 side-route entrances now have distinct original art. 209 total paintings,
 
 ## v0.55 follow-up
 Rules-20 renderer draw calls reduced from 51 to 43 on desktop/mobile Chromium without changing geometry or relaxing the 45-call ceiling. Four renderer tests and 120 unit tests passed. Prior v0.54 production deployment confirmed ready; hosted Linux legacy simulation comparison failed twice despite correctness passing. Full hosted and owner acceptance remain open.
+
+## v0.56 follow-up
+Distinct Dawn/Dusk environmental grading verified in four actual finale browser scenarios. Both standard renderer budget checks still measure 43 calls. 121 unit tests, lint/build passed. Harsh forecast-guard research improved 8/300 to 29/300 policy victories without rules changes; one Normal stall prevents promotion of experimental policy. Human visual acceptance, dedicated finale art, exact hosted gates and difficulty tuning remain open.

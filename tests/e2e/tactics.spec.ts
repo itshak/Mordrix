@@ -137,3 +137,17 @@ test.describe('painted side-route gates',()=>{
   await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
  });
 });
+
+for(const ending of ['dawn','dusk'] as const)test('actual finale has distinct arena theme: '+ending,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let state=start(3668339987,20);
+ for(let i=0;i<600&&state.status==='playing'&&state.campaign?.visit.type!==ending;i++)state=transition(state,dungeonPolicy(state,false,ending)).state;
+ expect(state.campaign?.visit.type).toBe(ending);
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-scene-theme',ending);
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
+ await page.screenshot({path:info.outputPath(ending+'-arena.png')});
+});
