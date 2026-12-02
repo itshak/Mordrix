@@ -151,3 +151,27 @@ for(const ending of ['dawn','dusk'] as const)test('actual finale has distinct ar
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
  await page.screenshot({path:info.outputPath(ending+'-arena.png')});
 });
+
+for(const reduced of [false,true])test('Oracle phase animation and exact marked positions: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let state=start(3816266512,20);
+ for(let i=0;i<386;i++)state=transition(state,dungeonPolicy(state,false,'dusk')).state;
+ const cmd=dungeonPolicy(state,false,'dusk'),expected=transition(state,cmd);
+ const boss=expected.state.ring.find(c=>c.ref==='dusk-oracle')!;
+ expect(boss.bossCharge).toBe(2);
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.getByRole('button',{name:/^Attack /i}).click();
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
+ await expect(list.locator('.ringlist button').filter({hasText:'Oracle marked · 2 turns'})).toHaveCount(boss.bossMarks!.length);
+ if(!reduced)await expect.poll(async()=>Number(await canvas.getAttribute('data-peak-oracle-effects'))).toBe(1);
+ else await expect(canvas).toHaveAttribute('data-peak-oracle-effects','0');
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

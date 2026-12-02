@@ -20,3 +20,6 @@
 - [x] v0.56: distinct rules-20 finale environmental palettes and actual saved-journal desktop/mobile acceptance; preserve legacy and draw budget.
 - [x] Quantify forecast-guard policy improvement on 300 seeds per strategy and retain reproducible research script.
 - [ ] Resolve research-policy cycles before promotion; assess human difficulty independently.
+
+- [x] v0.57: Oracle phase entry animation and accessible exact marked-position warnings; real saved-journal and reduced-motion browser tests.
+- [x] Bound experimental policy overrides per visit; 600 research runs completed without stalls. Standard policy and difficulty values unchanged.

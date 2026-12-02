@@ -48,3 +48,6 @@ Rules-20 renderer draw calls reduced from 51 to 43 on desktop/mobile Chromium wi
 
 ## v0.56 follow-up
 Distinct Dawn/Dusk environmental grading verified in four actual finale browser scenarios. Both standard renderer budget checks still measure 43 calls. 121 unit tests, lint/build passed. Harsh forecast-guard research improved 8/300 to 29/300 policy victories without rules changes; one Normal stall prevents promotion of experimental policy. Human visual acceptance, dedicated finale art, exact hosted gates and difficulty tuning remain open.
+
+## v0.57 follow-up
+Oracle phase flourish and explicit marked-position warnings validated against real journal transitions on desktop/mobile Chromium with and without reduced motion. 122 unit tests, six targeted browser checks, unchanged draw budget. Research-only bounded tactical guard eliminates the observed stall on 600 runs (29/300 Harsh and 133/300 Normal wins), without changing game rules. Full hosted CI and owner visual acceptance pending.

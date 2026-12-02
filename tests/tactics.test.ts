@@ -109,3 +109,22 @@ test('finale lighting follows actual visit, with distinct palettes and legacy pr
  assert.notEqual(backdropTint('dawn'),backdropTint('dusk'));
  assert.equal(arenaPalette('regional'),undefined);
 });
+
+import {dungeonPolicy} from '../packages/engine/index.ts';
+import {oraclePhaseSources} from '../packages/presentation/motion-design.ts';
+import {oracleMark} from '../packages/presentation/tactical-feedback.ts';
+test('real Oracle phase transition deduplicates motion and marks the exact visible targets',()=>{
+ let s=start(3816266512,20);
+ for(let i=0;i<386;i++)s=transition(s,dungeonPolicy(s,false,'dusk')).state;
+ const r=transition(s,dungeonPolicy(s,false,'dusk')),boss=r.state.ring.find(c=>c.ref==='dusk-oracle')!;
+ assert.equal(boss.bossCharge,2);
+ assert.deepEqual(oraclePhaseSources(s,r.state,r.outcomes),[boss.id]);
+ assert.deepEqual(oraclePhaseSources(r.state,r.state,r.outcomes),[]);
+ for(const c of r.state.ring){
+  assert.equal(oracleMark(r.state,c),boss.bossMarks!.includes(c.id)?2:undefined);
+  assert.equal(oracleMark(r.state,{...c,obscured:true}),undefined);
+  assert.equal(oracleMark({...r.state,rules:19},c),undefined);
+ }
+ assert.equal(oracleMark({...r.state,ring:r.state.ring.map(c=>c.id===boss.id?{...c,obscured:true}:c)},boss),undefined);
+ assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+});

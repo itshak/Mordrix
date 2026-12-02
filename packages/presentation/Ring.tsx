@@ -1,6 +1,6 @@
 import {arenaTheme,arenaPalette,backdropTint,type ArenaTheme} from './scene-design.ts';
 import {burstStyle,particleOffsets,type BurstKind} from './motion-design.ts';
-import {tacticalTelegraph} from './tactical-feedback.ts';
+import {tacticalTelegraph,oracleMark} from './tactical-feedback.ts';
 import {encounterVisual} from './encounter-visuals.ts';
 import {statShapes,statColors,type StatKey} from './stat-icons.ts';
 import {referenceItemStats} from '../engine/reference-effects.ts';
@@ -22,6 +22,8 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
  const creature=card.kind==='enemy'&&!isNeutral(state,card);
  const special=encounterVisual(card);
  const accent=special?.tone??(card.kind==='gear'?(rarity==='legendary'?'#e9bc67':rarity==='epic'?'#be94ef':rarity==='rare'?'#76b9e8':'#b5c8d0'):palette[card.kind][1]);
+ const marked=oracleMark(state,card);
+ const markFrame=()=>{if(!marked)return;frame(8);x.strokeStyle='#eab1ff';x.lineWidth=12;x.stroke();x.fillStyle='#572269';x.beginPath();x.roundRect(137,card.kind==='enemy'?491:465,238,48,12);x.fill();x.strokeStyle='#eab1ff';x.lineWidth=3;x.stroke();x.fillStyle='#fff2ff';x.font='bold 28px system-ui';x.textAlign='center';x.fillText('◎ MARKED · '+marked,256,card.kind==='enemy'?524:498);};
  const frame=(inset:number)=>{x.beginPath();x.moveTo(inset+28,inset);x.lineTo(512-inset-28,inset);x.lineTo(512-inset,inset+28);x.lineTo(512-inset,704-inset-28);x.lineTo(512-inset-28,704-inset);x.lineTo(inset+28,704-inset);x.lineTo(inset,704-inset-28);x.lineTo(inset,inset+28);x.closePath()};
  const background=x.createRadialGradient(256,40,0,256,160,580);background.addColorStop(0,creature?'#291d2a':palette[card.kind][0]);background.addColorStop(.6,'#101923');background.addColorStop(1,'#080c14');frame(4);x.fillStyle=background;x.fill();x.strokeStyle=accent;x.lineWidth=6;x.stroke();frame(17);x.strokeStyle='#536775';x.lineWidth=3;x.stroke();
  const badge=(key:StatKey,value:string|number,px:number,py:number,width=112)=>{
@@ -52,7 +54,7 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
   if(mark){x.fillStyle=telegraph?.urgent?'#682c35':next?.kind==='detonate'?'#b52b35':'#111923';x.strokeStyle=telegraph?.tone??(next?.kind==='detonate'?'#ff8e77':'#b0c1cd');x.lineWidth=4;x.beginPath();x.arc(256,104,31,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=telegraph?.tone??(card.frozen?'#92e3ff':'#ffe3aa');x.font='bold 35px system-ui';x.fillText(mark,256,117);if(card.countdown!==undefined||card.awaken){x.font='bold 25px Georgia';x.fillText(String(card.countdown??card.awaken),307,113)}}
   x.fillStyle='#090d15e8';x.fillRect(22,553,468,55);x.font='bold 31px Georgia';x.fillStyle='#f0d9b6';x.fillText(label(card),256,state.rules>=20?578:590,448);
   if(state.rules>=20){x.font='bold 23px Georgia';x.fillStyle=telegraph?.tone??'#d6c6ab';x.fillText(telegraph?.title??(intent||'Stationary'),256,602,450)}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+  markFrame();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
  }else if(!card.obscured&&item){
   let row=0;const values=referenceItemStats(item,state.rules);
   for(const key of ['attack','armor','speed','clarity','health','shield','crit','dodge','stealth'] as StatKey[]){const value=key==='stealth'?(values.stealth??0)+(values.evade??0):values[key as keyof typeof values]??0;if(value)badge(key,(value>0?'+':'')+value,382,24+row++*55);}
@@ -64,7 +66,7 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
  x.fillStyle='#0a111a';x.fillRect(20,607,472,77);x.fillStyle='#ebd4ae';x.font='bold 27px Georgia';
  const e=creature?creatureStats(state,card):undefined;
  const caption=card.obscured?'':special?.caption??(creature?(card.frozen?'Frozen':intent||((e?.blast??0)>0?'Explosion '+e!.blast:breed(card)?.poisonBurst?'Poison burst '+breed(card)!.poisonBurst:e?.poison?'Poison '+e.poison:'')):card.kind==='gear'?(card.shop?'Trade':card.options?(rewardInfo(state,card).opening?'Open':'Free choice'):'Equip'):card.kind==='heal'?'Restore health':card.kind==='exit'?'Enter':card.kind==='shrine'?'Choose boon':card.kind==='curse'?'Cursed':'Interact');
- x.fillText(caption,256,652,438);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ x.fillText(caption,256,652,438);markFrame();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
 function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
  if(state&&state.rules>=19)return illustratedArt(card,intent,state,illustration);
@@ -113,9 +115,9 @@ export function ringAngle(i:number,gap:number,count:number){
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
 function TurnRender({turn,theme}:{turn:number;theme:ArenaTheme}){const {invalidate,gl}=useThree();useLayoutEffect(()=>{gl.domElement.dataset.sceneTheme=theme;invalidate()},[turn,theme,gl,invalidate]);return null}
 function DrawCallProbe({turn}:{turn:number}){
- const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0);
+ const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0);
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
- useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0;scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixEffect)effects++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current)}});
+ useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0,oracle=0;scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixEffect)effects++;if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current)}});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
@@ -149,7 +151,7 @@ function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
   if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t-(kind==='explosion'?.35*t*t:0);buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
  });
  const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t+(i===1?.4*Math.sin(Math.PI*t):0)) as [number,number,number]:from);
- return <animated.group userData={{mordrixEffect:true}} position={position}>
+ return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:kind}} position={position}>
   <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>projectile?.7+Math.sin(Math.PI*t)*.3:.18+2.3*t)} rotation={projectile?[0,0,0]:[-Math.PI/2,0,0]}>
    <ringGeometry args={projectile?[.035,.15,16]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
   </animated.mesh>
@@ -196,7 +198,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,telegraph?.title,telegraph?.tone,state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,telegraph?.title,telegraph?.tone,oracleMark(state,card),state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?.18:0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:state.rules>=20?330:290,friction:state.rules>=20?30:28},immediate:reduced});

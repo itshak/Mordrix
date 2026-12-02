@@ -1,5 +1,10 @@
 import type {Card,State,OutcomeEvent,DamageEvent} from '../engine/index.ts';
 import {nextEnemyIntent,phaseShielded,intentText} from '../engine/encounters.ts';
+/** Marked positions are public only when the charging Oracle is visible. */
+export function oracleMark(s:State,c:Card):number|undefined{
+ if(s.rules<20||c.obscured||s.campaign?.visit.type!=='dusk')return;
+ return s.ring.find(b=>!b.obscured&&b.ref==='dusk-oracle'&&b.bossCharge&&b.bossMarks?.includes(c.id))?.bossCharge;
+}
 export type Telegraph={mark:string;title:string;detail:string;tone:string;urgent:boolean};
 export function tacticalTelegraph(s:State,c:Card):Telegraph|undefined{
  if(s.rules<20||c.obscured||c.kind!=='enemy')return;
@@ -19,6 +24,10 @@ export function tacticalTelegraph(s:State,c:Card):Telegraph|undefined{
  if(i.kind==='block')return make('⬟','Blocks passage','#d5c9b5');
  if(i.kind==='stance')return make('◐',c.guarded?'Guarded':'Exposed','#c7d9e5');
  if(i.kind==='summon')return make('✦','Summons next','#d2b9ff',true);
+ if(c.ref==='dusk-oracle'&&(c.bossStage??1)>=2){
+  if(c.bossStun)return make('◉','Stunned · '+c.bossStun,'#a9e9c7');
+  return c.bossCharge?make('◎','Marked strike · '+c.bossCharge,'#efb4ff',true):make('◎','Marks positions next','#efb4ff',true);
+ }
  if(i.kind==='boss-release')return make('✹','Radiance · '+i.amount,'#ffbc91',true);
  return make('·',i.reason,'#ddd1bc');
 }
