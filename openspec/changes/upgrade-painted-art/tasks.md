@@ -25,3 +25,8 @@
 - [ ] Independent side-route gate paintings and remaining special artwork, hosted timing and owner visual/device acceptance.
 - [x] v0.52: eight side-route paintings; all 25 identities derived from authoritative registry, exact missing-art ledger, real ring/inspection/fallback/offline checks.
 - [ ] Remaining 17 side-route paintings and final environmental acceptance.
+- [x] v0.53: nine additional route portraits; all 17 completed side gates mapped by canonical route identity.
+- [ ] Remaining eight route portraits, corrected cross-platform stationary-render test, hosted acceptance and owner visual/device review.
+
+- [x] v0.54: final eight side-route paintings; all 25/25 route entrances now have unique original art.
+- [ ] Final hosted Windows renderer-wake and full matrix acceptance; owner visual/device review.

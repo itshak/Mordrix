@@ -13,7 +13,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
   const results:boolean[]=[];for(let i=0;i<paths.length;i+=12)results.push(...await Promise.all(paths.slice(i,i+12).map(async entry=>{const image=new Image();image.src='./'+entry.path;try{await image.decode();return image.naturalWidth===(entry.width??384)&&image.naturalHeight===(entry.height??384)}catch{return false}})));
   return {count:paths.length,valid:results.filter(Boolean).length,painted:paths.filter(p=>p.path.includes('/painted/')).length};
  });
- expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(192);expect(decoded.valid).toBe(decoded.count);
+ expect(decoded.count).toBeGreaterThanOrEqual(296);expect(decoded.painted).toBeGreaterThanOrEqual(209);expect(decoded.valid).toBe(decoded.count);
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners

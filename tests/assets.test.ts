@@ -116,7 +116,7 @@ test('all special interaction paintings have exact registry identities and famil
 
 test('all side routes have an explicit artwork identity, with a family fallback until painted',()=>{
  assert.equal(Object.keys(gateArtFamilies).length,25);
- const accepted=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'];
+ const accepted=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge','volatile','overwhelm','reckless','maneuver','aggression','patience','chills','instability','crossroads'];
  for(const ref of allOptionalTemplates){
   const c={id:'gate',kind:'exit' as const,ref},id=specialArtId(c)!;
   assert.equal(id,'gate-'+ref);

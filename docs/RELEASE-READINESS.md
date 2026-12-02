@@ -35,3 +35,10 @@ Nine independent special interaction paintings and registry/fallback pipeline ve
 
 ## v0.52 follow-up
 Eight of 25 side-route gate paintings integrated, registry/fallback coverage for all 25. 120 unit, ten Python artwork and eight desktop/mobile targeted browser checks passed. 192 total paintings, 6.624 MB offline artwork within both tier budgets. Previous v0.51 Windows engine comparison failed while hosted matrix still running; current exact-commit performance acceptance pending. 17 route paintings, environmental and difficulty refinements remain open; human review deferred.
+
+## v0.53 follow-up
+Nine additional individually painted optional-route gates. 17/25 side paths illustrated; all 25 have exact IDs and safe fallbacks. 201 total paintings, 7.054 MB total offline artwork (core 5.977 MB, supplemental 1.077 MB). Unit/artwork/strict spec/lint/build/ledger checks passed. Windows hosted browser gate currently exposed an invalid demand-rendering test fixture (gear-only initial state); correcting the fixture to use a real enemy attack. Hosted rerun pending; no thresholds weakened.
+
+
+## v0.54 follow-up
+All 25 side-route entrances now have distinct original art. 209 total paintings, 7.420 MB offline artwork, within core and supplemental caps. Prior local expanded Chromium desktop/mobile artwork suite passed 8/8; exact-commit hosted CI pending. Windows stationary-renderer test now selects the seeded legal target by stable card identity; performance thresholds unchanged. Human visual/device acceptance remains outstanding.
