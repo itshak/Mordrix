@@ -41,3 +41,8 @@
 - [x] Independent GitHub Actions visual-review job with deterministic PNG gallery, geometry/replay JSON, HTML index, and failure artifacts.
 - [x] Correct stale offline audio-count gate to assert exact cue registry.
 - [ ] Review hosted v0.62 screenshot artifact and full matrix; retain performance thresholds and owner physical-device/aesthetic acceptance.
+
+- [x] v0.63 visual-first HUD, card textures, reward glyph recipes, per-offer details, rarity pips, compact inspection and illustrated summary with progressive disclosure.
+- [x] Persist detailed-label preference; preserve flat and large-text accessibility, exact descriptions and independent nonmutating inspection.
+- [x] Catalogue recipe coverage, 24 distinct targeted browser checks and repeated visual review; fix nested Escape handling.
+- [ ] Owner comprehension and physical-device acceptance of glyph vocabulary; exact hosted v0.63 matrix.

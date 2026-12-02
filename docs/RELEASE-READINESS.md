@@ -66,3 +66,6 @@ Six original regional ambience beds, bounded crossfade/mute and rarity/outcome s
 
 ## v0.62 follow-up
 Screenshot-led reward, HUD, environment, inspection and ending presentation refinement. Local gallery 21/21 twice, four targeted final cases, 22/22 browser regressions and 127 unit tests passed. CI now captures and publishes real journal screenshots and geometry metadata with HTML index. Fixed stale offline audio-registry assertion. Exact hosted matrix and physical-device aesthetic/audio acceptance remain pending.
+
+## v0.63 follow-up
+Visual-first default with detailed labels setting, explicit glyph recipes for current relic effects, independent touch/keyboard relic inspection, compact HUD and card previews, progressive disclosure of summary/forecast details. 128 unit tests, 24 distinct targeted browser cases across corrected runs, two 21-case gallery passes and five final targeted screenshot checks. Prior performance gates remain unchanged; exact hosted matrix and human glyph comprehension/device acceptance pending.

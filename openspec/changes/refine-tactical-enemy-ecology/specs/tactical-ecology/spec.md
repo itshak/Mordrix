@@ -42,3 +42,10 @@ The system SHALL capture real seeded gameplay screenshots and geometry/replay me
 - **WHEN** the visual-review suite runs on a production build
 - **THEN** opening, tactical, reward, inspection, finale and end-of-run scenes are captured across desktop and phone profiles, with opening/reward/victory compact viewport checks.
 - **AND** ordinary comparison cards are aligned, the inventory fits the reviewed compact merchant viewport, review-only interactions do not alter the save, and screenshots and reports are retained as CI artifacts.
+
+### Requirement: Visual-first presentation
+The current illustrated interface SHALL prioritize artwork, consistent icons, numeric values and concise useful labels, while preserving exact semantic descriptions, meaningful risk warnings and non-color-only rarity indication.
+#### Scenario: Progressive disclosure
+- **WHEN** the player views the current ring, relic choice or final build
+- **THEN** routine statistics and known relic effects use icon recipes, and full details are available through independent keyboard/touch inspection or expandable sections.
+- **AND** inspection never commits a purchase or action, Escape dismisses only the topmost details, and the persistent detailed-label preference, flat mode and large-text mode retain explanatory labels.

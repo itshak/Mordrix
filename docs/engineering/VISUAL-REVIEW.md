@@ -43,3 +43,6 @@ more effectively; small rear cards are partly occluded by design, and the
 finale backdrops are still regional paintings with palette/geometry changes.
 Dedicated original finale paintings and physical-device visual/audio acceptance
 are outstanding. The gallery cannot substitute for human aesthetic review.
+
+## v0.63 visual-first review
+Inspected new desktop and phone screenshots: replaced routine stat/status/location text with emblems; fixed inherited mobile labels and vertical status stacking; aligned large art and icon effect recipes with direct per-relic inspection; summary build now art-led with stat badges and collapsed detail. Added rarity pips, explicit lock/shortfall and expandable exact combat forecast. All current relic effects have explicit recipe coverage, with authoritative text available on demand. Two complete 21-scene gallery runs passed, followed by five final merchant/inspection screenshot checks. Existing screenshot gallery cannot measure player comprehension, so human acceptance is still required.

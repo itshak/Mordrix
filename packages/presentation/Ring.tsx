@@ -1,3 +1,4 @@
+import {extraGlyphs} from './effect-glyphs.ts';
 import {arenaTheme,arenaPalette,backdropTint,type ArenaTheme} from './scene-design.ts';
 import {burstStyle,particleOffsets,burstFrame,defeatFrame,actorDuration,actorFrame,unwrapCardAngle,type ActorCue,type BurstKind} from './motion-design.ts';
 import {tacticalTelegraph,oracleMark} from './tactical-feedback.ts';
@@ -15,7 +16,7 @@ import {label,neighbors,legal,rewardInfo,potionFor,stats,creatureStats,type Card
 import {nextEnemyIntent,intentText,enemyDefense,isNeutral,phaseShielded} from '../engine/encounters.ts';
 import {enemies,items,rarityOf,soulYields,dynamicSoulYields} from '../content/index.ts';
 const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
-function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLImageElement){
+function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLImageElement,minimal=false){
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
  const item=card.kind==='gear'&&!card.options?items.find(i=>i.id===card.ref):undefined;
  const rarity=item?rarityOf(item):card.rewardRarity;
@@ -52,8 +53,8 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
   const next=nextEnemyIntent(state,card,state.turn+1);
   const telegraph=tacticalTelegraph(state,card);const shielded=phaseShielded(state,card);const mark=telegraph?.mark??(shielded?'◐':state.rules>=20&&card.breed==='phaser'?'◉':next?.kind==='pulse'?'◎':next?.kind==='periodic-strike'?'⚔':card.frozen?'❄':card.awaken?'◷':next?.kind==='detonate'||next?.kind==='countdown'||next?.kind==='arm'?'✹':next?.kind==='ranged'?'➶':next?.kind==='move'?'➤':next?.kind==='block'?'⬟':next?.kind==='summon'?'✦':'');
   if(mark){x.fillStyle=telegraph?.urgent?'#682c35':next?.kind==='detonate'?'#b52b35':'#111923';x.strokeStyle=telegraph?.tone??(next?.kind==='detonate'?'#ff8e77':'#b0c1cd');x.lineWidth=4;x.beginPath();x.arc(256,104,31,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=telegraph?.tone??(card.frozen?'#92e3ff':'#ffe3aa');x.font='bold 35px system-ui';x.fillText(mark,256,117);if(card.countdown!==undefined||card.awaken){x.font='bold 25px Georgia';x.fillText(String(card.countdown??card.awaken),307,113)}}
-  x.fillStyle='#090d15e8';x.fillRect(22,553,468,55);x.font='bold 31px Georgia';x.fillStyle='#f0d9b6';x.fillText(label(card),256,state.rules>=20?578:590,448);
-  if(state.rules>=20){x.font='bold 23px Georgia';x.fillStyle=telegraph?.tone??'#d6c6ab';x.fillText(telegraph?.title??(intent||'Stationary'),256,602,450)}
+  x.fillStyle='#090d15e8';x.fillRect(22,553,468,55);x.font='bold 31px Georgia';x.fillStyle='#f0d9b6';x.fillText(label(card),256,minimal?590:state.rules>=20?578:590,448);
+  if(state.rules>=20&&!minimal){x.font='bold 23px Georgia';x.fillStyle=telegraph?.tone??'#d6c6ab';x.fillText(telegraph?.title??(intent||'Stationary'),256,602,450)}
   markFrame();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
  }else if(!card.obscured&&item){
   let row=0;const values=referenceItemStats(item,state.rules);
@@ -66,10 +67,10 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
  x.fillStyle='#0a111a';x.fillRect(20,607,472,77);x.fillStyle='#ebd4ae';x.font='bold 27px Georgia';
  const e=creature?creatureStats(state,card):undefined;
  const caption=card.obscured?'':special?.caption??(creature?(card.frozen?'Frozen':intent||((e?.blast??0)>0?'Explosion '+e!.blast:breed(card)?.poisonBurst?'Poison burst '+breed(card)!.poisonBurst:e?.poison?'Poison '+e.poison:'')):card.kind==='gear'?(card.shop?'Trade':card.options?(rewardInfo(state,card).opening?'Open':'Free choice'):'Equip'):card.kind==='heal'?'Restore health':card.kind==='exit'?'Enter':card.kind==='shrine'?'Choose boon':card.kind==='curse'?'Cursed':'Interact');
- x.fillText(caption,256,652,438);markFrame();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ if(minimal){const key=card.kind==='gear'?(card.shop||card.options?'souls':'equip'):card.kind==='heal'?'health':card.kind==='exit'?'speed':card.kind==='curse'?'curse':card.kind==='hazard'?'blast':'crit';if(!card.obscured){x.save();x.translate(236,620);x.scale(40/24,40/24);x.fillStyle=key==='equip'?'#e5d1ac':statColors[key];x.fill(new Path2D(key==='equip'?extraGlyphs.equip!:statShapes[key]),'evenodd');x.restore()}}else x.fillText(caption,256,652,438);markFrame();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
-function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement){
- if(state&&state.rules>=19)return illustratedArt(card,intent,state,illustration);
+function art(card:Card,intent='',state?:State,illustration?:HTMLImageElement,minimal=false){
+ if(state&&state.rules>=19)return illustratedArt(card,intent,state,illustration,minimal);
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
  const [dark,light]=palette[card.kind];const g=x.createLinearGradient(0,0,512,704);g.addColorStop(0,'#191625');g.addColorStop(.45,dark);g.addColorStop(1,'#0b0c13');x.fillStyle=g;x.fillRect(0,0,512,704);
  x.strokeStyle=light;x.lineWidth=5;x.strokeRect(10,10,492,684);x.lineWidth=2;x.strokeRect(22,22,468,660);
@@ -242,8 +243,8 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
  {[[-5,1.6,-2],[5,1.6,-2],[-3,1.6,-6],[3,1.6,-6]].map(([x,y,z],i)=><group key={i} position={[x,y,z]}><mesh><octahedronGeometry args={[.14]}/><meshBasicMaterial color={regionArt!==undefined?tint!.lamp:room===1?'#80d8c5':'#ffbe79'}/></mesh><pointLight color={regionArt!==undefined?tint!.lamp:room===1?'#58a99a':'#d08045'} intensity={quiet?4:12} distance={5}/></group>)}
  </>;
 });
-function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact,actor}:{card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact;actor?:ActorEffect}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,telegraph?.title,telegraph?.tone,oracleMark(state,card),state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
+function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact,actor,minimal=false}:{minimal?:boolean;card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact;actor?:ActorEffect}){
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,text,state,illustration,minimal),[minimal,card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,telegraph?.title,telegraph?.tone,oracleMark(state,card),state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=unwrapCardAngle(previousAngle.current,a);previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?(state.rules>=20?.26:.18):0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:state.rules>=20?330:290,friction:state.rules>=20?30:28,precision:.0001,restVelocity:.0001},immediate:reduced});
@@ -272,14 +273,14 @@ function RegionalBackdrop({region,fallback,quiet=false,theme='regional'}:{region
  useEffect(()=>()=>texture?.dispose(),[texture]);
  return texture?<primitive attach="background" object={texture}/>:<color attach="background" args={[fallback]}/>;
 }
-export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact,effects=[],actors=[]}:{state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact;effects?:ThreatEffect[];actors?:ActorEffect[]}){
+export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact,effects=[],actors=[],minimal=false}:{minimal?:boolean;state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact;effects?:ThreatEffect[];actors?:ActorEffect[]}){
  const [finished,setFinished]=useState<number[]>([]);useEffect(()=>setFinished(a=>a.filter(id=>effects.some(e=>e.id===id))),[effects]);
  const completeEffect=useCallback((id:number)=>setFinished(a=>a.includes(id)?a:[...a,id]),[]);
  const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
  const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const theme=arenaTheme(state);const colors=arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/><TurnRender turn={state.turn} theme={theme}/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} theme={theme} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20} theme={theme}/>
- {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact} actor={actors.find(a=>a.id===c.id)}/>)}
+ {state.ring.map((c,i)=><CardMesh key={c.id} minimal={minimal} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact} actor={actors.find(a=>a.id===c.id)}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}
  {!reduced&&impact?.action==="attack"&&(state.rules<20||impact.damage>0)&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} modern={state.rules>=20} impact={impact} onDone={()=>setSlashDone(impact)}/>}
  {!reduced&&state.rules>=20&&effects.filter(e=>!finished.includes(e.id)).map(e=><ThreatMotion key={e.id} effect={e} onDone={()=>completeEffect(e.id)}/>)}

@@ -42,6 +42,8 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
   await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.kind==='enemy'&&!c.obscured)).click();
   await page.getByRole('button',{name:'Inspect card',exact:true}).click();
   await expect(page.locator('.inspect-scene')).toBeVisible();
+  const forecast=page.locator('.forecast-explanation').first();
+  if(await forecast.count()){await expect(forecast).not.toHaveAttribute('open','');await forecast.locator('summary').click();await expect(forecast.locator('small')).toBeVisible();await forecast.locator('summary').click();}
  }
  if(fixture.kind==='reward'){
   const dialog=page.locator('.reward-scene');await expect(dialog).toBeVisible();

@@ -1,4 +1,4 @@
-const NAME='mordrix-v62-visual-review';
+const NAME='mordrix-v63-visual-first';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(NAME);
  const r=await fetch('./',{cache:'reload'});if(!r.ok)throw Error('Missing app shell');const html=await r.clone().text();await c.put('./',r);

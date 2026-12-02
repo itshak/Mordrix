@@ -184,3 +184,20 @@ test('card angles preserve exact resting targets and choose shortest arc across 
  for(let i=0;i<100;i++)assert.equal(unwrapCardAngle(target,-3.1),target);
  assert.ok(Math.abs(unwrapCardAngle(0,1)-1)<1e-12);
 });
+
+
+import {effectRecipes,extraGlyphs} from '../packages/presentation/effect-glyphs.ts';
+import {statShapes} from '../packages/presentation/stat-icons.ts';
+import {items as glyphItems} from '../packages/content/index.ts';
+import {referenceEffects as glyphReferenceEffects} from '../packages/engine/reference-effects.ts';
+import {arsenalDescriptions as glyphArsenalDescriptions,activeEffect as glyphActiveEffect} from '../packages/engine/arsenal-effects.ts';
+test('every current relic effect has an explicit glyph recipe and valid artwork',()=>{
+ for(const item of glyphItems){
+  const expected=(item.effects?.length??0)+(glyphReferenceEffects[item.id]?.length??0)+(item.id==='deep-vessel'?1:0)+(glyphArsenalDescriptions[item.id]?.length??0)+(glyphActiveEffect(item.id,20)?1:0);
+  const recipes=effectRecipes(item);
+  assert.equal(recipes.length,expected,item.id);
+  for(const recipe of recipes){assert.ok(recipe.length>0);for(const token of recipe)assert.ok(extraGlyphs[token.key]||token.key in statShapes,item.id+': '+token.key)}
+ }
+ assert.deepEqual(effectRecipes(glyphItems.find(i=>i.id==='spore-weave')!)[0].map(t=>t.key),['kill','adjacent','poison']);
+ assert.ok(effectRecipes(glyphItems.find(i=>i.id==='shatter-script')!)[0].some(t=>t.key==='soulDamage'));
+});

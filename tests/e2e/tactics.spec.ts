@@ -290,3 +290,60 @@ test('regional ambience switches on a resolved exit and mute stops both loops',a
  await expect.poll(async()=>(await log()).stops).toBeGreaterThanOrEqual(2);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+
+test('visual-first HUD and persistent detailed labels preserve the run',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL visual interface');
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v20'))localStorage.setItem('mordrix-save-v20',raw);if(!localStorage.getItem('mordrix-display-v1'))localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
+ await page.goto('/');
+ await expect(page.locator('main.visual-first')).toBeVisible();
+ await expect(page.locator('.stat-token small').first()).toBeHidden();
+ await expect(page.locator('.status-glyphs .visual-glyph')).toHaveCount(3);
+ await page.getByRole('button',{name:/Settings/}).click();
+ await page.getByRole('checkbox',{name:'Detailed visual labels'}).check();
+ await page.getByRole('button',{name:'Close settings'}).click();
+ await expect(page.locator('main.visual-first')).toHaveCount(0);
+ await expect(page.locator('.arena-hint')).toContainText('DEPTH');
+ await page.reload();await expect(page.locator('main.visual-first')).toHaveCount(0);
+ await page.getByRole('button',{name:/Settings/}).click();
+ await page.getByRole('checkbox',{name:'Detailed visual labels'}).uncheck();
+ await page.getByRole('button',{name:'Close settings'}).click();
+ await expect(page.locator('main.visual-first')).toBeVisible();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(initial)));
+});
+
+test('visual relic inspection is independent of purchase and accessible for unavailable offers',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Visual interface');
+ let state=start(1,20);for(let i=0;i<272;i++)state=transition(state,dungeonPolicy(state)).state;
+ expect(state.reward?.rarity).toBe('legendary');
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/');
+ const dialog=page.locator('.visual-first-reward');await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole('button',{name:'Buy Eclipse Lamp',exact:true})).toBeDisabled();
+ await dialog.getByRole('button',{name:'Inspect Eclipse Lamp',exact:true}).click();
+ const inspection=page.getByRole('dialog',{name:'Details for Eclipse Lamp'});await expect(inspection).toBeVisible();
+ await inspection.getByRole('button',{name:'Close relic details'}).click();await expect(inspection).toHaveCount(0);
+ await dialog.getByRole('button',{name:'Inspect Spore Weave',exact:true}).click();
+ const spore=page.getByRole('dialog',{name:'Details for Spore Weave'});await expect(spore).toContainText('poison both adjacent hostiles by 2');
+ await page.keyboard.press('Escape');await expect(spore).toHaveCount(0);
+ await expect(dialog).toBeVisible();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
+ const command=legal(state).find(c=>c.action==='reward-choose')!;
+ await dialog.locator('[data-offer="'+command.offer+'"]').click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(transition(state,command).state)));
+});
+
+test('visual ending keeps full statistics on demand',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Visual interface');
+ let state=start(1,20);for(let i=0;i<1000&&state.status==='playing';i++)state=transition(state,dungeonPolicy(state)).state;
+ expect(state.status).toBe('won');
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/');
+ await expect(page.locator('.visual-first-summary')).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Run statistics'})).toBeHidden();
+ await expect(page.locator('.summary-equipment .summary-slot')).toHaveCount(15);
+ await page.locator('.summary-more>summary').click();
+ await expect(page.getByRole('heading',{name:'Run statistics'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Final characteristics'})).toBeVisible();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
+});
