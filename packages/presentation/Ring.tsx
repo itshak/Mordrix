@@ -124,15 +124,23 @@ function DrawCallProbe({turn}:{turn:number}){
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
 // fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
 function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
+/** Project the pre-action card position onto the same camera as the ring. */
+export function impactScreenPosition(position:[number,number,number],width:number,height:number,arenaHeight:number,stack=0){
+ const aspect=Math.max(1,width)/Math.max(1,height),camera=new THREE.PerspectiveCamera(cameraFov(aspect),aspect,.1,60);
+ camera.position.set(...cameraPosition);camera.lookAt(...cameraTarget);camera.updateMatrixWorld();
+ const point=new THREE.Vector3(position[0],position[1]+.38,position[2]).project(camera);
+ const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,v));
+ return {left:clamp((point.x+1)*50,10,90),top:clamp((1-point.y)*50*height/Math.max(1,arenaHeight)+stack*7,12,72)};
+}
 export function rearLift(angle:number){return 1.35*Math.pow(Math.max(0,(Math.cos(.31)-Math.cos(angle))/2),1.2)}
 export function cardPosition(i:number,gap:number,count:number,elevated=false):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5+(elevated?rearLift(a):0),Math.cos(a)*radius]}
 export type ActorEffect=ActorCue&{sequence:number};
-export type ThreatEffect={id:number;kind:BurstKind;from:[number,number,number];to:[number,number,number]};
-export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
+export type ThreatEffect={id:number;delay?:number;kind:BurstKind;from:[number,number,number];to:[number,number,number]};
+export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;delay?:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,onDone,state}:{impact:Impact;onDone:()=>void;state:State}){
  const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
  const modern=state.rules>=20;
- const spring=useSpring({from:{t:0},to:{t:1},config:{duration:modern?650:state.rules>=19?490:300,easing:modern?easings.easeOutCubic:easings.easeInCubic},onRest:result=>{if(result.finished)onDone()}});
+ const spring=useSpring({from:{t:0},to:{t:1},delay:impact.delay??0,config:{duration:modern?650:state.rules>=19?490:300,easing:modern?easings.easeOutCubic:easings.easeInCubic},onRest:result=>{if(result.finished)onDone()}});
  const fade=useRef<THREE.MeshBasicMaterial>(null);useFrame(()=>{if(fade.current)fade.current.opacity=modern?defeatFrame(spring.t.get()).opacity:1-spring.t.get()});
  return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:'defeat'}} position-x={impact.from[0]} position-y={spring.t.to(t=>impact.from[1]+(modern?defeatFrame(t).lift:1.15*t))} position-z={impact.from[2]+.06} scale={spring.t.to(t=>modern?defeatFrame(t).scale:1-t)} rotation-x={spring.t.to(t=>modern?defeatFrame(t).tilt:-.12)} rotation-z={spring.t.to(t=>modern?defeatFrame(t).roll:0)}>
  <mesh raycast={()=>{}}><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial ref={fade} map={texture} transparent opacity={1} depthWrite={false} toneMapped={false}/></mesh>
@@ -148,17 +156,18 @@ function ImpactSlash({impact,onDone,modern=false}:{impact:Impact;onDone:()=>void
 }
 function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
  const {kind,from,to:destination}=effect,style=burstStyle[kind],projectile=kind==='ranged';
- const spring=useSpring({from:{t:0},to:{t:1},config:{duration:style.duration,easing:projectile?easings.easeInOutCubic:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
+ const spring=useSpring({from:{t:0},to:{t:1},delay:effect.delay??0,config:{duration:style.duration,easing:projectile?easings.easeInOutCubic:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
+ const arrowDirection=useMemo(()=>new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(destination[0]-from[0],destination[1]-from[1],destination[2]-from[2]).normalize()),[from,destination]);
  const material=useRef<THREE.MeshBasicMaterial>(null),sparks=useRef<THREE.PointsMaterial>(null),positions=useRef<THREE.BufferAttribute>(null);
  const offsets=useMemo(()=>particleOffsets(kind),[kind]),buffer=useMemo(()=>new Float32Array(offsets.length),[offsets]);
- useFrame(()=>{const t=spring.t.get();const frame=burstFrame(kind,t);if(material.current)material.current.opacity=frame.opacity;if(sparks.current)sparks.current.opacity=frame.particles;
+ useFrame(()=>{const t=spring.t.get();const frame=burstFrame(kind,t);if(material.current)material.current.opacity=projectile&&effect.delay!==undefined?Math.min(1,t*12)*Math.min(1,(1-t)*8):frame.opacity;if(sparks.current)sparks.current.opacity=frame.particles;
   if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t+frame.lift;buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
  });
  const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t+(i===1?.4*Math.sin(Math.PI*t):0)) as [number,number,number]:from);
  return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:kind}} position={position}>
-  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>burstFrame(kind,t).scale)} rotation-x={projectile||kind==='guard'||kind==='critical'?0:-Math.PI/2} rotation-z={spring.t.to(t=>burstFrame(kind,t).rotation)}>
+  {projectile&&effect.delay!==undefined?<animated.mesh raycast={()=>{}} quaternion={arrowDirection} scale={spring.t.to(t=>.85+.25*Math.sin(Math.PI*t))}><cylinderGeometry args={[0,.105,.68,8]}/><meshBasicMaterial ref={material} color={style.color} transparent opacity={0} depthWrite={false} toneMapped={false}/></animated.mesh>:  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>burstFrame(kind,t).scale)} rotation-x={projectile||kind==='guard'||kind==='critical'?0:-Math.PI/2} rotation-z={spring.t.to(t=>burstFrame(kind,t).rotation)}>
    <ringGeometry args={projectile?[.035,.15,16]:kind==='guard'?[.76,.84,32]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
-  </animated.mesh>
+  </animated.mesh>}
   <points raycast={()=>{}} frustumCulled={false}><bufferGeometry><bufferAttribute ref={positions} attach="attributes-position" args={[buffer,3]} usage={THREE.DynamicDrawUsage}/></bufferGeometry><pointsMaterial ref={sparks} color={style.color} size={projectile?.09:.075} transparent depthWrite={false} opacity={0} toneMapped={false}/></points>
  </animated.group>
 }
@@ -273,15 +282,16 @@ function RegionalBackdrop({region,fallback,quiet=false,theme='regional'}:{region
  useEffect(()=>()=>texture?.dispose(),[texture]);
  return texture?<primitive attach="background" object={texture}/>:<color attach="background" args={[fallback]}/>;
 }
-export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact,effects=[],actors=[],minimal=false}:{minimal?:boolean;state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact;effects?:ThreatEffect[];actors?:ActorEffect[]}){
+export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,reduced,impact,effects=[],actors=[],collateral=[],minimal=false}:{minimal?:boolean;state:State;selected:string;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;reduced:boolean;impact?:Impact;effects?:ThreatEffect[];actors?:ActorEffect[];collateral?:Impact[]}){
  const [finished,setFinished]=useState<number[]>([]);useEffect(()=>setFinished(a=>a.filter(id=>effects.some(e=>e.id===id))),[effects]);
  const completeEffect=useCallback((id:number)=>setFinished(a=>a.includes(id)?a:[...a,id]),[]);
- const [goneDone,setGoneDone]=useState<Impact>();const [slashDone,setSlashDone]=useState<Impact>();
+ const [goneDone,setGoneDone]=useState<Impact>();const [collateralDone,setCollateralDone]=useState<Impact[]>([]);useEffect(()=>setCollateralDone(a=>a.filter(c=>collateral.includes(c))),[collateral]);const [slashDone,setSlashDone]=useState<Impact>();
  const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const theme=arenaTheme(state);const colors=arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/><TurnRender turn={state.turn} theme={theme}/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} theme={theme} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20} theme={theme}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} minimal={minimal} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact} actor={actors.find(a=>a.id===c.id)}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}
+ {!reduced&&collateral.filter(c=>!collateralDone.includes(c)).map(c=><VanishingCard key={"collateral-"+c.turn+"-"+c.id} state={state} impact={c} onDone={()=>setCollateralDone(a=>a.includes(c)?a:[...a,c])}/>)}
  {!reduced&&impact?.action==="attack"&&(state.rules<20||impact.damage>0)&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} modern={state.rules>=20} impact={impact} onDone={()=>setSlashDone(impact)}/>}
  {!reduced&&state.rules>=20&&effects.filter(e=>!finished.includes(e.id)).map(e=><ThreatMotion key={e.id} effect={e} onDone={()=>completeEffect(e.id)}/>)}
  </Canvas>

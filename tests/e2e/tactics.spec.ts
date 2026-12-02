@@ -347,3 +347,24 @@ test('visual ending keeps full statistics on demand',async({page},info)=>{
  await expect(page.getByRole('heading',{name:'Final characteristics'})).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
 });
+
+
+for(const reduced of [false,true])test('rules 22 real chain explosion and collateral death choreography: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let state=start(2,22);for(let i=0;i<42;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ expect(expected.outcomes.filter(e=>e.type==='death'&&e.target!=='player')).toHaveLength(3);
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v22',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Move left',exact:true}).click();
+ const numbers=page.locator('.impact-number[data-kind=explosion]');await expect(numbers).toHaveCount(4);const positions=await numbers.evaluateAll(els=>els.map(el=>(el as HTMLElement).style.left));expect(new Set(positions).size).toBeGreaterThan(2);
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
+ if(reduced)await expect(canvas).toHaveAttribute('data-peak-effects','0');
+ else {await expect.poll(async()=>Number(await canvas.getAttribute('data-peak-effects'))).toBeGreaterThanOrEqual(6);await expect.poll(async()=>await canvas.getAttribute('data-seen-effects')).toContain('explosion');await expect.poll(async()=>await canvas.getAttribute('data-seen-effects')).toContain('defeat');await page.screenshot({path:info.outputPath('chain-explosion.png')});}
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(expected.state.ring.length),{timeout:30000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v22')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

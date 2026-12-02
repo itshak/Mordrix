@@ -38,6 +38,7 @@ export function ambienceCue(state:State){
 export function actionSoundscape(cmd:Command,outcomes:OutcomeEvent[],status:string,rules:number,rewardRarity?:string){
  const primary=actionCue(cmd,outcomes,status,rules);
  if(rules<20||status!=='playing')return [{name:primary,volume:1,delay:0}];
+ if(rules>=22&&primary==='blast'&&new Set(outcomes.filter(e=>e.type==='damage'&&e.kind==='explosion').map(e=>e.source)).size>1)return [{name:'blast',volume:1,delay:0},{name:'blast',volume:.65,delay:.12}];
  const rarity=cmd.action==='reward-open'||cmd.action==='reward-reroll'?rewardRarity:cmd.action==='reward-choose'||cmd.action==='equip'?items.find(i=>i.id===cmd.item)?.rarity:undefined;
  const secondary=rarity&&['rare','epic','legendary'].includes(rarity)?'relic-'+rarity:
  outcomes.some(e=>e.type==='boss-phase'&&e.stage===2&&e.charge===0)?'boss-phase':

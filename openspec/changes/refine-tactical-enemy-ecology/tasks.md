@@ -58,3 +58,7 @@
 - [x] Rules 22 midgame bridge and pressure limits; 300 matched campaigns, 1,080 generated midgame rooms, desktop/mobile opening checks.
 - [x] Improve urgent card glyph size, visible ranged damage and inspect explanations.
 - [ ] Human review of new rules and midgame/finale difficulty.
+
+- [x] Stage visible chain detonations, collateral defeat motion, directional ranged projectiles and projected impact labels.
+- [x] Verify real three-moth chain in unit and desktop/mobile browser tests with both motion settings.
+- [ ] Human review of effect timing and dense rear-card label overlap.

@@ -251,3 +251,20 @@ test('rules 22 preserves opening and constrains autonomous pressure through the 
   }
  }
 });
+
+
+import {collateralCues} from '../packages/presentation/motion-design.ts';
+import {actionSoundscape} from '../packages/presentation/audio.ts';
+test('real rules 22 three-enemy chain has ordered shockwaves, collateral deaths and bounded sound layers',()=>{
+ let s=start(2,22);for(let i=0;i<42;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),r=transition(s,cmd);assert.ok(r.accepted&&r.state.status==='playing');
+ const blasts=motionCues(s,r.state,r.outcomes).filter(c=>c.kind==='explosion');
+ assert.deepEqual(blasts.map(c=>c.delay),[0,120,240]);assert.equal(new Set(blasts.map(c=>c.source)).size,3);assert.ok(blasts.every(c=>c.source===c.target));
+ const fallen=collateralCues(s,r.state,r.outcomes,cmd.id);assert.deepEqual(fallen.map(c=>c.delay),[100,220,340]);assert.ok(fallen.every(c=>!r.state.ring.some(x=>x.id===c.id)));
+ assert.deepEqual(actionSoundscape(cmd,r.outcomes,r.state.status,22),[{name:'blast',volume:1,delay:0},{name:'blast',volume:.65,delay:.12}]);
+ assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+ const hidden={...s,ring:s.ring.map(c=>c.id===blasts[0].source?{...c,obscured:true}:c)};
+ assert.ok(motionCues(hidden,r.state,r.outcomes).every(c=>c.source!==blasts[0].source&&c.target!==blasts[0].source));
+ assert.ok(collateralCues(hidden,r.state,r.outcomes,cmd.id).every(c=>c.id!==blasts[0].source));
+ assert.deepEqual(collateralCues({...s,rules:21},r.state,r.outcomes),[]);
+});

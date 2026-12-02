@@ -26,7 +26,7 @@ export function oraclePhaseSources(before:State,after:State,events:readonly Outc
 }
 
 
-export type MotionCue={kind:BurstKind;source:string;target:string};
+export type MotionCue={kind:BurstKind;source:string;target:string;delay?:number};
 /** Prioritize resolved outcomes, cap concurrent bursts, and never expose hidden creatures. */
 export function motionCues(before:State,after:State,events:readonly OutcomeEvent[]):MotionCue[]{
  if(before.rules<20||before.campaign?.visit.id!==after.campaign?.visit.id)return [];
@@ -42,6 +42,16 @@ export function motionCues(before:State,after:State,events:readonly OutcomeEvent
   }else if(e.type==='heal'&&e.hpAfter>e.hpBefore)cues.push({kind:'heal',source:e.target,target:e.target});
   else if(e.type==='spawn')cues.push({kind:'summon',source:e.target,target:e.target});
   else if(e.type==='reaction'&&e.kind==='parry')cues.push({kind:'guard',source:e.target,target:e.target});
+ }
+ if(before.rules>=22){
+  // Detonations follow the resolved journal, not target order or RNG. Each
+  // visible source gets one shockwave even when it hits multiple creatures.
+  const blasts=[...new Set(cues.filter(c=>c.kind==='explosion').map(c=>c.source))];
+  const explosionCues=blasts.slice(0,4).map((source,i):MotionCue=>({kind:'explosion',source,target:source,delay:i*120}));
+  const order:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,heal:5,summon:6,soul:7,poison:8};
+  const others=cues.filter(c=>c.kind!=='explosion').sort((a,b)=>order[a.kind]-order[b.kind]).map(c=>({...c,delay:0}));
+  const seen=new Set<string>();
+  return [...explosionCues,...others.filter(c=>{const key=c.kind+':'+c.source+':'+c.target;if(seen.has(key))return false;seen.add(key);return true})].slice(0,6);
  }
  const priority:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,heal:5,summon:6,soul:7,poison:8};
  const seen=new Set<string>();
@@ -120,4 +130,18 @@ export function actorFrame(kind:ActorMotionKind,t:number,direction:1|-1=1){
 export function unwrapCardAngle(previous:number,angle:number){
  const delta=Math.atan2(Math.sin(angle-previous),Math.cos(angle-previous));
  return Math.abs(delta)<1e-9?previous:previous+delta;
+}
+
+export type CollateralCue={id:string;delay:number};
+/** Actual visible enemy deaths only, not every card removed by navigation. */
+export function collateralCues(before:State,after:State,events:readonly OutcomeEvent[],primary?:string):CollateralCue[]{
+ if(before.rules<22||before.campaign?.visit.id!==after.campaign?.visit.id)return [];
+ const blasts=motionCues(before,after,events).filter(c=>c.kind==='explosion');
+ const seen=new Set<string>();const cues:CollateralCue[]=[];
+ for(const e of events){if(e.type!=='death'||e.target===primary||seen.has(e.target)||after.ring.some(c=>c.id===e.target))continue;
+  const old=before.ring.find(c=>c.id===e.target&&c.kind==='enemy'&&!c.obscured);if(!old)continue;
+  const blast=blasts.find(c=>c.source===e.target)??blasts.find(c=>c.source===e.source);
+  seen.add(e.target);cues.push({id:e.target,delay:blast?(blast.delay??0)+100:0});
+ }
+ return cues.slice(0,4);
 }
