@@ -25,3 +25,6 @@
 - [x] Bound experimental policy overrides per visit; 600 research runs completed without stalls. Standard policy and difficulty values unchanged.
 
 - [x] v0.58: dedicated finale instanced geometry and render-ready diagnostics; actual finale scenes and delayed-art idle gate pass on desktop/mobile Chromium without threshold changes.
+
+- [x] v0.59: outcome-specific bounded particles, sweeping melee, recoil/dissolve, nonblocking room arrival and reward choreography. Real journal browser motion lifecycle tests passed on desktop/mobile, reduced-motion and unchanged idle/draw-call gates.
+- [ ] Exact final hosted macOS jobs, owner visual/audio acceptance and dedicated finale paintings.

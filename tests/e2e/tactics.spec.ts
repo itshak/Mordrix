@@ -177,3 +177,43 @@ for(const reduced of [false,true])test('Oracle phase animation and exact marked 
  await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
 });
+
+for(const [kind,step] of [['heal',5],['critical',46],['guard',181],['summon',126]] as const)test('resolved '+kind+' motion is finite and nonblocking',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL motion workload');
+ let state=start(1,20);for(let i=0;i<step;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}))},JSON.stringify(state));
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:cmd.action==='attack'?/^Attack/i:/^Take/i}).first().click();
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
+ await expect.poll(async()=>(await canvas.getAttribute('data-seen-effects'))?.split(' ').includes(kind)).toBe(true);
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ const count=async()=>Number(await canvas.getAttribute('data-render-frames')??0);
+ await expect.poll(async()=>{const before=await count();await page.waitForTimeout(1100);return (await count())-before},{timeout:15000}).toBe(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});
+
+for(const reduced of [false,true])test('room arrival does not delay legal actions: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Room transition workload');
+ let state=start(1,20);for(let i=0;i<19;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ expect(cmd.action).toBe('exit');
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/');
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^Exit/i}).first().click();
+ const arrival=page.locator('.room-arrival');
+ expect(await arrival.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
+ if(reduced)await expect(arrival).toBeHidden();
+ else expect(await arrival.evaluate(el=>getComputedStyle(el).animationName)).toBe('room-arrival');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});

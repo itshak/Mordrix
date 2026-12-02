@@ -128,3 +128,21 @@ test('real Oracle phase transition deduplicates motion and marks the exact visib
  assert.equal(oracleMark({...r.state,ring:r.state.ring.map(c=>c.id===boss.id?{...c,obscured:true}:c)},boss),undefined);
  assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
 });
+
+import {motionCues,burstFrame,defeatFrame} from '../packages/presentation/motion-design.ts';
+test('motion cue priority, hidden-information boundary, and finite choreography',()=>{
+ const state=start(1,20),target=state.ring.find(c=>c.kind==='enemy')!.id;
+ const damage={type:'damage' as const,source:'player',target,kind:'physical' as const,amount:4,mitigated:0,hpBefore:5,hpAfter:1,critical:true,credit:'player'};
+ const heal={type:'heal' as const,source:'potion',target:'player',amount:3,hpBefore:4,hpAfter:7};
+ const guard={...damage,critical:false,amount:0,hpAfter:5};
+ assert.deepEqual(motionCues(state,state,[damage,damage,heal,guard]).map(c=>c.kind),['critical','guard','heal']);
+ const hidden={...state,ring:state.ring.map(c=>c.id===target?{...c,obscured:true}:c)};
+ assert.deepEqual(motionCues(hidden,hidden,[damage,guard,heal]).map(c=>c.kind),['heal']);
+ assert.deepEqual(motionCues({...state,rules:19},state,[damage]),[]);
+ assert.deepEqual(motionCues(state,{...state,campaign:{...state.campaign!,visit:{...state.campaign!.visit,id:99}}},[damage]),[]);
+ for(const kind of Object.keys(burstStyle) as (keyof typeof burstStyle)[]){
+  for(let i=0;i<=20;i++){const v=burstFrame(kind,i/20);assert.ok(Object.values(v).every(Number.isFinite));assert.ok(v.opacity>=0&&v.opacity<=1&&v.scale>0)}
+  assert.equal(burstFrame(kind,1).opacity,0);assert.equal(burstFrame(kind,1).particles,0);
+ }
+ assert.equal(defeatFrame(0).scale,1);assert.equal(defeatFrame(1).scale,0);assert.equal(defeatFrame(1).opacity,0);
+});

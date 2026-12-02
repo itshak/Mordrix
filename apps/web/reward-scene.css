@@ -159,3 +159,15 @@
 @media(max-width:760px) and (min-height:501px){
  .visual-mode.tactical-ui .hud .status-stat{flex:0 0 auto;min-height:0;padding:0 4px;align-items:flex-start}
 }
+
+/* Finite compositor-only choreography; input, layout and outcome timing never wait. */
+.tactical-ui .reward-scene[open] .reward-pair,.tactical-ui .stat-choice-scene[open] .stat-choice-card{animation-duration:.42s}
+@keyframes reveal-relic{0%{opacity:.45;translate:0 14px;scale:.965}65%{opacity:1;translate:0 -2px;scale:1.008}100%{opacity:1;translate:0 0;scale:1}}
+.tactical-ui .offer-card{transition:transform .22s cubic-bezier(.2,.85,.25,1),border-color .18s,box-shadow .22s}
+.tactical-ui .offer-card:not(:disabled):active{transform:translateY(-2px) scale(.985)}
+.tactical-ui .room-arrival{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 28%,#05070ed9 100%);animation:room-arrival .65s cubic-bezier(.16,.8,.28,1) both}
+@keyframes room-arrival{from{opacity:1;scale:1.035}to{opacity:0;scale:1}}
+@media(prefers-reduced-motion:no-preference){.visual-mode.illustrated-ui.tactical-ui:not(.reduced-motion) .critical-impact{animation-name:critical-arrival}}
+@keyframes critical-arrival{0%{opacity:0;translate:0 7px;scale:.74}8%{opacity:1;translate:0 -2px;scale:1.16}17%{scale:1}76%{opacity:1;translate:0 -9px}100%{opacity:0;translate:0 -30px}}
+.reduced-motion .room-arrival{display:none}
+@media(prefers-reduced-motion:reduce){.room-arrival{display:none}}

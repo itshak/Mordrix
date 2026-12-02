@@ -54,3 +54,6 @@ Oracle phase flourish and explicit marked-position warnings validated against re
 
 ## v0.58 follow-up
 Distinct two-batch 3D finale architecture verified on desktop/mobile; current ordinary scene remains at 43 calls. Idle-renderer test now requires complete artwork readiness and passes with deliberately delayed background loading (zero idle/DOM-only extra frames unchanged). Prior hosted one-extra-frame failure not proven to have been caused by delayed art; exact hosted acceptance remains pending. No new paintings or changes to gameplay.
+
+## v0.59 follow-up
+Distinct bounded combat motion, sweeping strike/recoil, defeat dissolve, room arrival and richer reward choreography. 123 unit tests, 28 distinct desktop/mobile cases passed across split runs (initial 180s timeout after 23 passes; remaining cases completed). Unchanged standard draw/idle budgets and no rule/save changes. Full exact-commit hosted validation and human visual acceptance pending.

@@ -1,5 +1,5 @@
 import {arenaTheme,arenaPalette,backdropTint,type ArenaTheme} from './scene-design.ts';
-import {burstStyle,particleOffsets,type BurstKind} from './motion-design.ts';
+import {burstStyle,particleOffsets,burstFrame,defeatFrame,type BurstKind} from './motion-design.ts';
 import {tacticalTelegraph,oracleMark} from './tactical-feedback.ts';
 import {encounterVisual} from './encounter-visuals.ts';
 import {statShapes,statColors,type StatKey} from './stat-icons.ts';
@@ -115,9 +115,9 @@ export function ringAngle(i:number,gap:number,count:number){
 export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
 function TurnRender({turn,theme}:{turn:number;theme:ArenaTheme}){const {invalidate,gl}=useThree();useLayoutEffect(()=>{gl.domElement.dataset.sceneTheme=theme;invalidate()},[turn,theme,gl,invalidate]);return null}
 function DrawCallProbe({turn}:{turn:number}){
- const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0);
+ const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0),seenKinds=useRef(new Set<string>());
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
- useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0,oracle=0,floor=false,architecture='regional';scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixFloor)floor=true;if(o.userData.mordrixFinaleArchitecture)architecture=o.userData.mordrixFinaleArchitecture;if(o.userData.mordrixEffect)effects++;if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.environmentReady=String(floor&&scene.background instanceof THREE.Texture);gl.domElement.dataset.finaleArchitecture=architecture;gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current)}});
+ useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);let count=0,effects=0,oracle=0,floor=false,architecture='regional';scene.traverse(o=>{if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixFloor)floor=true;if(o.userData.mordrixFinaleArchitecture)architecture=o.userData.mordrixFinaleArchitecture;if(o.userData.mordrixEffect){effects++;if(o.userData.mordrixEffectKind)seenKinds.current.add(o.userData.mordrixEffectKind);}if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.environmentReady=String(floor&&scene.background instanceof THREE.Texture);gl.domElement.dataset.finaleArchitecture=architecture;gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current);gl.domElement.dataset.seenEffects=[...seenKinds.current].join(' ')}});
  useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
@@ -129,17 +129,19 @@ export type ThreatEffect={id:number;kind:BurstKind;from:[number,number,number];t
 export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,onDone,state}:{impact:Impact;onDone:()=>void;state:State}){
  const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
- const spring=useSpring({from:{scale:1,opacity:1,y:impact.from[1]},to:{scale:0,opacity:0,y:impact.from[1]+1.15},config:{duration:state.rules>=20?570:state.rules>=19?490:300,easing:easings.easeInCubic},onRest:result=>{if(result.finished)onDone()}});
- const fade=useRef<THREE.MeshBasicMaterial>(null);useFrame(()=>{if(fade.current)fade.current.opacity=spring.opacity.get()});
- return <animated.group position-x={impact.from[0]} position-y={spring.y} position-z={impact.from[2]+.06} scale={spring.scale} rotation-x={-.12}>
- <mesh><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial ref={fade} map={texture} transparent opacity={1} depthWrite={false} toneMapped={false}/></mesh>
+ const modern=state.rules>=20;
+ const spring=useSpring({from:{t:0},to:{t:1},config:{duration:modern?650:state.rules>=19?490:300,easing:modern?easings.easeOutCubic:easings.easeInCubic},onRest:result=>{if(result.finished)onDone()}});
+ const fade=useRef<THREE.MeshBasicMaterial>(null);useFrame(()=>{if(fade.current)fade.current.opacity=modern?defeatFrame(spring.t.get()).opacity:1-spring.t.get()});
+ return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:'defeat'}} position-x={impact.from[0]} position-y={spring.t.to(t=>impact.from[1]+(modern?defeatFrame(t).lift:1.15*t))} position-z={impact.from[2]+.06} scale={spring.t.to(t=>modern?defeatFrame(t).scale:1-t)} rotation-x={spring.t.to(t=>modern?defeatFrame(t).tilt:-.12)} rotation-z={spring.t.to(t=>modern?defeatFrame(t).roll:0)}>
+ <mesh raycast={()=>{}}><planeGeometry args={[1.95,2.68]}/><meshBasicMaterial ref={fade} map={texture} transparent opacity={1} depthWrite={false} toneMapped={false}/></mesh>
  </animated.group>
 }
-function ImpactSlash({impact,onDone}:{impact:Impact;onDone:()=>void}){
- const spring=useSpring({from:{opacity:.85,scale:.48},to:{opacity:0,scale:1.25},config:{duration:330,easing:easings.easeOutCubic},onRest:result=>{if(result.finished)onDone()}});
- const materials=useRef<(THREE.MeshBasicMaterial|null)[]>([]);useFrame(()=>{for(const mat of materials.current)if(mat)mat.opacity=spring.opacity.get()});
- return <animated.group position={impact.from} rotation-z={-.78} scale={spring.scale}>
- {[0,.22,-.22].map((x,i)=><mesh key={i} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial ref={m=>{materials.current[i]=m}} color="#fff3d9" transparent opacity={.85} depthWrite={false} toneMapped={false}/></mesh>)}
+function ImpactSlash({impact,onDone,modern=false}:{impact:Impact;onDone:()=>void;modern?:boolean}){
+ const spring=useSpring({from:{opacity:.85,scale:.48,sweep:0},to:{opacity:0,scale:1.25,sweep:1},config:{duration:modern?400:330,easing:easings.easeOutCubic},onRest:result=>{if(result.finished)onDone()}});
+ const materials=useRef<(THREE.MeshBasicMaterial|null)[]>([]);useFrame(()=>{for(const [i,mat] of materials.current.entries())if(mat)mat.opacity=spring.opacity.get()*(modern&&i===1?.45:1)});
+ return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:"slash"}} position={impact.from} rotation-z={spring.sweep.to(t=>modern?-.95+t*1.3:-.78)} scale={spring.scale}>
+ {modern?<>{[0,1].map(i=><mesh key={i} raycast={()=>{}} position={[0,0,.32+i*.015]} rotation-z={i*.18}><ringGeometry args={[i===0?.98:.84,i===0?1.12:.92,32,1,-.85,2.1]}/><meshBasicMaterial ref={m=>{materials.current[i]=m}} color={i===0?'#fff3d9':'#ffb779'} transparent opacity={.85} depthWrite={false} toneMapped={false} side={THREE.DoubleSide}/></mesh>)}</>:
+ [0,.22,-.22].map((x,i)=><mesh key={i} raycast={()=>{}} position={[x,0,.32]}><planeGeometry args={[.10,2.35-i*.35]}/><meshBasicMaterial ref={m=>{materials.current[i]=m}} color="#fff3d9" transparent opacity={.85} depthWrite={false} toneMapped={false}/></mesh>)}
  </animated.group>
 }
 function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
@@ -147,13 +149,13 @@ function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
  const spring=useSpring({from:{t:0},to:{t:1},config:{duration:style.duration,easing:projectile?easings.easeInOutCubic:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
  const material=useRef<THREE.MeshBasicMaterial>(null),sparks=useRef<THREE.PointsMaterial>(null),positions=useRef<THREE.BufferAttribute>(null);
  const offsets=useMemo(()=>particleOffsets(kind),[kind]),buffer=useMemo(()=>new Float32Array(offsets.length),[offsets]);
- useFrame(()=>{const t=spring.t.get();if(material.current)material.current.opacity=.65*(1-t);if(sparks.current)sparks.current.opacity=Math.min(1,t*6)*(1-t);
-  if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t-(kind==='explosion'?.35*t*t:0);buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
+ useFrame(()=>{const t=spring.t.get();const frame=burstFrame(kind,t);if(material.current)material.current.opacity=frame.opacity;if(sparks.current)sparks.current.opacity=frame.particles;
+  if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t+frame.lift;buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
  });
  const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t+(i===1?.4*Math.sin(Math.PI*t):0)) as [number,number,number]:from);
  return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:kind}} position={position}>
-  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>projectile?.7+Math.sin(Math.PI*t)*.3:.18+2.3*t)} rotation={projectile?[0,0,0]:[-Math.PI/2,0,0]}>
-   <ringGeometry args={projectile?[.035,.15,16]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
+  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>burstFrame(kind,t).scale)} rotation-x={projectile||kind==='guard'||kind==='critical'?0:-Math.PI/2} rotation-z={spring.t.to(t=>burstFrame(kind,t).rotation)}>
+   <ringGeometry args={projectile?[.035,.15,16]:kind==='guard'?[.76,.84,32]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
   </animated.mesh>
   <points raycast={()=>{}} frustumCulled={false}><bufferGeometry><bufferAttribute ref={positions} attach="attributes-position" args={[buffer,3]} usage={THREE.DynamicDrawUsage}/></bufferGeometry><pointsMaterial ref={sparks} color={style.color} size={projectile?.09:.075} transparent depthWrite={false} opacity={0} toneMapped={false}/></points>
  </animated.group>
@@ -221,18 +223,18 @@ function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPas
  const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,text,state,illustration),[card.kind,card.ref,card.breed,card.awaken,card.hp,card.poison,card.petrify,card.ensnared,card.elite,card.eliteBoost,card.eliteWeakness,card.bossStun,card.bossAnchor,card.guarded,card.countdown,card.spawned,card.obscured,card.potionSize,card.statChoice,card.cursedStat,card.kind==='heal'||state.rules>=19&&card.kind==='enemy'?stats(state).clarity:0,card.options,card.rewardRarity,card.freeReward,card.frozen,text,telegraph?.title,telegraph?.tone,oracleMark(state,card),state.config,state.rules,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=previousAngle.current+Math.atan2(Math.sin(a-previousAngle.current),Math.cos(a-previousAngle.current));previousAngle.current=target;
- const spring=useSpring({angle:target,lift:hover&&active?.18:0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:state.rules>=20?330:290,friction:state.rules>=20?30:28},immediate:reduced});
- const [flashing,setFlashing]=useState(false);const [hit,hitApi]=useSpring(()=>({jolt:0,flash:0}));
- useEffect(()=>{if(reduced){hitApi.stop();hitApi.set({jolt:0,flash:0});setFlashing(false);return}if(impact?.id===card.id&&impact.action==='attack'&&(state.rules<20||impact.damage>0)){setFlashing(true);void hitApi.start({from:{jolt:.23,flash:1},to:{jolt:0,flash:0},config:{tension:280,friction:18},onRest:r=>{if(r.finished)setFlashing(false)}})}},[impact,card.id,reduced,hitApi,state.rules]);
+ const spring=useSpring({angle:target,lift:hover&&active?(state.rules>=20?.26:.18):0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:state.rules>=20?330:290,friction:state.rules>=20?30:28},immediate:reduced});
+ const [flashing,setFlashing]=useState(false);const [hit,hitApi]=useSpring(()=>({jolt:0,flash:0,roll:0}));
+ useEffect(()=>{if(reduced){hitApi.stop();hitApi.set({jolt:0,flash:0,roll:0});setFlashing(false);return}if(impact?.id===card.id&&impact.action==='attack'&&(state.rules<20||impact.damage>0)){setFlashing(true);void hitApi.start({from:{jolt:state.rules>=20?.38:.23,flash:1,roll:state.rules>=20?.095:0},to:{jolt:0,flash:0,roll:0},config:{tension:300,friction:20},onRest:r=>{if(r.finished)setFlashing(false)}})}},[impact,card.id,reduced,hitApi,state.rules]);
  const position=to([spring.angle,spring.lift,hit.jolt],(angle,lift,jolt)=>[Math.sin(angle)*(radius-jolt),1.5+lift+(state.rules>=19?rearLift(angle):0),Math.cos(angle)*(radius-jolt)] as [number,number,number]);
- return <animated.group position={position} rotation-x={-.12} rotation-y={spring.tilt} scale={spring.scale}
+ return <animated.group position={position} rotation-x={-.12} rotation-y={spring.tilt} rotation-z={hit.roll} scale={spring.scale}
  onPointerOver={e=>{e.stopPropagation();setHover(true);onHover(card.id);document.body.style.cursor=active?'pointer':'help'}}
  onPointerOut={()=>{setHover(false);document.body.style.cursor=''}}
  onClick={e=>{e.stopPropagation();onActivate(card.id)}}
  onContextMenu={e=>{e.stopPropagation();e.nativeEvent.preventDefault();onPass(card.id)}}>
  <mesh><boxGeometry args={[1.95,2.68,.13]}/><meshStandardMaterial color={selected?'#f9dc9f':state.rules>=19?'#283541':active?'#bfa275':'#6e6058'} emissive={selected?'#805323':'#201914'} emissiveIntensity={.7}/></mesh>
  <mesh position={[0,0,.075]} userData={{mordrixArtwork:!!illustration}}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial map={texture} color={active?"#ffffff":Math.cos(a)<0?"#706979":"#9b8c9b"} toneMapped={false}/></mesh>
- {!reduced&&flashing&&impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
+ {!reduced&&flashing&&impact?.id===card.id&&impact.action==="attack"&&<animated.mesh position={[0,0,.085]} scale={hit.flash} raycast={()=>{}}><planeGeometry args={[1.85,2.55]}/><meshBasicMaterial color="#ffb27f" transparent opacity={.28} depthWrite={false}/></animated.mesh>}{active&&<mesh position={[0,-1.39,.05]}><boxGeometry args={[1.25,.07,.1]}/><meshBasicMaterial color="#ffe5a5"/></mesh>}
  </animated.group>
 }
 function RegionalBackdrop({region,fallback,quiet=false,theme='regional'}:{region?:number;fallback:string;quiet?:boolean;theme?:ArenaTheme}){
@@ -250,7 +252,7 @@ export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,r
  <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20} theme={theme}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}
- {!reduced&&impact?.action==="attack"&&(state.rules<20||impact.damage>0)&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} impact={impact} onDone={()=>setSlashDone(impact)}/>}
+ {!reduced&&impact?.action==="attack"&&(state.rules<20||impact.damage>0)&&slashDone!==impact&&<ImpactSlash key={"hit-"+impact.turn} modern={state.rules>=20} impact={impact} onDone={()=>setSlashDone(impact)}/>}
  {!reduced&&state.rules>=20&&effects.filter(e=>!finished.includes(e.id)).map(e=><ThreatMotion key={e.id} effect={e} onDone={()=>completeEffect(e.id)}/>)}
  </Canvas>
 });

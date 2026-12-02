@@ -15,3 +15,11 @@ Presentation SHALL animate actual resolved outcomes, retain accessible controls 
 #### Scenario: Reduced motion
 - **WHEN** reduced motion is enabled
 - **THEN** transient 3D effects and interface entrance motion are disabled without suppressing authoritative outcomes.
+
+#### Scenario: Distinct resolved combat feedback
+- **WHEN** a visible outcome is a critical strike, blocked hit, parry, healing, summon, ranged strike, explosion, poison, soul damage, or Oracle phase transition
+- **THEN** the presentation selects a distinct finite cue, prioritizes important outcomes and renders at most four concurrent outcome bursts, independent of the authoritative action result.
+#### Scenario: Defeat, traversal and pointer safety
+- **WHEN** an encounter is removed or the player enters another room
+- **THEN** the presentation uses finite motion, transient effects do not intercept pointer input, and the renderer returns to its demand-driven idle state.
+- **AND** reduced motion suppresses these transitions without hiding game state or changing replay.
