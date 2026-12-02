@@ -54,3 +54,7 @@
 
 - [x] Add rules 21 gradual opening with guaranteed explosive and staged ranged introductions; preserve rules 20 replay.
 - [x] Verify ranged resolution and explosive environmental damage.
+
+- [x] Rules 22 midgame bridge and pressure limits; 300 matched campaigns, 1,080 generated midgame rooms, desktop/mobile opening checks.
+- [x] Improve urgent card glyph size, visible ranged damage and inspect explanations.
+- [ ] Human review of new rules and midgame/finale difficulty.

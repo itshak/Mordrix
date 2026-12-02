@@ -9,7 +9,7 @@ import {items,type Stats} from '../content/index.ts';
 export const botNames=['berserker','collector','survivor','tactician','strategist'] as const;
 export type BotName=typeof botNames[number];
 export type VisibleCard={id:string;kind:State['ring'][number]['kind']|'hidden';distance:number;direction:'left'|'right';ref?:string;hp?:number;attack?:number;armor?:number;speed?:number;blast?:number;poison?:number;piercing?:number;thorns?:number;phase?:boolean;neutral?:boolean;boss?:boolean;anchor?:boolean;intent?:string;opening?:number;available?:boolean;healing?:number;statChoice?:boolean;mark?:number};
-type Candidate={command:Command;card?:VisibleCard;upgrade?:number;healthAfter?:number;effect?:string;forecast?:Pick<Preview,'incoming'|'outgoing'|'projectedHp'|'lethalRisk'>};
+type Candidate={command:Command;card?:VisibleCard;upgrade?:number;statHealthDelta?:number;healthAfter?:number;effect?:string;forecast?:Pick<Preview,'incoming'|'outgoing'|'projectedHp'|'lethalRisk'>};
 export type Observation={hp:number;maxHp:number;souls:number;poison:number;shield:number;stats:Stats;depth:number;visit:number;visitType:string;cards:VisibleCard[];left:string;right:string;pending:boolean;ending:'dawn'|'dusk';candidates:Candidate[]};
 export type BotMemory={visit:number;actions:number;passes:number;lastPass?:'left'|'right';opened:Set<string>;seen:Map<string,number>};
 export const newMemory=():BotMemory=>({visit:-1,actions:0,passes:0,opened:new Set(),seen:new Map()});
@@ -48,7 +48,7 @@ export function observe(s:State,ending:'dawn'|'dusk',forecasts=false):Observatio
    const i=items.find(x=>x.id===command.item);if(i){out.upgrade=itemValue(i.id,s.rules)-itemValue(s.gear[i.slot],s.rules);out.healthAfter=equipmentHealth(s,i).hp;}
   }
   if(command.action==='stat-choose'&&card?.kind!=='hidden'){
-   const raw=s.ring.find(c=>c.id===command.id);if(raw?.statChoice){const option=statChoices(raw.statChoice,raw.statOptions,raw.statAmount).find(x=>x.id===command.item);out.upgrade=value(option?.delta??{});}
+   const raw=s.ring.find(c=>c.id===command.id);if(raw?.statChoice){const option=statChoices(raw.statChoice,raw.statOptions,raw.statAmount).find(x=>x.id===command.item);out.upgrade=value(option?.delta??{});out.statHealthDelta=option?.delta.health??0;}
   }
   if(command.action==='cast'||command.action==='read')out.effect=activeEffect(s.gear[command.id==='spellbook'?'spellbook':'scroll'],s.rules)?.effect;
   if(neutralState&&s.ring.length>1&&['attack','pass','take','stat-choose','cast','read','reward-choose'].includes(command.action)){
@@ -70,7 +70,7 @@ function estimatedCost(o:Observation,c:VisibleCard){
  const kill=hit>=(c.hp??Infinity);
  return {hit,cost:Math.max(0,(kill&&o.stats.speed>=(c.speed??0)?0:Math.max(0,(c.attack??0)-o.stats.armor)+(c.piercing??0)+(c.poison??0))+(kill?(c.blast??0):0)+(c.thorns??0)-o.shield)};
 }
-export function chooseBot(name:BotName,o:Observation,m:BotMemory):Command{
+export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2|3=3):Command{
  if(m.visit!==o.visit){m.visit=o.visit;m.actions=0;m.passes=0;m.lastPass=undefined;m.opened.clear();m.seen.clear();}
  const a=o.candidates,find=(action:Command['action'])=>a.find(c=>c.command.action===action),sorted=(arr:Candidate[],score:(c:Candidate)=>number)=>[...arr].sort((x,y)=>score(y)-score(x))[0];
  const primitive=name==='berserker'||name==='collector',strong=name==='tactician'||name==='strategist',strategist=name==='strategist';
@@ -145,7 +145,8 @@ export function chooseBot(name:BotName,o:Observation,m:BotMemory):Command{
      if(m.passes>=Math.max(14,o.cards.length*3)){
       const progress=a.find(c=>safe(c)&&c.card?.kind==='heal'&&c.command.action==='take')
        ??a.find(c=>safe(c)&&c.command.action==='reward-open')
-       ??a.find(c=>safe(c)&&c.command.action==='decline'&&c.card?.kind==='gear');
+       ??a.find(c=>safe(c)&&c.command.action==='decline'&&c.card?.kind==='gear')
+       ??(policyVersion>=3?sorted(upgrades.filter(c=>safe(c)&&o.hp+(c.statHealthDelta??0)>0),c=>c.upgrade??0):undefined);
       if(progress)chosen=progress;
      }
     }

@@ -86,3 +86,16 @@ export const learningFloors:readonly {foes:[number,number];pool:readonly BreedId
  {foes:[6,8],pool:['brute','venom','phaser','mantle','thorn','leech'],intro:'pulse'},
  {foes:[6,8],pool:['brute','spore','hive','phaser','pulse','thorn','shell'],intro:'sniper'},
 ];
+
+// A bridge into the advanced roster instead of a sudden all-elite stat jump.
+export const bridgeFloors:readonly {foes:[number,number];pool:readonly BreedId[];intro:BreedId}[]=[
+ {foes:[7,8],pool:['brute','venom','mantle','sniper','phaser','shell','lancer'],intro:'colossal'},
+ {foes:[7,9],pool:['brute','hunter','plague','mantle','sniper','phaser','shell','lancer'],intro:'furnace'},
+];
+// Multiple simultaneous autonomous sources can remove most HP without a melee
+// interaction. Limit their overlap in ordinary learning/bridge rooms only.
+export function pressureFamily(id:BreedId):'projectile'|'explosive'|'pulse'|undefined{
+ if(['archer','sniper'].includes(id))return 'projectile';
+ if(['bead','vessel','spore','hive','colossal','furnace'].includes(id))return 'explosive';
+ if(id==='pulse')return 'pulse';
+}

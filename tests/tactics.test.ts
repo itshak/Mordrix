@@ -233,3 +233,21 @@ test('rules 21 fuse arms, ticks, then explodes and damages adjacent creatures ev
  const tick=step('d');assert.equal(tick.state.ring.find(c=>c.id==='bead')?.countdown,1);
  const blast=step('c');assert.ok(blast.outcomes.some(e=>e.type==='death'&&e.target==='bead'));assert.ok(blast.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'&&e.source==='bead'&&e.target==='husk'));assert.ok(!blast.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'&&e.source==='bead'&&e.target==='player'));
 });
+
+
+import {pressureFamily} from '../packages/engine/dungeon-design.ts';
+test('rules 22 preserves opening and constrains autonomous pressure through the bridge',()=>{
+ for(const difficulty of ['story','normal','harsh'] as const)for(let seed=0;seed<60;seed++){
+  const config={difficulty,light:'emberlight' as const,mode:'campaign' as const,modifiers:[],unlocks:[]};
+  const old=start(seed,21,config),now=start(seed,22,config);
+  assert.deepEqual(now.ring,old.ring);assert.deepEqual(restore(JSON.stringify(now)),now);
+  for(let depth=6;depth<=11;depth++){
+   const s={...now,room:depth,campaign:{...now.campaign!,visit:{id:depth,depth,type:'core' as const}}};generateCampaign(s);
+   const foes=s.ring.filter(c=>c.kind==='enemy');const families=foes.map(c=>pressureFamily(c.breed!));
+   assert.ok(families.filter(f=>f==='projectile').length<=2);assert.ok(families.filter(f=>f==='explosive').length<=2);assert.ok(families.filter(f=>f==='pulse').length<=1);
+   if(depth===10)assert.ok(foes.some(c=>c.breed==='colossal')&&foes.length<=8);
+   if(depth===11)assert.ok(foes.some(c=>c.breed==='furnace')&&foes.length<=9);
+   assert.equal(new Set(s.ring.map(c=>c.id)).size,s.ring.length);
+  }
+ }
+});

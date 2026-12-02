@@ -1,4 +1,4 @@
-import {breeds,bandFor,learningFloors,extraPaths,extraNames,pathRules,baseBreed,type BreedId} from './dungeon-design.ts';
+import {breeds,bandFor,learningFloors,bridgeFloors,pressureFamily,extraPaths,extraNames,pathRules,baseBreed,type BreedId} from './dungeon-design.ts';
 import {type EliteKind,eliteTitles} from './reference-effects.ts';
 import {primaryStats,type PrimaryStat} from './builds.ts';
 import {depthCount,scaledEnemyHp,hasModifier,effectiveEnemy} from './modes.ts';
@@ -58,13 +58,25 @@ export function generateCampaign(s:State){
  const paths=()=>[...normalPaths.filter(p=>depth>=2||['rest','pilgrim','altar','ambush'].includes(p)),...extraPaths.filter(p=>depth>=pathRules[p].min&&depth<=pathRules[p].max)].filter(p=>!gradual||depth>=(delayedPaths[p]??0));
  const populate=(pool:readonly BreedId[],count:number)=>Array.from({length:count},()=>specimen(pick(pool)));
  if(s.rules>=18&&visit.type==='core'&&(depth<depthCount(s)-1||s.config?.mode==='daily')){
-  const lesson=gradual?learningFloors[depth]:undefined;
+  const bridge=s.rules>=22&&gradual;
+  const lesson=gradual?(learningFloors[depth]??(bridge?bridgeFloors[depth-10]:undefined)):undefined;
   const band=lesson??bandFor(depth),count=band.foes[0]+Math.floor(random()*(band.foes[1]-band.foes[0]+1));
   const monsters=populate(band.pool,count-1);
   // At least one deliberate threat from the current tier; no random empty combat room.
   monsters.push(specimen(lesson?.intro??(depth<2?'hound':depth<6?'triad':depth<10?'brute':'hunter')));
   if(s.rules>=20&&!lesson){const required:BreedId[]=depth===0?['bead']:depth===1?['vessel']:depth===2?['archer']:depth===3?['rage']:depth===4?['spore']:depth===5?['latch']:depth===6?['mantle']:depth===7?['phaser']:depth===8?['pulse']:depth===9?['venom']:depth===10?['sniper']:['phaser','colossal'];
    required.forEach((id,j)=>{if(!monsters.some(c=>c.breed===id))monsters[j]=specimen(id)})}
+
+  if(bridge&&depth>=6&&depth<=11){
+   // Reserve the focal monster first, then limit passive pressure in its escorts.
+   const counts={projectile:0,explosive:0,pulse:0};
+   for(let j=monsters.length-1;j>=0;j--){
+    const family=pressureFamily(monsters[j].breed!);if(!family)continue;
+    if(++counts[family]>(family==='pulse'?1:2)){
+     const old=monsters[j];const replacement=specimen(depth<8?'triad':'brute');monsters[j]={...replacement,id:old.id};
+    }
+   }
+  }
 
   const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
   if(depth===0){if(gradual)rewards.pop();rewards.push(gear('weapon'));}

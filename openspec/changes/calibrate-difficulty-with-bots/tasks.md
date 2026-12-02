@@ -6,3 +6,5 @@
 
 - [x] Resolve the v1 stalled pursuit, preserve the baseline, and add a targeted regression test.
 - [x] Evaluate v2 on a fresh independent cohort before gameplay tuning (150 campaigns, zero stalls).
+
+- [x] Preserve bot policy v2, add v3 unfavorable-shrine pursuit escape and regression test.

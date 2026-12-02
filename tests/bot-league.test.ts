@@ -62,3 +62,15 @@ test('exhausted pursuit of a ranged elite behind a locked gate consumes a potion
  const m=newMemory();m.visit=o.visit;m.actions=60;m.passes=20;
  assert.equal(chooseBot('tactician',fixture,m).action,'take');
 });
+
+
+test('exhausted locked gate pursuit can consume an unfavorable but nonlethal shrine',()=>{
+ const o=observe(start(1,22),'dawn');
+ const enemy={id:'elite',kind:'enemy' as const,distance:1,direction:'right' as const,hp:9,boss:true};
+ const shrine={id:'shrine',kind:'shrine' as const,distance:0,direction:'right' as const,statChoice:true};
+ const gate={id:'gate',kind:'exit' as const,distance:0,direction:'left' as const};
+ const fixture={...o,hp:10,visitType:'dawn',cards:[enemy,shrine,gate],left:gate.id,right:shrine.id,candidates:[{command:{id:shrine.id,action:'pass' as const},card:shrine},{command:{id:gate.id,action:'pass' as const},card:gate},{command:{id:shrine.id,action:'stat-choose' as const,item:'speed'},card:shrine,upgrade:-2,statHealthDelta:0},{command:{id:shrine.id,action:'stat-choose' as const,item:'health'},card:shrine,upgrade:-1,statHealthDelta:-10}]};
+ const memory=()=>{const m=newMemory();m.visit=o.visit;m.actions=90;m.passes=20;return m};
+ assert.equal(chooseBot('tactician',fixture,memory(),2).action,'pass');
+ assert.deepEqual(chooseBot('tactician',fixture,memory(),3),{id:'shrine',action:'stat-choose',item:'speed'});
+});
