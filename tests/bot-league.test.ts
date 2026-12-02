@@ -51,3 +51,14 @@ test('a full-health final potion does not stall a side visit',()=>{
  const fixture={...o,hp:o.maxHp,visitType:'merchant',cards:[potion],left:potion.id,right:potion.id,candidates:[{command:{id:potion.id,action:'pass' as const},card:potion},{command:{id:potion.id,action:'take' as const},card:potion}]};
  for(const bot of botNames)assert.equal(chooseBot(bot,fixture,newMemory()).action,'take',bot);
 });
+
+
+test('exhausted pursuit of a ranged elite behind a locked gate consumes a potion instead of circling',()=>{
+ const o=observe(start(1,20),'dawn');
+ const enemy={id:'elite',kind:'enemy' as const,distance:1,direction:'right' as const,hp:11,boss:true};
+ const heal={id:'heal',kind:'heal' as const,distance:0,direction:'right' as const,healing:3};
+ const gate={id:'gate',kind:'exit' as const,distance:0,direction:'left' as const};
+ const fixture={...o,hp:o.maxHp,visitType:'dawn',cards:[enemy,heal,gate],left:gate.id,right:heal.id,candidates:[{command:{id:heal.id,action:'pass' as const},card:heal},{command:{id:heal.id,action:'take' as const},card:heal},{command:{id:gate.id,action:'pass' as const},card:gate}]};
+ const m=newMemory();m.visit=o.visit;m.actions=60;m.passes=20;
+ assert.equal(chooseBot('tactician',fixture,m).action,'take');
+});

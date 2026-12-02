@@ -40,3 +40,8 @@ Optional `BOT_NAME` and `BOT_DIFFICULTY` filters. Reports under reports/bot-leag
 
 ## Next
 Review with owner, compare early enemy damage, loot access, health economy, elite/finale damage and avoidable-death frequencies. Make one versioned balance change at a time, compare paired outcomes on new seeds, and confirm with actual human playtests. Do not change historical rules-20 replay semantics.
+
+## v2 pursuit refinement
+The frozen v1 baseline remains unchanged. A prolonged chase of an evasive elite at a locked gate now allows a visible potion, reward opening, or gear decline to shorten the ring after the movement budget is exhausted. Seed 2415085369 now wins in 491 actions (165 passes), versus a 1,200-action stall (933 passes). On the same 40 Story tactician seeds, wins changed from 27 to 25, losses from 12 to 15, and stalls from 1 to 0. This is a correctness/termination improvement, not evidence of higher skill. Rules 20 were not modified. New reports use bot-league-v2-* and a fresh validation cohort begins at seed index 200001.
+
+Fresh validation: 150 campaigns (10 seeds × five profiles × three difficulty levels), zero stalls. Story wins 1/0/3/5/9, Normal 0/0/0/5/4, Harsh 0/0/0/0/1, in profile order. The small sample is not sufficient to rank tactician vs strategist; no game difficulty changes. Full aggregate data retained in BOT-CALIBRATION-v2.json. The standard npm test and coverage scripts now include the bot tests.

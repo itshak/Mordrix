@@ -98,3 +98,7 @@
 .visual-first-inspection .forecast-order{font-size:.85rem;color:#f1d9ad}
 
 .visual-first-reward .offer-name .rarity-pips{display:flex;gap:3px;line-height:1;font-size:.5em;color:#4e321b;margin:3px 0 0}
+
+/* Keep inaccessible encounters legible without implying every distant card is locked. */
+.visual-first .encounter-unavailable{display:inline-flex;align-items:center;min-height:24px;color:#e5d1ac}
+.visual-first .encounter-unavailable .visual-glyph svg{width:1.35em;height:1.35em}

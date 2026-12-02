@@ -137,7 +137,18 @@ export function chooseBot(name:BotName,o:Observation,m:BotMemory):Command{
     // In a side room without an exit, consume the remaining interactions.
     // On a locked core/finale gate, use the nearest remaining hostile.
     if(exhausted&&!gate){const progress=a.find(c=>['take','stat-choose','reward-open','decline'].includes(c.command.action));if(progress)chosen=progress;else if(enemies.length&&!attacks.length)chosen=walk(o,[...enemies].sort((x,y)=>x.distance-y.distance)[0],m);}
-    if(exhausted&&gate&&!exit&&enemies.length&&!attacks.length)chosen=walk(o,[...enemies].sort((x,y)=>x.distance-y.distance)[0],m);
+    if(exhausted&&gate&&!exit&&enemies.length&&!attacks.length){
+     chosen=walk(o,[...enemies].sort((x,y)=>x.distance-y.distance)[0],m);
+     // An evasive ranged elite can maintain a constant offset indefinitely.
+     // After a full movement budget, shrink the ring using visible legal
+     // interactions rather than chasing the same target forever.
+     if(m.passes>=Math.max(14,o.cards.length*3)){
+      const progress=a.find(c=>safe(c)&&c.card?.kind==='heal'&&c.command.action==='take')
+       ??a.find(c=>safe(c)&&c.command.action==='reward-open')
+       ??a.find(c=>safe(c)&&c.command.action==='decline'&&c.card?.kind==='gear');
+      if(progress)chosen=progress;
+     }
+    }
    }
   }
  }

@@ -33,11 +33,11 @@ jobs:
         env:
           BOT_DIFFICULTY: ${{ matrix.difficulty }}
           BOT_SEEDS: ${{ github.event_name == 'schedule' && '100' || '40' }}
-      - name: Independent holdout cohort
+      - name: Independent v2 validation cohort
         run: node --experimental-strip-types scripts/bot-league.ts
         env:
           BOT_DIFFICULTY: ${{ matrix.difficulty }}
-          BOT_COHORT: holdout
+          BOT_COHORT: validation
           BOT_SEEDS: ${{ github.event_name == 'schedule' && '100' || '20' }}
       - name: Publish study summary
         if: always()
