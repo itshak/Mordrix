@@ -9,6 +9,7 @@ function walk(seed:number,steps:number,ending:'dawn'|'dusk'='dawn'){
 }
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
+ {name:'10-gradual-opening',state:start(1,21),kind:'ring'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},
  {name:'04-legendary-merchant',state:walk(1,272),kind:'reward'},
@@ -28,9 +29,9 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  if(fixture.kind==='summary')expect(state.status).not.toBe('playing');
  if(fixture.kind==='reward')expect(state.reward&&!state.reward.closed).toBeTruthy();
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v'+JSON.parse(raw).rules,raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto(fixture.state.rules===21?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
  if(fixture.kind==='ring'||fixture.kind==='inspect'){
   const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
@@ -82,5 +83,5 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
   const chosen=legal(state).find(c=>c.action==='reward-choose');expect(chosen).toBeDefined();
  }
  expect(errors).toEqual([]);
- expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v20')!))).toEqual(JSON.parse(JSON.stringify(state)));
+ expect(await page.evaluate(rules=>JSON.parse(localStorage.getItem('mordrix-save-v'+rules)!),state.rules)).toEqual(JSON.parse(JSON.stringify(state)));
 });

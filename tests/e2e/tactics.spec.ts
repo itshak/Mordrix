@@ -5,7 +5,7 @@ const initial=start(1,20);
 test('latest tactical rules default, explicit historical save, read-only enemy inspection',async({page})=>{
  const old=start(42,19);
  await page.addInitScript(({current,old})=>{if(!localStorage.getItem('mordrix-save-v20'))localStorage.setItem('mordrix-save-v20',current);if(!localStorage.getItem('mordrix-save-v19'))localStorage.setItem('mordrix-save-v19',old);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},{current:JSON.stringify(initial),old:JSON.stringify(old)});
- await page.goto('/');
+ await page.goto('/?rules=20');
  await expect(page.getByText('TACTICAL RULES 20',{exact:true})).toBeVisible();
  const idx=initial.ring.findIndex(c=>c.breed==='bead');
  await page.locator('.ringlist button').nth(idx).click();
@@ -20,7 +20,7 @@ for(const reduced of [false,true])test('reward entrance motion is optional and t
  const opened=transition(initial,policy(initial)).state;
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(opened),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/');
+ await page.goto('/?rules=20');
  const dialog=page.locator('.reward-scene');await expect(dialog).toBeVisible();
  const pair=dialog.locator('.reward-pair').first();
  expect(await pair.evaluate(el=>getComputedStyle(el).animationName)).toBe(reduced?'none':'reveal-relic');
@@ -38,7 +38,7 @@ for(const reduced of [false,true])test('real explosion outcome effect settles wi
  const expected=transition(state,cmd);expect(expected.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion')).toBe(true);
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
@@ -56,7 +56,7 @@ for(const reduced of [false,true])test('real explosion outcome effect settles wi
 test('tactical HUD remains within viewport with separate mobile controls and one visible location',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'Visual layout check');
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  await expect(page.locator('canvas')).toBeVisible();
  await expect(page.locator('.arena-preview')).toBeVisible();
  const geometry=await page.evaluate(()=>{const box=(s:string)=>{const r=document.querySelector(s)!.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
@@ -79,7 +79,7 @@ test('actual ranged action plays the distinct tactical cue only after input',asy
   localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:true,ambience:false,effectsVolume:.65,ambienceVolume:.28}));
   const durations:number[]=[];(window as unknown as {durations:number[]}).durations=durations;const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){start.apply(this,args);durations.push(this.buffer?.duration??0)};
  },JSON.stringify(state));
- await page.goto('/');
+ await page.goto('/?rules=20');
  const durations=()=>page.evaluate(()=>(window as unknown as {durations:number[]}).durations);
  expect(await durations()).toEqual([]);
  await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
@@ -95,7 +95,7 @@ test.describe('special interaction paintings',()=>{
   expect(idx).toBeGreaterThanOrEqual(0);
   await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
   const inspect=async()=>{await page.locator('.ringlist button').nth(idx).click();await page.getByRole('button',{name:'Inspect card',exact:true}).click()};
-  await page.goto('/');await inspect();
+  await page.goto('/?rules=20');await inspect();
   await expect(page.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/specials\/large-heal\.webp/);
   await page.keyboard.press('Escape');
   await page.route('**/art/painted/specials/large-heal.webp',r=>r.abort());
@@ -107,7 +107,7 @@ test.describe('special interaction paintings',()=>{
   test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL profile');
   await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
   const loaded=page.waitForResponse(r=>r.url().endsWith('/art/painted/specials/large-heal.webp')&&r.ok(),{timeout:30000});
-  await page.goto('/?renderDiagnostics=1');await loaded;
+  await page.goto('/?rules=20&renderDiagnostics=1');await loaded;
   await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
  });
 });
@@ -119,7 +119,7 @@ test.describe('painted side-route gates',()=>{
   expect(idx).toBeGreaterThanOrEqual(0);
   await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(initial));
   const inspect=async()=>{await page.locator('.ringlist button').nth(idx).click();await page.getByRole('button',{name:'Inspect card',exact:true}).click()};
-  await page.goto('/');await inspect();
+  await page.goto('/?rules=20');await inspect();
   const dialog=page.locator('.inspect-scene');
   await expect(dialog.locator('.inspect-portrait img')).toHaveAttribute('src',/painted\/specials\/gate-pilgrim\.webp/);
   await expect(dialog).toContainText('neutral blessing');
@@ -133,7 +133,7 @@ test.describe('painted side-route gates',()=>{
   test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL profile');
   await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
   const loaded=page.waitForResponse(r=>r.url().endsWith('/art/painted/specials/gate-pilgrim.webp')&&r.ok(),{timeout:30000});
-  await page.goto('/?renderDiagnostics=1');await loaded;
+  await page.goto('/?rules=20&renderDiagnostics=1');await loaded;
   await expect(page.locator('canvas[data-renderer="three-webgl"]')).toHaveAttribute('data-artwork-count',String(initial.ring.length),{timeout:30000});
  });
 });
@@ -144,7 +144,7 @@ for(const ending of ['dawn','dusk'] as const)test('actual finale has distinct ar
  for(let i=0;i<600&&state.status==='playing'&&state.campaign?.visit.type!==ending;i++)state=transition(state,dungeonPolicy(state,false,ending)).state;
  expect(state.campaign?.visit.type).toBe(ending);
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-scene-theme',ending);
  await expect(canvas).toHaveAttribute('data-finale-architecture',ending);
@@ -163,7 +163,7 @@ for(const reduced of [false,true])test('Oracle phase animation and exact marked 
  expect(boss.bossCharge).toBe(2);
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
@@ -184,7 +184,7 @@ for(const [kind,step] of [['heal',5],['critical',46],['guard',181],['summon',126
  const cmd=dungeonPolicy(state),expected=transition(state,cmd);
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}))},JSON.stringify(state));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
@@ -206,7 +206,7 @@ for(const reduced of [false,true])test('room arrival does not delay legal action
  expect(cmd.action).toBe('exit');
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/');
+ await page.goto('/?rules=20');
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
  const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
  await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
@@ -224,7 +224,7 @@ for(const [kind,step,reduced] of [['lunge',4,false],['advance',12,false],['arm',
  const cmd=dungeonPolicy(state),expected=transition(state,cmd);
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=20&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Show detailed action controls'}).click();
@@ -250,7 +250,7 @@ for(const reduced of [false,true])test('legendary discovery is immediately actio
  const opened=transition(s,dungeonPolicy(s)).state;expect(opened.reward?.rarity).toBe('legendary');
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(opened),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/');
+ await page.goto('/?rules=20');
  const dialog=page.locator('.reward-scene.discovery-legendary');await expect(dialog).toBeVisible();
  const halo=dialog.locator('.discovery-halo');expect(await halo.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
  if(reduced)await expect(halo).toBeHidden();
@@ -273,7 +273,7 @@ test('regional ambience switches on a resolved exit and mute stops both loops',a
   AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){if(this.loop)log.starts.push(this.buffer?.getChannelData(0)[1234]??0);start.apply(this,args)};
   AudioBufferSourceNode.prototype.stop=function(...args:Parameters<typeof stop>){if(this.loop)log.stops++;stop.apply(this,args)};
  },JSON.stringify(s));
- await page.goto('/');
+ await page.goto('/?rules=20');
  const log=()=>page.evaluate(()=>(window as unknown as {ambientLog:{starts:number[];stops:number}}).ambientLog);
  expect((await log()).starts).toEqual([]);
  await page.getByRole('button',{name:/Settings/}).click();
@@ -295,7 +295,7 @@ test('regional ambience switches on a resolved exit and mute stops both loops',a
 test('visual-first HUD and persistent detailed labels preserve the run',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL visual interface');
  await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v20'))localStorage.setItem('mordrix-save-v20',raw);if(!localStorage.getItem('mordrix-display-v1'))localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(initial));
- await page.goto('/');
+ await page.goto('/?rules=20');
  await expect(page.locator('main.visual-first')).toBeVisible();
  await expect(page.locator('.stat-token small').first()).toBeHidden();
  await expect(page.locator('.status-glyphs .visual-glyph')).toHaveCount(3);
@@ -317,7 +317,7 @@ test('visual relic inspection is independent of purchase and accessible for unav
  let state=start(1,20);for(let i=0;i<272;i++)state=transition(state,dungeonPolicy(state)).state;
  expect(state.reward?.rarity).toBe('legendary');
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/');
+ await page.goto('/?rules=20');
  const dialog=page.locator('.visual-first-reward');await expect(dialog).toBeVisible();
  await expect(dialog.getByRole('button',{name:'Buy Eclipse Lamp',exact:true})).toBeDisabled();
  await dialog.getByRole('button',{name:'Inspect Eclipse Lamp',exact:true}).click();
@@ -338,7 +338,7 @@ test('visual ending keeps full statistics on demand',async({page},info)=>{
  let state=start(1,20);for(let i=0;i<1000&&state.status==='playing';i++)state=transition(state,dungeonPolicy(state)).state;
  expect(state.status).toBe('won');
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v20',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/');
+ await page.goto('/?rules=20');
  await expect(page.locator('.visual-first-summary')).toBeVisible();
  await expect(page.getByRole('heading',{name:'Run statistics'})).toBeHidden();
  await expect(page.locator('.summary-equipment .summary-slot')).toHaveCount(15);

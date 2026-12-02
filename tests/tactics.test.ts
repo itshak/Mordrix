@@ -201,3 +201,35 @@ test('every current relic effect has an explicit glyph recipe and valid artwork'
  assert.deepEqual(effectRecipes(glyphItems.find(i=>i.id==='spore-weave')!)[0].map(t=>t.key),['kill','adjacent','poison']);
  assert.ok(effectRecipes(glyphItems.find(i=>i.id==='shatter-script')!)[0].some(t=>t.key==='soulDamage'));
 });
+
+
+test('rules 21 starts with two families and guarantees gradual core introductions across seeds and modes',()=>{
+ const expected=['bead','vessel','archer','venom','latch','rage','mantle','phaser','pulse','sniper'];
+ for(const difficulty of ['story','normal','harsh'] as const)for(let seed=0;seed<40;seed++){
+  const opening=start(seed,21,{difficulty,light:'emberlight',mode:'campaign',modifiers:[],unlocks:[]});
+  const foes=opening.ring.filter(c=>c.kind==='enemy');
+  assert.deepEqual(foes.map(c=>c.breed).sort(),['bead','husk','husk','husk']);
+  assert.equal(opening.ring[2].breed,'bead');assert.equal(opening.ring[3].kind,'heal');
+  assert.equal(opening.ring[0].kind,'gear');assert.equal(opening.ring.filter(c=>c.kind==='heal').length,2);
+  assert.equal(opening.ring.filter(c=>c.freeReward).length,2);assert.deepEqual(restore(JSON.stringify(opening)),opening);
+  for(let depth=1;depth<expected.length;depth++){
+   const s={...opening,room:depth,campaign:{...opening.campaign!,visit:{id:depth,depth,type:'core' as const}}};generateCampaign(s);
+   assert.ok(s.ring.some(c=>c.breed===expected[depth]),String(depth));
+   if(depth<2)assert.ok(s.ring.filter(c=>c.kind==='enemy').every(c=>['husk','hound','bead','vessel'].includes(c.breed!)));
+  }
+ }
+});
+test('rules 21 archer hits from one intervening card, sniper from two; neither shoots in melee',()=>{
+ const s={...fixture([heal('a'),foe('archer'),heal('b'),heal('c')]),rules:21 as const};
+ const result=transition(s,{id:'c',action:'pass'});assert.ok(result.outcomes.some(e=>e.type==='damage'&&e.kind==='ranged'&&e.source==='archer'&&e.target==='player'||e.type==='reaction'&&e.kind==='dodge'&&e.source==='archer'));
+ for(const b of ['archer','sniper'] as const){const far={...fixture([heal('a'),heal('b'),foe(b),heal('c'),heal('d'),heal('e')]),rules:21 as const};assert.equal(nextEnemyIntent(far,far.ring[2],1)?.kind,b==='archer'?'wait':'ranged');const front={...fixture([foe(b),heal('a'),heal('b')]),rules:21 as const};assert.equal(nextEnemyIntent(front,front.ring[0],1)?.kind,'wait');}
+});
+test('rules 21 fuse arms, ticks, then explodes and damages adjacent creatures even when the player escapes',()=>{
+ let s:State={...fixture([foe('bead'),foe('husk'),heal('a'),heal('b'),heal('c'),heal('d')]),rules:21 as const};
+ const step=(id:string)=>{const r=transition(s,{id,action:'pass'});assert.ok(r.accepted);s=r.state;return r;};
+ step('d'); // player moves away; pursue or arm depending on geometry
+ // Controlled armed fixture proves the full countdown and environmental blast.
+ s={...fixture([{...foe('bead'),countdown:2},foe('husk'),heal('a'),heal('b'),heal('c'),heal('d')]),rules:21 as const};
+ const tick=step('d');assert.equal(tick.state.ring.find(c=>c.id==='bead')?.countdown,1);
+ const blast=step('c');assert.ok(blast.outcomes.some(e=>e.type==='death'&&e.target==='bead'));assert.ok(blast.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'&&e.source==='bead'&&e.target==='husk'));assert.ok(!blast.outcomes.some(e=>e.type==='damage'&&e.kind==='explosion'&&e.source==='bead'&&e.target==='player'));
+});

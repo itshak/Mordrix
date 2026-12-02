@@ -1,4 +1,4 @@
-import {breeds,bandFor,extraPaths,extraNames,pathRules,baseBreed,type BreedId} from './dungeon-design.ts';
+import {breeds,bandFor,learningFloors,extraPaths,extraNames,pathRules,baseBreed,type BreedId} from './dungeon-design.ts';
 import {type EliteKind,eliteTitles} from './reference-effects.ts';
 import {primaryStats,type PrimaryStat} from './builds.ts';
 import {depthCount,scaledEnemyHp,hasModifier,effectiveEnemy} from './modes.ts';
@@ -53,18 +53,21 @@ export function generateCampaign(s:State){
  const tiers:RewardRarity[]=['common','rare','epic','legendary'];
  const higher=tiers[Math.min(3,tiers.indexOf(tier)+1)];
  const normalPaths:OptionalTemplate[]=['rest','crucible','pilgrim','altar','curse','ambush','hoard','forge'];
- const paths=()=>[...normalPaths.filter(p=>depth>=2||['rest','pilgrim','altar','ambush'].includes(p)),...extraPaths.filter(p=>depth>=pathRules[p].min&&depth<=pathRules[p].max)];
+ const gradual=s.rules>=21&&s.config?.mode!=='daily';
+ const delayedPaths:Partial<Record<OptionalTemplate,number>>={ambush:2,crucible:3,curse:4,volatile:1,maneuver:1,aggression:5,patience:10,separation:4,overwhelm:9,reckless:6,quick:10,positioned:8,chaos:9,instability:8,chills:10};
+ const paths=()=>[...normalPaths.filter(p=>depth>=2||['rest','pilgrim','altar','ambush'].includes(p)),...extraPaths.filter(p=>depth>=pathRules[p].min&&depth<=pathRules[p].max)].filter(p=>!gradual||depth>=(delayedPaths[p]??0));
  const populate=(pool:readonly BreedId[],count:number)=>Array.from({length:count},()=>specimen(pick(pool)));
  if(s.rules>=18&&visit.type==='core'&&(depth<depthCount(s)-1||s.config?.mode==='daily')){
-  const band=bandFor(depth),count=band.foes[0]+Math.floor(random()*(band.foes[1]-band.foes[0]+1));
+  const lesson=gradual?learningFloors[depth]:undefined;
+  const band=lesson??bandFor(depth),count=band.foes[0]+Math.floor(random()*(band.foes[1]-band.foes[0]+1));
   const monsters=populate(band.pool,count-1);
   // At least one deliberate threat from the current tier; no random empty combat room.
-  monsters.push(specimen(depth<2?'hound':depth<6?'triad':depth<10?'brute':'hunter'));
-  if(s.rules>=20){const required:BreedId[]=depth===0?['bead']:depth===1?['vessel']:depth===2?['archer']:depth===3?['rage']:depth===4?['spore']:depth===5?['latch']:depth===6?['mantle']:depth===7?['phaser']:depth===8?['pulse']:depth===9?['venom']:depth===10?['sniper']:['phaser','colossal'];
+  monsters.push(specimen(lesson?.intro??(depth<2?'hound':depth<6?'triad':depth<10?'brute':'hunter')));
+  if(s.rules>=20&&!lesson){const required:BreedId[]=depth===0?['bead']:depth===1?['vessel']:depth===2?['archer']:depth===3?['rage']:depth===4?['spore']:depth===5?['latch']:depth===6?['mantle']:depth===7?['phaser']:depth===8?['pulse']:depth===9?['venom']:depth===10?['sniper']:['phaser','colossal'];
    required.forEach((id,j)=>{if(!monsters.some(c=>c.breed===id))monsters[j]=specimen(id)})}
 
   const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
-  if(depth===0)rewards.push(gear('weapon'));
+  if(depth===0){if(gradual)rewards.pop();rewards.push(gear('weapon'));}
   else if(depth<5)rewards.push(gear(equipment[(depth+1)%equipment.length]));
   else rewards.push(reward(random()<.4?higher:tier,random()<.3));
   if(depth>=9)rewards.push(reward(higher,random()<.2));
@@ -76,9 +79,9 @@ export function generateCampaign(s:State){
   if(depth>=3)resources.push(altar(depth>=10?'specialist':'standard'));
   if(depth>=4)resources.push(card('shrine','shuffle'));
   if(depth>=7)resources.push(card('curse'));
-  const chosen=shuffle(paths()).slice(0,depth===0?1:random()<.48?2:1);
+  const chosen=shuffle(gradual&&depth<2?paths().filter(p=>['rest','pilgrim','altar','crossroads','fountain','wishful','volatile'].includes(p)):paths()).slice(0,depth===0?1:random()<.48?2:1);
   ring=shuffle([...monsters,...rewards,...resources,exit(),...chosen.map(exit)]);
-  if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&!c.options);[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];}
+  if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&!c.options);[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];if(gradual){const bead=ring.findIndex(c=>c.breed==='bead');[ring[2],ring[bead]]=[ring[bead],ring[2]];const heal=ring.findIndex(c=>c.kind==='heal');[ring[3],ring[heal]]=[ring[heal],ring[3]];}}
  }else if(s.rules>=18&&extraPaths.includes(visit.type as typeof extraPaths[number])){
   const kind=visit.type as typeof extraPaths[number],spec=pathRules[kind];
   const foes=spec.foes.map(id=>specimen(depth>=10&&id==='bead'?'colossal':depth>=10&&id==='vessel'?'furnace':depth>=10&&id==='archer'?'sniper':id));
@@ -90,7 +93,7 @@ export function generateCampaign(s:State){
   else if(kind==='patience')ring=[card('heal'),...loot.slice(0,2),foes[0],exit(),foes[1],...loot.slice(2),altar()];
   else ring=shuffle([...foes,...loot,card('heal'),altar(),...(spec.foes.length?[card('shrine','shuffle')]:[]),exit()]);
  }else if(s.rules>=18&&['ambush','crucible','curse'].includes(visit.type)){
-  const pool=bandFor(depth).pool;
+  const pool=gradual&&learningFloors[depth]?[...learningFloors[depth].pool,learningFloors[depth].intro]:bandFor(depth).pool;
   ring=shuffle([...populate(pool,visit.type==='curse'?4:5),reward(higher,true),reward(tier),card('heal'),altar(),exit(),...(visit.type==='curse'?[card('hazard','grave'),card('hazard','grave'),card('hazard','grave')]:[])]);
  }else switch(visit.type){
   case 'core':

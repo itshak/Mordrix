@@ -20,6 +20,9 @@ export function tacticalTelegraph(s:State,c:Card):Telegraph|undefined{
  if(i.kind==='ranged')return make('➶','Shot · '+i.amount,'#ffbc91',true);
  if(i.kind==='pulse')return make('◎','Soul pulse · '+i.amount,'#d2b9ff',true);
  if(i.kind==='periodic-strike')return make('⚔','Strikes next','#ffbc91',true);
+ if(s.rules>=21&&['bead','colossal','spore'].includes(c.breed??'')&&i.kind==='move')return make('✹','Explosive pursuer','#ffcb91');
+ if(s.rules>=21&&['archer','sniper'].includes(c.breed??'')&&i.kind==='wait')return make('➶',i.reason,'#e6d2ad');
+ if(s.rules>=21&&['vessel','furnace'].includes(c.breed??''))return make('✹','Explodes on death','#ffcb91');
  if(i.kind==='move')return make('➤',i.reason==='flee'?'Fleeing':i.reason==='teleport'?'Teleporting':'Advancing','#e6d2ad');
  if(i.kind==='block')return make('⬟','Blocks passage','#d5c9b5');
  if(i.kind==='stance')return make('◐',c.guarded?'Guarded':'Exposed','#c7d9e5');

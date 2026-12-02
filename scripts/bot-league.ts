@@ -9,6 +9,7 @@ if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','val
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
+const rules=process.env.BOT_RULES==='20'?20:21;
 const cap=1200;
 const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;
 const seedFor=(i:number)=>Math.imul(base+i+1,2654435761)>>>0;
@@ -18,7 +19,7 @@ for(const difficulty of levels)for(const bot of names){
  const causes:Record<string,number>={},deathDepth:Record<string,number>={},endings={dawn:{runs:0,wins:0},dusk:{runs:0,wins:0}};
  for(let i=0;i<count;i++){
   const seed=seedFor(i),ending=i%2===0?'dawn':'dusk',config={...defaultConfig,difficulty,unlocks:i%4<2?[...unlockGroups]:[]};
-  let s=start(seed,20,config);const memory=newMemory();let k=0,p=0,g=0,dmg=0,h=0,earned=0,lastCause='';
+  let s=start(seed,rules,config);const memory=newMemory();let k=0,p=0,g=0,dmg=0,h=0,earned=0,lastCause='';
   for(let n=0;n<cap&&s.status==='playing';n++){
    const o=observe(s,ending,bot==='strategist'),cmd=chooseBot(bot,o,memory);
    const r=transition(s,cmd);if(!r.accepted)throw Error('Illegal bot action '+bot+' '+seed+' '+JSON.stringify(cmd));
@@ -42,8 +43,8 @@ for(const difficulty of levels)for(const bot of names){
  const row={bot,difficulty,runs:count,wins,losses:count-wins-stalls,stalls,winRate:wins/count,meanDepth:depth/count,meanActions:actions/count,meanKills:kills/count,meanPasses:passes/count,meanAcquisitions:gear/count,meanDamage:damage/count,meanHealing:healing/count,meanKillSouls:souls/count,endings,causes,deathDepth};
  rows.push(row);console.log(JSON.stringify(row));
 }
-const stem='reports/bot-league-v2-'+cohort+(process.env.BOT_NAME?'-'+process.env.BOT_NAME:'')+(process.env.BOT_DIFFICULTY?'-'+process.env.BOT_DIFFICULTY:'');
-mkdirSync(stem,{recursive:true});writeFileSync(stem+'/report.json',JSON.stringify({rules:20,policyVersion:2,cohort,count,cap,rows,runs},null,2));
+const stem='reports/bot-league-v2-rules'+rules+'-'+cohort+(process.env.BOT_NAME?'-'+process.env.BOT_NAME:'')+(process.env.BOT_DIFFICULTY?'-'+process.env.BOT_DIFFICULTY:'');
+mkdirSync(stem,{recursive:true});writeFileSync(stem+'/report.json',JSON.stringify({rules,policyVersion:2,cohort,count,cap,rows,runs},null,2));
 for(const [name,state] of Object.entries(examples))writeFileSync(stem+'/'+name+'.json',JSON.stringify(state));
 const md=['# Bot league — '+cohort,'','| Bot | Difficulty | Wins | Losses | Stalls | Mean depth | Kills/run | Acquisitions/run |','|---|---|---:|---:|---:|---:|---:|---:|',...rows.map(r=>'| '+r.bot+' | '+r.difficulty+' | '+r.wins+'/'+count+' | '+r.losses+' | '+r.stalls+' | '+Number(r.meanDepth).toFixed(2)+' | '+Number(r.meanKills).toFixed(1)+' | '+Number(r.meanAcquisitions).toFixed(1)+' |'),'','Stalls are not losses. Fixed matched seeds, alternating endings, paired unlock cohorts. Research only; no target win rates enforced.'].join('\n');
 writeFileSync(stem+'/summary.md',md+'\n');

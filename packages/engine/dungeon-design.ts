@@ -72,3 +72,17 @@ export const pathRules:Record<typeof extraPaths[number],{min:number;max:number;r
  chaos:{min:5,max:14,risk:'Unstable transforming creatures',foes:['shell','wisp','venom','brute','bead'],loot:3},
  ravaged:{min:8,max:14,risk:'Safe · recovered treasure',foes:[],loot:3}
 };
+
+// Rules 21: introduce mechanics gradually (zero-based core depths).
+export const learningFloors:readonly {foes:[number,number];pool:readonly BreedId[];intro:BreedId}[]=[
+ {foes:[4,4],pool:['husk'],intro:'bead'},
+ {foes:[4,5],pool:['husk','hound','bead'],intro:'vessel'},
+ {foes:[5,5],pool:['husk','hound','bead','vessel'],intro:'archer'},
+ {foes:[5,6],pool:['hound','husk','bead','archer'],intro:'venom'},
+ {foes:[5,6],pool:['hound','triad','bead','venom','archer'],intro:'latch'},
+ {foes:[5,7],pool:['triad','venom','archer','vessel','latch'],intro:'rage'},
+ {foes:[6,7],pool:['triad','brute','venom','archer','latch','rage'],intro:'mantle'},
+ {foes:[6,8],pool:['brute','venom','archer','mantle','latch','rage'],intro:'phaser'},
+ {foes:[6,8],pool:['brute','venom','phaser','mantle','thorn','leech'],intro:'pulse'},
+ {foes:[6,8],pool:['brute','spore','hive','phaser','pulse','thorn','shell'],intro:'sniper'},
+];

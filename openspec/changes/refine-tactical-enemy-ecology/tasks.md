@@ -51,3 +51,6 @@
 - [x] Verify actual production WebGL raycasts, mouse-only victory, artwork, offline reload, threat animation, draw-call and zero-idle gates on Chromium desktop/mobile.
 - [x] Restore reward focus at React commit, with pending reward fallback; three repeated local WebKit keyboard regressions passed.
 - [ ] Confirm exact-commit hosted browser timing comparisons and cross-platform keyboard correctness.
+
+- [x] Add rules 21 gradual opening with guaranteed explosive and staged ranged introductions; preserve rules 20 replay.
+- [x] Verify ranged resolution and explosive environmental damage.
