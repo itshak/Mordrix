@@ -13,3 +13,6 @@
 - [x] v0.49 exact hosted matrix 16/16 including comparable-base Windows and mobile performance.
 - [x] v0.50 bounded region-colored combat particles and distinct outcome-driven synthesized sounds, preserving old cues and reduced-motion support.
 - [ ] v0.50 exact-commit hosted validation; owner visual/audio/device acceptance and harsh difficulty refinement.
+
+- [x] v0.55: reduce actual rules-20 static draw calls from 51 to 43 on desktop and mobile with geometry-preserving instancing; retain 45-call gate and verify idle/wake.
+- [ ] Resolve confirmed hosted legacy simulation timing regression and complete hosted matrix.

@@ -42,3 +42,6 @@ Nine additional individually painted optional-route gates. 17/25 side paths illu
 
 ## v0.54 follow-up
 All 25 side-route entrances now have distinct original art. 209 total paintings, 7.420 MB offline artwork, within core and supplemental caps. Prior local expanded Chromium desktop/mobile artwork suite passed 8/8; exact-commit hosted CI pending. Windows stationary-renderer test now selects the seeded legal target by stable card identity; performance thresholds unchanged. Human visual/device acceptance remains outstanding.
+
+## v0.55 follow-up
+Rules-20 renderer draw calls reduced from 51 to 43 on desktop/mobile Chromium without changing geometry or relaxing the 45-call ceiling. Four renderer tests and 120 unit tests passed. Prior v0.54 production deployment confirmed ready; hosted Linux legacy simulation comparison failed twice despite correctness passing. Full hosted and owner acceptance remain open.

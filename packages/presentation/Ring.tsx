@@ -168,8 +168,10 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false}:
  useEffect(()=>()=>floorTexture?.dispose(),[floorTexture]);
  const colors=['#3c4629','#344b32','#38384b','#542d39'];const stone=regionArt!==undefined?regionalPalettes[regionArt].stone:colors[room]??colors[0];
  const groups=useMemo(()=>{
-  const stones=new Map<string,{radius:number;color:string;placements:Placement[]}>();
-  for(let i=0;i<19;i++){const a=i*2.399963,r=1.5+((i*7)%13)/3,radius=.28+(i%5)*.05,color=i%3===0?"#777164":"#282b32",key=radius+'|'+color;const group=stones.get(key)??{radius,color,placements:[]};group.placements.push(placement([Math.sin(a)*r,-.14,Math.cos(a)*r],[-Math.PI/2,0,a],[.8+(i%4)*.17,.52+(i%3)*.1,1]));stones.set(key,group)}
+  // All stones of one color share a unit circle. Instance scaling preserves
+  // their original silhouettes while eliminating radius-specific draw calls.
+  const stones=new Map<string,Placement[]>();
+  for(let i=0;i<19;i++){const a=i*2.399963,r=1.5+((i*7)%13)/3,radius=.28+(i%5)*.05,color=i%3===0?"#777164":"#282b32";const group=stones.get(color)??[];group.push(placement([Math.sin(a)*r,-.14,Math.cos(a)*r],[-Math.PI/2,0,a],[radius*(.8+(i%4)*.17),radius*(.52+(i%3)*.1),1]));stones.set(color,group)}
   const ticks=Array.from({length:30},(_,i)=>{const a=i*Math.PI/15;return placement([Math.sin(a)*5.3,-.12,Math.cos(a)*5.3],[0,a,0])});
   const columns=[[],[],[]] as Placement[][],caps:Placement[]=[];
   for(let i=0;i<13;i++){const a=Math.PI*.34+i*Math.PI*1.32/12,x=Math.sin(a)*7.2,z=Math.cos(a)*7.2;columns[i%3].push(placement([x,1.35,z],[0,a,0]));const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,a,0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,.2)));const rot=new THREE.Euler().setFromQuaternion(q);caps.push(placement([x,2.9,z],[rot.x,rot.y,rot.z]))}
@@ -179,7 +181,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false}:
  return <>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={regionArt!==undefined?regionalPalettes[regionArt].floor:"#0b100c"} roughness={1}/></mesh>
  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.19,0]}><circleGeometry args={[6.3,96]}/><meshStandardMaterial color={quiet?'#24232c':stone} roughness={.96}/></mesh>{floorTexture&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,-.17,0]}><planeGeometry args={[10.4,10.4]}/><meshBasicMaterial map={floorTexture} transparent depthWrite={false} opacity={quiet?.48:.8}/></mesh>}
- {groups.stones.map(([key,g])=><StaticBatch key={key} placements={g.placements} geometry={<circleGeometry args={[g.radius,5]}/>} color={g.color}/>)}
+ {groups.stones.map(([color,p])=><StaticBatch key={color} placements={p} geometry={<circleGeometry args={[1,5]}/>} color={color}/>)}
  {[3.45,4.95,5.75].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,-.16,0]}><ringGeometry args={[r,r+.035,96]}/><meshBasicMaterial color="#69564a" side={THREE.DoubleSide}/></mesh>)}
  {polished&&regionArt!==undefined&&<>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.153,0]}><ringGeometry args={[4.19,4.22,96]}/><meshBasicMaterial color={regionalPalettes[regionArt].lamp} transparent opacity={.32} depthWrite={false}/></mesh>
