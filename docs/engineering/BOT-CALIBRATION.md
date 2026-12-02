@@ -1,0 +1,42 @@
+# Bot difficulty calibration — v1
+
+## Scope and protocol
+Five independent research-only profiles (berserker, collector, survivor, tactician, strategist), no production engine changes. The primitive profiles prioritize attacks or acquisition and attempt to clear reachable affordable encounters before leaving; they have a bounded movement fallback, not perfect exhaustive room clearing. Survivor values health and equipment; tactician adds spells, safe combat and risk-sensitive navigation; strategist adds bounded single-action forecasts. These are heuristic player models, not human players or a trained optimal solver.
+
+Policies receive a separate observation with visible cards and legal commands, not the engine state, seed, RNG, unopened reward catalogue, or hidden card identity. Hidden targets expose only pass or forced attack when no pass is available. Forecasts are suppressed when any current card is obscured or only one card remains; the adapter substitutes seed/RNG zero for visible-room previews and extracts only numerical risk bounds. No policy calls transition to search actual RNG outcomes. These restrictions are intentionally conservative; tests check representative RNG independence and redaction, not a formal information-flow proof.
+
+40 matched calibration seeds plus 20 independent holdout seeds per bot/difficulty (900 runs total). Same seeds, alternating Dawn/Dusk objectives, and balanced locked/unlocked item catalogues across all profiles. Main-route focus, automatic side visits, no daily modifiers. Fixed 1,200-action cap. All actions accepted by the actual engine; HP/soul invariants checked each step. Representative and stalled runs replayed exactly. Local pilot initially exposed full-health final potion loops; fixed before frozen v1 cohorts. Do not tune on holdout and continue to describe it as independent.
+
+## Results
+| Bot | Difficulty | Calibration wins | Holdout wins | Combined wins | Stalls | Mean depth |
+|---|---|---:|---:|---:|---:|---:|
+| berserker | story | 1/40 | 1/20 | 2/60 | 0 | 4.87 |
+| collector | story | 1/40 | 2/20 | 3/60 | 0 | 5.60 |
+| survivor | story | 16/40 | 8/20 | 24/60 | 0 | 12.35 |
+| tactician | story | 27/40 | 13/20 | 40/60 | 1 | 14.48 |
+| strategist | story | 39/40 | 18/20 | 57/60 | 0 | 15.82 |
+| berserker | normal | 0/40 | 0/20 | 0/60 | 0 | 1.55 |
+| collector | normal | 0/40 | 0/20 | 0/60 | 0 | 1.97 |
+| survivor | normal | 3/40 | 0/20 | 3/60 | 0 | 8.97 |
+| tactician | normal | 13/40 | 5/20 | 18/60 | 0 | 11.45 |
+| strategist | normal | 23/40 | 12/20 | 35/60 | 0 | 13.72 |
+| berserker | harsh | 0/40 | 0/20 | 0/60 | 0 | 1.13 |
+| collector | harsh | 0/40 | 0/20 | 0/60 | 0 | 1.18 |
+| survivor | harsh | 0/40 | 0/20 | 0/60 | 0 | 4.95 |
+| tactician | harsh | 2/40 | 0/20 | 2/60 | 0 | 5.53 |
+| strategist | harsh | 2/40 | 1/20 | 3/60 | 0 | 7.77 |
+
+899/900 terminal campaigns. One tactician Story stall, seed 2415085369, Dawn stage 0, depth 16, 23 HP, four remaining encounters; movement oscillated around an archer. Reported separately, not a loss or engine defect. Retain this v1 baseline; fix bot navigation in a separate profile revision and compare on fresh seeds.
+
+Normal is strongly skill-sensitive (0/60 wins each for both naive bots, 3/60 survivor, 18/60 tactician, 35/60 strategist). Story is accessible to the stronger profiles but not to blindly aggressive players (2/60 and 3/60); investigate the early learning curve, not necessarily globally lower enemy stats. Harsh is very punishing (3/60 strategist; 2/60 tactician), and should be assessed as an expert challenge. Small cohorts and heuristic profiles limit statistical confidence. No difficulty values changed. Raw cause fields may contain encounter IDs where a named source is unavailable; use representative journals to investigate rather than treating these as named creature counts.
+
+## Reproduce
+Run from repository root:
+- `BOT_SEEDS=40 node --experimental-strip-types scripts/bot-league.ts`
+- `BOT_SEEDS=20 BOT_COHORT=holdout node --experimental-strip-types scripts/bot-league.ts`
+- `node --experimental-strip-types --test tests/bot-league.test.ts`
+
+Optional `BOT_NAME` and `BOT_DIFFICULTY` filters. Reports under reports/bot-league-* include per-run data, aggregate counts, Markdown and representative win/loss/stall saves. Dedicated GitHub Actions matrix uploads all three difficulty reports, 40+20 seeds on normal runs and 100+100 on scheduled runs. No arbitrary win-rate gate; legality, replay and resource checks are correctness gates. Aggregate baseline retained in BOT-CALIBRATION-v1.json.
+
+## Next
+Review with owner, compare early enemy damage, loot access, health economy, elite/finale damage and avoidable-death frequencies. Make one versioned balance change at a time, compare paired outcomes on new seeds, and confirm with actual human playtests. Do not change historical rules-20 replay semantics.
