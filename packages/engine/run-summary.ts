@@ -1,4 +1,4 @@
-import {start,transition,stats,curseChance,roomName,type State,type ChanceRoll} from './index.ts';
+import {start,transition,stats,curseChance,roomName,label,type Card,type State,type ChanceRoll} from './index.ts';
 import {items,enemies,type Slot} from '../content/index.ts';
 import {runScore,depthCount} from './modes.ts';
 import {eliteTitles} from './reference-effects.ts';
@@ -18,7 +18,7 @@ export function summarizeRun(final:State){
  const chances:Record<ChanceRoll['kind'],{attempts:number;successes:number}>={stealth:{attempts:0,successes:0},dodge:{attempts:0,successes:0},parry:{attempts:0,successes:0},critical:{attempts:0,successes:0},'curse-resist':{attempts:0,successes:0},transform:{attempts:0,successes:0},grave:{attempts:0,successes:0},'stat-selection':{attempts:0,successes:0}};
  const defeated=new Map<string,{id:string;kills:number;other:number}>();
  const acquisitions:{id:string;turn:number;slot:Slot}[]=[];
- let cause:string|undefined,highestMaxHp=s.maxHp;
+ let cause:string|undefined,causeCard:Card|undefined,highestMaxHp=s.maxHp;
  for(const cmd of final.log){
   const before=s,card=s.ring.find(c=>c.id===cmd.id),r=transition(s,cmd);
   if(!r.accepted)throw Error('Invalid run journal');
@@ -36,6 +36,7 @@ export function summarizeRun(final:State){
     if(e.target==='player'){
      const source=before.ring.find(c=>c.id===e.source)??r.state.ring.find(c=>c.id===e.source);
      cause=e.credit==='equipment'?'Equipment: '+(items.find(i=>i.id===e.source)?.name??e.source):source?.ref?enemies.find(x=>x.id===source.ref)?.name??'Dungeon encounter':undefined;
+     if(final.rules>=30&&e.credit!=='equipment'&&source&&!source.obscured&&source.kind==='enemy'){cause=label(source);causeCard={...source};}
     }else{
      if(e.credit==='player')totals.kills++;else totals.otherDeaths++;
      earned+=e.reward;
@@ -70,5 +71,5 @@ export function summarizeRun(final:State){
  }
  if(JSON.stringify(s)!==JSON.stringify(final))throw Error('Run summary does not match replay');
  const route=final.campaign?.history.map(v=>({depth:v.depth+1,visit:v.id+1,name:v.type==='core'?(v.depth===depthCount(final)-1?'The Last Decision':regions[Math.floor(v.depth/4)]?.name??'Core dungeon'):v.type==='dawn'&&v.stage!==undefined?eliteTitles[(['farshot','bond','attrition','thaw','veil'] as const)[v.stage]]:visitNames[v.type]}))??[];
- return {status:final.status,seed:final.seed,starting,depth:final.room+1,depths:final.campaign?depthCount(final):4,turns:final.turn,actions:final.log.length,visits:route.length||final.route.length,route,score:runScore(final,totals.kills,totals.soulsEarned),totals,chances,defeated:[...defeated.values()],acquired:[...acquired.values()],acquisitions,gear:{...final.gear},stats:stats(final),hp:final.hp,maxHp:final.maxHp,highestMaxHp,curseResist:curseChance(stats(final)),cause:final.status==='lost'?cause??final.message:undefined,location:roomName(final),remainingSouls:final.souls};
+ return {status:final.status,seed:final.seed,starting,depth:final.room+1,depths:final.campaign?depthCount(final):4,turns:final.turn,actions:final.log.length,visits:route.length||final.route.length,route,score:runScore(final,totals.kills,totals.soulsEarned),totals,chances,defeated:[...defeated.values()],acquired:[...acquired.values()],acquisitions,gear:{...final.gear},stats:stats(final),hp:final.hp,maxHp:final.maxHp,highestMaxHp,curseResist:curseChance(stats(final)),cause:final.status==='lost'?cause??final.message:undefined,...(causeCard?{causeCard}:{}),location:roomName(final),remainingSouls:final.souls};
 }

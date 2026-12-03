@@ -4,7 +4,8 @@ import {start,legal,transition,restore,preview,dungeonPolicy} from '../packages/
 import {defaultConfig,dailyConfig,dailySeed,type RunConfig,type Difficulty} from '../packages/engine/modes.ts';
 import {summarizeRun} from '../packages/engine/run-summary.ts';
 import {unlockGroups} from '../packages/content/index.ts';
-const rules=20,count=process.env.STRESS==='1'?300:40;
+import {CURRENT_RULES} from '../packages/engine/release.ts';
+const rules=CURRENT_RULES,count=process.env.STRESS==='1'?300:40;
 const scenarios:[string,boolean,'dawn'|'dusk',Difficulty,boolean][]=[
  ['normal-main-dawn',false,'dawn','normal',false],['normal-detours-dusk',true,'dusk','normal',false],
  ['normal-main-dusk',false,'dusk','normal',false],['normal-detours-dawn',true,'dawn','normal',false],

@@ -3,7 +3,7 @@ import {summarizeRun} from '../../packages/engine/run-summary.ts';
 import {stats,type State} from '../../packages/engine/index.ts';
 import {items,slots,legacySlots,slotNames,enemies} from '../../packages/content/index.ts';
 import {ArtifactArt} from './ArtifactArt.tsx';
-import {assetUrl,useAssetImage} from '../../packages/presentation/assets.ts';
+import {assetUrl,useAssetImage,cardArtPath} from '../../packages/presentation/assets.ts';
 import {StatIcon,type StatKey} from './StatIcon.tsx';
 import {Glyph,EffectGlyphs,RelicStats} from './VisualGlyph.tsx';
 import {artifactDetails} from './EquippedArtifact.tsx';
@@ -17,7 +17,7 @@ export function RunSummary({state,large,onNew,onRetry,onSettings,profileError,mi
  const s=result.data,p=s?.stats??stats(state);
  const killer=enemies.find(enemy=>enemy.name===s?.cause);
  const lethalItem=items.find(item=>'Equipment: '+item.name===s?.cause);
- const portrait=state.status==='won'?'enemies/'+(state.campaign?.ending==='dusk'?'dusk-oracle':'dawn-regent')+'.svg':killer?'enemies/'+killer.id+'.svg':lethalItem?'relics/'+lethalItem.id+'.svg':'rendered/scenes/ashen.webp';
+ const portrait=state.status==='lost'&&s?.causeCard?cardArtPath(s.causeCard,state.rules):state.status==='won'?'enemies/'+(state.campaign?.ending==='dusk'?'dusk-oracle':'dawn-regent')+'.svg':killer?'enemies/'+killer.id+'.svg':lethalItem?'relics/'+lethalItem.id+'.svg':'rendered/scenes/ashen.webp';
  const bossArt=useAssetImage(state.rules>=20?portrait:undefined);
  const won=state.status==='won',heading=won?(state.campaign?.ending==='dawn'?'DAWN VICTORY':state.campaign?.ending==='dusk'?'DUSK VICTORY':'ESCAPED'):'YOU FELL';
  return <section className={'run-summary'+(large?' summary-large':'')+(won?' summary-won':' summary-lost')+(state.rules>=20?' cinematic-summary':'')+(state.campaign?.ending==='dusk'?' summary-dusk':'')+(minimal?' visual-first-summary':'')} aria-labelledby="summary-title">

@@ -1,14 +1,15 @@
+import {CURRENT_RULES} from '../../packages/engine/release.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {start,transition,dungeonPolicy,legal,type State} from '../../packages/engine/index.ts';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-function walk(seed:number,steps:number,ending:'dawn'|'dusk'='dawn'){
- let s=start(seed,20);
+function walk(seed:number,steps:number,ending:'dawn'|'dusk'='dawn',rules:State['rules']=20){
+ let s=start(seed,rules);
  for(let i=0;i<steps&&s.status==='playing';i++){const r=transition(s,dungeonPolicy(s,false,ending));if(!r.accepted)throw Error('Fixture policy rejected at '+i);s=r.state}
  return s;
 }
 function fuseLesson(){
- let s=start(1,25);s=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
+ let s=start(1,CURRENT_RULES);s=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
  s=transition(s,legal(s).find(c=>c.action==='reward-choose')!).state;
  return transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-4')!).state;
 }
@@ -18,19 +19,22 @@ function routeLesson(){
  return s;
 }
 function finaleLesson(ending:'dawn'|'dusk'){
- let s=start(1,28);
+ let s=start(1,CURRENT_RULES);
  for(let i=0;i<500&&s.status==='playing'&&s.campaign!.visit.type!==ending;i++)s=transition(s,dungeonPolicy(s,false,ending)).state;
  if(s.campaign!.visit.type!==ending)throw Error('Finale fixture unreachable');
  return s;
 }
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
- {name:'10-gradual-opening',state:start(1,25),kind:'ring'},
+ {name:'10-gradual-opening',state:start(1,CURRENT_RULES),kind:'ring'},
  {name:'12-fuse-escape',state:fuseLesson(),kind:'ring'},
  {name:'13-route-choice',state:routeLesson(),kind:'route'},
  {name:'14-dawn-counterplay',state:finaleLesson('dawn'),kind:'ring'},
  {name:'15-dusk-counterplay',state:finaleLesson('dusk'),kind:'ring'},
- {name:'11-starter-weapon-choice',state:transition(start(1,25),{id:start(1,25).ring[0].id,action:'reward-open'}).state,kind:'reward'},
+ {name:'16-current-legendary',state:walk(1,328,'dawn',CURRENT_RULES),kind:'reward'},
+ {name:'17-current-victory',state:walk(3,900,'dawn',CURRENT_RULES),kind:'summary'},
+ {name:'18-current-defeat',state:walk(2,900,'dawn',CURRENT_RULES),kind:'summary'},
+ {name:'11-starter-weapon-choice',state:transition(start(1,CURRENT_RULES),{id:start(1,CURRENT_RULES).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},
  {name:'04-legendary-merchant',state:walk(1,272),kind:'reward'},
@@ -45,9 +49,9 @@ async function visibleArt(page:Page){
 }
 for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  // Compact viewport is a stress case, not a second copy of the full gallery.
- test.skip(info.project.name==='compact'&&!['01-opening-ring','04-legendary-merchant','07-victory'].includes(fixture.name));
+ test.skip(info.project.name==='compact'&&!['10-gradual-opening','16-current-legendary','17-current-victory','18-current-defeat'].includes(fixture.name));
  const state:State=fixture.state;
- if(fixture.kind==='summary')expect(state.status).not.toBe('playing');
+ if(fixture.kind==='summary')expect(state.status).toBe(fixture.name.includes('victory')?'won':'lost');
  if(fixture.kind==='reward')expect(state.reward&&!state.reward.closed).toBeTruthy();
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v'+JSON.parse(raw).rules,raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
@@ -95,7 +99,7 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
   return {viewport:{width:innerWidth,height:innerHeight},document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},boxes:selectors.flatMap(selector=>Array.from(document.querySelectorAll(selector)).filter(el=>el.getBoundingClientRect().width>0).map(el=>({selector,...rect(el)}))),renderer:document.querySelector('canvas')?.dataset?{...document.querySelector('canvas')!.dataset}:null};
  });
  await page.screenshot({path:join(output,fixture.name+'.png'),scale:'css',animations:'disabled'});
- await writeFile(join(output,fixture.name+'.json'),JSON.stringify({scene:fixture.name,seed:state.seed,turn:state.turn,status:state.status,visit:state.campaign?.visit.type,actions:state.log.length,...diagnostics},null,2));
+ await writeFile(join(output,fixture.name+'.json'),JSON.stringify({scene:fixture.name,rules:state.rules,seed:state.seed,turn:state.turn,status:state.status,visit:state.campaign?.visit.type,actions:state.log.length,...diagnostics},null,2));
  expect(diagnostics.document.width).toBeLessThanOrEqual(diagnostics.viewport.width+1);
  if(fixture.kind==='ring'){
   for(const box of diagnostics.boxes.filter(b=>['.hud','.inventory-bar','.arena-preview','.move.left','.move.right'].includes(b.selector))){

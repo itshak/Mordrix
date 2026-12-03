@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {simulate,transition} from '../../packages/engine/index.ts';
+import {start,dungeonPolicy,simulate,transition} from '../../packages/engine/index.ts';
 import {summarizeRun} from '../../packages/engine/run-summary.ts';
 import {lethalReward} from '../fixtures/lethal-reward.ts';
 test('victory summary shows final characteristics, all collected equipment, stats and new run',async({page})=>{
@@ -31,4 +31,22 @@ test('defeat summary identifies lethal relic and opens settings without losing r
  await expect(page.getByRole('heading',{name:'YOU FELL'})).toBeVisible();
  await page.getByRole('button',{name:'New run',exact:true}).click();
  await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 0');
+});
+
+for(const reduced of [false,true])test('current defeat ceremony saves immediately and offers statistics or retry: reduced='+reduced,async({page},info)=>{
+ let s=start(2,30);for(let i=0;i<358;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),expected=transition(s,cmd).state;
+ expect(expected.status).toBe('lost');
+ await page.addInitScript(({raw,reduced})=>{if(!localStorage.getItem('mordrix-save-v30'))localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(s),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/');
+ await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^attack/i}).first().click();
+ const ceremony=page.locator('.defeat-moment');await expect(ceremony).toBeVisible();
+ await expect(ceremony.getByRole('heading',{name:'YOU FELL'})).toBeFocused();
+ await expect(page.locator('.run-summary')).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+ if(reduced)expect(await ceremony.locator('.defeat-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ await page.screenshot({path:info.outputPath('defeat-ceremony.png'),animations:'disabled'});
+ if(reduced){await ceremony.getByRole('button',{name:'Retry seed'}).click();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!).turn)).toBe(0)}
+ else{await ceremony.getByRole('button',{name:'View statistics'}).click();await expect(page.locator('.run-summary')).toBeVisible();await expect(page.locator('.summary-header')).toContainText('Colossal Fuse Moth');await page.reload();await expect(page.locator('.run-summary')).toBeVisible();await expect(page.locator('.defeat-moment')).toHaveCount(0)}
 });

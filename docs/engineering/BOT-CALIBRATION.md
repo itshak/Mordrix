@@ -78,3 +78,6 @@ The seed-1 finale build in Rules 28 had +30 permanent attack and +25 permanent a
 
 ## Rules 30 legendary identity
 300 matched validation campaigns (150 per ruleset, policy 4, ten seeds per profile and difficulty); all terminal, no stalls. Strategist wins unchanged: Story 10, Normal 6, Harsh 6. Tactician improves 9→10, 2→3, 0→1 respectively. Survivor Normal 2→1, other survivor rates unchanged; primitive outcomes unchanged. Total wins 44→46 across 150 campaigns per ruleset. This comparison also includes the bot's additional value for the new legendary effects and uses previously studied seeds; it does not isolate the effect strength or establish independent win-rate improvements.
+
+## Rules 30 release gate correction
+The release study was still hardcoded to Rules 20. It now shares the browser default constant and ran 240 Rules 30 campaigns, 63,160 actions and 2,157 bounded forecasts. All runs terminated with resource, forecast, replay and summary-ledger invariants intact. Results in RELEASE-STUDY-rules30.json: 7/40 normal main Dawn, 7/40 normal main Dusk, 15/40 normal detour Dawn, 15/40 normal detour Dusk, 8/40 Harsh detours and 22/40 daily. These are the deterministic dungeon policy, not the bot league or independent human samples.

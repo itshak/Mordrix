@@ -66,3 +66,24 @@ body:has(.summary-main),html:has(.summary-main){overflow:auto;height:auto}
 .cinematic-summary .summary-slot strong{font-size:1.02em;color:#f8e4c2;line-height:1.2;margin:3px 0}
 @media(max-width:1100px){.cinematic-summary .summary-equipment{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.cinematic-summary .summary-equipment{grid-template-columns:repeat(2,minmax(0,1fr))}.cinematic-summary .summary-slot .artifact-art{width:48px;height:58px}.cinematic-summary .summary-portrait{mask-image:linear-gradient(90deg,transparent,#0007 45%,#000 100%)}}
+
+/* A finite, nonblocking defeat ceremony. The terminal save is already committed. */
+.defeat-moment{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100dvh;min-height:0;overflow:auto;background-size:cover;background-position:center;color:#f3d9d0;text-align:center}
+.defeat-rift{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,#b843432d 0%,#510f26a0 66%,#080810 100%);animation:defeat-rift 1.25s ease-out both}
+.defeat-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;max-width:95vw;animation:defeat-reveal .85s ease-out both}
+.defeat-portrait{display:grid;place-items:center;width:clamp(130px,46vmin,340px);height:clamp(110px,38dvh,320px);filter:drop-shadow(0 0 30px #9b384a88)}
+.defeat-portrait img{width:100%;height:100%;object-fit:contain}.defeat-portrait .visual-glyph{font-size:5rem;color:#d28b88}
+.defeat-mark{display:flex;gap:18px;font-size:1.3rem;color:#e6a3a1}
+.defeat-content h1{font:700 clamp(2.4rem,8vw,5rem)/1 Georgia;letter-spacing:.1em;color:#f3b8ad;margin:0;text-shadow:0 3px 18px #2b070b}
+.defeat-content h1:focus{outline:none}.defeat-content p{font-size:1.1rem;margin:4px 0 14px;color:#e9c6ba}
+.defeat-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.defeat-actions button{min-height:48px;padding:12px 20px;background:#241b29;border:1px solid #b68c83;border-radius:6px;font-weight:700;color:#f7e4ce}
+.defeat-actions button:first-child{background:#51313a;border-color:#e9af9b}
+.defeat-actions button:focus-visible{outline:3px solid #ffe3b3}
+@keyframes defeat-reveal{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes defeat-rift{0%{opacity:0}100%{opacity:1}}
+.defeat-moment.reduced-motion .defeat-rift,.defeat-moment.reduced-motion .defeat-content{animation:none}
+@media(prefers-reduced-motion:reduce){.defeat-rift,.defeat-content{animation:none}}
+@media(max-height:420px){.defeat-content{gap:4px;padding:8px}.defeat-portrait{height:25dvh}.defeat-content h1{font-size:2.2rem}.defeat-content p{margin:0 0 4px}}
+
+.defeat-portrait img{mask-image:radial-gradient(ellipse at center,#000 48%,#000e 65%,transparent 98%)}
