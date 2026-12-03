@@ -58,14 +58,15 @@ export function referenceDailyDate(now=new Date()){
 }
 export const dailyConfig=(date:string,rules=15):RunConfig=>normalizeConfig({difficulty:'normal',light:'emberlight',mode:'daily',date},rules);
 export const depthCount=(s:State)=>s.config?.mode==='daily'?7:16;
+export function difficultyFor(s:State){const p=difficultyInfo[s.config?.difficulty??"normal"];return s.rules>=27&&s.config?.mode==="campaign"&&s.config.difficulty==="harsh"?{...p,hp:1.2,damage:1.15,price:1.05}:p;}
 export function effectiveEnemy(s:State,e:Enemy):Enemy{
  if(!s.config||e.behavior==='neutral')return e;
  const dailyBoss=s.config.mode==='daily'&&(e.behavior==='dawn-boss'||e.behavior==='dusk-boss');
  if(s.config.difficulty==='normal'&&!dailyBoss)return e;
- const p=difficultyInfo[s.config.difficulty],d=(n:number)=>n===0?0:Math.max(1,Math.round(n*p.damage*(dailyBoss?.65:1)));
+ const p=difficultyFor(s),d=(n:number)=>n===0?0:Math.max(1,Math.round(n*p.damage*(dailyBoss?.65:1)));
  return {...e,hp:Math.max(1,Math.round(e.hp*p.hp*(dailyBoss?.65:1))),attack:d(e.attack),poison:d(e.poison),blast:d(e.blast),...(e.piercing===undefined?{}:{piercing:d(e.piercing)}),...(e.thorns===undefined?{}:{thorns:d(e.thorns)})};
 }
-export function scaleDamage(s:State,n:number,boss=false){return s.config?Math.max(1,Math.round(n*difficultyInfo[s.config.difficulty].damage*(boss&&s.config.mode==='daily'?.65:1))):n}
+export function scaleDamage(s:State,n:number,boss=false){return s.config?Math.max(1,Math.round(n*difficultyFor(s).damage*(boss&&s.config.mode==='daily'?.65:1))):n}
 export function scaledEnemyHp(s:State,e:Enemy){return effectiveEnemy(s,e).hp}
 export function bossHalf(s:State,c:Card,e:Enemy){return c.hp!<=Math.floor(effectiveEnemy(s,e).hp/2)}
 export function runScore(s:State,kills:number,soulsEarned=s.souls){

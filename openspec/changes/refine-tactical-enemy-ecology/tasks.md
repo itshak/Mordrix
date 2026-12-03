@@ -87,3 +87,8 @@
 - [x] Verify all 25 side templates across seeds/difficulties/depths; 100 matched Normal campaigns with optional route-aware test policy.
 - [x] Desktop/mobile functional gate inspection and entry; build and 149 unit tests.
 - [ ] Human review of route presentation and explosive-room risk; expand Harsh and Story side-path calibration.
+
+- [x] Rules 27 Harsh multipliers and premium campaign price cliffs; preserve daily and historical behavior.
+- [x] 200 matched Harsh runs and 150 all-difficulty validation runs; 151 unit tests.
+- [x] Fix controls overlay stacking and rerun desktop/mobile route screenshots.
+- [ ] Human review of Harsh challenge and premium economy; separate damage/economy ablation if necessary.

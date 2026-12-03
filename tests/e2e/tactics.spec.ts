@@ -456,7 +456,7 @@ test('rules 26 optional gate explains its real reward and enters the advertised 
  const expected=transition(state,cmd).state;
  expect(expected.campaign?.visit.type).toBe('curse');
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v26',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/');
+ await page.goto('/?rules=26');
  await expect(page.getByText('ROUTE RULES 26',{exact:true})).toBeVisible();
  await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
  await page.getByRole('button',{name:'Inspect card',exact:true}).click();

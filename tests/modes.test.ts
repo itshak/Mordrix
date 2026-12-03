@@ -188,3 +188,29 @@ test('summary retains replaced equipment and consumed scrolls, not just final ge
  assert.ok(summary.totals.scrolls>0);assert.ok(summary.acquired.some(a=>a.id==='sigil'));
  assert.ok(!Object.values(s.gear).includes('sigil'));
 });
+
+
+test('rules 27 Harsh retains tougher enemies but removes compounded early pressure',()=>{
+ const config:RunConfig={...defaultConfig,difficulty:'harsh'};
+ const old=start(42,26,config),next=start(42,27,config),normal=start(42,27);
+ assert.deepEqual(next.ring.map(c=>c.id),old.ring.map(c=>c.id));
+ const husk=next.ring.find(c=>c.breed==='husk')!;
+ assert.equal(husk.hp,11);assert.equal(old.ring.find(c=>c.breed==='husk')!.hp,12);
+ assert.equal(normal.ring.find(c=>c.breed==='husk')!.hp,9);
+ const moth=next.ring.find(c=>c.breed==='bead')!;
+ assert.ok(moth.hp!>=normal.ring.find(c=>c.breed==='bead')!.hp!);
+ assert.deepEqual(restore(JSON.stringify(next)),next);
+ assert.deepEqual(normal.ring,start(42,26).ring);
+ const date='2026-12-02',seed=dailySeed(date);
+ assert.deepEqual(start(seed,27,dailyConfig(date,27)).ring,start(seed,26,dailyConfig(date,26)).ring);
+});
+test('rules 27 late-game economy reduces premium price cliffs but preserves daily and old prices',()=>{
+ const old=economyForRules(26,'normal','campaign'),now=economyForRules(27,'normal','campaign');
+ assert.deepEqual(now.common,old.common);assert.deepEqual(now.rare,old.rare);
+ assert.equal(now.epic.opening,65);assert.equal(now.legendary.opening,125);
+ assert.equal(now.legendary.shop,90);assert.equal(now.legendary.firstReroll,15);
+ assert.deepEqual(economyForRules(27,'normal','daily'),old);
+ const harsh=economyForRules(27,'harsh','campaign');
+ assert.equal(harsh.common.opening,21);assert.equal(harsh.legendary.opening,131);
+ assert.ok(harsh.epic.opening>now.epic.opening);
+});

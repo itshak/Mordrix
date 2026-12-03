@@ -122,3 +122,7 @@
 
 .route-offer{display:inline-flex;gap:5px;align-items:center;border:1px solid #647c70;background:#101d20;border-radius:4px;padding:3px 6px;color:#c2ecd0}
 .route-offer.combat{border-color:#ae7759;color:#ffbf93;background:#291c20}.route-offer.trade{border-color:#9c86b4;background:#201b30;color:#ded0f3}
+
+/* Keep the controls toggle reachable above its own action panel. */
+.visual-mode:has(.action-overlay) .game-toolbar{z-index:24}
+.visual-mode:has(.action-overlay) .game-toolbar .toolbar-actions{pointer-events:auto}
