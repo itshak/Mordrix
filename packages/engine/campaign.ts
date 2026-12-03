@@ -79,7 +79,14 @@ export function generateCampaign(s:State){
   }
 
   const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
-  if(depth===0){if(gradual)rewards.pop();rewards.push(gear('weapon'));}
+  if(depth===0){if(gradual)rewards.pop();const weapon=gear('weapon');
+   if(s.rules>=24&&gradual){
+    // Both approaches are always available; seeded variation within each.
+    const heavy=weapon.ref==='axe'||weapon.ref==='rust-hook'?'axe':'knife';
+    const agile=weapon.ref==='rapier'||weapon.ref==='knife'?'rapier':'rust-hook';
+    rewards.push({...weapon,ref:heavy,options:[heavy,agile],freeReward:true,rewardRarity:'common',starterWeapon:true});
+   }else rewards.push(weapon);
+  }
   else if(depth<5)rewards.push(gear(equipment[(depth+1)%equipment.length]));
   else rewards.push(reward(random()<.4?higher:tier,random()<.3));
   if(depth>=9)rewards.push(reward(higher,random()<.2));
@@ -93,7 +100,7 @@ export function generateCampaign(s:State){
   if(depth>=7)resources.push(card('curse'));
   const chosen=shuffle(gradual&&depth<2?paths().filter(p=>['rest','pilgrim','altar','crossroads','fountain','wishful','volatile'].includes(p)):paths()).slice(0,depth===0?1:random()<.48?2:1);
   ring=shuffle([...monsters,...rewards,...resources,exit(),...chosen.map(exit)]);
-  if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&!c.options);[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];if(gradual){const bead=ring.findIndex(c=>c.breed==='bead');[ring[2],ring[bead]]=[ring[bead],ring[2]];const heal=ring.findIndex(c=>c.kind==='heal');[ring[3],ring[heal]]=[ring[heal],ring[3]];}}
+  if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&(!c.options||c.starterWeapon));[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward&&!c.starterWeapon);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];if(gradual){const bead=ring.findIndex(c=>c.breed==='bead');[ring[2],ring[bead]]=[ring[bead],ring[2]];const heal=ring.findIndex(c=>c.kind==='heal');[ring[3],ring[heal]]=[ring[heal],ring[3]];}}
  }else if(s.rules>=18&&extraPaths.includes(visit.type as typeof extraPaths[number])){
   const kind=visit.type as typeof extraPaths[number],spec=pathRules[kind];
   const foes=spec.foes.map(id=>specimen(depth>=10&&id==='bead'?'colossal':depth>=10&&id==='vessel'?'furnace':depth>=10&&id==='archer'?'sniper':id));

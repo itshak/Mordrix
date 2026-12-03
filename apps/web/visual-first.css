@@ -111,3 +111,6 @@
 .health-stat.critical-health progress::-webkit-progress-value{background:linear-gradient(#f6a9b5,#c74060)}
 .health-stat.critical-health progress::-moz-progress-bar{background:linear-gradient(#f6a9b5,#c74060)}
 @media(prefers-reduced-motion:reduce){.visual-mode .canvas-stage>.player-hit-vignette{display:none}}
+
+.relic-synergy{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #79a89a;border-radius:5px;padding:4px 7px;background:#152f2b;color:#b9e7d2}
+.relic-synergy .visual-glyph{font-size:1rem}.synergy-detail{border-top:1px solid #52786c;padding-top:8px;color:#b9e7d2}

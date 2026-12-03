@@ -393,7 +393,7 @@ test('rules 23 default multi-hit combat persists and inspection shows the basic 
  expect(state.ring.find(c=>c.id===cmd.id)?.hp).toBe(9);
  expect(expected.state.ring.find(c=>c.id===cmd.id)?.hp).toBe(2);
  await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v23'))localStorage.setItem('mordrix-save-v23',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/');
+ await page.goto('/?rules=23');
  await expect(page.getByText('COMBAT RULES 23',{exact:true})).toBeVisible();
  await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
  await page.getByRole('button',{name:'Inspect card',exact:true}).click();
@@ -402,4 +402,30 @@ test('rules 23 default multi-hit combat persists and inspection shows the basic 
  await page.locator('.detail button').filter({hasText:/^attack/i}).first().click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v23')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
  await page.reload();await expect(page.locator('.ringlist button').filter({hasText:'Grave Husk · 2 HP'})).toBeVisible();
+});
+
+
+test('rules 24 opening choice is free, shows contrasting weapons and no meaningless health deltas',async({page})=>{
+ const state=start(1,24),opened=transition(state,{id:state.ring[0].id,action:'reward-open'}).state;
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v24'))localStorage.setItem('mordrix-save-v24',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(opened));
+ await page.goto('/');const dialog=page.locator('.reward-scene');
+ await expect(dialog.getByRole('heading',{name:'Choose your weapon'})).toBeVisible();
+ await expect(dialog.locator('[data-offer]')).toHaveCount(2);
+ await expect(dialog.locator('.scene-reroll')).toHaveCount(0);
+ await expect(dialog.locator('[data-health-comparison]')).toHaveCount(0);
+ const chosen=legal(opened).find(c=>c.action==='reward-choose'&&['rust-hook','rapier'].includes(c.item!))!;
+ await dialog.locator('[data-offer="'+chosen.offer+'"]').click();
+ const expected=transition(opened,chosen).state;
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v24')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+ await page.reload();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v24')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+});
+test('rules 24 compatible relic offer exposes the real partner without changing game state',async({page})=>{
+ let state=start(1,24);for(let i=0;i<220;i++)state=transition(state,dungeonPolicy(state)).state;
+ expect(state.reward?.offers.some(o=>o.item==='quiet-idol')).toBeTruthy();
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v24',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/');const dialog=page.locator('.reward-scene');
+ await expect(dialog.locator('[data-synergy="quiet-idol"]')).toBeVisible();
+ await dialog.getByRole('button',{name:'Inspect Quiet Idol',exact:true}).click();
+ const details=page.locator('.relic-info-dialog');await expect(details.locator('.synergy-detail')).toHaveCount(1);await expect(details.locator('.synergy-detail')).toContainText('Tome of Embers');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v24')!))).toEqual(JSON.parse(JSON.stringify(state)));
 });

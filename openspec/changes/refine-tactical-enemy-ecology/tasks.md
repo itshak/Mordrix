@@ -72,3 +72,8 @@
 - [x] Measure direct melee one-shot rates, compare 200 matched campaigns and 150 validation campaigns.
 - [x] Validate multi-hit persistence, inspection and historical/daily behavior.
 - [ ] Human playtest multi-hit economy and Story accessibility.
+
+- [x] Rules 24 seed-based free two-weapon opening choice, preserving historical saves and daily generation.
+- [x] Explicit compatible relic interactions in visual and detailed reward UI; hide zero health deltas.
+- [x] Test 100 starts and replay, 150 validation campaigns, and desktop/mobile weapon choice and synergy inspection.
+- [ ] Human review of build variety and late-game reward economy.

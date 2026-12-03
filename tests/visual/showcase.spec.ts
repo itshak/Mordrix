@@ -9,7 +9,8 @@ function walk(seed:number,steps:number,ending:'dawn'|'dusk'='dawn'){
 }
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
- {name:'10-gradual-opening',state:start(1,23),kind:'ring'},
+ {name:'10-gradual-opening',state:start(1,24),kind:'ring'},
+ {name:'11-starter-weapon-choice',state:transition(start(1,24),{id:start(1,24).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},
  {name:'04-legendary-merchant',state:walk(1,272),kind:'reward'},
@@ -31,7 +32,7 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v'+JSON.parse(raw).rules,raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto(fixture.state.rules===23?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
+ await page.goto(fixture.state.rules===24?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
  if(fixture.kind==='ring'||fixture.kind==='inspect'){
   const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});

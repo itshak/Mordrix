@@ -331,3 +331,33 @@ test('rules 23 attack forecast, retaliation and multi-hit HP persistence agree',
  assert.ok(!second.outcomes.some(e=>e.type==='damage'&&e.target==='player'&&e.source==='husk'));
  assert.equal(basicStrikesToDefeat(s,{...enemy,obscured:true}),undefined);
 });
+
+
+import {relicSynergies} from '../packages/presentation/relic-synergy.ts';
+test('rules 24 opening offers two contrasting weapons, free and non-rerollable, with replay',()=>{
+ for(let seed=0;seed<100;seed++){
+  const s=start(seed,24),old=start(seed,23),c=s.ring[0];
+  assert.equal(c.starterWeapon,true);assert.equal(c.options?.length,2);
+  assert.ok(['knife','axe'].includes(c.options![0]));assert.ok(['rapier','rust-hook'].includes(c.options![1]));
+  assert.equal(s.ring.length,old.ring.length);assert.deepEqual(s.ring.filter(x=>x.kind==='enemy'),old.ring.filter(x=>x.kind==='enemy'));
+  const opened=transition(s,{id:c.id,action:'reward-open'});assert.ok(opened.accepted);assert.equal(opened.state.turn,s.turn);assert.equal(opened.state.souls,s.souls);
+  assert.deepEqual(opened.state.reward!.offers.map(o=>o.item).sort(),[...c.options!].sort());
+  assert.ok(!legal(opened.state).some(x=>x.action==='reward-reroll'));
+  for(const choice of legal(opened.state).filter(x=>x.action==='reward-choose')){
+   const next=transition(opened.state,choice);assert.ok(next.accepted);assert.equal(next.state.gear.weapon,choice.item);assert.deepEqual(restore(JSON.stringify(next.state)),next.state);
+  }
+ }
+ const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,24,dailyConfig(date,24)).ring,start(seed,23,dailyConfig(date,23)).ring);
+});
+test('synergy hints are real compatible interactions, not same-slot or category guesses',()=>{
+ const state=start(1,24),item=(id:string)=>glyphItems.find(i=>i.id===id)!;
+ const poison={...state,gear:{weapon:'rust-hook',jar:'brine-flask'}};
+ assert.equal(relicSynergies(item('venom-urn'),poison)[0].partner,'rust-hook');
+ assert.deepEqual(relicSynergies(item('axe'),poison),[]);
+ assert.deepEqual(relicSynergies(item('glass-needle'),{...state,gear:{weapon:'rust-hook'}}),[]);
+ assert.equal(relicSynergies(item('scarlet-opal'),{...state,gear:{boots:'quickstep',hands:'bell-gloves'}}).length,2);
+ assert.equal(relicSynergies(item('echo-vessel'),{...state,gear:{spellbook:'tome'}})[0].glyph,'cast');
+ assert.deepEqual(relicSynergies(item('venom-urn'),{...poison,rules:23}),[]);
+ assert.deepEqual(relicSynergies(item('quiet-idol'),{...state,gear:{scroll:'sigil'}}),[]);
+ assert.equal(relicSynergies(item('quiet-idol'),{...state,gear:{spellbook:'tome',scroll:'sigil'}}).length,1);
+});
