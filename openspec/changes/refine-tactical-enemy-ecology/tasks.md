@@ -136,3 +136,8 @@
 - [x] Correct reward preview accessibility semantics; current opening/reward axe checks across all five profiles.
 - [x] 169 unit tests and eleven targeted browser checks.
 - [ ] Full latest CI matrix, physical screen-reader and device testing, production deployment.
+
+- [x] Inspect f277d38 hosted matrix: 21 successful checks, one Windows offline activation failure (107 other Windows browser cases passed).
+- [x] Make offline registration immediate, log failures, retry transient precache errors without weakening offline completeness; add real outage regression.
+- [x] Record beta owner acceptance checklist and release gate.
+- [ ] Verify exact follow-up Windows and full hosted matrix; production and human acceptance.

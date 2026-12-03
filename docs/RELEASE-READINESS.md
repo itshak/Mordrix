@@ -69,3 +69,13 @@ Screenshot-led reward, HUD, environment, inspection and ending presentation refi
 
 ## v0.63 follow-up
 Visual-first default with detailed labels setting, explicit glyph recipes for current relic effects, independent touch/keyboard relic inspection, compact HUD and card previews, progressive disclosure of summary/forecast details. 128 unit tests, 24 distinct targeted browser cases across corrected runs, two 21-case gallery passes and five final targeted screenshot checks. Prior performance gates remain unchanged; exact hosted matrix and human glyph comprehension/device acceptance pending.
+
+
+## Rules 30 — beta acceptance checkpoint
+The current candidate consolidates the tactical campaign, authored encounters, 450 fresh-seed calibration runs, illustrated reward screens, differentiated endings, responsive animation, deferred renderer, bounded decoded artwork cache and accessibility fixes. Historical rules retain distinct save keys. The game is not certified as exact Ring of Pain parity.
+
+Hosted evidence for f277d38: GitHub Actions run 47113336101 and PR #9 reported 21 successful check runs and one failed Windows Chromium job (Vercel preview status successful separately). Engine jobs on Linux, Windows and macOS, six other browser configurations, visual review, stress studies, bot league and OpenSpec passed. Windows browser correctness passed 107 cases and failed one: the artwork offline reload test timed out awaiting worker readiness. The trace did not capture the exact worker installation error; it does not prove a specific root cause.
+
+This follow-up removes dependency on the window load event for worker registration, reports registration/installation errors, and retries each failed precache asset up to two times while limiting concurrent loads to six. Activation still requires the entire catalogue. The actual server-outage regression injects a transient HTTP 503 for the Oracle illustration and verifies complete artwork/audio availability after recovery. No performance thresholds, gameplay rules, save formats or offline completeness requirements were relaxed.
+
+Production release remains gated on the exact follow-up commit's hosted checks and owner acceptance; see BETA-PLAYTEST.md. Do not treat Linux browser evidence as proof that the Windows incident is resolved.

@@ -219,5 +219,7 @@ function App(){
 {s.rules===6&&cache&&cacheChoices.length>0&&<RelicDialog cache={cache} state={s} commands={cacheChoices} onAction={cmd=>act(cmd,false)} onClose={closeReward}/>} </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>);
-if(import.meta.env.PROD&&'serviceWorker'in navigator)window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+if(import.meta.env.PROD&&'serviceWorker'in navigator){
+ void navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Mordrix offline registration failed',error));
+}
 

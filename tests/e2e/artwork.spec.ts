@@ -18,7 +18,7 @@ test('bundled artwork loads on actual meshes and every bundled illustration deco
 });
 test('new art and audio remain available after actual offline reload',async({page})=>{
  test.setTimeout(120000); // expanded catalogue: offline cache + decode, including Windows software runners
- const {origin,stop}=await isolatedOrigin();
+ const {origin,stop,failures}=await isolatedOrigin({failOnce:'/art/enemies/dusk-oracle.svg'});
  await page.addInitScript(()=>{const start=AudioBufferSourceNode.prototype.start;(window as unknown as {offlineAudioStarts:number}).offlineAudioStarts=0;AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){start.apply(this,args);(window as unknown as {offlineAudioStarts:number}).offlineAudioStarts++}});
  try{
   await page.goto(origin+'?rules=16');
@@ -28,8 +28,9 @@ test('new art and audio remain available after actual offline reload',async({pag
   await page.getByRole('slider',{name:'Effects volume'}).fill('0.25');
   await page.getByRole('button',{name:'Preview audio'}).click();
   await page.getByRole('button',{name:'Close settings'}).click();
-  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+  await expect.poll(()=>page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.state??r?.installing?.state??'not registered'}),{timeout:90000,message:'Offline worker must finish precaching and activate'}).toBe('activated');
   await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  expect(failures()).toBe(1);
   await stop();
   await expect(fetch(origin,{cache:'no-store'})).rejects.toThrow();
   await page.reload();
