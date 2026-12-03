@@ -18,12 +18,19 @@ const cues={
  fuse:{seconds:.32,low:175,high:720,decay:7,noise:.29},
  pulse:{seconds:.70,low:92,high:277,decay:4,noise:.09},
  dodge:{seconds:.23,low:260,high:1600,decay:16,noise:.64},
- venom:{seconds:.55,low:135,high:430,decay:6,noise:.4}
+ venom:{seconds:.55,low:135,high:430,decay:6,noise:.4},
+ 'hound-lunge':{seconds:.39,low:68,high:210,decay:9,noise:.65},
+ 'stone-shift':{seconds:.46,low:91,high:470,decay:7,noise:.72},
+ 'veil-shift':{seconds:.51,low:285,high:890,decay:5,noise:.13},
+ 'heavy-blast':{seconds:.92,low:36,high:105,decay:4,noise:.82},
+ 'freeze':{seconds:.41,low:620,high:1850,decay:8,noise:.23},
+ 'parry':{seconds:.34,low:480,high:1900,decay:12,noise:.16}
 };
 const atmospheres={
  'ambience-ashen':{root:720,color:1,depth:.72},'ambience-silted':{root:608,color:2,depth:.85},
  'ambience-veiled':{root:768,color:3,depth:.60},'ambience-silence':{root:544,color:4,depth:.45},
- 'ambience-dawn':{root:880,color:5,depth:.65},'ambience-dusk':{root:576,color:6,depth:1}
+ 'ambience-dawn':{root:880,color:5,depth:.65},'ambience-dusk':{root:576,color:6,depth:1},
+ 'ambience-refuge':{root:960,color:7,depth:.38},'ambience-trial':{root:496,color:8,depth:.85}
 } as const;
 const flourishes={
  'relic-rare':{seconds:.65,root:392,notes:[0,7,12]},

@@ -548,3 +548,19 @@ for(const reduced of [false,true])test('current starter equips immediately with 
  if(reduced)expect(await page.evaluate(()=>(window as any).__equipAnimation)).toBe(false);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });
+
+test('current visible hound counterattack plays its unique sound after input',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Web Audio instrumentation');
+ let s=start(1,30);for(let i=0;i<20;i++)s=transition(s,dungeonPolicy(s,true)).state;
+ const cmd=dungeonPolicy(s,true),r=transition(s,cmd);expect(cmd.action).toBe('attack');
+ await page.addInitScript(raw=>{
+  localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:true,ambience:false,effectsVolume:.65,ambienceVolume:.28}));
+  const durations:number[]=[];(window as any).__houndDurations=durations;const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof start>){start.apply(this,args);durations.push(this.buffer?.duration??0)};
+ },JSON.stringify(s));
+ await page.goto('/');
+ expect(await page.evaluate(()=>(window as any).__houndDurations)).toEqual([]);
+ await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^attack/i}).first().click();
+ await expect.poll(async()=>page.evaluate(()=>((window as any).__houndDurations as number[]).some(d=>Math.abs(d-.39)<.005))).toBe(true);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(r.state)));
+});

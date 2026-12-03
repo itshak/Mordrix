@@ -119,3 +119,7 @@
 - [x] Reuse stable card textures and verify zero redundant builds in ordinary movement fixture.
 - [x] 164 unit tests and 12 targeted desktop/mobile browser cases; stabilize historical explosion-label test.
 - [ ] Real-device frame-rate measurement, full cross-browser suite and human playtest.
+
+- [x] Distinct visible creature action sound layers and safe/combat side-room atmospheres.
+- [x] 166 unit tests, four audio browser tests and four desktop/mobile visual cases.
+- [ ] Human listening and atmosphere review; complete cross-browser regression and deployment.

@@ -579,3 +579,37 @@ test('resource pickup motion is finite, lifts toward the player and ends invisib
  assert.equal(a.scale,1);assert.equal(a.opacity,1);assert.equal(b.scale,0);assert.equal(b.opacity,0);assert.ok(b.forward>0);
  for(let i=0;i<=100;i++){const f=collectionFrame(i/100);assert.ok(Object.values(f).every(Number.isFinite));assert.ok(f.scale>=0&&f.scale<=1.12&&f.opacity>=0&&f.opacity<=1);}
 });
+
+import {routePalette} from '../packages/presentation/scene-design.ts';
+import {ambienceCue} from '../packages/presentation/audio.ts';
+test('rules 30 creature-specific sounds follow actual visible events without changing historical cues',()=>{
+ const seen=new Set<string>(),special=['hound-lunge','stone-shift','veil-shift','heavy-blast','freeze','parry'];
+ for(const seed of [1,2]){
+  let s=start(seed,30);
+  for(let i=0;i<650&&s.status==='playing';i++){
+   const cmd=dungeonPolicy(s,true),r=transition(s,cmd),sounds=actionSoundscape(cmd,r.outcomes,r.state.status,s.rules,r.state.reward?.rarity,s);
+   assert.ok(sounds.length<=2);
+   for(const cue of sounds){
+    if(!special.includes(cue.name))continue;
+    seen.add(cue.name);
+    assert.ok(!actionSoundscape(cmd,r.outcomes,r.state.status,29,r.state.reward?.rarity,s).some(c=>special.includes(c.name)));
+    if(cue.name!=='parry'){
+     const hidden={...s,ring:s.ring.map(c=>({...c,obscured:true}))};
+     assert.ok(!actionSoundscape(cmd,r.outcomes,r.state.status,30,r.state.reward?.rarity,hidden).some(c=>c.name===cue.name));
+    }
+   }
+   s=r.state;
+  }
+ }
+ assert.deepEqual([...seen].sort(),special.sort());
+});
+test('rules 30 side-room palette and ambience distinguish safe and dangerous visits without affecting daily',()=>{
+ const base={stone:'#45372f',floor:'#100c10',fog:'#08070b',lamp:'#e6a76f',rim:'#ffe0ac'};
+ const s=start(1,30),room=(type:'rest'|'curse')=>({...s,campaign:{...s.campaign!,visit:{...s.campaign!.visit,type}}});
+ const safe=room('rest'),danger=room('curse');
+ assert.equal(ambienceCue(safe),'ambience-refuge');assert.equal(ambienceCue(danger),'ambience-trial');
+ assert.notEqual(routePalette(safe,base)?.lamp,routePalette(danger,base)?.lamp);
+ assert.equal(routePalette(s,base),base);
+ assert.equal(routePalette({...safe,rules:29},base),base);
+ assert.equal(routePalette({...safe,config:{...safe.config!,mode:'daily'}},base),base);
+});

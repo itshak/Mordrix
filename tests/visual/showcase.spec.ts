@@ -24,6 +24,11 @@ function finaleLesson(ending:'dawn'|'dusk'){
  if(s.campaign!.visit.type!==ending)throw Error('Finale fixture unreachable');
  return s;
 }
+function sideRoom(seed:number,steps:number){
+ let s=start(seed,CURRENT_RULES);
+ for(let i=0;i<steps;i++)s=transition(s,dungeonPolicy(s,true)).state;
+ return s;
+}
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
  {name:'10-gradual-opening',state:start(1,CURRENT_RULES),kind:'ring'},
@@ -34,6 +39,8 @@ const fixtures=[
  {name:'16-current-legendary',state:walk(1,328,'dawn',CURRENT_RULES),kind:'reward'},
  {name:'17-current-victory',state:walk(3,900,'dawn',CURRENT_RULES),kind:'summary'},
  {name:'18-current-defeat',state:walk(2,900,'dawn',CURRENT_RULES),kind:'summary'},
+ {name:'19-refuge-lighting',state:sideRoom(2,19),kind:'ring'},
+ {name:'20-trial-lighting',state:sideRoom(1,108),kind:'ring'},
  {name:'11-starter-weapon-choice',state:transition(start(1,CURRENT_RULES),{id:start(1,CURRENT_RULES).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},

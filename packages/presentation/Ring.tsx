@@ -1,6 +1,6 @@
 import {routeOffer} from '../engine/campaign.ts';
 import {extraGlyphs} from './effect-glyphs.ts';
-import {arenaTheme,arenaPalette,backdropTint,type ArenaTheme} from './scene-design.ts';
+import {arenaTheme,arenaPalette,routePalette,backdropTint,type ArenaTheme} from './scene-design.ts';
 import {burstStyle,particleOffsets,burstFrame,defeatFrame,collectionFrame,actorDuration,actorFrame,unwrapCardAngle,type ActorCue,type BurstKind} from './motion-design.ts';
 import {tacticalTelegraph,oracleMark,blastFootprint} from './tactical-feedback.ts';
 import {encounterVisual} from './encounter-visuals.ts';
@@ -231,11 +231,11 @@ const groundAtmosphere=(color:string)=>{
  x.fillStyle=g;x.fillRect(0,0,128,128);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 };
-const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,theme='regional'}:{room:number;regionArt?:number;quiet?:boolean;polished?:boolean;theme?:ArenaTheme}){
+const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,theme='regional',paletteOverride}:{room:number;regionArt?:number;quiet?:boolean;polished?:boolean;theme?:ArenaTheme;paletteOverride?:ReturnType<typeof routePalette>}){
  const floorImage=useAssetImage(regionArt!==undefined?'floors/'+['ashen','silted','veiled','silence'][regionArt]+'.svg':undefined);
  const floorTexture=useMemo(()=>{if(!floorImage)return;const t=new THREE.Texture(floorImage);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t},[floorImage]);
  useEffect(()=>()=>floorTexture?.dispose(),[floorTexture]);
- const colors=['#3c4629','#344b32','#38384b','#542d39'];const tint=arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const stone=tint?.stone??colors[room]??colors[0];
+ const colors=['#3c4629','#344b32','#38384b','#542d39'];const tint=paletteOverride??arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const stone=tint?.stone??colors[room]??colors[0];
  const groundColor=tint?.floor??'#0b100c';
  const groundTexture=useMemo(()=>polished?groundAtmosphere(groundColor):undefined,[polished,groundColor]);
  useEffect(()=>()=>groundTexture?.dispose(),[groundTexture]);
@@ -301,9 +301,9 @@ export const Ring=memo(function Ring({state,selected,onHover,onActivate,onPass,r
  const [finished,setFinished]=useState<number[]>([]);useEffect(()=>setFinished(a=>a.filter(id=>effects.some(e=>e.id===id))),[effects]);
  const completeEffect=useCallback((id:number)=>setFinished(a=>a.includes(id)?a:[...a,id]),[]);
  const [goneDone,setGoneDone]=useState<Impact>();const [collateralDone,setCollateralDone]=useState<Impact[]>([]);useEffect(()=>setCollateralDone(a=>a.filter(c=>collateral.includes(c))),[collateral]);const [slashDone,setSlashDone]=useState<Impact>();
- const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const theme=arenaTheme(state);const colors=arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined);const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);const exposure=blastFootprint(state,state.ring.find(c=>c.id===selected));return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
+ const regionArt=artEnabled(state.rules)?Math.min(3,Math.floor(state.room/4)):undefined;const theme=arenaTheme(state);const colors=useMemo(()=>routePalette(state,arenaPalette(theme,regionArt!==undefined?regionalPalettes[regionArt]:undefined)),[theme,regionArt,state.rules,state.config?.mode,state.campaign?.visit.type]);const near=useMemo(()=>neighbors(state).map(c=>c.id),[state]);const playable=useMemo(()=>legal(state),[state]);const exposure=blastFootprint(state,state.ring.find(c=>c.id===selected));return <Canvas frameloop="demand" camera={{position:cameraPosition,fov:41,near:.1,far:60}} onCreated={({camera,gl})=>{camera.lookAt(...cameraTarget);gl.domElement.dataset.renderer='three-webgl';}} dpr={[1,1.5]} fallback={<p>3D unavailable. Use the encounter controls.</p>} aria-hidden="true">
  <FitCamera/><TurnRender turn={state.turn} theme={theme}/>{new URLSearchParams(window.location.search).has('renderDiagnostics')&&<DrawCallProbe turn={state.turn}/>}<RegionalBackdrop region={regionArt} theme={theme} quiet={state.rules>=19} fallback={colors?.fog??'#030507'}/><fog attach="fog" args={[colors?.fog??'#030507',10.5,21]}/><ambientLight intensity={1.1}/><directionalLight position={[2,7,7]} intensity={2.3} color={colors?.rim??"#ffd5a3"}/>
- <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20} theme={theme}/>
+ <Dungeon room={state.region==="sanctuary"?1:state.region==="trial"?3:state.room} regionArt={regionArt} quiet={state.rules>=19} polished={state.rules>=20} theme={theme} paletteOverride={colors}/>
  {state.ring.map((c,i)=><CardMesh key={c.id} minimal={minimal} card={c} i={i} state={state} active={near.includes(c.id)&&playable.some(p=>p.id===c.id)} selected={selected===c.id} blastTarget={exposure?.targets.includes(c.id)} reduced={reduced} onHover={onHover} onActivate={onActivate} onPass={onPass} impact={impact} actor={actors.find(a=>a.id===c.id)}/>)}
  {!reduced&&impact?.removed&&goneDone!==impact&&<VanishingCard key={"gone-"+impact.turn} state={state} impact={impact} onDone={()=>setGoneDone(impact)}/>}
  {!reduced&&collateral.filter(c=>!collateralDone.includes(c)).map(c=><VanishingCard key={"collateral-"+c.turn+"-"+c.id} state={state} impact={c} onDone={()=>setCollateralDone(a=>a.includes(c)?a:[...a,c])}/>)}

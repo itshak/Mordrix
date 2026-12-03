@@ -1,3 +1,4 @@
+import {routeOffer} from '../engine/campaign.ts';
 import {items} from '../content/index.ts';
 import type {Command,OutcomeEvent,State} from '../engine/index.ts';
 import {synthesizeWav} from './sound-synthesis.ts';
@@ -32,17 +33,33 @@ export function ambienceCue(state:State){
  if(state.rules<20)return 'ambience';
  const visit=state.campaign?.visit.type;
  if(visit==='dawn'||visit==='dusk')return 'ambience-'+visit;
+ if(state.rules>=30){const route=routeOffer(state,visit);if(route?.kind==='safe')return 'ambience-refuge';if(route?.kind==='combat')return 'ambience-trial';}
  return 'ambience-'+['ashen','silted','veiled','silence'][Math.min(3,Math.max(0,Math.floor(state.room/4)))];
 }
 /** A primary outcome plus at most one quieter, informative secondary layer. */
-export function actionSoundscape(cmd:Command,outcomes:OutcomeEvent[],status:string,rules:number,rewardRarity?:string){
+export function actionSoundscape(cmd:Command,outcomes:OutcomeEvent[],status:string,rules:number,rewardRarity?:string,before?:State){
  const primary=actionCue(cmd,outcomes,status,rules);
  if(rules<20||status!=='playing')return [{name:primary,volume:1,delay:0}];
  if(rules>=22&&primary==='blast'&&new Set(outcomes.filter(e=>e.type==='damage'&&e.kind==='explosion').map(e=>e.source)).size>1)return [{name:'blast',volume:1,delay:0},{name:'blast',volume:.65,delay:.12}];
  const rarity=cmd.action==='reward-open'||cmd.action==='reward-reroll'?rewardRarity:cmd.action==='reward-choose'||cmd.action==='equip'?items.find(i=>i.id===cmd.item)?.rarity:undefined;
+ // Use resolved, visible actors only. Never leak a veiled enemy's identity.
+ const visible=(id:string)=>before?.ring.find(c=>c.id===id&&!c.obscured&&c.kind==='enemy');
+ let identity:string|undefined;
+ if(rules>=30&&before){
+  for(const e of outcomes){
+   const actor=visible(e.source);
+   if(e.type==='damage'&&e.kind==='explosion'&&actor&&['colossal','furnace'].includes(actor.breed??'')){identity='heavy-blast';break;}
+   if(!identity&&e.type==='reaction'&&e.kind==='parry'&&e.target==='player')identity='parry';
+   if(!identity&&e.type==='status'&&e.kind==='freeze'&&e.after>e.before&&visible(e.target))identity='freeze';
+   if(!identity&&actor&&e.type==='damage'&&e.target==='player'&&e.kind==='physical'&&['hound','brute','hunter','twin'].includes(actor.breed??''))identity='hound-lunge';
+   if(!identity&&actor&&(e.type==='movement'||e.type==='stance')&&['latch','bastion','sleeper','mantle'].includes(actor.breed??''))identity='stone-shift';
+   if(!identity&&actor&&e.type==='movement'&&['phaser','wisp'].includes(actor.breed??''))identity='veil-shift';
+  }
+ }
  const secondary=rarity&&['rare','epic','legendary'].includes(rarity)?'relic-'+rarity:
  outcomes.some(e=>e.type==='boss-phase'&&e.stage===2&&e.charge===0)?'boss-phase':
  outcomes.some(e=>e.type==='spawn')?'enemy-summon':
+ identity?identity:
  outcomes.some(e=>e.type==='heal'&&e.hpAfter>e.hpBefore)&&primary!=='heal'?'heal':
  outcomes.some(e=>e.type==='death'&&e.reward>0)&&primary!=='souls'?'souls':undefined;
  return [{name:primary,volume:1,delay:0},...(secondary&&secondary!==primary?[{name:secondary,volume:.4,delay:.075}]:[])];
