@@ -126,3 +126,19 @@
 /* Keep the controls toggle reachable above its own action panel. */
 .visual-mode:has(.action-overlay) .game-toolbar{z-index:24}
 .visual-mode:has(.action-overlay) .game-toolbar .toolbar-actions{pointer-events:auto}
+
+.visual-mode .artifact-slot.artifact-ready{background:linear-gradient(135deg,#e9c784,#667f9f 38%,#cfac62 75%,#344b68)}
+.visual-mode .artifact-slot .spell-charge-meter{position:absolute;top:5px;left:12%;right:12%;display:flex;gap:3px;justify-content:center;pointer-events:none}
+.spell-charge-meter i{height:4px;flex:1;border:1px solid #98a9bb;border-radius:2px;background:#121820}
+.spell-charge-meter i[data-filled=true]{background:#f9d89a;border-color:#ffe3af;box-shadow:0 0 4px #cda15a}
+
+.build-choices .artifact-projection{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;border-top:1px solid #536271;padding-top:8px}
+.artifact-projection .loss .visual-glyph{color:#ff9a9a}
+
+.spell-target-dialog .build-choices .action{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:10px;background:radial-gradient(ellipse at top,#344052,#141820 72%);text-align:center}
+.spell-target-portrait{position:relative;height:clamp(110px,24vh,230px);display:grid;place-items:center;border:1px solid #746a59;background:radial-gradient(ellipse,#334555,#11141d 75%);border-radius:5px;overflow:hidden}
+.spell-target-portrait>img{width:100%;height:100%;object-fit:contain}
+.spell-target-portrait .spell-target-hp{position:absolute;top:6px;right:6px;background:#111621d9;padding:4px;border:1px solid #a28083;border-radius:4px}
+.spell-target-dialog .artifact-projection .visual-glyph{font-size:1.2rem}
+.spell-target-dialog .build-choices .action:focus-visible{outline:3px solid #fbd69c}
+@media(max-width:580px){.spell-target-dialog .spell-target-portrait{height:clamp(95px,22vh,180px)}}

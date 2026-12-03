@@ -56,13 +56,14 @@ export function EquippedArtifact({slot,item,state,active,large,blocked,onActivat
   document.addEventListener('pointerdown',hide,true);document.addEventListener('keydown',escape,true);
   return()=>{window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);window.visualViewport?.removeEventListener('resize',position);window.visualViewport?.removeEventListener('scroll',position);document.removeEventListener('pointerdown',hide,true);document.removeEventListener('keydown',escape,true)};
  },[open,item?.id,state.turn,large]);
+ const charge=slot==='spellbook'&&item&&state.rules>=29?bookCharge(state):0;
  const accessible=details?[item!.rarity??'common',...details.values.map(v=>v.label+' '+v.value),...details.effects].join('. '):'Empty slot';
  return <>
- <button type="button" ref={anchor} className={'artifact-slot '+(item?'filled ':'')+(['spellbook','scroll'].includes(slot)?'active-slot':'')} aria-label={slotNames[slot]+': '+(item?.name??'Empty')+(active?' · '+(slot==='spellbook'?'Cast':'Read'):'')} aria-describedby={id+'-description'}
+ <button type="button" ref={anchor} className={'artifact-slot '+(item?'filled ':'')+(['spellbook','scroll'].includes(slot)?'active-slot':'')+(state.rules>=29&&active?' artifact-ready':'')} aria-label={slotNames[slot]+': '+(item?.name??'Empty')+(active?' · '+(slot==='spellbook'?'Cast':'Read'):'')} aria-describedby={id+'-description'}
  onPointerEnter={e=>{if(e.pointerType!=='touch'){setHover(true);setDismissed(false)}}} onPointerLeave={()=>{setHover(false);setPinned(false)}}
  onFocus={()=>{setFocused(true);setDismissed(false)}} onBlur={()=>{setFocused(false);setPinned(false)}}
  onClick={()=>{if(active){setDismissed(true);setPinned(false);onActivate()}else if(item){setPinned(!pinned);setDismissed(pinned)}else onActivate()}}>
- <ArtifactArt slot={slot} itemId={item?.id}/><small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<bookCharge(state)?'Charge '+(state.spellCharge??0)+'/'+bookCharge(state):'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
+ <ArtifactArt slot={slot} itemId={item?.id}/>{charge>0&&<span className="spell-charge-meter" aria-label={Math.min(state.spellCharge??0,charge)+" of "+charge+" charges"}>{Array.from({length:charge},(_,i)=><i key={i} data-filled={i<(state.spellCharge??0)}/>)}</span>}<small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<bookCharge(state)?'Charge '+(state.spellCharge??0)+'/'+bookCharge(state):state.rules>=29&&!active?'Ready':'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
  </button>
  <span className="artifact-sr-description" id={id+'-description'}>{accessible}</span>
  {open&&item&&details&&createPortal(<div ref={panel} role="tooltip" className={'equipped-artifact-tooltip rarity-'+(item.rarity??'common')+(large?' tooltip-large':'')} data-artifact-tooltip={item.id} aria-hidden="true">

@@ -101,3 +101,7 @@
 - [x] Rules 29 diminishing large permanent attack/armor shrine gains; keep equipment intact and all positive gains nonzero.
 - [x] Shared actual shrine deltas across engine, UI, forecast and bots; 158 unit tests, two desktop/mobile browser tests, 350 final simulations.
 - [ ] Human review of shrine tradeoffs and more independent calibration of Normal/Harsh tactical play; assess remaining elite one-shots.
+
+- [x] Rules 29 visual spell charge/readiness and illustrated target forecasts with explicit collateral/self-damage warnings.
+- [x] Optional outcome-aware bot policy 5; 100 matched Normal campaigns; 160 unit tests and two targeted browser tests.
+- [ ] Larger spell-aware holdout and human review of target dialog and consumable economy.

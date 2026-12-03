@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {start,transition,legal,artifactActions,restore,type State} from '../packages/engine/index.ts';
+import {dungeonPolicy,start,transition,legal,artifactActions,restore,type State} from '../packages/engine/index.ts';
 import {defaultConfig} from '../packages/engine/modes.ts';
 import {observe,chooseBot,newMemory,botNames} from '../packages/testing/bot-league.ts';
 
@@ -73,4 +73,14 @@ test('exhausted locked gate pursuit can consume an unfavorable but nonlethal shr
  const memory=()=>{const m=newMemory();m.visit=o.visit;m.actions=90;m.passes=20;return m};
  assert.equal(chooseBot('tactician',fixture,memory(),2).action,'pass');
  assert.deepEqual(chooseBot('tactician',fixture,memory(),3),{id:'shrine',action:'stat-choose',item:'speed'});
+});
+
+test('spell-aware policy detects self-damaging blast, preserves old policy and hides unknown outcomes',()=>{
+ let s=start(2,29);for(let i=0;i<23;i++)s=transition(s,dungeonPolicy(s)).state;
+ const o=observe(s,'dawn',true,true),a=o.candidates.find(c=>c.command.action==='cast'&&c.command.target==='v2-0')!;
+ assert.ok(a.artifactScore!==undefined&&a.artifactScore<0);
+ assert.equal(observe(s,'dawn',true).candidates.find(c=>c.command.action==='cast'&&c.command.target==='v2-0')?.artifactScore,undefined);
+ const hidden={...s,ring:s.ring.map((c,i)=>i===2?{...c,obscured:true}:c)};
+ assert.ok(observe(hidden,'dawn',true,true).candidates.every(c=>c.artifactScore===undefined));
+ assert.deepEqual(o,observe({...s,seed:99,rng:77},'dawn',true,true));
 });

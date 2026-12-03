@@ -1,3 +1,4 @@
+import {artifactActions} from '../packages/engine/index.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {start,transition,preview,legal,restore,creatureStats,neighbors,type Card,type State} from '../packages/engine/index.ts';
@@ -522,4 +523,15 @@ test('rules 29 actual shrine upgrade, forecast and replay use the same effective
  assert.match(preview(s,cmd).summary,/attack \+2/);
  const r=transition(s,cmd);assert.ok(r.accepted);assert.equal(r.state.permanent!.attack,11);assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
  assert.deepEqual(start(1,29).ring,start(1,28).ring);
+});
+
+import {artifactPreview} from '../packages/presentation/artifact-preview.ts';
+test('rules 29 exact spell forecast shows actual HP loss and hides veiled outcomes',()=>{
+ let s=start(2,29);for(let i=0;i<23;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=artifactActions(s).find(c=>c.action==='cast'&&c.target==='v2-0')!;
+ const snapshot=JSON.stringify(s);
+ assert.deepEqual(artifactPreview(s,cmd),{damage:3,collateral:0,harm:5,heal:0,cleanse:false,kills:1,lethal:false});
+ assert.equal(JSON.stringify(s),snapshot);
+ const r=transition(s,cmd);assert.equal(r.state.hp,s.hp-5);assert.equal(r.state.turn,s.turn);assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+ assert.equal(artifactPreview({...s,ring:s.ring.map((c,i)=>i===2?{...c,obscured:true}:c)},cmd),undefined);
 });

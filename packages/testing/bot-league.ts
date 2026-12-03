@@ -9,8 +9,8 @@ import {items,type Stats} from '../content/index.ts';
 
 export const botNames=['berserker','collector','survivor','tactician','strategist'] as const;
 export type BotName=typeof botNames[number];
-export type VisibleCard={id:string;kind:State['ring'][number]['kind']|'hidden';distance:number;direction:'left'|'right';ref?:string;hp?:number;attack?:number;armor?:number;speed?:number;blast?:number;poison?:number;piercing?:number;thorns?:number;phase?:boolean;neutral?:boolean;boss?:boolean;anchor?:boolean;intent?:string;opening?:number;available?:boolean;healing?:number;statChoice?:boolean;mark?:number;route?:RouteOffer};
-type Candidate={command:Command;card?:VisibleCard;upgrade?:number;statHealthDelta?:number;healthAfter?:number;effect?:string;forecast?:Pick<Preview,'incoming'|'outgoing'|'projectedHp'|'lethalRisk'>};
+export type VisibleCard={id:string;kind:State['ring'][number]['kind']|'hidden';distance:number;direction:'left'|'right';ref?:string;hp?:number;attack?:number;armor?:number;speed?:number;blast?:number;poison?:number;piercing?:number;thorns?:number;phase?:boolean;frozen?:boolean;neutral?:boolean;boss?:boolean;anchor?:boolean;intent?:string;opening?:number;available?:boolean;healing?:number;statChoice?:boolean;mark?:number;route?:RouteOffer};
+type Candidate={command:Command;card?:VisibleCard;upgrade?:number;statHealthDelta?:number;healthAfter?:number;effect?:string;artifactScore?:number;forecast?:Pick<Preview,'incoming'|'outgoing'|'projectedHp'|'lethalRisk'>};
 export type Observation={hp:number;maxHp:number;souls:number;poison:number;shield:number;stats:Stats;depth:number;visit:number;visitType:string;cards:VisibleCard[];left:string;right:string;pending:boolean;ending:'dawn'|'dusk';candidates:Candidate[]};
 export type BotMemory={visit:number;actions:number;passes:number;lastPass?:'left'|'right';opened:Set<string>;seen:Map<string,number>};
 export const newMemory=():BotMemory=>({visit:-1,actions:0,passes:0,opened:new Set(),seen:new Map()});
@@ -19,13 +19,13 @@ const value=(v:Partial<Stats>)=>Object.entries(v).reduce((sum,[k,n])=>sum+(weigh
 function itemValue(id:string|undefined,rules:number){
  const i=items.find(x=>x.id===id);return i?value(referenceItemStats(i,rules))+(i.effects?.length??0)*2.5+(arsenalDescriptions[i.id]?.length??0)*3+(activeEffect(i.id,rules)?5:0):0;
 }
-export function observe(s:State,ending:'dawn'|'dusk',forecasts=false):Observation{
+export function observe(s:State,ending:'dawn'|'dusk',forecasts=false,artifactPlanning=false):Observation{
  const n=s.ring.length,p=stats(s),cards:VisibleCard[]=s.ring.map((c,i)=>{
   const offset=(i-s.gap+n)%n,distance=Math.min(offset,n-1-offset),direction=offset<=n-1-offset?'right':'left';
   const base={id:c.id,distance,direction} as const;
   if(c.obscured)return {...base,kind:'hidden'};
   const visible:VisibleCard={...base,kind:c.kind,ref:c.kind==='gear'&&c.options?undefined:c.ref};
-  if(c.kind==='enemy'){const e=creatureStats(s,c);Object.assign(visible,{hp:c.hp,attack:e.attack,armor:enemyDefense(s,c),speed:e.speed,blast:e.blast,poison:e.poison,piercing:e.piercing??0,thorns:e.thorns??0,phase:phaseShielded(s,c,s.turn+1),neutral:isNeutral(s,c),boss:!!c.elite||c.ref==='dusk-oracle',anchor:!!c.bossAnchor,intent:nextEnemyIntent(s,c,s.turn+1)?.kind});}
+  if(c.kind==='enemy'){const e=creatureStats(s,c);Object.assign(visible,{hp:c.hp,attack:e.attack,armor:enemyDefense(s,c),speed:e.speed,blast:e.blast,poison:e.poison,piercing:e.piercing??0,thorns:e.thorns??0,phase:phaseShielded(s,c,s.turn+1),...(artifactPlanning?{frozen:!!c.frozen}:{}),neutral:isNeutral(s,c),boss:!!c.elite||c.ref==='dusk-oracle',anchor:!!c.bossAnchor,intent:nextEnemyIntent(s,c,s.turn+1)?.kind});}
   if(c.kind==='gear'){const info=rewardInfo(s,c);visible.opening=info.opening;visible.available=!s.openedRewards?.some(o=>o.source===c.id)&&info.opening<=s.souls;}
   if(c.kind==='heal')visible.healing=potionFor(s,c);
   if(c.kind==='exit')visible.route=routeOffer(s,c.ref);
@@ -56,6 +56,26 @@ export function observe(s:State,ending:'dawn'|'dusk',forecasts=false):Observatio
   if(neutralState&&s.ring.length>1&&['attack','pass','take','stat-choose','cast','read','reward-choose'].includes(command.action)){
    const f=preview(neutralState,command);out.forecast={incoming:f.incoming,outgoing:f.outgoing,projectedHp:f.projectedHp,lethalRisk:f.lethalRisk};
   }
+  if(artifactPlanning&&['cast','read'].includes(command.action)&&cards.every(c=>c.kind!=='hidden')){
+   const f=preview({...s,seed:0,rng:0},command);
+   if(f.lethalRisk===false&&f.certainOutcomes){
+    let score=0;
+    for(const e of f.certainOutcomes){
+     const victim=cards.find(x=>x.id===e.target);
+     if(e.type==='damage')score+=(e.hpBefore-e.hpAfter)*(e.target==='player'?-5:victim&&hostile(victim)?1:0);
+     if(e.type==='death'&&victim&&hostile(victim))score+=victim.boss?12:6;
+     if(e.type==='heal'&&e.target==='player')score+=e.amount*2;
+     if(e.type==='status'){
+      if(e.target==='player'&&e.kind==='poison')score+=(e.before-e.after)*3;
+      if(e.target==='player'&&e.kind==='shield')score+=Math.min(e.after-e.before,Math.max(0,4-s.shield))*1.5;
+      if(victim&&hostile(victim)&&e.kind==='freeze'&&!victim.frozen&&e.after>e.before)score+=3+(victim.blast??0)+(victim.poison??0)+Math.max(0,(victim.attack??0)-p.armor)+(victim.intent==='ranged'?4:0);
+      if(victim&&hostile(victim)&&e.kind==='poison')score+=Math.min(victim.hp??0,e.after-e.before)*1.2;
+     }
+    }
+    if(out.effect==='veil'&&!s.guaranteedStealth&&cards.some(x=>hostile(x)&&x.distance===0))score+=Math.max(0,100-p.stealth)/12;
+    out.artifactScore=score;
+   }
+  }
   return out;
  });
  return {hp:s.hp,maxHp:s.maxHp,souls:s.souls,poison:s.poison,shield:s.shield,stats:{...p},depth:s.room+1,visit:s.campaign!.visit.id,visitType:s.campaign!.visit.type,cards,left:s.ring[(s.gap+n-1)%n]?.id??'',right:s.ring[s.gap]?.id??'',pending:!!s.reward&&!s.reward.closed,ending,candidates};
@@ -72,7 +92,7 @@ function estimatedCost(o:Observation,c:VisibleCard){
  const kill=hit>=(c.hp??Infinity);
  return {hit,cost:Math.max(0,(kill&&o.stats.speed>=(c.speed??0)?0:Math.max(0,(c.attack??0)-o.stats.armor)+(c.piercing??0)+(c.poison??0))+(kill?(c.blast??0):0)+(c.thorns??0)-o.shield)};
 }
-export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2|3|4=3):Command{
+export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2|3|4|5=3):Command{
  if(m.visit!==o.visit){m.visit=o.visit;m.actions=0;m.passes=0;m.lastPass=undefined;m.opened.clear();m.seen.clear();}
  const a=o.candidates,find=(action:Command['action'])=>a.find(c=>c.command.action===action),sorted=(arr:Candidate[],score:(c:Candidate)=>number)=>[...arr].sort((x,y)=>score(y)-score(x))[0];
  const primitive=name==='berserker'||name==='collector',strong=name==='tactician'||name==='strategist',strategist=name==='strategist';
@@ -112,7 +132,10 @@ export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2
    });
    const usefulArtifact=artifact&&(artifact.effect==='mend'?(o.maxHp-o.hp>=4||o.poison>=2):artifact.effect==='ward'?(o.poison>=2||o.shield<2&&urgent):artifact.effect==='ember'||artifact.effect==='shatter'?!!artifact.card&&((artifact.card.hp??99)<=(artifact.effect==='ember'?5:12)||urgent):strong&&['freeze','venom'].includes(artifact.effect??'')&&!!artifact.card&&estimatedCost(o,artifact.card).cost>=3);
    if(heal&&o.hp<=o.maxHp-(urgent?1:3)&&safe(heal))chosen=heal;
-   if(!chosen&&strong&&usefulArtifact)chosen=artifact;
+   if(!chosen&&strong&&policyVersion>=5){
+    const planned=sorted(a.filter(c=>c.artifactScore!==undefined&&c.artifactScore>=(c.command.action==='read'?8:4)),c=>c.artifactScore!-(c.command.action==='read'?3:0));
+    if(planned)chosen=planned;
+   }else if(!chosen&&strong&&usefulArtifact)chosen=artifact;
    // Side visits return when their last encounter is consumed. A full-HP
    // potion can still be essential for progression.
    if(!chosen&&o.cards.length===1&&heal&&safe(heal))chosen=heal;
