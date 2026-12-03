@@ -81,3 +81,6 @@ The seed-1 finale build in Rules 28 had +30 permanent attack and +25 permanent a
 
 ## Rules 30 release gate correction
 The release study was still hardcoded to Rules 20. It now shares the browser default constant and ran 240 Rules 30 campaigns, 63,160 actions and 2,157 bounded forecasts. All runs terminated with resource, forecast, replay and summary-ledger invariants intact. Results in RELEASE-STUDY-rules30.json: 7/40 normal main Dawn, 7/40 normal main Dusk, 15/40 normal detour Dawn, 15/40 normal detour Dusk, 8/40 Harsh detours and 22/40 daily. These are the deterministic dungeon policy, not the bot league or independent human samples.
+
+## Rules 30 fresh release cohort
+New disjoint seed indices starting at 300000, 30 seeds per profile and difficulty, alternating endings and unlock cohorts, policy 4. All 450 campaigns terminated without stalls. Wins in profile order (berserker/collector/survivor/tactician/strategist): Story 1/1/16/27/26, Normal 0/0/3/13/24, Harsh 0/0/1/8/16. Normal early direct ordinary full-health one-shots 60/1195; Story 323/1365; Harsh 34/1110. Oracle phase skips 0/64 victories. Fresh relative to earlier named cohorts, but not a human difficulty estimate; policies share seeds and samples remain finite. No tuning performed against this cohort. Story still punishes indiscriminate play.

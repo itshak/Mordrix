@@ -613,3 +613,13 @@ test('rules 30 side-room palette and ambience distinguish safe and dangerous vis
  assert.equal(routePalette({...safe,rules:29},base),base);
  assert.equal(routePalette({...safe,config:{...safe.config!,mode:'daily'}},base),base);
 });
+
+test('rules 30 parry has distinct visible motion and historical guard remains intact',()=>{
+ const s=start(1,30),enemy=s.ring.find(c=>c.kind==='enemy')!;
+ const reaction={type:'reaction',source:enemy.id,target:'player',kind:'parry'} as const;
+ assert.deepEqual(motionCues(s,s,[reaction]).map(c=>c.kind),['parry']);
+ const old={...s,rules:29 as const};assert.deepEqual(motionCues(old,old,[reaction]).map(c=>c.kind),['guard']);
+ const hidden={...s,ring:s.ring.map(c=>c.id===enemy.id?{...c,obscured:true}:c)};
+ assert.deepEqual(motionCues(hidden,hidden,[reaction]),[]);
+ for(let i=0;i<=20;i++)assert.ok(Object.values(burstFrame('parry',i/20)).every(Number.isFinite));
+});

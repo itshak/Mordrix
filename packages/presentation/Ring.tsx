@@ -173,16 +173,18 @@ function ThreatMotion({effect,onDone}:{effect:ThreatEffect;onDone:()=>void}){
  const {kind,from,to:destination}=effect,style=burstStyle[kind],projectile=kind==='ranged';
  const spring=useSpring({from:{t:0},to:{t:1},delay:effect.delay??0,config:{duration:style.duration,easing:projectile?easings.easeInOutCubic:easings.easeOutCubic},onRest:r=>{if(r.finished)onDone()}});
  const arrowDirection=useMemo(()=>new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(destination[0]-from[0],destination[1]-from[1],destination[2]-from[2]).normalize()),[from,destination]);
+ const accent=useRef<THREE.MeshBasicMaterial>(null);
  const material=useRef<THREE.MeshBasicMaterial>(null),sparks=useRef<THREE.PointsMaterial>(null),positions=useRef<THREE.BufferAttribute>(null);
  const offsets=useMemo(()=>particleOffsets(kind),[kind]),buffer=useMemo(()=>new Float32Array(offsets.length),[offsets]);
- useFrame(()=>{const t=spring.t.get();const frame=burstFrame(kind,t);if(material.current)material.current.opacity=projectile&&effect.delay!==undefined?Math.min(1,t*12)*Math.min(1,(1-t)*8):frame.opacity;if(sparks.current)sparks.current.opacity=frame.particles;
+ useFrame(()=>{const t=spring.t.get();const frame=burstFrame(kind,t);if(material.current)material.current.opacity=projectile&&effect.delay!==undefined?Math.min(1,t*12)*Math.min(1,(1-t)*8):frame.opacity;if(sparks.current)sparks.current.opacity=frame.particles;if(accent.current)accent.current.opacity=frame.opacity*.7;
   if(positions.current){for(let i=0;i<buffer.length;i+=3){buffer[i]=offsets[i]*t;buffer[i+1]=offsets[i+1]*t+frame.lift;buffer[i+2]=offsets[i+2]*t}positions.current.needsUpdate=true}
  });
  const position=spring.t.to(t=>projectile?from.map((v,i)=>v+(destination[i]-v)*t+(i===1?.4*Math.sin(Math.PI*t):0)) as [number,number,number]:from);
  return <animated.group userData={{mordrixEffect:true,mordrixEffectKind:kind}} position={position}>
-  {projectile&&effect.delay!==undefined?<animated.mesh raycast={()=>{}} quaternion={arrowDirection} scale={spring.t.to(t=>.85+.25*Math.sin(Math.PI*t))}><cylinderGeometry args={[0,.105,.68,8]}/><meshBasicMaterial ref={material} color={style.color} transparent opacity={0} depthWrite={false} toneMapped={false}/></animated.mesh>:  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>burstFrame(kind,t).scale)} rotation-x={projectile||kind==='guard'||kind==='critical'?0:-Math.PI/2} rotation-z={spring.t.to(t=>burstFrame(kind,t).rotation)}>
+  {projectile&&effect.delay!==undefined?<animated.mesh raycast={()=>{}} quaternion={arrowDirection} scale={spring.t.to(t=>.85+.25*Math.sin(Math.PI*t))}><cylinderGeometry args={[0,.105,.68,8]}/><meshBasicMaterial ref={material} color={style.color} transparent opacity={0} depthWrite={false} toneMapped={false}/></animated.mesh>:  <animated.mesh raycast={()=>{}} scale={spring.t.to(t=>burstFrame(kind,t).scale)} rotation-x={projectile||kind==='guard'||kind==='critical'||kind==='parry'?0:-Math.PI/2} rotation-z={spring.t.to(t=>burstFrame(kind,t).rotation)}>
    <ringGeometry args={projectile?[.035,.15,16]:kind==='guard'?[.76,.84,32]:[.61,.82,40]}/><meshBasicMaterial ref={material} color={style.color} side={THREE.DoubleSide} transparent opacity={.65} depthWrite={false} toneMapped={false}/>
   </animated.mesh>}
+  {(kind==='parry'||kind==='critical')&&<animated.mesh raycast={()=>{}} position={[0,0,.12]} scale={spring.t.to(t=>.65+1.1*t)} rotation-z={spring.t.to(t=>kind==='critical'?-Math.PI/4+t*.75:Math.PI/4-t*.4)}><ringGeometry args={kind==='critical'?[.65,.77,4]:[.68,.76,6,1,-.9,2.9]}/><meshBasicMaterial ref={accent} color={kind==='critical'?'#fff0bf':'#e3f9ff'} transparent opacity={0} depthWrite={false} toneMapped={false} side={THREE.DoubleSide}/></animated.mesh>}
   <points raycast={()=>{}} frustumCulled={false}><bufferGeometry><bufferAttribute ref={positions} attach="attributes-position" args={[buffer,3]} usage={THREE.DynamicDrawUsage}/></bufferGeometry><pointsMaterial ref={sparks} color={style.color} size={projectile?.09:.075} transparent depthWrite={false} opacity={0} toneMapped={false}/></points>
  </animated.group>
 }

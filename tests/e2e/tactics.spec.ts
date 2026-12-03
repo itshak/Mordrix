@@ -564,3 +564,19 @@ test('current visible hound counterattack plays its unique sound after input',as
  await expect.poll(async()=>page.evaluate(()=>((window as any).__houndDurations as number[]).some(d=>Math.abs(d-.39)<.005))).toBe(true);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(r.state)));
 });
+
+for(const [kind,step] of [['parry',80],['critical',124]] as const)test('current '+kind+' flourish completes without changing the resolved action',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL motion workload');
+ let s=start(1,30);for(let i=0;i<step;i++)s=transition(s,dungeonPolicy(s,true)).state;
+ const cmd=dungeonPolicy(s,true),r=transition(s,cmd);expect(cmd.action).toBe('attack');
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}))},JSON.stringify(s));
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toHaveAttribute('data-artwork-count',String(s.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^attack/i}).first().click();
+ await expect.poll(async()=>(await canvas.getAttribute('data-seen-effects'))?.split(' ').includes(kind)).toBe(true);
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(r.state)));
+});

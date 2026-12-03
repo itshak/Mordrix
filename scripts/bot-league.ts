@@ -6,14 +6,14 @@ import {summarizeRun} from '../packages/engine/run-summary.ts';
 import {unlockGroups} from '../packages/content/index.ts';
 import {botNames,observe,chooseBot,newMemory,type BotName} from '../packages/testing/bot-league.ts';
 const count=Number(process.env.BOT_SEEDS??(process.env.STRESS==='1'?100:20)),cohort=process.env.BOT_COHORT??'calibration';
-if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','validation'].includes(cohort))throw Error('Invalid study settings');
+if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','validation','release'].includes(cohort))throw Error('Invalid study settings');
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
 const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:process.env.BOT_RULES==='28'?28:process.env.BOT_RULES==='29'?29:CURRENT_RULES;
 const policyVersion=process.env.BOT_POLICY==='2'?2:process.env.BOT_POLICY==='4'?4:process.env.BOT_POLICY==='5'?5:3;
 const cap=1200;
-const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;
+const base=cohort==='release'?300000:cohort==='validation'?200000:cohort==='holdout'?100000:0;
 const seedFor=(i:number)=>Math.imul(base+i+1,2654435761)>>>0;
 const rows:Record<string,unknown>[]=[],runs:Record<string,unknown>[]=[],examples:Record<string,State>={};
 for(const difficulty of levels)for(const bot of names){

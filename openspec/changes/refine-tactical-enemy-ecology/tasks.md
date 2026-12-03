@@ -123,3 +123,7 @@
 - [x] Distinct visible creature action sound layers and safe/combat side-room atmospheres.
 - [x] 166 unit tests, four audio browser tests and four desktop/mobile visual cases.
 - [ ] Human listening and atmosphere review; complete cross-browser regression and deployment.
+
+- [x] Fresh release cohort: 450 campaigns with no stalls; retain results without tuning to this cohort.
+- [x] Distinct parry/critical feedback, 167 unit tests, four motion cases and 24 selected cross-browser checks.
+- [ ] Complete historical browser suite, real-device and human playtesting, production deployment.

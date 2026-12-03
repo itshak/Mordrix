@@ -1,7 +1,7 @@
 import {nextEnemyIntent,phaseShielded} from '../engine/encounters.ts';
 import type {OutcomeEvent,State} from '../engine/index.ts';
 // Deterministic, bounded particles. Presentation never uses the engine RNG.
-export type BurstKind='ranged'|'explosion'|'poison'|'soul'|'oracle'|'critical'|'guard'|'heal'|'summon';
+export type BurstKind='ranged'|'explosion'|'poison'|'soul'|'oracle'|'critical'|'guard'|'heal'|'summon'|'parry';
 export const burstStyle={
  ranged:{color:'#ffdfac',duration:340,count:10,spread:.52},
  explosion:{color:'#ffae65',duration:620,count:28,spread:1.8},
@@ -11,7 +11,8 @@ export const burstStyle={
  critical:{color:'#ffe19c',duration:470,count:24,spread:1.1},
  guard:{color:'#b9e8ff',duration:360,count:12,spread:.65},
  heal:{color:'#91ffd3',duration:620,count:20,spread:.78},
- summon:{color:'#caadff',duration:650,count:24,spread:1.05}
+ summon:{color:'#caadff',duration:650,count:24,spread:1.05},
+ parry:{color:'#c5f1ff',duration:430,count:16,spread:.85}
 } as const;
 export function particleOffsets(kind:BurstKind){
  const {count,spread}=burstStyle[kind];const offsets=new Float32Array(count*3);
@@ -41,7 +42,7 @@ export function motionCues(before:State,after:State,events:readonly OutcomeEvent
    }else if(e.amount===0&&e.source==='player'&&e.kind==='physical')cues.push({kind:'guard',source:e.target,target:e.target});
   }else if(e.type==='heal'&&e.hpAfter>e.hpBefore)cues.push({kind:'heal',source:e.target,target:e.target});
   else if(e.type==='spawn')cues.push({kind:'summon',source:e.target,target:e.target});
-  else if(e.type==='reaction'&&e.kind==='parry')cues.push({kind:'guard',source:e.target,target:e.target});
+  else if(e.type==='reaction'&&e.kind==='parry')cues.push({kind:before.rules>=30?'parry':'guard',source:e.target,target:e.target});
   else if(before.rules>=22&&e.type==='status'&&e.kind==='poison'&&e.after>e.before)cues.push({kind:'poison',source:e.target,target:e.target});
   else if(before.rules>=22&&e.type==='reaction'&&e.kind==='dodge'&&e.target==='player'){
    const source=before.ring.find(c=>c.id===e.source);
@@ -53,19 +54,19 @@ export function motionCues(before:State,after:State,events:readonly OutcomeEvent
   // visible source gets one shockwave even when it hits multiple creatures.
   const blasts=[...new Set(cues.filter(c=>c.kind==='explosion').map(c=>c.source))];
   const explosionCues=blasts.slice(0,4).map((source,i):MotionCue=>({kind:'explosion',source,target:source,delay:i*120}));
-  const order:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,heal:5,summon:6,soul:7,poison:8};
+  const order:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,parry:4,heal:5,summon:6,soul:7,poison:8};
   const others=cues.filter(c=>c.kind!=='explosion').sort((a,b)=>order[a.kind]-order[b.kind]).map(c=>({...c,delay:0}));
   const seen=new Set<string>();
   return [...explosionCues,...others.filter(c=>{const key=c.kind+':'+c.source+':'+c.target;if(seen.has(key))return false;seen.add(key);return true})].slice(0,6);
  }
- const priority:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,heal:5,summon:6,soul:7,poison:8};
+ const priority:Record<BurstKind,number>={oracle:0,explosion:1,critical:2,ranged:3,guard:4,parry:4,heal:5,summon:6,soul:7,poison:8};
  const seen=new Set<string>();
  return cues.sort((a,b)=>priority[a.kind]-priority[b.kind]).filter(c=>{const key=c.kind+':'+c.source;if(seen.has(key))return false;seen.add(key);return true}).slice(0,4);
 }
 /** Normalized, bounded choreography for finite spring-driven effects. */
 export function burstFrame(kind:BurstKind,t:number){
  t=Math.max(0,Math.min(1,t));
- const fade=(1-t)**1.3,projectile=kind==='ranged',ward=kind==='guard',rise=kind==='heal'||kind==='summon';
+ const fade=(1-t)**1.3,projectile=kind==='ranged',ward=kind==='guard'||kind==='parry',rise=kind==='heal'||kind==='summon';
  return {opacity:Math.min(1,t*9)*fade*.85,particles:Math.min(1,t*7)*fade,
   scale:projectile?.65+Math.sin(Math.PI*t)*.55:ward?.8+.55*t:.32+(kind==='oracle'?3.0:2.15)*t,
   lift:rise?.8*t:kind==='explosion'?-.45*t*t:0,

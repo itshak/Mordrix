@@ -295,3 +295,8 @@
 @keyframes legendary-rays{0%{opacity:0;transform:scale(.9)}25%{opacity:.9}100%{opacity:0;transform:scale(1.08)}}
 .reduced-motion .legendary-reveal::after{display:none}
 @media(prefers-reduced-motion:reduce){.legendary-reveal::after{display:none}}
+
+.visual-mode.illustrated-ui .reaction-impact[data-kind=parry]{color:#c8f1ff;text-shadow:0 2px 3px #000,0 0 13px #4386b9}
+.visual-mode.illustrated-ui .reaction-impact[data-kind=dodge]{color:#c0efdf;text-shadow:0 2px 3px #000,0 0 10px #387b76}
+@media(prefers-reduced-motion:no-preference){.visual-mode.illustrated-ui:not(.reduced-motion) .reaction-impact[data-kind=parry]{animation-name:parry-arrival}}
+@keyframes parry-arrival{0%{opacity:0;translate:0 6px;scale:.85}8%{opacity:1;translate:0 0;scale:1.09}17%{scale:1}75%{opacity:1;translate:0 -8px}100%{opacity:0;translate:0 -27px}}
