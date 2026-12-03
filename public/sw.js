@@ -1,11 +1,12 @@
-const NAME='mordrix-v64-catalogue';
+const NAME='mordrix-v65-__BUILD_ID__';
+const BUILD_ASSETS=/*__BUILD_ASSETS__*/[];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(NAME);
  const r=await fetch('./',{cache:'reload'});if(!r.ok)throw Error('Missing app shell');const html=await r.clone().text();await c.put('./',r);
  const files=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(x=>x.startsWith('./'));
  const manifest=await fetch('./art/manifest.json',{cache:'reload'});if(!manifest.ok)throw Error('Missing bundled art manifest');
  const entries=await manifest.clone().json();await c.put('./art/manifest.json',manifest);
- const paths=[...new Set([...files,'./icon.svg','./manifest.webmanifest',...Object.values(entries.entries).map(x=>'./'+x.path)])];
+ const paths=[...new Set([...files,...BUILD_ASSETS,'./icon.svg','./manifest.webmanifest',...Object.values(entries.entries).map(x=>'./'+x.path)])];
  for(let i=0;i<paths.length;i+=12)await c.addAll(paths.slice(i,i+12));
  await self.skipWaiting();
 })()));

@@ -623,3 +623,18 @@ test('rules 30 parry has distinct visible motion and historical guard remains in
  assert.deepEqual(motionCues(hidden,hidden,[reaction]),[]);
  for(let i=0;i<=20;i++)assert.ok(Object.values(burstFrame('parry',i/20)).every(Number.isFinite));
 });
+
+import {PerspectiveCamera,Vector3} from 'three';
+import {cameraFov,cameraPosition,cameraTarget,cardPosition,impactScreenPosition} from '../packages/presentation/ring-geometry.ts';
+test('renderer-independent projection agrees with Three at every sampled ring position',()=>{
+ for(const [width,height] of [[320,240],[390,540],[768,480],[1440,720]])for(let count=1;count<=18;count++){
+  const camera=new PerspectiveCamera(cameraFov(width/height),width/height,.1,60);
+  camera.position.set(...cameraPosition);camera.lookAt(...cameraTarget);camera.updateMatrixWorld();
+  for(let i=0;i<count;i++)for(const elevated of [false,true]){
+   const pos=cardPosition(i,2,count,elevated),p=new Vector3(pos[0],pos[1]+.38,pos[2]).project(camera);
+   const expected={left:Math.max(10,Math.min(90,(p.x+1)*50)),top:Math.max(12,Math.min(72,(1-p.y)*50*height/(height+80)+7))};
+   const actual=impactScreenPosition(pos,width,height,height+80,1);
+   assert.ok(Math.abs(actual.left-expected.left)<1e-9);assert.ok(Math.abs(actual.top-expected.top)<1e-9);
+  }
+ }
+});

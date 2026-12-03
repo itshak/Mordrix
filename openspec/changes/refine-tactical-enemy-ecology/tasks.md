@@ -127,3 +127,7 @@
 - [x] Fresh release cohort: 450 campaigns with no stalls; retain results without tuning to this cohort.
 - [x] Distinct parry/critical feedback, 167 unit tests, four motion cases and 24 selected cross-browser checks.
 - [ ] Complete historical browser suite, real-device and human playtesting, production deployment.
+
+- [x] Split renderer from initial interface, build-specific offline cache, projection parity.
+- [x] 168 unit tests, eight offline/rendering checks and 12 historical browser compatibility cases.
+- [ ] Verify new commit's full CI matrix, real-device loading performance, production deployment and human playtest.

@@ -1,3 +1,5 @@
+import {radius,cameraPosition,cameraTarget,ringAngle,cameraFov,rearLift,cardPosition,type Impact,type ThreatEffect,type ActorEffect} from './ring-geometry.ts';
+export * from './ring-geometry.ts';
 import {routeOffer} from '../engine/campaign.ts';
 import {extraGlyphs} from './effect-glyphs.ts';
 import {arenaTheme,arenaPalette,routePalette,backdropTint,type ArenaTheme} from './scene-design.ts';
@@ -116,17 +118,6 @@ x.fillStyle='#fff3dd';x.font='bold 37px Georgia';x.fillText(card.obscured?'Veile
  if(intent){x.fillStyle='#ffdd92';x.font='bold 26px system-ui';x.fillText(intent,256,660,430)}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
-export const radius=4.25;
-export const cameraPosition:[number,number,number]=[0,3.7,10.8];
-export const cameraTarget:[number,number,number]=[0,1.05,0];
-// Keep the two encounters at the player's gap in fixed foreground slots, even
-// as cards are consumed. Other encounters occupy the arc behind them.
-export function ringAngle(i:number,gap:number,count:number){
- if(count<=1)return 0;
- const offset=((i-gap)%count+count)%count;
- return .31+offset*(Math.PI*2-.62)/(count-1);
-}
-export function cameraFov(aspect:number){return Math.max(41,THREE.MathUtils.radToDeg(2*Math.atan(.49/aspect)))}
 function TurnRender({turn,theme}:{turn:number;theme:ArenaTheme}){const {invalidate,gl}=useThree();useLayoutEffect(()=>{gl.domElement.dataset.sceneTheme=theme;invalidate()},[turn,theme,gl,invalidate]);return null}
 function DrawCallProbe({turn}:{turn:number}){
  const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0),seenKinds=useRef(new Set<string>()),seenActors=useRef(new Set<string>());
@@ -137,19 +128,6 @@ function DrawCallProbe({turn}:{turn:number}){
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
 // fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
 function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
-/** Project the pre-action card position onto the same camera as the ring. */
-export function impactScreenPosition(position:[number,number,number],width:number,height:number,arenaHeight:number,stack=0){
- const aspect=Math.max(1,width)/Math.max(1,height),camera=new THREE.PerspectiveCamera(cameraFov(aspect),aspect,.1,60);
- camera.position.set(...cameraPosition);camera.lookAt(...cameraTarget);camera.updateMatrixWorld();
- const point=new THREE.Vector3(position[0],position[1]+.38,position[2]).project(camera);
- const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,v));
- return {left:clamp((point.x+1)*50,10,90),top:clamp((1-point.y)*50*height/Math.max(1,arenaHeight)+stack*7,12,72)};
-}
-export function rearLift(angle:number){return 1.35*Math.pow(Math.max(0,(Math.cos(.31)-Math.cos(angle))/2),1.2)}
-export function cardPosition(i:number,gap:number,count:number,elevated=false):[number,number,number]{const a=ringAngle(i,gap,count);return [Math.sin(a)*radius,1.5+(elevated?rearLift(a):0),Math.cos(a)*radius]}
-export type ActorEffect=ActorCue&{sequence:number};
-export type ThreatEffect={id:number;delay?:number;kind:BurstKind;from:[number,number,number];to:[number,number,number]};
-export type Impact={id:string;action:string;damage:number;hpDelta:number;turn:number;delay?:number;removed?:Card;from:[number,number,number]};
 function VanishingCard({impact,onDone,state}:{impact:Impact;onDone:()=>void;state:State}){
  const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
  const modern=state.rules>=20;

@@ -150,3 +150,29 @@ test('painted encounters and side-route inspection are informative and read-only
  await expect(dialog.locator('.inspect-intent')).not.toBeEmpty();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(s)));
 });
+
+test('flat startup defers the renderer and the precached renderer opens for the first time offline',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL renderer verification');
+ test.setTimeout(120000);
+ const {origin,stop}=await isolatedOrigin();
+ try{
+  await page.addInitScript(()=>{if(!localStorage.getItem('mordrix-display-v1'))localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,reduced:true,large:false}))});
+  await page.goto(origin+'?rules=30&renderDiagnostics=1');
+  await expect(page.locator('main')).toHaveClass(/flat-mode/);
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  const cached=await page.evaluate(async()=>{const names=await caches.keys();const cache=await caches.open(names.find(n=>n.startsWith('mordrix-v65-'))!);return (await cache.keys()).some(r=>/\/assets\/Ring-.*\.js$/.test(r.url))});
+  expect(cached).toBe(true);
+  // Worker precaches bytes but the document must not request/execute the renderer.
+  expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\/assets\/Ring-.*\.js$/.test(e.name)))).toBe(false);
+  await stop();await page.reload();
+  await page.getByRole('button',{name:/Settings/}).first().click();
+  await page.getByLabel('Disable 3D').uncheck();
+  await page.getByRole('button',{name:'Close settings'}).click();
+  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+  await expect(canvas).toBeVisible({timeout:30000});
+  await expect(canvas).toHaveAttribute('data-environment-ready','true',{timeout:30000});
+  await expect.poll(async()=>Number(await canvas.getAttribute('data-artwork-count'))).toBeGreaterThan(0);
+ }finally{await stop()}
+});

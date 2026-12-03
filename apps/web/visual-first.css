@@ -151,3 +151,5 @@
 @keyframes equip-pulse{0%{opacity:0;transform:scale(.9)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 .reduced-motion .equip-pulse{display:none}
 @media(prefers-reduced-motion:reduce){.equip-pulse{display:none}}
+
+.arena-loading{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#26323e,#10131e 72%);color:#dfcba7;font:600 1rem Georgia;pointer-events:none}
