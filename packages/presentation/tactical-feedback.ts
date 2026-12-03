@@ -20,6 +20,7 @@ export function tacticalTelegraph(s:State,c:Card):Telegraph|undefined{
  if(i.kind==='detonate')return make('✹','Detonates next','#ff9a87',true);
  if(i.kind==='arm')return make('✹','Arms fuse next','#ffcb91',true);
  if(i.kind==='countdown')return make('✹','Fuse · '+(c.countdown??2),'#ffcb91',true);
+ if(s.rules>=28&&c.elite==='farshot'&&i.kind!=='ranged')return make('➶',i.kind==='move'?'Retreating':i.reason==='Out of range'?'Out of range':'Retreat blocked','#a9e9c7');
  if(i.kind==='ranged')return make('➶','Shot · '+i.amount,'#ffbc91',true);
  if(i.kind==='pulse')return make('◎','Soul pulse · '+i.amount,'#d2b9ff',true);
  if(i.kind==='periodic-strike')return make('⚔','Strikes next','#ffbc91',true);

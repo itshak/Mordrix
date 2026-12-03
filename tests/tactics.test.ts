@@ -429,3 +429,73 @@ test('rules 26 two optional gates contrast calm and dangerous routes; opening an
  assert.ok(paired>100);
  const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,26,dailyConfig(date,26)).ring,start(seed,25,dailyConfig(date,25)).ring);
 });
+
+
+test('rules 28 five Dawn trials have distinct escorts, accessible recovery and unique card IDs',()=>{
+ const signatures=new Set<string>();
+ for(let stage=0;stage<5;stage++)for(let seed=0;seed<20;seed++){
+  const s=start(seed,28);
+  s.room=15;s.campaign={...s.campaign!,finaleStage:stage,visit:{id:1,depth:15,type:'dawn',stage}};
+  generateCampaign(s);
+  const foes=s.ring.filter(c=>c.kind==='enemy'),boss=foes.find(c=>c.elite)!;
+  assert.equal(foes.length,5);assert.equal(foes.filter(c=>c.elite).length,1);
+  assert.equal(boss.elite,['farshot','bond','attrition','thaw','veil'][stage]);
+  assert.equal(s.ring.filter(c=>c.kind==='heal').length,2);
+  assert.ok(s.ring.some(c=>c.kind==='heal'&&c.potionSize===10));
+  assert.ok(s.ring.some(c=>c.kind==='gear'&&c.freeReward));
+  assert.equal(new Set(s.ring.map(c=>c.id)).size,s.ring.length);
+  signatures.add(foes.filter(c=>!c.elite).map(c=>c.breed).sort().join(','));
+ }
+ assert.equal(signatures.size,5);
+});
+test('rules 28 Farshot is bounded by range, obstacles and ensnare; historical behavior unchanged',()=>{
+ const elite={...foe('sniper'),elite:'farshot' as const,hp:35};
+ const front={...fixture([elite,foe('latch'),heal('a'),heal('b')]),rules:28 as const};
+ assert.equal(nextEnemyIntent(front,elite,1)?.kind,'wait');
+ assert.equal(nextEnemyIntent({...front,rules:27},elite,1)?.kind,'move');
+ const clear={...front,ring:[elite,heal('a'),heal('b'),heal('c')]};
+ assert.equal(nextEnemyIntent(clear,elite,1)?.kind,'move');
+ const held={...elite,ensnared:2},ensnared={...clear,ring:[held,...clear.ring.slice(1)]};
+ assert.equal(nextEnemyIntent(ensnared,held,1)?.kind,'wait');
+ const far={...front,ring:[heal('a'),heal('b'),heal('c'),elite,heal('d'),heal('e'),heal('f'),heal('g')]};
+ assert.equal(nextEnemyIntent(far,elite,1)?.kind,'wait');
+ assert.equal(nextEnemyIntent({...far,rules:27},elite,1)?.kind,'ranged');
+ const inRange={...far,gap:1};assert.equal(nextEnemyIntent(inRange,elite,1)?.kind,'ranged');
+});
+test('rules 28 Bound Twin growth is capped and anchor destruction cancels pending Oracle marks',()=>{
+ const twin={...foe('mantle'),elite:'bond' as const,hp:80,eliteBoost:3};
+ const guard={...foe('husk'),hp:80};
+ const a={...fixture([guard,twin,heal('a')]),rules:28 as const};
+ const r=transition(a,{id:guard.id,action:'attack'});
+ assert.ok(r.accepted);assert.equal(r.state.ring.find(c=>c.id===twin.id)?.eliteBoost,3);
+ const anchor:Card={id:'anchor',kind:'enemy',ref:'sentinel',hp:1,bossAnchor:true};
+ const oracle:Card={id:'oracle',kind:'enemy',ref:'dusk-oracle',hp:15,bossStage:2,bossCharge:1,bossMarks:['anchor','a']};
+ const b={...fixture([anchor,oracle,heal('a')]),rules:28 as const};
+ b.campaign={...b.campaign!,visit:{id:1,depth:15,type:'dusk'}};
+ const hit=transition(b,{id:anchor.id,action:'attack'});assert.ok(hit.accepted);
+ const boss=hit.state.ring.find(c=>c.id===oracle.id)!;
+ assert.ok(boss.bossStun!>0);assert.equal(boss.bossCharge,0);assert.equal(boss.bossMarks,undefined);
+});
+test('rules 28 actual finale replays preserve opening and daily, and place explosives beside the Oracle',()=>{
+ for(const ending of ['dawn','dusk'] as const){
+  let s=start(1,28);
+  for(let i=0;i<500&&s.status==='playing'&&s.campaign!.visit.type!==ending;i++)s=transition(s,dungeonPolicy(s,false,ending)).state;
+  assert.equal(s.campaign!.visit.type,ending);assert.deepEqual(restore(JSON.stringify(s)),s);
+  if(ending==='dusk'){const i=s.ring.findIndex(c=>c.ref==='dusk-oracle');assert.equal(s.ring[i-1].breed,'bead');assert.equal(s.ring[i+1].breed,'vessel');}
+ }
+ assert.deepEqual(start(1,28).ring,start(1,27).ring);
+ const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,28,dailyConfig(date,28)).ring,start(seed,27,dailyConfig(date,27)).ring);
+});
+
+
+test('rules 28 Oracle cannot skip its second phase even with lethal melee damage',()=>{
+ const oracle:Card={id:'oracle',kind:'enemy',ref:'dusk-oracle',hp:36};
+ const s={...fixture([oracle,heal('a'),heal('b')]),rules:28 as const,permanent:{attack:100,health:64,armor:12,speed:30}};
+ s.campaign={...s.campaign!,visit:{id:1,depth:15,type:'dusk'}};
+ const cmd={id:oracle.id,action:'attack'} as const,r=transition(s,cmd);
+ assert.ok(r.accepted);const boss=r.state.ring.find(c=>c.id===oracle.id)!;
+ assert.equal(boss.hp,18);assert.equal(boss.bossStage,2);assert.equal(boss.bossCharge,0);
+ assert.equal(r.outcomes.filter(e=>e.type==='boss-phase'&&e.stage===2).length,1);
+ assert.ok(!r.outcomes.some(e=>e.type==='death'&&e.target===oracle.id));
+ const next=transition(r.state,cmd);assert.ok(next.outcomes.some(e=>e.type==='death'&&e.target===oracle.id));
+});

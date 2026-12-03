@@ -9,7 +9,7 @@ if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','val
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
-const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:27;
+const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:28;
 const policyVersion=process.env.BOT_POLICY==='2'?2:process.env.BOT_POLICY==='4'?4:3;
 const cap=1200;
 const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;
@@ -17,7 +17,7 @@ const seedFor=(i:number)=>Math.imul(base+i+1,2654435761)>>>0;
 const rows:Record<string,unknown>[]=[],runs:Record<string,unknown>[]=[],examples:Record<string,State>={};
 for(const difficulty of levels)for(const bot of names){
  let wins=0,stalls=0,depth=0,actions=0,kills=0,passes=0,gear=0,damage=0,healing=0,souls=0;
- const combat={earlyFullHealthAttacks:0,earlyOneShotAttacks:0,earlyCriticalAttacks:0,earlyCriticalOneShots:0,midFullHealthAttacks:0,midOneShotAttacks:0};
+ const combat={earlyFullHealthAttacks:0,earlyOneShotAttacks:0,earlyCriticalAttacks:0,earlyCriticalOneShots:0,midFullHealthAttacks:0,midOneShotAttacks:0,bossFullHealthAttacks:0,bossOneShotAttacks:0,oracleDefeats:0,oracleDefeatsBeforePhaseTwo:0};
  const routes:Record<string,{entered:number;exited:number;deaths:number}>={};
  const causes:Record<string,number>={},deathDepth:Record<string,number>={},endings={dawn:{runs:0,wins:0},dusk:{runs:0,wins:0}};
  for(let i=0;i<count;i++){
@@ -29,6 +29,10 @@ for(const difficulty of levels)for(const bot of names){
    if(r.state.hp<0||r.state.hp>r.state.maxHp||r.state.souls<0)throw Error('Resource invariant');
    if(cmd.action==='attack'){
     const c=s.ring.find(c=>c.id===cmd.id),e=c&&creatureStats(s,c);
+    if(c?.kind==='enemy'&&e&&(c.elite||c.ref==='dusk-oracle')&&c.hp===e.hp){
+     const hit=r.outcomes.find(x=>x.type==='damage'&&x.source==='player'&&x.target===c.id&&x.kind==='physical');
+     if(hit?.type==='damage'){combat.bossFullHealthAttacks++;combat.bossOneShotAttacks+=Number(hit.hpAfter===0);}
+    }
     if(c?.kind==='enemy'&&e&&!e.blast&&!['spore','hive'].includes(c.breed??'')&&e.behavior!=='neutral'&&!c.bossAnchor&&!c.elite&&c.hp===e.hp){
      const hit=r.outcomes.find(x=>x.type==='damage'&&x.source==='player'&&x.target===c.id&&x.kind==='physical');
      if(hit?.type==='damage'){
@@ -38,6 +42,8 @@ for(const difficulty of levels)for(const bot of names){
      }
     }
    }
+   const oracle=s.ring.find(c=>c.ref==='dusk-oracle');
+   if(oracle&&r.outcomes.some(x=>x.type==='death'&&x.target===oracle.id)){combat.oracleDefeats++;combat.oracleDefeatsBeforePhaseTwo+=Number((oracle.bossStage??1)<2);}
    p+=Number(cmd.action==='pass');g+=(r.rewardOutcomes??[]).filter(e=>e.type==='acquire').length;
    for(const e of r.outcomes){if(e.type==='death'){if(e.target==='player'){lastCause=s.ring.find(c=>c.id===e.source)?.ref??e.credit;}else{k+=Number(e.credit==='player');earned+=e.reward;}}else if(e.type==='damage'&&e.target==='player')dmg+=e.hpBefore-e.hpAfter;else if(e.type==='heal'&&e.target==='player')h+=e.amount;}
    const from=s.campaign?.visit.type,to=r.state.campaign?.visit.type;

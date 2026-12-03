@@ -92,3 +92,8 @@
 - [x] 200 matched Harsh runs and 150 all-difficulty validation runs; 151 unit tests.
 - [x] Fix controls overlay stacking and rerun desktop/mobile route screenshots.
 - [ ] Human review of Harsh challenge and premium economy; separate damage/economy ablation if necessary.
+
+- [x] Rules 28 distinct Dawn trials, bounded Farshot, Bound Twin cap and Oracle positioning.
+- [x] Guaranteed Oracle half-health phase transition and cancellation of marks on anchor stun.
+- [x] 156 unit tests, 250 final bot campaigns, four desktop/mobile finale entry screenshots.
+- [ ] Human review of finale challenge; quantify excessive endgame attack/crit and elite one-shot rates.

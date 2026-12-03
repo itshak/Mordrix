@@ -211,10 +211,26 @@ export function generateCampaign(s:State){
    const boss=foe(['dusk-archer','mirror-mantle','sentinel','mire','veil-stepper'][stage]);boss.elite=kind;boss.hp!+=12;if(s.rules>=18){boss.breed=(['sniper','mantle','glacier','plague','phaser'] as const)[stage];boss.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===boss.ref)!,boss,s)).hp+12;}
    const guardA=foe(['stone-latch','fractured-shell','fuse-moth','twin-fang','thorn'][stage]),guardB=foe(['grave-hound','cinder','dusk-archer','lancer','fuse-moth'][stage]);
    if(stage===3){guardA.frozen=true;guardB.frozen=true;}
+   if(s.rules>=28&&gradual){
+    const escorts:BreedId[][]=[['latch','hound','vessel','sniper'],['mantle','triad','brute','latch'],['shell','vessel','thorn','rage'],['glacier','lancer','venom','hive'],['phaser','spore','mantle','wisp']];
+    const [a,b,c,d]=escorts[stage].map(specimen);
+    if(stage===3){a.frozen=true;b.frozen=true;}
+    const cache=reward('epic',true),premium=reward('legendary'),blessing=altar('specialist');
+    const flask={...card('heal'),potionSize:10 as const},small=card('heal'),gate=exit();
+    // Each trial has its own spatial puzzle and one accessible recovery option.
+    ring=stage===0?[boss,a,cache,b,flask,c,premium,d,blessing,small,gate]:
+     stage===1?[flask,a,boss,b,cache,c,blessing,d,premium,small,gate]:
+     stage===2?[flask,a,cache,b,boss,c,premium,d,blessing,small,gate]:
+     stage===3?[boss,a,cache,flask,b,blessing,c,premium,d,small,gate]:
+     [flask,a,cache,b,boss,c,blessing,d,premium,small,gate];
+    break;
+   }
    ring=[boss,card('heal'),guardA,reward('epic',true),guardB,card('heal'),exit()];if(s.rules>=18)ring.splice(3,0,specimen('furnace'),specimen('hunter'),reward('legendary'),altar('specialist'));break;
   }
   ring=s.rules>=14?[foe('dawn-regent'),card('heal'),foe('sentinel'),card('heal'),exit()]:[foe('warden'),card('heal'),foe('sentinel'),card('heal'),exit()];break;
-  case 'dusk':ring=s.rules>=17?[foe('fuse-moth'),card('heal'),foe('stone-latch'),foe('dusk-oracle'),foe('cinder'),card('heal'),exit()]:s.rules>=14?[foe('dusk-oracle'),card('heal'),foe('twin-fang'),card('heal'),exit()]:[foe('mirror-mantle'),card('heal'),foe('twin-fang'),foe('hollow-caller'),card('heal'),exit()];break;
+  case 'dusk':
+   if(s.rules>=28&&gradual){ring=[{...card('heal'),potionSize:10},specimen('latch'),specimen('bead'),foe('dusk-oracle'),specimen('vessel'),card('heal'),exit()];break}
+   ring=s.rules>=17?[foe('fuse-moth'),card('heal'),foe('stone-latch'),foe('dusk-oracle'),foe('cinder'),card('heal'),exit()]:s.rules>=14?[foe('dusk-oracle'),card('heal'),foe('twin-fang'),card('heal'),exit()]:[foe('mirror-mantle'),card('heal'),foe('twin-fang'),foe('hollow-caller'),card('heal'),exit()];break;
  }
  if(!ring!)throw Error('Unknown dungeon type '+visit.type);
  if(s.rules<18&&s.config?.difficulty==='harsh'&&['crucible','ambush','curse','hoard','forge'].includes(visit.type))ring.splice(ring.length-1,0,foe('dusk-archer'));

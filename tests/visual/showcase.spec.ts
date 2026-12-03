@@ -17,11 +17,19 @@ function routeLesson(){
  for(let i=0;i<93;i++)s=transition(s,dungeonPolicy(s,true)).state;
  return s;
 }
+function finaleLesson(ending:'dawn'|'dusk'){
+ let s=start(1,28);
+ for(let i=0;i<500&&s.status==='playing'&&s.campaign!.visit.type!==ending;i++)s=transition(s,dungeonPolicy(s,false,ending)).state;
+ if(s.campaign!.visit.type!==ending)throw Error('Finale fixture unreachable');
+ return s;
+}
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
  {name:'10-gradual-opening',state:start(1,25),kind:'ring'},
  {name:'12-fuse-escape',state:fuseLesson(),kind:'ring'},
  {name:'13-route-choice',state:routeLesson(),kind:'route'},
+ {name:'14-dawn-counterplay',state:finaleLesson('dawn'),kind:'ring'},
+ {name:'15-dusk-counterplay',state:finaleLesson('dusk'),kind:'ring'},
  {name:'11-starter-weapon-choice',state:transition(start(1,25),{id:start(1,25).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},

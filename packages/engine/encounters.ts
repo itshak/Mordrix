@@ -28,6 +28,11 @@ export function nextEnemyIntent(s:State,c:Card,turn:number):EnemyIntent|undefine
   return intent('move',reason,{to});
  };
  if(s.rules>=17&&c.elite==='farshot'){
+  if(s.rules>=28){
+   if(front)return movement(-toward,'retreat');
+   return rangedDistance(s,c)<=2?intent('ranged','Farshot projectile',{amount:scaleDamage(s,4)}):intent('wait','Out of range');
+  }
+
   if(front){const next=offset+(offset===0?1:-1);if(next>=0&&next<n){const to=(s.gap+next)%n;return intent('move','Retreating',{to})}return intent('wait','At close range')}
   return intent('ranged','Farshot projectile',{amount:scaleDamage(s,4)})
  }
