@@ -1,6 +1,6 @@
 import {audioKeys} from '../../packages/presentation/sound-synthesis.ts';
 import {test,expect} from '@playwright/test';
-import {start,policy,legal,transition} from '../../packages/engine/index.ts';
+import {start,policy,legal,transition,dungeonPolicy} from '../../packages/engine/index.ts';
 import {isolatedOrigin} from './isolated-origin.ts';
 test('bundled artwork loads on actual meshes and every bundled illustration decodes',async({page},info)=>{
  test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL mesh validation on desktop and mobile Chromium');
@@ -175,4 +175,19 @@ test('flat startup defers the renderer and the precached renderer opens for the 
   await expect(canvas).toHaveAttribute('data-environment-ready','true',{timeout:30000});
   await expect.poll(async()=>Number(await canvas.getAttribute('data-artwork-count'))).toBeGreaterThan(0);
  }finally{await stop()}
+});
+
+test('current veiled cards do not request concealed artwork and the decoded image cache stays bounded',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL artwork diagnostics');
+ let s=start(1,30);for(let i=0;i<434;i++)s=transition(s,dungeonPolicy(s)).state;
+ expect(s.ring.find(c=>c.id==='v26-3')?.obscured).toBe(true);
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
+ const requests:string[]=[];page.on('request',r=>{if(r.resourceType()==='image')requests.push(r.url())});
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');
+ await expect(canvas).toHaveAttribute('data-artwork-count',String(s.ring.filter(c=>!c.obscured).length),{timeout:30000});
+ await expect(canvas).toHaveAttribute('data-decoded-image-bytes',/^[0-9]+$/);
+ expect(Number(await canvas.getAttribute('data-decoded-image-bytes'))).toBeLessThanOrEqual(16*1024*1024);
+ expect(Number(await canvas.getAttribute('data-image-load-peak'))).toBeLessThanOrEqual(6);
+ expect(requests.some(url=>url.includes('/breeds/phaser.webp'))).toBe(false);
 });

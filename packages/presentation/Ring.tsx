@@ -9,7 +9,7 @@ import {encounterVisual} from './encounter-visuals.ts';
 import {statShapes,statColors,type StatKey} from './stat-icons.ts';
 import {referenceItemStats} from '../engine/reference-effects.ts';
 import {breed} from '../engine/dungeon-design.ts';
-import {artEnabled,cardArtPath,useAssetImage,regionalPalettes} from './assets.ts';
+import {artEnabled,cardArtPath,useAssetImage,regionalPalettes,imageCacheDiagnostics} from './assets.ts';
 import {effectiveEnemy} from '../engine/modes.ts';
 import {memo,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useThree,useFrame} from '@react-three/fiber';
@@ -21,6 +21,13 @@ import {enemies,items,rarityOf,soulYields,dynamicSoulYields} from '../content/in
 const palette={enemy:['#7d364a','#ffc2bc'],gear:['#8c6a35','#ffe2a4'],heal:['#276f61','#b8ffe0'],hazard:['#934d2f','#ffc38e'],curse:['#66316c','#f4b0ef'],shrine:['#326a62','#b5f7d7'],exit:['#3d6092','#c3e0ff']} as const;
 function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLImageElement,minimal=false){
  const c=document.createElement('canvas');c.width=512;c.height=704;const x=c.getContext('2d')!;
+ if(state.rules>=30&&card.obscured){
+  const g=x.createRadialGradient(256,240,0,256,350,440);g.addColorStop(0,'#41354d');g.addColorStop(1,'#10111e');x.fillStyle=g;x.fillRect(6,6,500,692);
+  x.strokeStyle='#aa95bf';x.lineWidth=6;x.strokeRect(8,8,496,688);x.strokeStyle='#51465e';x.lineWidth=3;x.strokeRect(23,23,466,658);
+  x.fillStyle='#d6c8e3';x.font='bold 170px Georgia';x.textAlign='center';x.fillText('?',256,350);x.font='bold 35px Georgia';x.fillText('Veiled encounter',256,582,455);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ }
+
  const item=card.kind==='gear'&&!card.options?items.find(i=>i.id===card.ref):undefined;
  const rarity=item?rarityOf(item):card.rewardRarity;
  const creature=card.kind==='enemy'&&!isNeutral(state,card);
@@ -123,13 +130,13 @@ function DrawCallProbe({turn}:{turn:number}){
  const {gl,scene}=useThree();const frames=useRef(0),peakEffects=useRef(0),peakOracle=useRef(0),seenKinds=useRef(new Set<string>()),seenActors=useRef(new Set<string>());
  const enabled=useMemo(()=>new URLSearchParams(window.location.search).has('renderDiagnostics'),[]);
  useFrame(()=>{if(enabled){frames.current++;gl.domElement.dataset.renderedTurn=String(turn);const moving:string[]=[];let count=0,effects=0,oracle=0,actors=0,floor=false,architecture='regional';scene.traverse(o=>{if(o.userData.motionDebug){const d=o.userData.motionDebug();if(d.active.length)moving.push(JSON.stringify(d));}if(o.userData.mordrixArtwork)count++;if(o.userData.mordrixActorMotion){actors++;seenActors.current.add(o.userData.mordrixActorMotion);}if(o.userData.mordrixFloor)floor=true;if(o.userData.mordrixFinaleArchitecture)architecture=o.userData.mordrixFinaleArchitecture;if(o.userData.mordrixEffect){effects++;if(o.userData.mordrixEffectKind)seenKinds.current.add(o.userData.mordrixEffectKind);}if(o.userData.mordrixEffectKind==='oracle')oracle++});gl.domElement.dataset.artworkCount=String(count);gl.domElement.dataset.environmentReady=String(floor&&scene.background instanceof THREE.Texture);gl.domElement.dataset.finaleArchitecture=architecture;gl.domElement.dataset.activeEffects=String(effects);peakEffects.current=Math.max(peakEffects.current,effects);gl.domElement.dataset.peakEffects=String(peakEffects.current);peakOracle.current=Math.max(peakOracle.current,oracle);gl.domElement.dataset.peakOracleEffects=String(peakOracle.current);gl.domElement.dataset.seenEffects=[...seenKinds.current].join(' ');gl.domElement.dataset.movingCards=moving.join('|');gl.domElement.dataset.activeActors=String(actors);gl.domElement.dataset.seenActors=[...seenActors.current].join(' ')}});
- useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current);gl.domElement.dataset.textureBuilds=String(textureBuilds)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
+ useEffect(()=>{if(!enabled)return;const interval=window.setInterval(()=>{gl.domElement.dataset.drawCalls=String(gl.info.render.calls);gl.domElement.dataset.triangles=String(gl.info.render.triangles);gl.domElement.dataset.textures=String(gl.info.memory.textures);gl.domElement.dataset.geometries=String(gl.info.memory.geometries);gl.domElement.dataset.renderFrames=String(frames.current);gl.domElement.dataset.textureBuilds=String(textureBuilds);const imageCache=imageCacheDiagnostics();gl.domElement.dataset.decodedImageBytes=String(imageCache.bytes);gl.domElement.dataset.decodedImageCount=String(imageCache.entries);gl.domElement.dataset.imageLoadPeak=String(imageCache.peak)},250);return()=>window.clearInterval(interval)},[gl,enabled]);return null
 }
 // The mobile canvas uses native CSS-pixel resolution instead of 2.25x the
 // fragment workload. DOM text remains full-resolution; larger canvases retain the old cap.
 function FitCamera(){const {camera,size,invalidate,setDpr}=useThree();useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.fov=cameraFov(size.width/size.height);camera.lookAt(...cameraTarget);camera.updateProjectionMatrix();setDpr(Math.min(Math.max(window.devicePixelRatio||1,1),Math.min(size.width,size.height)<500?1:1.5));invalidate()}},[camera,size.width,size.height,invalidate,setDpr]);return null}
 function VanishingCard({impact,onDone,state}:{impact:Impact;onDone:()=>void;state:State}){
- const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const card=impact.removed!;const image=useAssetImage(artEnabled(state.rules)&&!(state.rules>=30&&card.obscured)?cardArtPath(card,state.rules):undefined);const texture=useMemo(()=>art(card,'',state,image),[card,state,image]);useEffect(()=>()=>texture.dispose(),[texture]);
  const modern=state.rules>=20;
  const pickup=state.rules>=30&&!card.obscured&&card.kind!=='enemy'&&['take','equip','reward-choose','stat-choose'].includes(impact.action);
  const frame=(t:number)=>pickup?collectionFrame(t):{...defeatFrame(t),forward:0};
@@ -248,7 +255,7 @@ const Dungeon=memo(function Dungeon({room,regionArt,quiet=false,polished=false,t
  </>;
 });
 function CardMesh({card,i,state,active,selected,reduced,onHover,onActivate,onPass,impact,actor,blastTarget=false,minimal=false}:{blastTarget?:boolean;minimal?:boolean;card:Card;i:number;state:State;active:boolean;selected:boolean;reduced:boolean;onHover:(id:string)=>void;onActivate:(id:string)=>void;onPass:(id:string)=>void;impact?:Impact;actor?:ActorEffect}){
- const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)?cardArtPath(card,state.rules):undefined);const faceKey=JSON.stringify([card,state.config,state.rules,state.region,state.room,minimal,text,telegraph?.title,telegraph?.tone,telegraph?.urgent,telegraph?.mark,oracleMark(state,card),card.kind==='enemy'?creatureStats(state,card):null,card.kind==='enemy'?enemyDefense(state,card):null,card.kind==='enemy'?phaseShielded(state,card):null,card.kind==='heal'?potionFor(state,card):null,card.kind==='gear'&&!card.obscured?rewardInfo(state,card):null,card.kind==='enemy'?stats(state).clarity:null]);const texture=useMemo(()=>art(card,text,state,illustration,minimal),[faceKey,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
+ const [hover,setHover]=useState(false);const intent=state.rules>=11?nextEnemyIntent(state,card,state.turn+1):undefined;const text=intent?intentText(intent):'';const telegraph=tacticalTelegraph(state,card);const illustration=useAssetImage(artEnabled(state.rules)&&!(state.rules>=30&&card.obscured)?cardArtPath(card,state.rules):undefined);const faceKey=JSON.stringify([card,state.config,state.rules,state.region,state.room,minimal,text,telegraph?.title,telegraph?.tone,telegraph?.urgent,telegraph?.mark,oracleMark(state,card),card.kind==='enemy'?creatureStats(state,card):null,card.kind==='enemy'?enemyDefense(state,card):null,card.kind==='enemy'?phaseShielded(state,card):null,card.kind==='heal'?potionFor(state,card):null,card.kind==='gear'&&!card.obscured?rewardInfo(state,card):null,card.kind==='enemy'?stats(state).clarity:null]);const texture=useMemo(()=>art(card,text,state,illustration,minimal),[faceKey,illustration]);useEffect(()=>()=>texture.dispose(),[texture]);
  const a=ringAngle(i,state.gap,state.ring.length);const previousAngle=useRef(a);
  const target=unwrapCardAngle(previousAngle.current,a);previousAngle.current=target;
  const spring=useSpring({angle:target,lift:hover&&active?(state.rules>=20?.26:.18):0,tilt:Math.sin(a)*.12,scale:hover&&active?(state.rules>=19?1.30:1.24):active?1.18:Math.min(state.rules>=19?.90:.83,12/state.ring.length),config:{mass:.6,tension:state.rules>=20?330:290,friction:state.rules>=20?30:28,precision:.0001,restVelocity:.0001},immediate:reduced});

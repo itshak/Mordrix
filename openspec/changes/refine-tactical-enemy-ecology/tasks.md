@@ -131,3 +131,8 @@
 - [x] Split renderer from initial interface, build-specific offline cache, projection parity.
 - [x] 168 unit tests, eight offline/rendering checks and 12 historical browser compatibility cases.
 - [ ] Verify new commit's full CI matrix, real-device loading performance, production deployment and human playtest.
+
+- [x] Byte-bounded decoded artwork cache, deduplicated loads and neutral concealed-card faces.
+- [x] Correct reward preview accessibility semantics; current opening/reward axe checks across all five profiles.
+- [x] 169 unit tests and eleven targeted browser checks.
+- [ ] Full latest CI matrix, physical screen-reader and device testing, production deployment.

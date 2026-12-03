@@ -1,3 +1,4 @@
+import {ImageCache} from './image-cache.ts';
 import {specialArtFamilies,specialArtId,type SpecialArtId} from './special-art.ts';
 import {specialIndex} from './special-index.ts';
 import {useEffect,useState} from 'react';
@@ -18,21 +19,11 @@ export function cardArtPath(card:Card,rules=20){
  if(card.kind==='exit'&&['dawn','dusk'].includes(card.ref??''))return 'encounters/'+card.ref+'.svg';
  return 'encounters/'+card.kind+'.svg';
 }
-const MAX_DECODED_IMAGES=40;
-const images=new Map<string,Promise<HTMLImageElement>>();
-function load(path:string){
- let pending=images.get(path);
- if(!pending){
-  pending=new Promise<HTMLImageElement>((resolve,reject)=>{
-   const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Art unavailable: '+path));img.src=assetUrl(path);
-  });
-  images.set(path,pending);
-  while(images.size>MAX_DECODED_IMAGES)images.delete(images.keys().next().value!);
-  pending.catch(()=>{if(images.get(path)===pending)images.delete(path)});
- }
- else{images.delete(path);images.set(path,pending)}
- return pending;
-}
+const images=new ImageCache<HTMLImageElement>(path=>new Promise((resolve,reject)=>{
+ const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Art unavailable: '+path));img.src=assetUrl(path);
+}),img=>img.naturalWidth*img.naturalHeight*4);
+export const imageCacheDiagnostics=()=>images.diagnostics();
+const load=(path:string)=>images.get(path);
 export function artCandidates(path:string):string[]{
  const id=Object.keys(breedIndex).find(k=>breedIndex[k]===path);
  const special=Object.keys(specialIndex).find(k=>specialIndex[k]===path) as SpecialArtId|undefined;
@@ -41,7 +32,7 @@ export function artCandidates(path:string):string[]{
 }
 export function useAssetImage(path:string|undefined){
  const [loaded,setLoaded]=useState<{path:string;image:HTMLImageElement}>();
- useEffect(()=>{let active=true;if(path){const choices=artCandidates(path);const selected=choices.slice(1).reduce((pending,next)=>pending.catch(()=>load(next)),load(choices[0]));selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
+ useEffect(()=>{let active=true;setLoaded(old=>old?.path===path?old:undefined);if(path){const choices=artCandidates(path);const selected=choices.slice(1).reduce((pending,next)=>pending.catch(()=>load(next)),load(choices[0]));selected.then(image=>{if(active)setLoaded({path,image})}).catch(()=>{})};return()=>{active=false}},[path]);
  return loaded?.path===path?loaded?.image:undefined;
 }
 export const regionalPalettes=[

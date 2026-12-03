@@ -162,3 +162,17 @@ test('original ambience loops and rarity flourishes are distinct, bounded and de
  assert.deepEqual(actionSoundscape({id:'x',action:'reward-open'},[],'playing',19,'legendary'),[{name:'souls',volume:1,delay:0}]);
  assert.deepEqual(actionSoundscape({id:'x',action:'exit'},[],'won',20,'legendary'),[{name:'victory',volume:1,delay:0}]);
 });
+
+import {ImageCache} from '../packages/presentation/image-cache.ts';
+test('image cache deduplicates pending requests, bounds concurrent loading and evicts by bytes',async()=>{
+ const calls:string[]=[],finish=new Map<string,(v:number)=>void>();
+ const cache=new ImageCache<number>(key=>{calls.push(key);return new Promise(resolve=>finish.set(key,resolve))},n=>n,10,3,2);
+ const a=cache.get('a'),b=cache.get('b'),c=cache.get('c');
+ assert.equal(cache.get('a'),a);await Promise.resolve();assert.deepEqual(calls,['a','b']);assert.equal(cache.diagnostics().pending,3);
+ finish.get('a')!(6);await a;await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(calls,['a','b','c']);finish.get('b')!(4);await b;await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(await cache.get('a'),6);finish.get('c')!(5);await c;await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(cache.diagnostics().bytes,5);assert.equal(cache.diagnostics().entries,1);assert.equal(cache.diagnostics().peak,2);
+ const retry=new ImageCache<number>(async()=>{throw Error('failed')},n=>n);
+ await assert.rejects(retry.get('x'));await new Promise(resolve=>setImmediate(resolve));assert.equal(retry.diagnostics().pending,0);
+});
