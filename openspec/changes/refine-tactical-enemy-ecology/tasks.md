@@ -67,3 +67,8 @@
 - [x] Distinct venom and phase motions, dodged arrow effects, heavy-hit vignette and low-health rail.
 - [x] Validate 141 unit tests, desktop/mobile chain and heavy-hit tests, production build.
 - [ ] Human review of dense rear-card feedback and effect intensity.
+
+- [x] Rules 23 authored multi-hit health breakpoints and selective retaliation compensation.
+- [x] Measure direct melee one-shot rates, compare 200 matched campaigns and 150 validation campaigns.
+- [x] Validate multi-hit persistence, inspection and historical/daily behavior.
+- [ ] Human playtest multi-hit economy and Story accessibility.

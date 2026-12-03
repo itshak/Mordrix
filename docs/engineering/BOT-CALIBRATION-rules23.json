@@ -1,0 +1,1290 @@
+[
+  {
+    "rules": 22,
+    "policyVersion": 3,
+    "cohort": "holdout",
+    "count": 20,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.2,
+        "meanActions": 76,
+        "meanKills": 17.65,
+        "meanPasses": 11.15,
+        "meanAcquisitions": 12.6,
+        "meanDamage": 59.15,
+        "meanHealing": 37.6,
+        "meanKillSouls": 102.9,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "husk": 6,
+          "fuse-moth": 6,
+          "dusk-archer": 2,
+          "grave-hound": 2,
+          "mire": 1,
+          "cinder": 1,
+          "stone-latch": 1,
+          "mirror-mantle": 1
+        },
+        "deathDepth": {
+          "2": 6,
+          "3": 3,
+          "4": 1,
+          "5": 3,
+          "6": 5,
+          "7": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 178,
+          "earlyOneShotAttacks": 110,
+          "earlyCriticalAttacks": 9,
+          "earlyCriticalOneShots": 9,
+          "midFullHealthAttacks": 62,
+          "midOneShotAttacks": 29
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.15,
+        "meanActions": 76.1,
+        "meanKills": 17.3,
+        "meanPasses": 10.55,
+        "meanAcquisitions": 12.8,
+        "meanDamage": 60.95,
+        "meanHealing": 39,
+        "meanKillSouls": 108.85,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "cinder": 3,
+          "fuse-moth": 6,
+          "husk": 5,
+          "grave-hound": 2,
+          "mirror-mantle": 1,
+          "stone-latch": 1,
+          "veil-stepper": 1,
+          "mire": 1
+        },
+        "deathDepth": {
+          "2": 7,
+          "3": 3,
+          "4": 2,
+          "5": 1,
+          "6": 4,
+          "7": 1,
+          "8": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 163,
+          "earlyOneShotAttacks": 95,
+          "earlyCriticalAttacks": 11,
+          "earlyCriticalOneShots": 11,
+          "midFullHealthAttacks": 76,
+          "midOneShotAttacks": 30
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 2,
+        "losses": 18,
+        "stalls": 0,
+        "winRate": 0.1,
+        "meanDepth": 9.6,
+        "meanActions": 268.1,
+        "meanKills": 23.4,
+        "meanPasses": 149.7,
+        "meanAcquisitions": 19.7,
+        "meanDamage": 100.9,
+        "meanHealing": 79.5,
+        "meanKillSouls": 210.7,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "husk": 2,
+          "mire": 4,
+          "dusk-archer": 3,
+          "hollow-caller": 2,
+          "mirror-mantle": 3,
+          "cinder": 1,
+          "grave-hound": 1,
+          "fuse-moth": 1,
+          "v14-4": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 2,
+          "6": 2,
+          "8": 2,
+          "9": 3,
+          "10": 2,
+          "11": 3,
+          "12": 1,
+          "13": 1,
+          "14": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 141,
+          "earlyOneShotAttacks": 103,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 6,
+          "midFullHealthAttacks": 173,
+          "midOneShotAttacks": 99
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 9,
+        "losses": 11,
+        "stalls": 0,
+        "winRate": 0.45,
+        "meanDepth": 13.95,
+        "meanActions": 385.35,
+        "meanKills": 64.55,
+        "meanPasses": 133,
+        "meanAcquisitions": 33.8,
+        "meanDamage": 162.8,
+        "meanHealing": 151.6,
+        "meanKillSouls": 634.4,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 6
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "mire": 2,
+          "v18-4": 1,
+          "dusk-archer": 2,
+          "fuse-moth": 3,
+          "cinder": 1,
+          "twin-fang": 1,
+          "environment": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "11": 2,
+          "12": 2,
+          "13": 1,
+          "14": 2,
+          "15": 3
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 180,
+          "earlyOneShotAttacks": 116,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 395,
+          "midOneShotAttacks": 168
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 20,
+        "losses": 0,
+        "stalls": 0,
+        "winRate": 1,
+        "meanDepth": 16,
+        "meanActions": 471.6,
+        "meanKills": 84.8,
+        "meanPasses": 160.35,
+        "meanAcquisitions": 37.95,
+        "meanDamage": 147.8,
+        "meanHealing": 147.45,
+        "meanKillSouls": 817.35,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 10
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 10
+          }
+        },
+        "causes": {},
+        "deathDepth": {},
+        "combat": {
+          "earlyFullHealthAttacks": 191,
+          "earlyOneShotAttacks": 123,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 6,
+          "midFullHealthAttacks": 412,
+          "midOneShotAttacks": 172
+        }
+      }
+    ]
+  },
+  {
+    "rules": 23,
+    "policyVersion": 3,
+    "cohort": "holdout",
+    "count": 20,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 3.7,
+        "meanActions": 72.85,
+        "meanKills": 15.25,
+        "meanPasses": 7.2,
+        "meanAcquisitions": 11.75,
+        "meanDamage": 56.3,
+        "meanHealing": 34.25,
+        "meanKillSouls": 81.95,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "fuse-moth": 4,
+          "husk": 2,
+          "mire": 4,
+          "cinder": 6,
+          "grave-hound": 2,
+          "dusk-archer": 1,
+          "veil-stepper": 1
+        },
+        "deathDepth": {
+          "2": 6,
+          "3": 5,
+          "4": 4,
+          "5": 1,
+          "6": 3,
+          "8": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 154,
+          "earlyOneShotAttacks": 3,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 41,
+          "midOneShotAttacks": 1
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 3.55,
+        "meanActions": 66.1,
+        "meanKills": 14.05,
+        "meanPasses": 5.8,
+        "meanAcquisitions": 11.55,
+        "meanDamage": 50.1,
+        "meanHealing": 29.1,
+        "meanKillSouls": 75,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "cinder": 6,
+          "fuse-moth": 6,
+          "v6-0": 1,
+          "mire": 3,
+          "v5-5": 1,
+          "husk": 1,
+          "stone-latch": 1,
+          "dusk-archer": 1
+        },
+        "deathDepth": {
+          "2": 7,
+          "3": 4,
+          "4": 4,
+          "5": 2,
+          "6": 2,
+          "7": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 155,
+          "earlyOneShotAttacks": 7,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 28,
+          "midOneShotAttacks": 2
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 1,
+        "losses": 19,
+        "stalls": 0,
+        "winRate": 0.05,
+        "meanDepth": 9.35,
+        "meanActions": 283.5,
+        "meanKills": 21.2,
+        "meanPasses": 154.1,
+        "meanAcquisitions": 19.9,
+        "meanDamage": 99.75,
+        "meanHealing": 77.15,
+        "meanKillSouls": 176.35,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "mire": 6,
+          "fuse-moth": 5,
+          "environment": 1,
+          "hollow-caller": 3,
+          "mirror-mantle": 1,
+          "v14-1": 1,
+          "dusk-archer": 1,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 1,
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "9": 3,
+          "10": 2,
+          "11": 5,
+          "13": 1,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 168,
+          "earlyOneShotAttacks": 10,
+          "earlyCriticalAttacks": 9,
+          "earlyCriticalOneShots": 8,
+          "midFullHealthAttacks": 166,
+          "midOneShotAttacks": 30
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 5,
+        "losses": 15,
+        "stalls": 0,
+        "winRate": 0.25,
+        "meanDepth": 11.95,
+        "meanActions": 327.75,
+        "meanKills": 50.55,
+        "meanPasses": 100.9,
+        "meanAcquisitions": 28.4,
+        "meanDamage": 149.85,
+        "meanHealing": 132.35,
+        "meanKillSouls": 462.75,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 2
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "fuse-moth": 4,
+          "mire": 3,
+          "stone-latch": 1,
+          "cinder": 2,
+          "dusk-archer": 3,
+          "hollow-caller": 2
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "9": 2,
+          "10": 1,
+          "11": 2,
+          "12": 3,
+          "14": 2,
+          "15": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 203,
+          "earlyOneShotAttacks": 16,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 6,
+          "midFullHealthAttacks": 360,
+          "midOneShotAttacks": 54
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 14,
+        "losses": 6,
+        "stalls": 0,
+        "winRate": 0.7,
+        "meanDepth": 14.6,
+        "meanActions": 448.3,
+        "meanKills": 69.25,
+        "meanPasses": 156.85,
+        "meanAcquisitions": 34.55,
+        "meanDamage": 160.95,
+        "meanHealing": 154.85,
+        "meanKillSouls": 656.05,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 7
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 7
+          }
+        },
+        "causes": {
+          "hollow-caller": 2,
+          "dusk-archer": 1,
+          "veil-stepper": 1,
+          "mire": 2
+        },
+        "deathDepth": {
+          "9": 2,
+          "11": 2,
+          "12": 1,
+          "16": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 192,
+          "earlyOneShotAttacks": 16,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 408,
+          "midOneShotAttacks": 64
+        }
+      }
+    ]
+  },
+  {
+    "rules": 23,
+    "policyVersion": 3,
+    "cohort": "validation",
+    "count": 10,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 7.2,
+        "meanActions": 177.4,
+        "meanKills": 39,
+        "meanPasses": 21,
+        "meanAcquisitions": 24.5,
+        "meanDamage": 124.5,
+        "meanHealing": 101,
+        "meanKillSouls": 296,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "mirror-mantle": 2,
+          "fuse-moth": 4,
+          "mire": 1,
+          "hollow-caller": 2,
+          "thorn": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 2,
+          "9": 2,
+          "10": 1,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 102,
+          "earlyOneShotAttacks": 24,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 159,
+          "midOneShotAttacks": 43
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 1,
+        "losses": 9,
+        "stalls": 0,
+        "winRate": 0.1,
+        "meanDepth": 7.6,
+        "meanActions": 185.5,
+        "meanKills": 43.4,
+        "meanPasses": 20.8,
+        "meanAcquisitions": 26.8,
+        "meanDamage": 116,
+        "meanHealing": 95.7,
+        "meanKillSouls": 419.5,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "mire": 2,
+          "fuse-moth": 3,
+          "stone-latch": 1,
+          "veil-stepper": 1,
+          "mirror-mantle": 1,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "16": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 91,
+          "earlyOneShotAttacks": 13,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 118,
+          "midOneShotAttacks": 24
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 2,
+        "losses": 8,
+        "stalls": 0,
+        "winRate": 0.2,
+        "meanDepth": 9.5,
+        "meanActions": 301.7,
+        "meanKills": 28.3,
+        "meanPasses": 159.8,
+        "meanAcquisitions": 20.3,
+        "meanDamage": 107.3,
+        "meanHealing": 87.1,
+        "meanKillSouls": 232.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "cinder": 1,
+          "hollow-caller": 1,
+          "mire": 5,
+          "mirror-mantle": 1
+        },
+        "deathDepth": {
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 93,
+          "earlyOneShotAttacks": 22,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 85,
+          "midOneShotAttacks": 27
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 4,
+        "losses": 6,
+        "stalls": 0,
+        "winRate": 0.4,
+        "meanDepth": 13.2,
+        "meanActions": 370.5,
+        "meanKills": 60.8,
+        "meanPasses": 122.1,
+        "meanAcquisitions": 34.8,
+        "meanDamage": 135.4,
+        "meanHealing": 124.5,
+        "meanKillSouls": 597.6,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 3
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "fuse-moth": 1,
+          "mirror-mantle": 2,
+          "environment": 2,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "8": 1,
+          "9": 1,
+          "11": 1,
+          "12": 1,
+          "14": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 83,
+          "earlyOneShotAttacks": 19,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 204,
+          "midOneShotAttacks": 48
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 8,
+        "losses": 2,
+        "stalls": 0,
+        "winRate": 0.8,
+        "meanDepth": 14.3,
+        "meanActions": 409.8,
+        "meanKills": 73.5,
+        "meanPasses": 133.4,
+        "meanAcquisitions": 35.2,
+        "meanDamage": 124.1,
+        "meanHealing": 118.8,
+        "meanKillSouls": 692.7,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 4
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 4
+          }
+        },
+        "causes": {
+          "stone-latch": 1,
+          "hollow-caller": 1
+        },
+        "deathDepth": {
+          "6": 1,
+          "9": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 84,
+          "earlyOneShotAttacks": 20,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 200,
+          "midOneShotAttacks": 46
+        }
+      },
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 3.5,
+        "meanActions": 67.4,
+        "meanKills": 14,
+        "meanPasses": 5.5,
+        "meanAcquisitions": 11,
+        "meanDamage": 57,
+        "meanHealing": 34.2,
+        "meanKillSouls": 76.9,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "equipment": 1,
+          "fuse-moth": 1,
+          "cinder": 2,
+          "mire": 2,
+          "husk": 1,
+          "grave-hound": 3
+        },
+        "deathDepth": {
+          "2": 5,
+          "3": 1,
+          "5": 2,
+          "6": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 75,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 20,
+          "midOneShotAttacks": 0
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4,
+        "meanActions": 82.6,
+        "meanKills": 16.4,
+        "meanPasses": 8.2,
+        "meanAcquisitions": 12.3,
+        "meanDamage": 64.7,
+        "meanHealing": 40.5,
+        "meanKillSouls": 93.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "equipment": 1,
+          "dusk-archer": 1,
+          "cinder": 2,
+          "stone-latch": 1,
+          "mirror-mantle": 1,
+          "fuse-moth": 1,
+          "grave-hound": 2,
+          "husk": 1
+        },
+        "deathDepth": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "5": 4,
+          "7": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 86,
+          "earlyOneShotAttacks": 3,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 28,
+          "midOneShotAttacks": 0
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 7.4,
+        "meanActions": 208.3,
+        "meanKills": 16,
+        "meanPasses": 108.6,
+        "meanAcquisitions": 16.2,
+        "meanDamage": 86.8,
+        "meanHealing": 62.6,
+        "meanKillSouls": 125.9,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "mire": 6,
+          "hollow-caller": 1,
+          "husk": 1,
+          "mirror-mantle": 1,
+          "fuse-moth": 1
+        },
+        "deathDepth": {
+          "4": 1,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "10": 1,
+          "11": 1,
+          "13": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 73,
+          "earlyOneShotAttacks": 5,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 51,
+          "midOneShotAttacks": 8
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 3,
+        "losses": 7,
+        "stalls": 0,
+        "winRate": 0.3,
+        "meanDepth": 10.8,
+        "meanActions": 323.8,
+        "meanKills": 49.7,
+        "meanPasses": 104.5,
+        "meanAcquisitions": 25.7,
+        "meanDamage": 150.5,
+        "meanHealing": 134.7,
+        "meanKillSouls": 414.2,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 2
+          }
+        },
+        "causes": {
+          "fuse-moth": 1,
+          "mirror-mantle": 2,
+          "v9-3": 1,
+          "mire": 1,
+          "v5-5": 1,
+          "veil-stepper": 1
+        },
+        "deathDepth": {
+          "4": 1,
+          "7": 2,
+          "8": 2,
+          "11": 1,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 101,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 183,
+          "midOneShotAttacks": 16
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 3,
+        "losses": 7,
+        "stalls": 0,
+        "winRate": 0.3,
+        "meanDepth": 13.6,
+        "meanActions": 396.9,
+        "meanKills": 60.1,
+        "meanPasses": 140.3,
+        "meanAcquisitions": 31.1,
+        "meanDamage": 164.8,
+        "meanHealing": 149.2,
+        "meanKillSouls": 561.2,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 2
+          }
+        },
+        "causes": {
+          "fuse-moth": 2,
+          "fractured-shell": 1,
+          "v9-3": 1,
+          "v20-2": 1,
+          "mire": 1,
+          "dusk-archer": 1
+        },
+        "deathDepth": {
+          "7": 1,
+          "10": 1,
+          "11": 1,
+          "13": 1,
+          "15": 1,
+          "16": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 89,
+          "earlyOneShotAttacks": 4,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 185,
+          "midOneShotAttacks": 23
+        }
+      },
+      {
+        "bot": "berserker",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 1.7,
+        "meanActions": 25.3,
+        "meanKills": 4.8,
+        "meanPasses": 1.4,
+        "meanAcquisitions": 4.2,
+        "meanDamage": 29.5,
+        "meanHealing": 10.9,
+        "meanKillSouls": 19.4,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "grave-hound": 4,
+          "husk": 2,
+          "fuse-moth": 2,
+          "cinder": 2
+        },
+        "deathDepth": {
+          "1": 3,
+          "2": 7
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 34,
+          "earlyOneShotAttacks": 0,
+          "earlyCriticalAttacks": 1,
+          "earlyCriticalOneShots": 0,
+          "midFullHealthAttacks": 0,
+          "midOneShotAttacks": 0
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 1.5,
+        "meanActions": 23.7,
+        "meanKills": 4.7,
+        "meanPasses": 1.2,
+        "meanAcquisitions": 3.8,
+        "meanDamage": 27.5,
+        "meanHealing": 10.1,
+        "meanKillSouls": 20,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "grave-hound": 2,
+          "husk": 3,
+          "fuse-moth": 4,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "1": 5,
+          "2": 5
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 32,
+          "earlyOneShotAttacks": 0,
+          "earlyCriticalAttacks": 1,
+          "earlyCriticalOneShots": 0,
+          "midFullHealthAttacks": 0,
+          "midOneShotAttacks": 0
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 5.8,
+        "meanActions": 159.5,
+        "meanKills": 8.3,
+        "meanPasses": 93.7,
+        "meanAcquisitions": 11.9,
+        "meanDamage": 76.9,
+        "meanHealing": 53.7,
+        "meanKillSouls": 62.7,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "veil-stepper": 1,
+          "cinder": 1,
+          "mire": 2,
+          "husk": 3,
+          "hollow-caller": 1,
+          "stone-latch": 1,
+          "fuse-moth": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "6": 4,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 43,
+          "earlyOneShotAttacks": 3,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 39,
+          "midOneShotAttacks": 2
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 5.8,
+        "meanActions": 123,
+        "meanKills": 15.4,
+        "meanPasses": 35.1,
+        "meanAcquisitions": 13.3,
+        "meanDamage": 91.4,
+        "meanHealing": 68.5,
+        "meanKillSouls": 101.8,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "fuse-moth": 4,
+          "mire": 3,
+          "hollow-caller": 1,
+          "mirror-mantle": 1,
+          "v5-4": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 4,
+          "5": 2,
+          "8": 1,
+          "10": 1,
+          "11": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 91,
+          "earlyOneShotAttacks": 1,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 1,
+          "midFullHealthAttacks": 26,
+          "midOneShotAttacks": 0
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 1,
+        "losses": 9,
+        "stalls": 0,
+        "winRate": 0.1,
+        "meanDepth": 9.3,
+        "meanActions": 257.6,
+        "meanKills": 31.7,
+        "meanPasses": 84.7,
+        "meanAcquisitions": 21,
+        "meanDamage": 144.5,
+        "meanHealing": 122.3,
+        "meanKillSouls": 248.6,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "mire": 3,
+          "dusk-archer": 1,
+          "husk": 2,
+          "grave-hound": 1,
+          "v14-1": 1,
+          "fuse-moth": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 1,
+          "6": 1,
+          "8": 2,
+          "10": 2,
+          "12": 1,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 96,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 8,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 105,
+          "midOneShotAttacks": 5
+        }
+      }
+    ]
+  }
+]

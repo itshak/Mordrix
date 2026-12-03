@@ -40,8 +40,19 @@ export const breeds={
 } satisfies Record<string,Breed>;
 export type BreedId=keyof typeof breeds;
 export const breed=(c:Card):Breed|undefined=>c.breed?breeds[c.breed]:undefined;
-export function baseBreed(e:Enemy,c:Card):Enemy{
- const b=breed(c);return b?{...e,...b,id:e.id,behavior:b.behavior??e.behavior,poison:b.poison??0,blast:b.blast??0,piercing:b.piercing??0,thorns:b.thorns??0}:e;
+// Rules 23 campaign: authored health/damage breakpoints, never scaled to the
+// player's gear. Fragile exploders remain tactically distinct.
+export const combatBreeds:Partial<Record<BreedId,{hp:number;attack?:number}>>={
+ husk:{hp:9,attack:2},hound:{hp:12,attack:3},wisp:{hp:7,attack:3},
+ triad:{hp:15,attack:4},venom:{hp:13,attack:4},archer:{hp:11},scavenger:{hp:14,attack:3},
+ brute:{hp:23,attack:7},latch:{hp:18},rage:{hp:23,attack:9},
+ mantle:{hp:26,attack:8},phaser:{hp:29,attack:13},thorn:{hp:20,attack:6},
+ leech:{hp:23,attack:8},shell:{hp:23,attack:5},lancer:{hp:25,attack:9},
+ sniper:{hp:23},pulse:{hp:42},hunter:{hp:34},plague:{hp:39},
+};
+export function baseBreed(e:Enemy,c:Card,s?:State):Enemy{
+ const b=breed(c);const authored=s&&s.rules>=23&&s.config?.mode!=='daily'&&c.breed?combatBreeds[c.breed]:undefined;
+ return b?{...e,...b,...authored,id:e.id,behavior:b.behavior??e.behavior,poison:b.poison??0,blast:b.blast??0,piercing:b.piercing??0,thorns:b.thorns??0}:e;
 }
 export const bands:readonly {min:number;max:number;foes:[number,number];pool:readonly BreedId[]}[]=[
  {min:0,max:1,foes:[4,5],pool:['husk','husk','hound','wisp','bead','vessel','scavenger']},

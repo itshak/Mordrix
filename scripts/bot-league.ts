@@ -1,5 +1,5 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {start,transition,restore,type State} from '../packages/engine/index.ts';
+import {start,transition,restore,creatureStats,type State} from '../packages/engine/index.ts';
 import {defaultConfig,difficulties,type Difficulty} from '../packages/engine/modes.ts';
 import {summarizeRun} from '../packages/engine/run-summary.ts';
 import {unlockGroups} from '../packages/content/index.ts';
@@ -9,7 +9,7 @@ if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','val
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
-const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:22;
+const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:23;
 const policyVersion=process.env.BOT_POLICY==='2'?2:3;
 const cap=1200;
 const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;
@@ -17,6 +17,7 @@ const seedFor=(i:number)=>Math.imul(base+i+1,2654435761)>>>0;
 const rows:Record<string,unknown>[]=[],runs:Record<string,unknown>[]=[],examples:Record<string,State>={};
 for(const difficulty of levels)for(const bot of names){
  let wins=0,stalls=0,depth=0,actions=0,kills=0,passes=0,gear=0,damage=0,healing=0,souls=0;
+ const combat={earlyFullHealthAttacks:0,earlyOneShotAttacks:0,earlyCriticalAttacks:0,earlyCriticalOneShots:0,midFullHealthAttacks:0,midOneShotAttacks:0};
  const causes:Record<string,number>={},deathDepth:Record<string,number>={},endings={dawn:{runs:0,wins:0},dusk:{runs:0,wins:0}};
  for(let i=0;i<count;i++){
   const seed=seedFor(i),ending=i%2===0?'dawn':'dusk',config={...defaultConfig,difficulty,unlocks:i%4<2?[...unlockGroups]:[]};
@@ -25,6 +26,17 @@ for(const difficulty of levels)for(const bot of names){
    const o=observe(s,ending,bot==='strategist'),cmd=chooseBot(bot,o,memory,policyVersion);
    const r=transition(s,cmd);if(!r.accepted)throw Error('Illegal bot action '+bot+' '+seed+' '+JSON.stringify(cmd));
    if(r.state.hp<0||r.state.hp>r.state.maxHp||r.state.souls<0)throw Error('Resource invariant');
+   if(cmd.action==='attack'){
+    const c=s.ring.find(c=>c.id===cmd.id),e=c&&creatureStats(s,c);
+    if(c?.kind==='enemy'&&e&&!e.blast&&!['spore','hive'].includes(c.breed??'')&&e.behavior!=='neutral'&&!c.bossAnchor&&!c.elite&&c.hp===e.hp){
+     const hit=r.outcomes.find(x=>x.type==='damage'&&x.source==='player'&&x.target===c.id&&x.kind==='physical');
+     if(hit?.type==='damage'){
+      const one=hit.hpAfter===0;
+      if(s.room<4){combat.earlyFullHealthAttacks++;combat.earlyOneShotAttacks+=Number(one);combat.earlyCriticalAttacks+=Number(!!hit.critical);combat.earlyCriticalOneShots+=Number(one&&!!hit.critical);}
+      else if(s.room<10){combat.midFullHealthAttacks++;combat.midOneShotAttacks+=Number(one)}
+     }
+    }
+   }
    p+=Number(cmd.action==='pass');g+=(r.rewardOutcomes??[]).filter(e=>e.type==='acquire').length;
    for(const e of r.outcomes){if(e.type==='death'){if(e.target==='player'){lastCause=s.ring.find(c=>c.id===e.source)?.ref??e.credit;}else{k+=Number(e.credit==='player');earned+=e.reward;}}else if(e.type==='damage'&&e.target==='player')dmg+=e.hpBefore-e.hpAfter;else if(e.type==='heal'&&e.target==='player')h+=e.amount;}
    s=r.state;
@@ -41,7 +53,7 @@ for(const difficulty of levels)for(const bot of names){
   depth+=s.room+1;actions+=s.log.length;kills+=k;passes+=p;gear+=g;damage+=dmg;healing+=h;souls+=earned;
   runs.push({bot,difficulty,seed,ending,unlocks:config.unlocks.length>0,status:s.status==='playing'?'stall':s.status,depth:s.room+1,turns:s.turn,actions:s.log.length,kills:k,passes:p,gear:g,damage:dmg,healing:h,deathCause:lastCause||undefined,remainingSouls:s.souls,visit:s.campaign?.visit.type});
  }
- const row={bot,difficulty,runs:count,wins,losses:count-wins-stalls,stalls,winRate:wins/count,meanDepth:depth/count,meanActions:actions/count,meanKills:kills/count,meanPasses:passes/count,meanAcquisitions:gear/count,meanDamage:damage/count,meanHealing:healing/count,meanKillSouls:souls/count,endings,causes,deathDepth};
+ const row={bot,difficulty,runs:count,wins,losses:count-wins-stalls,stalls,winRate:wins/count,meanDepth:depth/count,meanActions:actions/count,meanKills:kills/count,meanPasses:passes/count,meanAcquisitions:gear/count,meanDamage:damage/count,meanHealing:healing/count,meanKillSouls:souls/count,endings,causes,deathDepth,combat};
  rows.push(row);console.log(JSON.stringify(row));
 }
 const stem='reports/bot-league-v'+policyVersion+'-rules'+rules+'-'+cohort+(process.env.BOT_NAME?'-'+process.env.BOT_NAME:'')+(process.env.BOT_DIFFICULTY?'-'+process.env.BOT_DIFFICULTY:'');

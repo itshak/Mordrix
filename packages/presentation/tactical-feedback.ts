@@ -1,5 +1,5 @@
-import type {Card,State,OutcomeEvent,DamageEvent} from '../engine/index.ts';
-import {nextEnemyIntent,phaseShielded,intentText} from '../engine/encounters.ts';
+import {stats,type Card,type State,type OutcomeEvent,type DamageEvent} from '../engine/index.ts';
+import {nextEnemyIntent,phaseShielded,intentText,enemyDefense,isNeutral} from '../engine/encounters.ts';
 /** Marked positions are public only when the charging Oracle is visible. */
 export function oracleMark(s:State,c:Card):number|undefined{
  if(s.rules<20||c.obscured||s.campaign?.visit.type!=='dusk')return;
@@ -53,4 +53,10 @@ export function compactFeedback(events:readonly OutcomeEvent[]):OutcomeEvent[]{
 export function impactLabel(e:OutcomeEvent):string|undefined{
  if(e.type!=='damage'||e.hpBefore!==e.hpAfter)return;
  return e.amount===0?'BLOCKED':'ABSORBED';
+}
+
+// Baseline melee strikes at current defense, not a promise about future turns.
+export function basicStrikesToDefeat(s:State,c:Card):number|undefined{
+ if(s.rules<23||c.kind!=='enemy'||c.obscured||!c.hp||isNeutral(s,c)||c.breed==='phaser'||c.breed==='mantle'||c.elite||c.bossAnchor||c.ref==='dawn-regent'||c.ref==='dusk-oracle')return;
+ return Math.ceil(c.hp/Math.max(1,stats(s).attack-enemyDefense(s,c)));
 }

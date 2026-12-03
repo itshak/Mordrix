@@ -356,7 +356,7 @@ for(const reduced of [false,true])test('rules 22 real chain explosion and collat
  expect(expected.outcomes.filter(e=>e.type==='death'&&e.target!=='player')).toHaveLength(3);
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v22',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
  await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=22&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Move left',exact:true}).click();
@@ -377,11 +377,29 @@ for(const reduced of [false,true])test('rules 22 heavy hit feedback is bounded a
  expect(expected.outcomes.reduce((n,e)=>n+(e.type==='damage'&&e.target==='player'?e.hpBefore-e.hpAfter:0),0)).toBe(7);
  expect(state.hp-expected.state.hp).toBe(6); // A simultaneous heal offsets one point.
  await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v22',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(state),reduced});
- await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/?renderDiagnostics=1');
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/?rules=22&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
  await page.getByRole('button',{name:'Move right',exact:true}).click();
  const pulse=page.locator('.player-hit-vignette.heavy');await expect(pulse).toHaveCount(reduced?0:1);
  await expect(page.locator('.impact-number[data-target=player][data-outcome=damage]').first()).toBeAttached();
  if(!reduced)await expect.poll(async()=>await pulse.evaluate(el=>getComputedStyle(el).opacity)).toBe('0');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v22')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+});
+
+
+test('rules 23 default multi-hit combat persists and inspection shows the basic strike count',async({page})=>{
+ let state=start(1,23);for(let i=0;i<8;i++)state=transition(state,dungeonPolicy(state)).state;
+ const cmd=dungeonPolicy(state),expected=transition(state,cmd);
+ expect(state.ring.find(c=>c.id===cmd.id)?.hp).toBe(9);
+ expect(expected.state.ring.find(c=>c.id===cmd.id)?.hp).toBe(2);
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v23'))localStorage.setItem('mordrix-save-v23',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/');
+ await expect(page.getByText('COMBAT RULES 23',{exact:true})).toBeVisible();
+ await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+ await expect(page.locator('[data-basic-strikes="2"]')).toBeVisible();
+ await page.keyboard.press('Escape');
+ await page.locator('.detail button').filter({hasText:/^attack/i}).first().click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v23')!))).toEqual(JSON.parse(JSON.stringify(expected.state)));
+ await page.reload();await expect(page.locator('.ringlist button').filter({hasText:'Grave Husk · 2 HP'})).toBeVisible();
 });

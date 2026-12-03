@@ -33,7 +33,7 @@ export function generateCampaign(s:State){
  const pick=<T>(pool:readonly T[])=>pool[Math.floor(random()*pool.length)]!;
  const card=(kind:Card['kind'],ref?:string):Card=>({id:'v'+visit.id+'-'+index++,kind,ref});
  const foe=(ref:string):Card=>({...card('enemy',ref),hp:scaledEnemyHp(s,enemies.find(e=>e.id===ref)!)});
- const specimen=(id:BreedId):Card=>{const b=breeds[id],c:Card={...card('enemy',b.ref),breed:id};c.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===b.ref)!,c)).hp;if(id==='sleeper')c.awaken=9;return c};
+ const specimen=(id:BreedId):Card=>{const b=breeds[id],c:Card={...card('enemy',b.ref),breed:id};c.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===b.ref)!,c,s)).hp;if(id==='sleeper')c.awaken=9;return c};
  const catalogue=availableItems(s.rules,s.config?.unlocks).filter(i=>!hasModifier(s,'berserker')||!['spellbook','scroll'].includes(i.slot));
  const gear=(slot:Slot)=>card('gear',pick(catalogue.filter(i=>i.slot===slot&&rarityOf(i)==='common')).id);
  const reward=(rarity:RewardRarity,free=false,shop=false):Card=>{
@@ -144,7 +144,7 @@ export function generateCampaign(s:State){
   if(s.rules>=17){
    const stage=s.campaign!.finaleStage??0;
    const kind:EliteKind=(['farshot','bond','attrition','thaw','veil'] as const)[stage];
-   const boss=foe(['dusk-archer','mirror-mantle','sentinel','mire','veil-stepper'][stage]);boss.elite=kind;boss.hp!+=12;if(s.rules>=18){boss.breed=(['sniper','mantle','glacier','plague','phaser'] as const)[stage];boss.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===boss.ref)!,boss)).hp+12;}
+   const boss=foe(['dusk-archer','mirror-mantle','sentinel','mire','veil-stepper'][stage]);boss.elite=kind;boss.hp!+=12;if(s.rules>=18){boss.breed=(['sniper','mantle','glacier','plague','phaser'] as const)[stage];boss.hp=effectiveEnemy(s,baseBreed(enemies.find(e=>e.id===boss.ref)!,boss,s)).hp+12;}
    const guardA=foe(['stone-latch','fractured-shell','fuse-moth','twin-fang','thorn'][stage]),guardB=foe(['grave-hound','cinder','dusk-archer','lancer','fuse-moth'][stage]);
    if(stage===3){guardA.frozen=true;guardB.frozen=true;}
    ring=[boss,card('heal'),guardA,reward('epic',true),guardB,card('heal'),exit()];if(s.rules>=18)ring.splice(3,0,specimen('furnace'),specimen('hunter'),reward('legendary'),altar('specialist'));break;

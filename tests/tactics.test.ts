@@ -294,3 +294,40 @@ test('real campaign phase changes, poison application and dodged arrows have dis
   s=r.state;
  }
 });
+
+
+import {dailyConfig,dailySeed} from '../packages/engine/modes.ts';
+import {basicStrikesToDefeat} from '../packages/presentation/tactical-feedback.ts';
+test('rules 23 ordinary early enemies require multiple normal melee hits, exploders remain fragile',()=>{
+ for(let seed=0;seed<80;seed++){
+  const old=start(seed,22),s=start(seed,23);
+  assert.deepEqual(s.ring.map(c=>[c.id,c.kind,c.ref,c.breed]),old.ring.map(c=>[c.id,c.kind,c.ref,c.breed]));
+  for(const c of s.ring.filter(c=>c.breed==='husk')){
+   assert.equal(c.hp,9);assert.equal(creatureStats(s,c).attack,2);
+   for(const weapon of ['knife','axe','rapier','rust-hook']){
+    const armed={...s,gear:{...s.gear,weapon}};
+    assert.ok(basicStrikesToDefeat(armed,c)!>=2);
+    const strong={...armed,permanent:{attack:100}};
+    assert.equal(basicStrikesToDefeat(strong,c),1);
+    assert.equal(creatureStats(strong,c).hp,9);
+   }
+  }
+  assert.equal(s.ring.find(c=>c.breed==='bead')?.hp,3);
+  assert.deepEqual(restore(JSON.stringify(s)),s);
+ }
+ const date='2026-12-02',seed=dailySeed(date),a=start(seed,22,dailyConfig(date,22)),b=start(seed,23,dailyConfig(date,23));
+ assert.deepEqual(a.ring,b.ring);
+});
+test('rules 23 attack forecast, retaliation and multi-hit HP persistence agree',()=>{
+ const enemy={...foe('husk'),hp:9};
+ let s:State={...fixture([enemy,heal('a'),heal('b')]),rules:23,gear:{weapon:'knife'},permanent:{health:64,speed:10},rng:123};
+ const cmd={id:'husk',action:'attack'} as const;
+ assert.equal(basicStrikesToDefeat(s,enemy),2);
+ const first=transition(s,cmd);assert.ok(first.accepted);assert.equal(first.state.ring.find(c=>c.id==='husk')?.hp,4);
+ assert.ok(first.outcomes.some(e=>e.type==='damage'&&e.target==='player'&&e.source==='husk'));
+ assert.ok(preview(s,cmd).outgoing?.min===5);
+ s=first.state;assert.equal(basicStrikesToDefeat(s,s.ring.find(c=>c.id==='husk')!),1);
+ const second=transition(s,cmd);assert.ok(second.outcomes.some(e=>e.type==='death'&&e.target==='husk'));
+ assert.ok(!second.outcomes.some(e=>e.type==='damage'&&e.target==='player'&&e.source==='husk'));
+ assert.equal(basicStrikesToDefeat(s,{...enemy,obscured:true}),undefined);
+});
