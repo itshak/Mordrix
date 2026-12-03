@@ -114,3 +114,8 @@
 - [x] Cinematic defeat and victory scenes, exact killer identity, nonblocking room titles and legendary discovery accents.
 - [x] Verify 163 unit tests and 12 targeted desktop/mobile browser tests; inspect both victory screenshots.
 - [ ] Full historical cross-browser regression, production deployment and human playtest.
+
+- [x] Distinct collection motion, equipment pulse and reduced-motion behavior.
+- [x] Reuse stable card textures and verify zero redundant builds in ordinary movement fixture.
+- [x] 164 unit tests and 12 targeted desktop/mobile browser cases; stabilize historical explosion-label test.
+- [ ] Real-device frame-rate measurement, full cross-browser suite and human playtest.

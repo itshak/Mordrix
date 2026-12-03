@@ -359,8 +359,19 @@ for(const reduced of [false,true])test('rules 22 real chain explosion and collat
  await page.goto('/?rules=22&renderDiagnostics=1');
  const canvas=page.locator('canvas[data-renderer="three-webgl"]');
  await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
+ // Record the actual DOM batch at insertion rather than racing the expiry
+ // timer on a slow software WebGL frame or a busy CI worker.
+ await page.evaluate(()=>{
+  const history:string[][]=[];
+  const observer=new MutationObserver(()=>{
+   const positions=Array.from(document.querySelectorAll<HTMLElement>('.impact-number[data-kind=explosion]')).map(el=>el.style.left);
+   if(positions.length)history.push(positions);
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+  (window as any).__explosionLabels=history;
+ });
  await page.getByRole('button',{name:'Move left',exact:true}).click();
- const numbers=page.locator('.impact-number[data-kind=explosion]');await expect(numbers).toHaveCount(4);const positions=await numbers.evaluateAll(els=>els.map(el=>(el as HTMLElement).style.left));expect(new Set(positions).size).toBeGreaterThan(2);
+ await expect.poll(async()=>page.evaluate(()=>((window as any).__explosionLabels as string[][]).some(p=>p.length===4&&new Set(p).size>2))).toBe(true);
  await expect(canvas).toHaveAttribute('data-rendered-turn',String(expected.state.turn),{timeout:30000});
  if(reduced)await expect(canvas).toHaveAttribute('data-peak-effects','0');
  else {await expect.poll(async()=>Number(await canvas.getAttribute('data-peak-effects'))).toBeGreaterThanOrEqual(6);await expect.poll(async()=>await canvas.getAttribute('data-seen-effects')).toContain('explosion');await expect.poll(async()=>await canvas.getAttribute('data-seen-effects')).toContain('defeat');await page.screenshot({path:info.outputPath('chain-explosion.png')});}
@@ -485,4 +496,55 @@ test('current boss entrance is decorative and never blocks the next action',asyn
  await page.getByRole('button',{name:'Hide detailed action controls'}).click();
  await expect(page.getByRole('button',{name:'Move left',exact:true})).toBeEnabled();
  await expect.poll(async()=>overlay.evaluate(el=>getComputedStyle(el).opacity)).toBe('0');
+});
+
+test('current pickup animates separately from defeat and preserves the actual heal',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let s=start(1,30);for(let i=0;i<6;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),r=transition(s,cmd);expect(cmd.action).toBe('take');expect(r.state.hp-s.hp).toBe(5);
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}))},JSON.stringify(s));
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toHaveAttribute('data-artwork-count',String(s.ring.length),{timeout:30000});
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^take/i}).first().click();
+ await expect.poll(async()=>await canvas.getAttribute('data-seen-effects')).toContain('pickup');
+ await expect(canvas).toHaveAttribute('data-active-effects','0',{timeout:10000});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(r.state)));
+});
+test('unchanged card faces do not rebuild textures during an ordinary move',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let s=start(1,30);for(let i=0;i<15;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=legal(s).find(c=>c.action==='pass'&&c.id==='v0-11')!,r=transition(s,cmd);
+ expect(r.state.ring).toEqual(s.ring);
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
+ await page.goto('/?renderDiagnostics=1');
+ const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toHaveAttribute('data-artwork-count',String(s.ring.length),{timeout:30000});
+ await expect(canvas).toHaveAttribute('data-texture-builds',/^[0-9]+$/);
+ // The diagnostic samples at 250 ms; allow the last artwork-load sample to arrive.
+ await page.waitForTimeout(400);
+ const count=await canvas.getAttribute('data-texture-builds');
+ await page.getByRole('button',{name:'Move left',exact:true}).click();
+ await expect(canvas).toHaveAttribute('data-rendered-turn',String(r.state.turn));
+ await page.waitForTimeout(400);
+ expect(await canvas.getAttribute('data-texture-builds')).toBe(count);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(r.state)));
+});
+
+for(const reduced of [false,true])test('current starter equips immediately with optional slot animation: reduced='+reduced,async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'Desktop/mobile UI check');
+ const s=start(1,30),opened=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
+ const cmd=legal(opened).find(c=>c.action==='reward-choose')!,expected=transition(opened,cmd).state;
+ await page.addInitScript(({raw,reduced})=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced}))},{raw:JSON.stringify(opened),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/');
+ const dialog=page.locator('.reward-scene');
+ await page.evaluate(()=>{(window as any).__equipAnimation=false;document.addEventListener('animationstart',e=>{if(e.animationName==='equip-pulse')(window as any).__equipAnimation=true})});
+ await dialog.locator('[data-offer="'+cmd.offer+'"]').click();
+ const slot=page.getByRole('button',{name:/^Weapon:/});
+ await expect(slot).toHaveClass(/filled/);
+ if(!reduced)await expect.poll(async()=>page.evaluate(()=>(window as any).__equipAnimation)).toBe(true);
+ await expect(slot.locator('.equip-pulse')).toHaveCount(0,{timeout:4000});
+ if(reduced)expect(await page.evaluate(()=>(window as any).__equipAnimation)).toBe(false);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });

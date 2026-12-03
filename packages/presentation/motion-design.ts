@@ -157,3 +157,10 @@ export function collateralCues(before:State,after:State,events:readonly OutcomeE
  }
  return cues.slice(0,4);
 }
+
+/** Resource cards lift toward the player rather than dying like enemies. */
+export function collectionFrame(t:number){
+ t=Math.max(0,Math.min(1,t));
+ const lift=Math.sin(Math.PI*t)*.45+1.05*t;
+ return {scale:t<.25?1+.12*Math.sin(t/.25*Math.PI/2):1.12*(1-((t-.25)/.75)**1.35),opacity:Math.min(1,(1-t)*2.2),lift,tilt:-.12+.32*t,roll:.08*Math.sin(Math.PI*t),forward:.7*t};
+}

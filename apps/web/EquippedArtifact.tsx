@@ -1,5 +1,5 @@
 import {legendaryDescription} from '../../packages/engine/legendary-effects.ts';
-import React,{useId,useLayoutEffect,useRef,useState} from 'react';
+import React,{useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArtifactArt} from './ArtifactArt.tsx';
 import {slotNames,type Item,type Slot,type Stats} from '../../packages/content/index.ts';
@@ -33,8 +33,8 @@ export function artifactDetails(item:Item,state:State){
  }else if(item.slot==='scroll')effects.push('Read once: gain 4 shield and remove all your poison.'+(state.rules>=17?' Free action.':''));
  return {values,effects};
 }
-type Props={slot:Slot;item?:Item;state:State;active:boolean;large:boolean;blocked:boolean;onActivate:()=>void};
-export function EquippedArtifact({slot,item,state,active,large,blocked,onActivate}:Props){
+type Props={slot:Slot;item?:Item;state:State;active:boolean;large:boolean;reduced?:boolean;blocked:boolean;onActivate:()=>void};
+export function EquippedArtifact({slot,item,state,active,large,reduced=false,blocked,onActivate}:Props){
  const id=useId(),anchor=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null);
  const [hover,setHover]=useState(false),[focused,setFocused]=useState(false),[pinned,setPinned]=useState(false),[dismissed,setDismissed]=useState(false);
  const open=!!item&&!blocked&&!dismissed&&(hover||focused||pinned);
@@ -57,6 +57,8 @@ export function EquippedArtifact({slot,item,state,active,large,blocked,onActivat
   document.addEventListener('pointerdown',hide,true);document.addEventListener('keydown',escape,true);
   return()=>{window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);window.visualViewport?.removeEventListener('resize',position);window.visualViewport?.removeEventListener('scroll',position);document.removeEventListener('pointerdown',hide,true);document.removeEventListener('keydown',escape,true)};
  },[open,item?.id,state.turn,large]);
+ const priorItem=useRef(item?.id);const [equipPulse,setEquipPulse]=useState(0);
+ useEffect(()=>{if(priorItem.current!==item?.id){priorItem.current=item?.id;if(item&&state.rules>=30&&!reduced)setEquipPulse(n=>n+1);else setEquipPulse(0)}else if(reduced)setEquipPulse(0)},[item?.id,state.rules,reduced]);
  const charge=slot==='spellbook'&&item&&state.rules>=29?bookCharge(state):0;
  const accessible=details?[item!.rarity??'common',...details.values.map(v=>v.label+' '+v.value),...details.effects].join('. '):'Empty slot';
  return <>
@@ -64,7 +66,7 @@ export function EquippedArtifact({slot,item,state,active,large,blocked,onActivat
  onPointerEnter={e=>{if(e.pointerType!=='touch'){setHover(true);setDismissed(false)}}} onPointerLeave={()=>{setHover(false);setPinned(false)}}
  onFocus={()=>{setFocused(true);setDismissed(false)}} onBlur={()=>{setFocused(false);setPinned(false)}}
  onClick={()=>{if(active){setDismissed(true);setPinned(false);onActivate()}else if(item){setPinned(!pinned);setDismissed(pinned)}else onActivate()}}>
- <ArtifactArt slot={slot} itemId={item?.id}/>{charge>0&&<span className="spell-charge-meter" aria-label={Math.min(state.spellCharge??0,charge)+" of "+charge+" charges"}>{Array.from({length:charge},(_,i)=><i key={i} data-filled={i<(state.spellCharge??0)}/>)}</span>}<small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<bookCharge(state)?'Charge '+(state.spellCharge??0)+'/'+bookCharge(state):state.rules>=29&&!active?'Ready':'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
+ <ArtifactArt slot={slot} itemId={item?.id}/>{equipPulse>0&&<span key={equipPulse} className="equip-pulse" aria-hidden="true" onAnimationEnd={()=>setEquipPulse(0)}/ >}{charge>0&&<span className="spell-charge-meter" aria-label={Math.min(state.spellCharge??0,charge)+" of "+charge+" charges"}>{Array.from({length:charge},(_,i)=><i key={i} data-filled={i<(state.spellCharge??0)}/>)}</span>}<small>{slot==='spellbook'&&item&&state.rules>=9?(state.spellCharge??0)<bookCharge(state)?'Charge '+(state.spellCharge??0)+'/'+bookCharge(state):state.rules>=29&&!active?'Ready':'Cast':slot==='spellbook'&&item?Math.max(0,state.spellReady-state.turn)>0?'Recharge '+(state.spellReady-state.turn):'Cast':slot==='scroll'&&item?'Read':slotNames[slot]}</small>{item&&<i className="equipped-dot" aria-hidden="true"/>}
  </button>
  <span className="artifact-sr-description" id={id+'-description'}>{accessible}</span>
  {open&&item&&details&&createPortal(<div ref={panel} role="tooltip" className={'equipped-artifact-tooltip rarity-'+(item.rarity??'common')+(large?' tooltip-large':'')} data-artifact-tooltip={item.id} aria-hidden="true">

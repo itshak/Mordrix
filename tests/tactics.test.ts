@@ -572,3 +572,10 @@ test('rules 30 new legendary effects have explicit versioned icons, synergies an
  assert.deepEqual(s.ring,start(1,29).ring);assert.deepEqual(restore(JSON.stringify(s)),s);
  const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,30,dailyConfig(date,30)).ring,start(seed,29,dailyConfig(date,29)).ring);
 });
+
+import {collectionFrame} from '../packages/presentation/motion-design.ts';
+test('resource pickup motion is finite, lifts toward the player and ends invisible',()=>{
+ const a=collectionFrame(0),b=collectionFrame(1);
+ assert.equal(a.scale,1);assert.equal(a.opacity,1);assert.equal(b.scale,0);assert.equal(b.opacity,0);assert.ok(b.forward>0);
+ for(let i=0;i<=100;i++){const f=collectionFrame(i/100);assert.ok(Object.values(f).every(Number.isFinite));assert.ok(f.scale>=0&&f.scale<=1.12&&f.opacity>=0&&f.opacity<=1);}
+});
