@@ -77,3 +77,8 @@
 - [x] Explicit compatible relic interactions in visual and detailed reward UI; hide zero health deltas.
 - [x] Test 100 starts and replay, 150 validation campaigns, and desktop/mobile weapon choice and synergy inspection.
 - [ ] Human review of build variety and late-game reward economy.
+
+- [x] Rules 25 deliberate first-two-floor environmental combat lessons.
+- [x] Immediate directional risk forecasts and positional blast footprint highlights.
+- [x] Verify 100 generated openings and second floors, safe retreat replay, 150 validation campaigns and desktop/mobile visual and functional checks.
+- [ ] Human assessment of arrow legibility, teaching sequence and higher difficulty balance.

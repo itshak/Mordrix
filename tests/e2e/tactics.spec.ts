@@ -408,7 +408,7 @@ test('rules 23 default multi-hit combat persists and inspection shows the basic 
 test('rules 24 opening choice is free, shows contrasting weapons and no meaningless health deltas',async({page})=>{
  const state=start(1,24),opened=transition(state,{id:state.ring[0].id,action:'reward-open'}).state;
  await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v24'))localStorage.setItem('mordrix-save-v24',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(opened));
- await page.goto('/');const dialog=page.locator('.reward-scene');
+ await page.goto('/?rules=24');const dialog=page.locator('.reward-scene');
  await expect(dialog.getByRole('heading',{name:'Choose your weapon'})).toBeVisible();
  await expect(dialog.locator('[data-offer]')).toHaveCount(2);
  await expect(dialog.locator('.scene-reroll')).toHaveCount(0);
@@ -423,9 +423,27 @@ test('rules 24 compatible relic offer exposes the real partner without changing 
  let state=start(1,24);for(let i=0;i<220;i++)state=transition(state,dungeonPolicy(state)).state;
  expect(state.reward?.offers.some(o=>o.item==='quiet-idol')).toBeTruthy();
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v24',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(state));
- await page.goto('/');const dialog=page.locator('.reward-scene');
+ await page.goto('/?rules=24');const dialog=page.locator('.reward-scene');
  await expect(dialog.locator('[data-synergy="quiet-idol"]')).toBeVisible();
  await dialog.getByRole('button',{name:'Inspect Quiet Idol',exact:true}).click();
  const details=page.locator('.relic-info-dialog');await expect(details.locator('.synergy-detail')).toHaveCount(1);await expect(details.locator('.synergy-detail')).toContainText('Tome of Embers');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v24')!))).toEqual(JSON.parse(JSON.stringify(state)));
+});
+
+
+test('rules 25 visible directional risk guides a real safe escape from the opening fuse',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let s=start(1,25);s=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
+ s=transition(s,legal(s).find(c=>c.action==='reward-choose')!).state;
+ const moth=s.ring.find(c=>c.breed==='bead')!,husk=s.ring.find(c=>c.id==='v0-0')!;
+ s=transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-4')!).state;
+ const expected=transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-12')!).state;
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v25',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
+ await page.goto('/?renderDiagnostics=1');
+ const left=page.getByRole('button',{name:'Move left',exact:true}),right=page.getByRole('button',{name:'Move right',exact:true});
+ await expect(left.locator('[data-risk=safe]')).toBeVisible();await expect(right.locator('[data-risk=harm]')).toHaveText('−5');
+ await expect(right).toHaveAccessibleDescription('Possible HP loss: 5');
+ await left.click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v25')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+ expect(expected.hp).toBe(s.hp);expect(expected.ring.find(c=>c.id===husk.id)?.hp).toBe(4);expect(expected.ring.some(c=>c.id===moth.id)).toBeFalsy();
 });

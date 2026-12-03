@@ -114,3 +114,8 @@
 
 .relic-synergy{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #79a89a;border-radius:5px;padding:4px 7px;background:#152f2b;color:#b9e7d2}
 .relic-synergy .visual-glyph{font-size:1rem}.synergy-detail{border-top:1px solid #52786c;padding-top:8px;color:#b9e7d2}
+
+.visual-mode .move .tactical-move-risk{font:800 clamp(.82rem,2.35cqh,1.18rem) system-ui;line-height:1;white-space:nowrap;color:#ffd1b1;text-shadow:0 1px 3px #000}
+.visual-mode .move .tactical-move-risk.safe{color:#b3e7c7}
+.visual-mode .move .tactical-move-risk.lethal{color:#ff8f9c}
+.blast-footprint{display:inline-flex;gap:3px;align-items:center;color:#ffc393;border:1px solid #b17a4a;border-radius:4px;padding:2px 4px}

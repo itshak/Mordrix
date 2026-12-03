@@ -361,3 +361,40 @@ test('synergy hints are real compatible interactions, not same-slot or category 
  assert.deepEqual(relicSynergies(item('quiet-idol'),{...state,gear:{scroll:'sigil'}}),[]);
  assert.equal(relicSynergies(item('quiet-idol'),{...state,gear:{spellbook:'tome',scroll:'sigil'}}).length,1);
 });
+
+
+import {blastFootprint,movementRisk} from '../packages/presentation/tactical-feedback.ts';
+test('rules 25 opening demonstrates bomb collateral; stationary vessel has two ordinary neighbors',()=>{
+ for(let seed=0;seed<100;seed++){
+  const s=start(seed,25);
+  assert.equal(s.ring[0].starterWeapon,true);assert.equal(s.ring[1].breed,'bead');assert.equal(s.ring[2].breed,'husk');
+  assert.deepEqual(s.ring.filter(c=>c.kind==='enemy').map(c=>c.breed).sort(),['bead','husk','husk','husk']);
+  assert.deepEqual(restore(JSON.stringify(s)),s);
+  const next={...s,room:1,campaign:{...s.campaign!,visit:{id:1,depth:1,type:'core' as const}}};generateCampaign(next);
+  const i=next.ring.findIndex(c=>c.breed==='vessel'),n=next.ring.length;
+  assert.ok(i>=0);assert.ok([next.ring[(i+n-1)%n],next.ring[(i+1)%n]].every(c=>['husk','hound'].includes(c.breed!)));
+  assert.equal(new Set(next.ring.map(c=>c.id)).size,n);
+ }
+ const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,25,dailyConfig(date,25)).ring,start(seed,24,dailyConfig(date,24)).ring);
+});
+test('rules 25 player can retreat from opening fuse and injure a husk without taking damage',()=>{
+ let s=start(1,25);
+ const moth=s.ring[1].id,husk=s.ring[2].id;
+ assert.deepEqual(blastFootprint(s,s.ring[1]),{blast:5,poison:0,player:false,targets:[husk]});
+ s=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
+ s=transition(s,legal(s).find(c=>c.action==='reward-choose')!).state;
+ assert.equal(s.ring.find(c=>c.id===moth)?.countdown,2);
+ const retreat=()=>legal(s).find(c=>c.action==='pass'&&c.id===neighbors(s)[0].id)!;
+ s=transition(s,retreat()).state;
+ assert.deepEqual(movementRisk(s),[{min:0,max:0,lethal:false},{min:5,max:5,lethal:false}]);
+ const before=JSON.stringify(s);movementRisk(s);blastFootprint(s,s.ring.find(c=>c.id===moth));
+ assert.equal(JSON.stringify(s),before);
+ const r=transition(s,retreat());assert.equal(r.state.hp,s.hp);
+ assert.equal(r.state.ring.find(c=>c.id===husk)?.hp,4);
+ assert.ok(!r.state.ring.some(c=>c.id===moth));
+ assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+ const hidden={...s,ring:s.ring.map(c=>c.id===husk?{...c,obscured:true}:c)};
+ assert.deepEqual(movementRisk(hidden),[undefined,undefined]);
+ assert.equal(blastFootprint(hidden,hidden.ring.find(c=>c.id===moth))?.targets.includes(husk),false);
+ assert.equal(blastFootprint(s,{...s.ring.find(c=>c.id===moth)!,frozen:true}),undefined);
+});

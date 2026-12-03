@@ -78,6 +78,13 @@ export function generateCampaign(s:State){
    }
   }
 
+  if(s.rules>=25&&gradual&&depth===1){
+   // At least two durable targets for the stationary explosion lesson.
+   const ordinary=(c:Card)=>c.breed==='husk'||c.breed==='hound';
+   for(let i=0;monsters.filter(ordinary).length<2&&i<monsters.length;i++)if(monsters[i].breed==='bead'){
+    const old=monsters[i];monsters[i]={...specimen('husk'),id:old.id};
+   }
+  }
   const rewards:Card[]=[reward(tier,depth<3||random()<.35),reward(tier,depth<2||random()<.25),reward(depth>=3&&random()<.35?higher:tier,random()<.18)];
   if(depth===0){if(gradual)rewards.pop();const weapon=gear('weapon');
    if(s.rules>=24&&gradual){
@@ -101,6 +108,18 @@ export function generateCampaign(s:State){
   const chosen=shuffle(gradual&&depth<2?paths().filter(p=>['rest','pilgrim','altar','crossroads','fountain','wishful','volatile'].includes(p)):paths()).slice(0,depth===0?1:random()<.48?2:1);
   ring=shuffle([...monsters,...rewards,...resources,exit(),...chosen.map(exit)]);
   if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&(!c.options||c.starterWeapon));[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward&&!c.starterWeapon);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];if(gradual){const bead=ring.findIndex(c=>c.breed==='bead');[ring[2],ring[bead]]=[ring[bead],ring[2]];const heal=ring.findIndex(c=>c.kind==='heal');[ring[3],ring[heal]]=[ring[heal],ring[3]];}}
+  if(s.rules>=25&&gradual&&depth===0){
+   const moth=ring.findIndex(c=>c.breed==='bead');[ring[1],ring[moth]]=[ring[moth],ring[1]];
+   const husk=ring.findIndex(c=>c.breed==='husk');[ring[2],ring[husk]]=[ring[husk],ring[2]];
+  }
+  if(s.rules>=25&&gradual&&depth===1){
+   const vessel=ring.findIndex(c=>c.breed==='vessel'),n=ring.length;
+   const neighbors=[(vessel+n-1)%n,(vessel+1)%n];
+   for(const pos of neighbors)if(!['husk','hound'].includes(ring[pos].breed??'')){
+    const target=ring.findIndex((c,i)=>!neighbors.includes(i)&&['husk','hound'].includes(c.breed??''));
+    if(target>=0)[ring[pos],ring[target]]=[ring[target],ring[pos]];
+   }
+  }
  }else if(s.rules>=18&&extraPaths.includes(visit.type as typeof extraPaths[number])){
   const kind=visit.type as typeof extraPaths[number],spec=pathRules[kind];
   const foes=spec.foes.map(id=>specimen(depth>=10&&id==='bead'?'colossal':depth>=10&&id==='vessel'?'furnace':depth>=10&&id==='archer'?'sniper':id));

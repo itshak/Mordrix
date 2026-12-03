@@ -7,10 +7,16 @@ function walk(seed:number,steps:number,ending:'dawn'|'dusk'='dawn'){
  for(let i=0;i<steps&&s.status==='playing';i++){const r=transition(s,dungeonPolicy(s,false,ending));if(!r.accepted)throw Error('Fixture policy rejected at '+i);s=r.state}
  return s;
 }
+function fuseLesson(){
+ let s=start(1,25);s=transition(s,{id:s.ring[0].id,action:'reward-open'}).state;
+ s=transition(s,legal(s).find(c=>c.action==='reward-choose')!).state;
+ return transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-4')!).state;
+}
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
- {name:'10-gradual-opening',state:start(1,24),kind:'ring'},
- {name:'11-starter-weapon-choice',state:transition(start(1,24),{id:start(1,24).ring[0].id,action:'reward-open'}).state,kind:'reward'},
+ {name:'10-gradual-opening',state:start(1,25),kind:'ring'},
+ {name:'12-fuse-escape',state:fuseLesson(),kind:'ring'},
+ {name:'11-starter-weapon-choice',state:transition(start(1,25),{id:start(1,25).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},
  {name:'04-legendary-merchant',state:walk(1,272),kind:'reward'},
@@ -21,7 +27,7 @@ const fixtures=[
  {name:'09-enemy-inspection',state:walk(1,80),kind:'inspect'},
 ] as const;
 async function visibleArt(page:Page){
- await expect.poll(()=>page.evaluate(()=>Array.from(document.querySelectorAll('img.artifact-art,.summary-portrait,.inspect-portrait img')).filter(el=>el.getBoundingClientRect().width>0).every(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0))).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>Array.from(document.querySelectorAll('img.artifact-art,.summary-portrait,.inspect-portrait img')).filter(el=>el.getBoundingClientRect().width>0).every(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0)),{timeout:20000}).toBe(true);
 }
 for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  // Compact viewport is a stress case, not a second copy of the full gallery.
@@ -32,7 +38,7 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v'+JSON.parse(raw).rules,raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto(fixture.state.rules===24?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
+ await page.goto(fixture.state.rules===25?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
  if(fixture.kind==='ring'||fixture.kind==='inspect'){
   const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});

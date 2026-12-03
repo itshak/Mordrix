@@ -1,4 +1,7 @@
-import {stats,type Card,type State,type OutcomeEvent,type DamageEvent} from '../engine/index.ts';
+import {stats,creatureStats,neighbors,legal,type Card,type State,type OutcomeEvent,type DamageEvent} from '../engine/index.ts';
+import {breed} from '../engine/dungeon-design.ts';
+import {hasModifier} from '../engine/modes.ts';
+import {cachedPreview} from './preview-cache.ts';
 import {nextEnemyIntent,phaseShielded,intentText,enemyDefense,isNeutral} from '../engine/encounters.ts';
 /** Marked positions are public only when the charging Oracle is visible. */
 export function oracleMark(s:State,c:Card):number|undefined{
@@ -59,4 +62,29 @@ export function impactLabel(e:OutcomeEvent):string|undefined{
 export function basicStrikesToDefeat(s:State,c:Card):number|undefined{
  if(s.rules<23||c.kind!=='enemy'||c.obscured||!c.hp||isNeutral(s,c)||c.breed==='phaser'||c.breed==='mantle'||c.elite||c.bossAnchor||c.ref==='dawn-regent'||c.ref==='dusk-oracle')return;
  return Math.ceil(c.hp/Math.max(1,stats(s).attack-enemyDefense(s,c)));
+}
+
+// A positional footprint, not a guarantee of a future detonation.
+export function blastFootprint(s:State,c:Card|undefined){
+ if(s.rules<25||!c||c.kind!=='enemy'||c.obscured||c.frozen||c.bossAnchor||!c.hp)return;
+ const e=creatureStats(s,c),blast=(e.blast||hasModifier(s,'demolitions')?e.blast||4:0)*(hasModifier(s,'high-explosives')?2:1),poison=breed(c)?.poisonBurst??0;
+ if(!blast&&!poison)return;
+ const i=s.ring.findIndex(x=>x.id===c.id),n=s.ring.length;if(i<0||n<2)return;
+ const targets=[...new Set([s.ring[(i+n-1)%n],s.ring[(i+1)%n]])].filter(x=>x!==c&&x.kind==='enemy'&&!x.obscured&&!!x.hp);
+ return {blast,poison,player:neighbors(s).some(x=>x.id===c.id),targets:targets.map(x=>x.id)};
+}
+export type MoveRisk={min:number;max:number;lethal:boolean};
+export function movementRisk(s:State):[MoveRisk|undefined,MoveRisk|undefined]{
+ if(s.rules<25||s.ring.some(c=>c.obscured)||s.reward&&!s.reward.closed||s.status!=='playing')return [undefined,undefined];
+ // Only invoke the bounded forecast for a relevant threat. No hidden identity or RNG.
+ const relevant=s.poison>0||s.ring.some(c=>c.kind==='enemy'&&!isNeutral(s,c)&&(neighbors(s).some(x=>x.id===c.id)||nextEnemyIntent(s,c,s.turn+1)?.kind==='ranged'||nextEnemyIntent(s,c,s.turn+1)?.kind==='detonate'||c.breed==='pulse'||c.breed==='rage'||c.ref==='dawn-regent'||c.ref==='dusk-oracle'||c.elite==='farshot'||c.breed==='archer'||c.breed==='sniper'));
+ if(!relevant)return [undefined,undefined];
+ const adjacent=neighbors(s),commands=legal(s);
+ const risk=(c:Card|undefined)=>{
+  const cmd=commands.find(x=>x.id===c?.id&&x.action==='pass')??commands.find(x=>x.id===c?.id&&x.action==='decline');
+  if(!cmd)return;
+  const p=cachedPreview(s,cmd);
+  return p.incoming&&p.lethalRisk!==null?{...p.incoming,lethal:p.lethalRisk}:undefined;
+ };
+ return [risk(adjacent[0]),risk(adjacent.at(-1))];
 }
