@@ -1,4 +1,5 @@
 import {items,type Item} from '../content/index.ts';
+import {legendaryEnabled} from '../engine/legendary-effects.ts';
 import {activeEffect} from '../engine/arsenal-effects.ts';
 import type {State} from '../engine/index.ts';
 import type {GlyphKey} from './effect-glyphs.ts';
@@ -23,7 +24,8 @@ export function relicSynergies(item:Item,state:State):Synergy[]{
  if(state.rules<24)return [];
  const equipped=Object.entries(state.gear).filter(([slot,id])=>slot!==item.slot&&id!==item.id).map(([,id])=>id!);
  const result:Synergy[]=[];
- for(const link of links)for(const partner of equipped){
+ const extra:Link[]=legendaryEnabled(state)?[{a:books,b:['starless-diamond'],glyph:'recharge',description:'Critical melee hits give the spellbook an extra charge.'},{a:['eclipse-lamp'],b:['quiet-idol','veil-of-stars'],glyph:'cleanse',description:'Guaranteed stealth can cleanse poison before its next tick.'}]:[];
+ for(const link of [...links,...extra])for(const partner of equipped){
   if((link.a.includes(item.id)&&link.b.includes(partner))||(link.b.includes(item.id)&&link.a.includes(partner))){
    if(!result.some(x=>x.partner===partner&&x.description===link.description))result.push({partner,glyph:link.glyph,description:link.description});
   }

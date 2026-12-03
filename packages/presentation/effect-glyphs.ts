@@ -1,6 +1,6 @@
 // Explicit icon recipes, not a natural-language guess at gameplay mechanics.
 // A recipe is a compact mnemonic; the original rule is always available.
-export type GlyphKey='attack'|'armor'|'speed'|'clarity'|'health'|'crit'|'dodge'|'stealth'|'shield'|'parry'|'souls'|'poison'|'curse'|'blast'|'piercing'|'kill'|'adjacent'|'freeze'|'cast'|'cleanse'|'push'|'bind'|'transform'|'first'|'empty'|'recharge'|'info'|'lock'|'target'|'turn'|'depth'|'relic'|'trophy'|'check'|'cross'|'wait'|'soulDamage'|'damageTaken'|'petrify'|'retaliation'|'equip';
+export type GlyphKey='attack'|'armor'|'speed'|'clarity'|'health'|'crit'|'dodge'|'stealth'|'shield'|'parry'|'souls'|'poison'|'curse'|'blast'|'piercing'|'kill'|'adjacent'|'freeze'|'cast'|'cleanse'|'push'|'bind'|'transform'|'first'|'empty'|'recharge'|'info'|'lock'|'target'|'turn'|'depth'|'relic'|'trophy'|'check'|'cross'|'wait'|'soulDamage'|'damageTaken'|'petrify'|'retaliation'|'equip'|'ranged';
 export type GlyphToken={key:GlyphKey;value?:string};
 const g=(key:GlyphKey,value?:string):GlyphToken=>({key,value});
 const chain=(...tokens:GlyphToken[])=>tokens;
@@ -46,11 +46,19 @@ const recipes:Record<string,GlyphToken[][]>={
  'veil-script':[chain(g('cast'),g('stealth','100%'))],
 };
 import type {Item} from '../content/index.ts';
-export function effectRecipes(item:Item){
+import {legendaryDescription} from '../engine/legendary-effects.ts';
+import type {State} from '../engine/index.ts';
+const legendaryRecipes:Record<string,GlyphToken[]>={
+ 'last-oath':chain(g('health','≤35%'),g('attack'),g('soulDamage','3')),
+ 'sundown-mail':chain(g('ranged','−2')),
+ 'eclipse-lamp':chain(g('stealth'),g('poison','−2')),
+ 'starless-diamond':chain(g('crit'),g('recharge','+1'))
+};
+export function effectRecipes(item:Item,state?:Pick<State,'rules'|'config'>){
  const base=(item.effects??[]).map(e=>chain(g(e.trigger==='kill'?'kill':'attack'),...(e.kind==='freeze'?[g('adjacent'),g('freeze')]:e.kind==='cleanse'?[g('cleanse')]:[g(e.kind==='heal'?'health':e.kind,e.kind==='heal'||e.kind==='shield'?'+'+e.amount:String(e.amount))])));
- return [...base,...(recipes[item.id]??[])];
+ return [...base,...(recipes[item.id]??[]),...(state&&legendaryDescription(state,item.id)?[legendaryRecipes[item.id]]:[])];
 }
-export const glyphNames:Record<string,string>={kill:'Credited kill',adjacent:'Adjacent creatures',freeze:'Freeze until struck',cast:'Spell or scroll',cleanse:'Cleanse poison',push:'Push',bind:'Ensnare',transform:'Transform',first:'First attack',empty:'Empty slots',recharge:'Attack recharge',info:'Special effect — inspect',lock:'Locked',target:'Marked position',turn:'Turn',depth:'Depth',relic:'Relic',trophy:'Score',check:'Success',cross:'Failed',wait:'Stationary',soulDamage:'Soul damage',damageTaken:'After melee damage',petrify:'Petrify',retaliation:'Prevent retaliation',equip:'Equip'};
+export const glyphNames:Record<string,string>={kill:'Credited kill',adjacent:'Adjacent creatures',freeze:'Freeze until struck',cast:'Spell or scroll',cleanse:'Cleanse poison',push:'Push',bind:'Ensnare',transform:'Transform',first:'First attack',empty:'Empty slots',recharge:'Attack recharge',info:'Special effect — inspect',lock:'Locked',target:'Marked position',turn:'Turn',depth:'Depth',relic:'Relic',trophy:'Score',check:'Success',cross:'Failed',wait:'Stationary',soulDamage:'Soul damage',damageTaken:'After melee damage',petrify:'Petrify',retaliation:'Prevent retaliation',equip:'Equip',ranged:'Ranged damage'};
 export const extraGlyphs:Partial<Record<GlyphKey,string>>={
  kill:'M12 2a9 9 0 0 0-6 16v3h12v-3a9 9 0 0 0-6-16z M7 8h3v4H7z M14 8h3v4h-3z M11 15h2v4h-2z',
  adjacent:'M2 5h5v14H2z M9 3h6v18H9z M17 5h5v14h-5z',
@@ -77,5 +85,6 @@ export const extraGlyphs:Partial<Record<GlyphKey,string>>={
  petrify:'M12 1l10 7-2 11-8 4-8-4L2 8z M12 5l-4 5 4 9 4-9z',
  retaliation:'M3 5l2-2 16 16-2 2z M18 2l4 4-7 7-3-3z M3 17l4 4 4-4-4-4z',
  equip:'M12 2l9 8h-6v12H9V10H3z',
+ ranged:'M3 20L19 4l2 2L5 22z M13 3h9v9h-2V6h-7z M2 9l3-3 3 3-3 3z',
  wait:'M6 4h4v16H6z M14 4h4v16h-4z'
 };

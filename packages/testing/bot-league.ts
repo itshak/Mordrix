@@ -1,3 +1,4 @@
+import {legendaryDescription} from '../engine/legendary-effects.ts';
 import {routeOffer,type RouteOffer} from '../engine/campaign.ts';
 /** Research-only player models. Not imported by the application or engine. */
 import {legal,artifactActions,stats,creatureStats,rewardInfo,potionFor,preview,equipmentHealth,type State,type Command,type Preview} from '../engine/index.ts';
@@ -16,8 +17,8 @@ export type BotMemory={visit:number;actions:number;passes:number;lastPass?:'left
 export const newMemory=():BotMemory=>({visit:-1,actions:0,passes:0,opened:new Set(),seen:new Map()});
 const weights:Partial<Record<keyof Stats,number>>={attack:3.7,armor:4,speed:2.1,health:1.6,clarity:.75,crit:.13,dodge:.16,stealth:.12,evade:.12,shield:.8};
 const value=(v:Partial<Stats>)=>Object.entries(v).reduce((sum,[k,n])=>sum+(weights[k as keyof Stats]??0)*(n??0),0);
-function itemValue(id:string|undefined,rules:number){
- const i=items.find(x=>x.id===id);return i?value(referenceItemStats(i,rules))+(i.effects?.length??0)*2.5+(arsenalDescriptions[i.id]?.length??0)*3+(activeEffect(i.id,rules)?5:0):0;
+function itemValue(id:string|undefined,rules:number,s?:State){
+ const i=items.find(x=>x.id===id);return i?value(referenceItemStats(i,rules))+(i.effects?.length??0)*2.5+(arsenalDescriptions[i.id]?.length??0)*3+(activeEffect(i.id,rules)?5:0)+(s&&legendaryDescription(s,i.id)?3:0):0;
 }
 export function observe(s:State,ending:'dawn'|'dusk',forecasts=false,artifactPlanning=false):Observation{
  const n=s.ring.length,p=stats(s),cards:VisibleCard[]=s.ring.map((c,i)=>{
@@ -47,7 +48,7 @@ export function observe(s:State,ending:'dawn'|'dusk',forecasts=false,artifactPla
   const card=cards.find(c=>c.id===(command.target??command.id));
   const out:Candidate={command:{...command},card};
   if(command.action==='reward-choose'||command.action==='equip'){
-   const i=items.find(x=>x.id===command.item);if(i){out.upgrade=itemValue(i.id,s.rules)-itemValue(s.gear[i.slot],s.rules);out.healthAfter=equipmentHealth(s,i).hp;}
+   const i=items.find(x=>x.id===command.item);if(i){out.upgrade=itemValue(i.id,s.rules,s)-itemValue(s.gear[i.slot],s.rules,s);out.healthAfter=equipmentHealth(s,i).hp;}
   }
   if(command.action==='stat-choose'&&card?.kind!=='hidden'){
    const raw=s.ring.find(c=>c.id===command.id);if(raw?.statChoice){const option=progressionChoices(s,raw.statChoice,raw.statOptions,raw.statAmount).find(x=>x.id===command.item);out.upgrade=value(option?.delta??{});out.statHealthDelta=option?.delta.health??0;}

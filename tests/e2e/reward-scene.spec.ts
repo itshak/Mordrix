@@ -81,7 +81,7 @@ test('rules 29 shrine displays the real diminishing gain and commits the same up
  let s=start(1,29);for(let i=0;i<173;i++)s=transition(s,dungeonPolicy(s)).state;
  const cmd=dungeonPolicy(s),expected=transition(s,cmd).state;
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v29',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
- await page.goto('/');
+ await page.goto('/?rules=29');
  await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
  await page.getByRole('button',{name:/Choose blessing/}).click();
  const dialog=page.locator('.stat-choice-scene'),attack=dialog.getByRole('button',{name:'Choose attack',exact:true});
@@ -90,4 +90,24 @@ test('rules 29 shrine displays the real diminishing gain and commits the same up
  await page.screenshot({path:info.outputPath('diminishing-gain.png')});
  await attack.click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v29')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+});
+
+
+test('rules 30 legendary reward shows its unique effect and equips without changing the forecast',async({page},info)=>{
+ let s=start(1,30);for(let i=0;i<328;i++)s=transition(s,dungeonPolicy(s)).state;
+ const offer=s.reward?.offers.find(o=>o.item==='last-oath');expect(offer).toBeDefined();
+ const cmd=legal(s).find(c=>c.action==='reward-choose'&&c.offer===offer!.id)!;
+ const expected=transition(s,cmd).state;
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
+ await page.goto('/');
+ const dialog=page.locator('.reward-scene'),card=dialog.locator('[data-offer="'+offer!.id+'"]');
+ await expect(card.locator('.legendary-effect')).toBeVisible();
+ await expect(card.locator('.legendary-effect')).toHaveAttribute('aria-label',/35% health.*3 additional soul damage/);
+ await dialog.getByRole('button',{name:'Inspect Last Oath',exact:true}).click();
+ const detail=page.locator('.relic-info-dialog');await expect(detail).toContainText('35% health');
+ await detail.getByRole('button',{name:'Close relic details'}).click();
+ await expect(card.locator('.offer-illustration img')).toBeVisible();
+ await page.screenshot({path:info.outputPath('legendary-identity.png')});
+ await card.click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });

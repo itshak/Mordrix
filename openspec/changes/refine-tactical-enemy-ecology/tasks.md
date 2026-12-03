@@ -105,3 +105,7 @@
 - [x] Rules 29 visual spell charge/readiness and illustrated target forecasts with explicit collateral/self-damage warnings.
 - [x] Optional outcome-aware bot policy 5; 100 matched Normal campaigns; 160 unit tests and two targeted browser tests.
 - [ ] Larger spell-aware holdout and human review of target dialog and consumable economy.
+
+- [x] Rules 30 situational legendary effects and matching explicit visual recipes, without increasing item stats.
+- [x] Verify four effects, old/daily compatibility, real legendary reward UI and 300 matched campaigns.
+- [ ] Human playtest legendary tradeoffs; broader independent calibration and visual regression across all gameplay screens.

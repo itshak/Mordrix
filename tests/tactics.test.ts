@@ -535,3 +535,40 @@ test('rules 29 exact spell forecast shows actual HP loss and hides veiled outcom
  const r=transition(s,cmd);assert.equal(r.state.hp,s.hp-5);assert.equal(r.state.turn,s.turn);assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
  assert.equal(artifactPreview({...s,ring:s.ring.map((c,i)=>i===2?{...c,obscured:true}:c)},cmd),undefined);
 });
+
+
+import {legendaryDescription,legendaryEffects} from '../packages/engine/legendary-effects.ts';
+test('rules 30 Last Oath adds soul damage only at low health; Starless Diamond adds critical recharge',()=>{
+ const enemy={...foe('husk'),hp:80};
+ const base={...fixture([enemy,heal('a'),heal('b')]),rules:30 as const,gear:{weapon:'last-oath',gem:'starless-diamond',spellbook:'tome',boots:'quickstep'},spellCharge:0,hp:20};
+ const cmd={id:enemy.id,action:'attack'} as const;
+ const r=transition(base,cmd);assert.ok(r.accepted);
+ assert.ok(r.outcomes.some(e=>e.type==='damage'&&e.source==='last-oath'&&e.amount===3));
+ assert.equal(r.state.spellCharge,2);
+ const healthy=transition({...base,hp:60},cmd);assert.ok(!healthy.outcomes.some(e=>e.source==='last-oath'));
+ const old=transition({...base,rules:29},cmd);assert.equal(old.state.spellCharge,1);assert.ok(!old.outcomes.some(e=>e.source==='last-oath'));
+ const daily=transition({...base,config:{...base.config!,mode:'daily'}},cmd);assert.equal(daily.state.spellCharge,1);assert.ok(!daily.outcomes.some(e=>e.source==='last-oath'));
+});
+test('rules 30 Sundown Mail reduces ranged damage and Eclipse Lamp cleanses during stealth',()=>{
+ const s={...fixture([heal('a'),foe('archer'),heal('b'),heal('c')]),rules:30 as const,gear:{armor:'sundown-mail'},shield:0};
+ const cmd={id:'c',action:'pass'} as const;
+ const old=transition({...s,rules:29},cmd),now=transition(s,cmd);
+ const oldShot=old.outcomes.find(e=>e.type==='damage'&&e.kind==='ranged'),shot=now.outcomes.find(e=>e.type==='damage'&&e.kind==='ranged');
+ assert.ok(oldShot?.type==='damage'&&shot?.type==='damage');assert.equal(oldShot.hpBefore-oldShot.hpAfter-(shot.hpBefore-shot.hpAfter),2);
+ const stealth={...fixture([foe('husk'),heal('a'),heal('b')]),rules:30 as const,gear:{light:'eclipse-lamp'},guaranteedStealth:true,poison:4};
+ const pass={id:'husk',action:'pass'} as const;
+ const clean=transition(stealth,pass);assert.ok(clean.outcomes.some(e=>e.type==='status'&&e.source==='eclipse-lamp'&&e.before===4&&e.after===2));
+ assert.equal(clean.state.poison,1);assert.equal(transition({...stealth,rules:29},pass).state.poison,3);
+});
+test('rules 30 new legendary effects have explicit versioned icons, synergies and preserve opening replay',()=>{
+ const s=start(1,30);
+ for(const id of Object.keys(legendaryEffects)){
+  const item=glyphItems.find(i=>i.id===id)!;
+  assert.ok(legendaryDescription(s,id));assert.equal(legendaryDescription({...s,rules:29},id),undefined);
+  assert.equal(effectRecipes(item,s).length,effectRecipes(item).length+1);
+ }
+ const diamond=glyphItems.find(i=>i.id==='starless-diamond')!;
+ assert.ok(relicSynergies(diamond,{...s,gear:{spellbook:'tome'}}).some(x=>x.glyph==='recharge'));
+ assert.deepEqual(s.ring,start(1,29).ring);assert.deepEqual(restore(JSON.stringify(s)),s);
+ const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,30,dailyConfig(date,30)).ring,start(seed,29,dailyConfig(date,29)).ring);
+});

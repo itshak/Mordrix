@@ -9,7 +9,7 @@ if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','val
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
-const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:process.env.BOT_RULES==='28'?28:29;
+const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:process.env.BOT_RULES==='28'?28:process.env.BOT_RULES==='29'?29:30;
 const policyVersion=process.env.BOT_POLICY==='2'?2:process.env.BOT_POLICY==='4'?4:process.env.BOT_POLICY==='5'?5:3;
 const cap=1200;
 const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;

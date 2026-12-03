@@ -23,7 +23,7 @@ test('rules 29 spell readiness and blast warning agree with the resolved free ac
  let s=start(2,29);for(let i=0;i<23;i++)s=transition(s,dungeonPolicy(s)).state;
  const cmd=artifactActions(s).find(c=>c.action==='cast'&&c.target==='v2-0')!,expected=transition(s,cmd).state;
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v29',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
- await page.goto('/');
+ await page.goto('/?rules=29');
  const book=page.getByRole('button',{name:/^Spellbook: Tome of Embers/});await expect(book).toHaveClass(/artifact-ready/);
  await expect(book.locator('[data-filled=true]')).toHaveCount(3);
  await book.click();

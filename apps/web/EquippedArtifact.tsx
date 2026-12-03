@@ -1,3 +1,4 @@
+import {legendaryDescription} from '../../packages/engine/legendary-effects.ts';
 import React,{useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArtifactArt} from './ArtifactArt.tsx';
@@ -24,7 +25,7 @@ export function artifactDetails(item:Item,state:State){
   effects.push(...(referenceEffects[item.id]??[]));if(item.id==='deep-vessel')effects.push('Melee hit: transform surviving ordinary creature once, retaining its relative health.');
  }
  if(state.rules>=19){
-  effects.push(...(arsenalDescriptions[item.id]??[]));
+  effects.push(...(arsenalDescriptions[item.id]??[]));const legendary=legendaryDescription(state,item.id);if(legendary)effects.push(legendary);
   const active=activeEffect(item.id,state.rules);if(active){effects.push(active.description+(active.charge?' Recharges after '+active.charge+' attacks.':' Consumed on use.')+' Free action.');if(item.slot==='spellbook'&&state.gear.spellbook===item.id)effects.push('Charge: '+(state.spellCharge??0)+' / '+active.charge);}
  }else if(item.slot==='spellbook'){
   effects.push(state.rules>=9?'Cast: deal 5 defense-ignoring damage to one adjacent enemy. Recharges after '+spellRecharge+' attacks.'+(state.rules>=17?' Free action.':''):'Cast: deal 3 damage to adjacent enemies; 3-turn recharge.');

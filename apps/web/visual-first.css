@@ -142,3 +142,7 @@
 .spell-target-dialog .artifact-projection .visual-glyph{font-size:1.2rem}
 .spell-target-dialog .build-choices .action:focus-visible{outline:3px solid #fbd69c}
 @media(max-width:580px){.spell-target-dialog .spell-target-portrait{height:clamp(95px,22vh,180px)}}
+
+.effect-chain.legendary-effect{border-color:#b8955a;background:linear-gradient(135deg,#302c22,#1a212b);color:#ffe0a0}
+.effect-chain.legendary-effect .visual-glyph{color:#ffe0a0}
+.visual-first-reward .offer-card.rarity-legendary .rarity-pips{color:#ffd490}
