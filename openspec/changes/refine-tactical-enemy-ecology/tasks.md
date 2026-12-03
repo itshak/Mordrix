@@ -97,3 +97,7 @@
 - [x] Guaranteed Oracle half-health phase transition and cancellation of marks on anchor stun.
 - [x] 156 unit tests, 250 final bot campaigns, four desktop/mobile finale entry screenshots.
 - [ ] Human review of finale challenge; quantify excessive endgame attack/crit and elite one-shot rates.
+
+- [x] Rules 29 diminishing large permanent attack/armor shrine gains; keep equipment intact and all positive gains nonzero.
+- [x] Shared actual shrine deltas across engine, UI, forecast and bots; 158 unit tests, two desktop/mobile browser tests, 350 final simulations.
+- [ ] Human review of shrine tradeoffs and more independent calibration of Normal/Harsh tactical play; assess remaining elite one-shots.

@@ -1,5 +1,5 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {start,transition,restore,creatureStats,type State} from '../packages/engine/index.ts';
+import {start,transition,restore,creatureStats,stats,type State} from '../packages/engine/index.ts';
 import {defaultConfig,difficulties,type Difficulty} from '../packages/engine/modes.ts';
 import {summarizeRun} from '../packages/engine/run-summary.ts';
 import {unlockGroups} from '../packages/content/index.ts';
@@ -9,7 +9,7 @@ if(!Number.isInteger(count)||count<1||count>1000||!['calibration','holdout','val
 const names=process.env.BOT_NAME?botNames.filter(b=>b===process.env.BOT_NAME):botNames;
 const levels=process.env.BOT_DIFFICULTY?difficulties.filter(d=>d===process.env.BOT_DIFFICULTY):difficulties;
 if(!names.length||!levels.length)throw Error('Invalid profile filter');
-const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:28;
+const rules=process.env.BOT_RULES==='20'?20:process.env.BOT_RULES==='21'?21:process.env.BOT_RULES==='22'?22:process.env.BOT_RULES==='23'?23:process.env.BOT_RULES==='24'?24:process.env.BOT_RULES==='25'?25:process.env.BOT_RULES==='26'?26:process.env.BOT_RULES==='27'?27:process.env.BOT_RULES==='28'?28:29;
 const policyVersion=process.env.BOT_POLICY==='2'?2:process.env.BOT_POLICY==='4'?4:3;
 const cap=1200;
 const base=cohort==='validation'?200000:cohort==='holdout'?100000:0;
@@ -22,7 +22,7 @@ for(const difficulty of levels)for(const bot of names){
  const causes:Record<string,number>={},deathDepth:Record<string,number>={},endings={dawn:{runs:0,wins:0},dusk:{runs:0,wins:0}};
  for(let i=0;i<count;i++){
   const seed=seedFor(i),ending=i%2===0?'dawn':'dusk',config={...defaultConfig,difficulty,unlocks:i%4<2?[...unlockGroups]:[]};
-  let s=start(seed,rules,config);const memory=newMemory();let k=0,p=0,g=0,dmg=0,h=0,earned=0,lastCause='';
+  let s=start(seed,rules,config);const memory=newMemory();let k=0,p=0,g=0,dmg=0,h=0,earned=0,lastCause='';let finale:undefined|{attack:number;armor:number;permanentAttack:number;permanentArmor:number};
   for(let n=0;n<cap&&s.status==='playing';n++){
    const o=observe(s,ending,bot==='strategist'),cmd=chooseBot(bot,o,memory,policyVersion);
    const r=transition(s,cmd);if(!r.accepted)throw Error('Illegal bot action '+bot+' '+seed+' '+JSON.stringify(cmd));
@@ -50,6 +50,7 @@ for(const difficulty of levels)for(const bot of names){
    if(from!==to&&to&&!['core','merchant','reward','dawn','dusk'].includes(to)){const row=routes[to]??={entered:0,exited:0,deaths:0};row.entered++;}
    if(from&&routes[from]){if(from!==to)routes[from].exited++;else if(r.state.status==='lost')routes[from].deaths++;}
    s=r.state;
+   if(!finale&&['dawn','dusk'].includes(s.campaign?.visit.type??'')){const p=stats(s);finale={attack:p.attack,armor:p.armor,permanentAttack:s.permanent?.attack??0,permanentArmor:s.permanent?.armor??0};}
   }
   if(s.status==='playing'){stalls++;examples[bot+'-'+difficulty+'-stall']??=s;}
   else {
@@ -61,7 +62,7 @@ for(const difficulty of levels)for(const bot of names){
   // Exact replay of representative cases; every action was checked above.
   if(i===0||s.status==='playing')if(JSON.stringify(restore(JSON.stringify(s)))!==JSON.stringify(s))throw Error('Replay mismatch');
   depth+=s.room+1;actions+=s.log.length;kills+=k;passes+=p;gear+=g;damage+=dmg;healing+=h;souls+=earned;
-  runs.push({bot,difficulty,seed,ending,unlocks:config.unlocks.length>0,status:s.status==='playing'?'stall':s.status,depth:s.room+1,turns:s.turn,actions:s.log.length,kills:k,passes:p,gear:g,damage:dmg,healing:h,deathCause:lastCause||undefined,remainingSouls:s.souls,visit:s.campaign?.visit.type});
+  runs.push({bot,difficulty,seed,ending,unlocks:config.unlocks.length>0,status:s.status==='playing'?'stall':s.status,depth:s.room+1,turns:s.turn,actions:s.log.length,kills:k,passes:p,gear:g,damage:dmg,healing:h,deathCause:lastCause||undefined,remainingSouls:s.souls,visit:s.campaign?.visit.type,finale});
  }
  const row={bot,difficulty,runs:count,wins,losses:count-wins-stalls,stalls,winRate:wins/count,meanDepth:depth/count,meanActions:actions/count,meanKills:kills/count,meanPasses:passes/count,meanAcquisitions:gear/count,meanDamage:damage/count,meanHealing:healing/count,meanKillSouls:souls/count,endings,causes,deathDepth,combat,routes};
  rows.push(row);console.log(JSON.stringify(row));

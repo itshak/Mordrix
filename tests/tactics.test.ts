@@ -499,3 +499,27 @@ test('rules 28 Oracle cannot skip its second phase even with lethal melee damage
  assert.ok(!r.outcomes.some(e=>e.type==='death'&&e.target===oracle.id));
  const next=transition(r.state,cmd);assert.ok(next.outcomes.some(e=>e.type==='death'&&e.target===oracle.id));
 });
+
+
+import {progressionChoices} from '../packages/engine/builds.ts';
+test('rules 29 repeated attack and armor specialization slows without eliminating gains',()=>{
+ for(const stat of ['attack','armor'] as const)for(const [prior,expected] of [[0,4],[7,4],[8,2],[15,2],[16,1],[50,1]]){
+  const s={...start(1,29),permanent:{[stat]:prior}};
+  const a=progressionChoices(s,'specialist',[stat],4)[0];
+  assert.equal(a.delta[stat],expected);
+  assert.equal(a.delta.health,-1);
+  assert.equal(progressionChoices({...s,rules:28},'specialist',[stat],4)[0].delta[stat],4);
+  assert.equal(progressionChoices(s,'standard',[stat],1)[0].delta[stat],1);
+  assert.equal(progressionChoices({...s,config:{...s.config!,mode:'daily'}},'specialist',[stat],4)[0].delta[stat],4);
+ }
+ assert.equal(progressionChoices({...start(1,29),permanent:{speed:30}},'specialist',['speed'],4)[0].delta.speed,4);
+});
+test('rules 29 actual shrine upgrade, forecast and replay use the same effective delta',()=>{
+ let s=start(1,29);for(let i=0;i<173;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),card=s.ring.find(c=>c.id===cmd.id)!;
+ assert.equal(cmd.action,'stat-choose');assert.equal(cmd.item,'attack');assert.equal(s.permanent!.attack,9);
+ assert.equal(progressionChoices(s,card.statChoice!,card.statOptions,card.statAmount).find(c=>c.id==='attack')!.delta.attack,2);
+ assert.match(preview(s,cmd).summary,/attack \+2/);
+ const r=transition(s,cmd);assert.ok(r.accepted);assert.equal(r.state.permanent!.attack,11);assert.deepEqual(restore(JSON.stringify(r.state)),r.state);
+ assert.deepEqual(start(1,29).ring,start(1,28).ring);
+});

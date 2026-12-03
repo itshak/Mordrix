@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {start,policy,transition,legal,stats} from '../../packages/engine/index.ts';
+import {dungeonPolicy,start,policy,transition,legal,stats} from '../../packages/engine/index.ts';
 import {items} from '../../packages/content/index.ts';
 const opened=transition(start(1,19),policy(start(1,19))).state;
 test('illustrated choice scene: two large offers, corner stats, nonmutating replacement preview and commit',async({page},info)=>{
@@ -74,4 +74,20 @@ test('default opens current beta and enlarged inspection does not mutate a run',
  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v19')!))).toEqual(JSON.parse(JSON.stringify(s)));
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!))).toEqual(JSON.parse(JSON.stringify(old)));
+});
+
+
+test('rules 29 shrine displays the real diminishing gain and commits the same upgrade',async({page},info)=>{
+ let s=start(1,29);for(let i=0;i<173;i++)s=transition(s,dungeonPolicy(s)).state;
+ const cmd=dungeonPolicy(s),expected=transition(s,cmd).state;
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v29',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(s));
+ await page.goto('/');
+ await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.getByRole('button',{name:/Choose blessing/}).click();
+ const dialog=page.locator('.stat-choice-scene'),attack=dialog.getByRole('button',{name:'Choose attack',exact:true});
+ await expect(attack.locator('[aria-label="Attack +2"]')).toBeVisible();
+ await expect(attack).toContainText('Diminishing gain');
+ await page.screenshot({path:info.outputPath('diminishing-gain.png')});
+ await attack.click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v29')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });

@@ -14,3 +14,16 @@ export function statChoices(kind:StatChoiceKind,options?:readonly PrimaryStat[],
  });
 }
 export function describeDelta(delta:Partial<Stats>){return Object.entries(delta).map(([key,n])=>key+' '+(n!>0?'+':'')+n).join(' · ')}
+
+// Specialization remains worthwhile, but repeated large attack/armor blessings
+// stop adding four points at a time. Every offered positive gain stays positive.
+export function progressionChoices(s:Pick<import('./index.ts').State,'rules'|'config'|'permanent'>,kind:StatChoiceKind,options?:readonly PrimaryStat[],amount?:number):StatChoice[]{
+ const choices=statChoices(kind,options,amount);
+ if(s.rules<29||s.config?.mode==='daily')return choices;
+ return choices.map(c=>{
+  if(c.id!=='attack'&&c.id!=='armor')return c;
+  const invested=s.permanent?.[c.id]??0,raw=c.delta[c.id]??0;
+  const gain=invested>=16?1:invested>=8?Math.ceil(raw/2):raw;
+  return {...c,delta:{...c.delta,[c.id]:Math.min(raw,gain)}};
+ });
+}

@@ -2,7 +2,7 @@ import {type State} from './index.ts';
 import {summarizeRun} from './run-summary.ts';
 import {items,type UnlockGroup} from '../content/index.ts';
 import {normalizeConfig,startingLights,type RunConfig,type StartingLight} from './modes.ts';
-export type RunRecord={id:string;rules?:15|16|17|18|19|20|21|22|23|24|25|26|27|28;seed:number;config:RunConfig;status:'won'|'lost';depth:number;turns:number;kills:number;score:number;ending?:'dawn'|'dusk';items:string[]};
+export type RunRecord={id:string;rules?:15|16|17|18|19|20|21|22|23|24|25|26|27|28|29;seed:number;config:RunConfig;status:'won'|'lost';depth:number;turns:number;kills:number;score:number;ending?:'dawn'|'dusk';items:string[]};
 export type PlayerProfile={version:1;records:RunRecord[]};
 export const emptyProfile=():PlayerProfile=>({version:1,records:[]});
 export const profileKey='mordrix-player-v1';
@@ -14,7 +14,7 @@ export function loadProfile(raw:string|null):PlayerProfile{
  const seen=new Set<string>();
  for(const r of p.records){
   if(!r||typeof r.id!=='string'||seen.has(r.id)||!integer(r.seed)||r.seed>0xffffffff||!integer(r.depth)||r.depth<1||r.depth>16||!integer(r.turns)||!integer(r.kills)||!integer(r.score)||!['won','lost'].includes(r.status)||!Array.isArray(r.items)||!r.items.every(id=>items.some(i=>i.id===id)))throw Error('Invalid player record');
-  if(r.rules!==undefined&&r.rules!==15&&r.rules!==16&&r.rules!==17&&r.rules!==18&&r.rules!==19&&r.rules!==20&&r.rules!==21&&r.rules!==22&&r.rules!==23&&r.rules!==24&&r.rules!==25&&r.rules!==26&&r.rules!==27&&r.rules!==28)throw Error('Invalid record rules');normalizeConfig(r.config,r.rules??15);if(r.ending!==undefined&&!['dawn','dusk'].includes(r.ending))throw Error('Invalid ending');seen.add(r.id);
+  if(r.rules!==undefined&&r.rules!==15&&r.rules!==16&&r.rules!==17&&r.rules!==18&&r.rules!==19&&r.rules!==20&&r.rules!==21&&r.rules!==22&&r.rules!==23&&r.rules!==24&&r.rules!==25&&r.rules!==26&&r.rules!==27&&r.rules!==28&&r.rules!==29)throw Error('Invalid record rules');normalizeConfig(r.config,r.rules??15);if(r.ending!==undefined&&!['dawn','dusk'].includes(r.ending))throw Error('Invalid ending');seen.add(r.id);
  }
  return p;
 }
@@ -24,7 +24,7 @@ export function recordCompleted(profile:PlayerProfile,state:State):PlayerProfile
  const id=JSON.stringify(state.rules===15?[state.seed,state.config,state.log]:[state.rules,state.seed,state.config,state.log]);
  if(profile.records.some(r=>r.id===id))return profile;
  const summary=summarizeRun(state);
- const record:RunRecord={id,...(state.rules>=16?{rules:state.rules as 16|17|18|19|20|21|22|23|24|25|26|27|28}:{}),seed:state.seed,config:state.config!,status:state.status as 'won'|'lost',depth:summary.depth,turns:summary.turns,kills:summary.totals.kills,score:summary.score,...(state.campaign?.ending?{ending:state.campaign.ending}:{}),items:summary.acquired.map(a=>a.id).sort()};
+ const record:RunRecord={id,...(state.rules>=16?{rules:state.rules as 16|17|18|19|20|21|22|23|24|25|26|27|28|29}:{}),seed:state.seed,config:state.config!,status:state.status as 'won'|'lost',depth:summary.depth,turns:summary.turns,kills:summary.totals.kills,score:summary.score,...(state.campaign?.ending?{ending:state.campaign.ending}:{}),items:summary.acquired.map(a=>a.id).sort()};
  return {...profile,records:[...profile.records,record]};
 }
 export function profileSummary(p:PlayerProfile){

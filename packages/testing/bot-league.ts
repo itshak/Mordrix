@@ -4,7 +4,7 @@ import {legal,artifactActions,stats,creatureStats,rewardInfo,potionFor,preview,e
 import {nextEnemyIntent,isNeutral,phaseShielded,enemyDefense} from '../engine/encounters.ts';
 import {referenceItemStats} from '../engine/reference-effects.ts';
 import {activeEffect,arsenalDescriptions} from '../engine/arsenal-effects.ts';
-import {statChoices} from '../engine/builds.ts';
+import {progressionChoices} from '../engine/builds.ts';
 import {items,type Stats} from '../content/index.ts';
 
 export const botNames=['berserker','collector','survivor','tactician','strategist'] as const;
@@ -50,7 +50,7 @@ export function observe(s:State,ending:'dawn'|'dusk',forecasts=false):Observatio
    const i=items.find(x=>x.id===command.item);if(i){out.upgrade=itemValue(i.id,s.rules)-itemValue(s.gear[i.slot],s.rules);out.healthAfter=equipmentHealth(s,i).hp;}
   }
   if(command.action==='stat-choose'&&card?.kind!=='hidden'){
-   const raw=s.ring.find(c=>c.id===command.id);if(raw?.statChoice){const option=statChoices(raw.statChoice,raw.statOptions,raw.statAmount).find(x=>x.id===command.item);out.upgrade=value(option?.delta??{});out.statHealthDelta=option?.delta.health??0;}
+   const raw=s.ring.find(c=>c.id===command.id);if(raw?.statChoice){const option=progressionChoices(s,raw.statChoice,raw.statOptions,raw.statAmount).find(x=>x.id===command.item);out.upgrade=value(option?.delta??{});out.statHealthDelta=option?.delta.health??0;}
   }
   if(command.action==='cast'||command.action==='read')out.effect=activeEffect(s.gear[command.id==='spellbook'?'spellbook':'scroll'],s.rules)?.effect;
   if(neutralState&&s.ring.length>1&&['attack','pass','take','stat-choose','cast','read','reward-choose'].includes(command.action)){
