@@ -82,3 +82,8 @@
 - [x] Immediate directional risk forecasts and positional blast footprint highlights.
 - [x] Verify 100 generated openings and second floors, safe retreat replay, 150 validation campaigns and desktop/mobile visual and functional checks.
 - [ ] Human assessment of arrow legibility, teaching sequence and higher difficulty balance.
+
+- [x] Rules 26 side-path differentiation, paired choices and public risk/reward contracts.
+- [x] Verify all 25 side templates across seeds/difficulties/depths; 100 matched Normal campaigns with optional route-aware test policy.
+- [x] Desktop/mobile functional gate inspection and entry; build and 149 unit tests.
+- [ ] Human review of route presentation and explosive-room risk; expand Harsh and Story side-path calibration.

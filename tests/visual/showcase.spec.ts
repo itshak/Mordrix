@@ -12,10 +12,16 @@ function fuseLesson(){
  s=transition(s,legal(s).find(c=>c.action==='reward-choose')!).state;
  return transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-4')!).state;
 }
+function routeLesson(){
+ let s=start(1,26);
+ for(let i=0;i<93;i++)s=transition(s,dungeonPolicy(s,true)).state;
+ return s;
+}
 const fixtures=[
  {name:'01-opening-ring',state:walk(1,0),kind:'ring'},
  {name:'10-gradual-opening',state:start(1,25),kind:'ring'},
  {name:'12-fuse-escape',state:fuseLesson(),kind:'ring'},
+ {name:'13-route-choice',state:routeLesson(),kind:'route'},
  {name:'11-starter-weapon-choice',state:transition(start(1,25),{id:start(1,25).ring[0].id,action:'reward-open'}).state,kind:'reward'},
  {name:'02-first-reward',state:walk(1,1),kind:'reward'},
  {name:'03-tactical-ring',state:walk(1,80),kind:'ring'},
@@ -38,11 +44,18 @@ for(const fixture of fixtures)test(fixture.name,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v'+JSON.parse(raw).rules,raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}));localStorage.setItem('mordrix-audio-v1',JSON.stringify({effects:false,ambience:false,effectsVolume:.65,ambienceVolume:.28}))},JSON.stringify(state));
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto(fixture.state.rules===25?'/?renderDiagnostics=1':'/?rules=20&renderDiagnostics=1');
- if(fixture.kind==='ring'||fixture.kind==='inspect'){
+ await page.goto('/?rules='+fixture.state.rules+'&renderDiagnostics=1');
+ if(fixture.kind==='ring'||fixture.kind==='inspect'||fixture.kind==='route'){
   const canvas=page.locator('canvas[data-renderer="three-webgl"]');await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute('data-artwork-count',String(state.ring.length),{timeout:30000});
   await expect(canvas).toHaveAttribute('data-environment-ready','true',{timeout:30000});
+ }
+ if(fixture.kind==='route'){
+  await page.getByRole('button',{name:'Show detailed action controls'}).click();
+  const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+  await list.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id==='v7-16')).click();
+  await page.getByRole('button',{name:'Hide detailed action controls'}).click();
+  await expect(page.locator('[data-route-kind=combat]')).toBeVisible();
  }
  if(fixture.kind==='inspect'){
   await page.getByRole('button',{name:'Show detailed action controls'}).click();

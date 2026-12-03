@@ -119,3 +119,6 @@
 .visual-mode .move .tactical-move-risk.safe{color:#b3e7c7}
 .visual-mode .move .tactical-move-risk.lethal{color:#ff8f9c}
 .blast-footprint{display:inline-flex;gap:3px;align-items:center;color:#ffc393;border:1px solid #b17a4a;border-radius:4px;padding:2px 4px}
+
+.route-offer{display:inline-flex;gap:5px;align-items:center;border:1px solid #647c70;background:#101d20;border-radius:4px;padding:3px 6px;color:#c2ecd0}
+.route-offer.combat{border-color:#ae7759;color:#ffbf93;background:#291c20}.route-offer.trade{border-color:#9c86b4;background:#201b30;color:#ded0f3}

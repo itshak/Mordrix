@@ -26,6 +26,29 @@ export function campaignName(s:State){const v=s.campaign!.visit;if(s.rules>=17&&
 export function gateText(ref?:string){if(ref==='dawn'||ref==='dusk')return visitNames[ref];if(ref&&allOptionalTemplates.includes(ref as OptionalTemplate))return visitNames[ref as OptionalTemplate];return 'Descending Gate'}
 export function gateDescription(ref?:string,advanced=false){if(advanced&&ref==='dawn')return 'Dawn finale · defeat the Regent; avoid its charged radiance';if(advanced&&ref==='dusk')return 'Dusk finale · defeat the Oracle and its summoned court';if(ref==='dawn')return 'Dawn finale · defeat the Hollow Crown and guardian';if(ref==='dusk')return 'Dusk finale · defeat the court’s three hostile creatures';if(ref&&allOptionalTemplates.includes(ref as OptionalTemplate))return risk[ref as OptionalTemplate];return 'Continue campaign · return from side visit or advance to next core depth'}
 export function campaignExitLocked(s:State){const v=s.campaign!.visit.type;if(s.rules>=17&&v==='core')return hasModifier(s,'relentless')&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim');if(s.rules>=17&&v==='dawn')return s.ring.some(c=>c.elite&&c.hp!>0);if(s.rules>=17&&v==='dusk')return s.ring.some(c=>c.ref==='dusk-oracle'&&c.hp!>0);return ((['crucible','ambush','dawn','dusk'].includes(v)||s.rules>=14&&v==='core'&&([3,7,11,14].includes(s.room)||hasModifier(s,'relentless')))&&s.ring.some(c=>c.kind==='enemy'&&c.ref!=='pale-pilgrim'))}
+// Public route contracts: distinguish guaranteed room properties from possible gains.
+export type RouteOffer={kind:'safe'|'trade'|'combat';free:number;locked:boolean;threat:string;reward:string};
+export function routeOffer(s:State,ref?:string):RouteOffer|undefined{
+ if(s.rules<26||s.config?.mode==='daily'||!ref||!allOptionalTemplates.includes(ref as OptionalTemplate))return;
+ const path=ref as OptionalTemplate;
+ const specials:Partial<Record<OptionalTemplate,RouteOffer>>={
+  rest:{kind:'safe',free:0,locked:false,threat:'No hostiles',reward:'Two restorative flasks'},
+  pilgrim:{kind:'safe',free:0,locked:false,threat:'No hostiles',reward:'Pilgrim blessing and flask'},
+  altar:{kind:'trade',free:0,locked:false,threat:'Stat trade',reward:'Permanent stat choice and flask'},
+  hoard:{kind:'safe',free:1,locked:false,threat:'No hostiles',reward:'One free cache and one paid cache'},
+  forge:{kind:'trade',free:1,locked:false,threat:'Specialist stat trade',reward:'Free cache and specialist altar'},
+  crucible:{kind:'combat',free:2,locked:true,threat:'Must defeat all guardians',reward:'Two free caches and a flask'},
+  ambush:{kind:'combat',free:1,locked:true,threat:'Must defeat all attackers',reward:'Free cache and two flasks'},
+  curse:{kind:'combat',free:1,locked:false,threat:'Buried offerings and hostiles',reward:'Free cache; optional risky offerings'},
+  fountain:{kind:'trade',free:0,locked:false,threat:'Maximum-health trade',reward:'Healing'},
+  wishful:{kind:'trade',free:0,locked:false,threat:'Soul expenditure',reward:'Permanent upgrades'},
+  neglect:{kind:'trade',free:1,locked:false,threat:'Stat sacrifice',reward:'Free cache and optional sacrifice'},
+  crossroads:{kind:'safe',free:0,locked:false,threat:'No hostiles',reward:'Choose another route'},
+ };
+ if(specials[path])return specials[path];
+ const spec=pathRules[path as typeof extraPaths[number]];
+ return {kind:spec.foes.length?'combat':'safe',free:Math.min(2,spec.loot),locked:false,threat:spec.risk,reward:Math.min(2,spec.loot)+' free caches'+(spec.loot>2?' and '+(spec.loot-2)+' paid':'')+(path==='patience'?'; leave before awakening':'')};
+}
 export function createCampaign():Campaign{const visit:Visit={id:0,depth:0,type:'core'};return {visit,history:[visit]}}
 export function generateCampaign(s:State){
  const visit=s.campaign!.visit,depth=visit.depth;let index=0;
@@ -105,7 +128,15 @@ export function generateCampaign(s:State){
   if(depth>=3)resources.push(altar(depth>=10?'specialist':'standard'));
   if(depth>=4)resources.push(card('shrine','shuffle'));
   if(depth>=7)resources.push(card('curse'));
-  const chosen=shuffle(gradual&&depth<2?paths().filter(p=>['rest','pilgrim','altar','crossroads','fountain','wishful','volatile'].includes(p)):paths()).slice(0,depth===0?1:random()<.48?2:1);
+  const choices=shuffle(gradual&&depth<2?paths().filter(p=>['rest','pilgrim','altar','crossroads','fountain','wishful','volatile'].includes(p)):paths());
+  const countPaths=depth===0?1:random()<.48?2:1;
+  let chosen=choices.slice(0,countPaths);
+  if(s.rules>=26&&gradual&&depth>=2){
+   const recent=s.campaign!.history.filter(v=>allOptionalTemplates.includes(v.type as OptionalTemplate)).slice(-2).map(v=>v.type);
+   const ranked=[...choices.filter(p=>!recent.includes(p)),...choices.filter(p=>recent.includes(p))];
+   const calm=ranked.find(p=>routeOffer(s,p)?.kind!=='combat'),danger=ranked.find(p=>routeOffer(s,p)?.kind==='combat');
+   if(countPaths===2&&calm&&danger)chosen=[calm,danger];else chosen=ranked.slice(0,countPaths);
+  }
   ring=shuffle([...monsters,...rewards,...resources,exit(),...chosen.map(exit)]);
   if(depth===0){const first=ring.findIndex(c=>c.kind==='gear'&&(!c.options||c.starterWeapon));[ring[0],ring[first]]=[ring[first],ring[0]];const free=ring.findIndex(c=>c.freeReward&&!c.starterWeapon);[ring[ring.length-1],ring[free]]=[ring[free],ring[ring.length-1]];if(gradual){const bead=ring.findIndex(c=>c.breed==='bead');[ring[2],ring[bead]]=[ring[bead],ring[2]];const heal=ring.findIndex(c=>c.kind==='heal');[ring[3],ring[heal]]=[ring[heal],ring[3]];}}
   if(s.rules>=25&&gradual&&depth===0){
@@ -128,11 +159,18 @@ export function generateCampaign(s:State){
   else if(kind==='fountain')ring=[{...card('shrine','bloodwell'),countdown:3},exit()];
   else if(kind==='wishful')ring=[{...card('shrine','wish'),countdown:3},exit()];
   else if(kind==='neglect')ring=[{...card('shrine','sacrifice'),countdown:3},...loot,exit()];
+  else if(s.rules>=26&&gradual&&kind==='volatile')ring=[card('heal'),foes[0],foes[3],foes[1],loot[0],foes[4],foes[2],loot[1],altar(),exit()];
+  else if(s.rules>=26&&gradual&&kind==='maneuver')ring=[loot[0],foes[0],foes[2],foes[4],card('heal'),foes[3],foes[1],loot[1],loot[2],altar(),exit()];
+  else if(s.rules>=26&&gradual&&kind==='separation')ring=[loot[0],foes[0],loot[1],foes[2],altar(),foes[1],loot[2],card('heal'),exit()];
   else if(kind==='patience')ring=[card('heal'),...loot.slice(0,2),foes[0],exit(),foes[1],...loot.slice(2),altar()];
   else ring=shuffle([...foes,...loot,card('heal'),altar(),...(spec.foes.length?[card('shrine','shuffle')]:[]),exit()]);
  }else if(s.rules>=18&&['ambush','crucible','curse'].includes(visit.type)){
   const pool=gradual&&learningFloors[depth]?[...learningFloors[depth].pool,learningFloors[depth].intro]:bandFor(depth).pool;
-  ring=shuffle([...populate(pool,visit.type==='curse'?4:5),reward(higher,true),reward(tier),card('heal'),altar(),exit(),...(visit.type==='curse'?[card('hazard','grave'),card('hazard','grave'),card('hazard','grave')]:[])]);
+  if(s.rules>=26&&gradual){
+   if(visit.type==='ambush')ring=[card('heal'),specimen(depth<5?'hound':'brute'),specimen(depth<5?'husk':'triad'),reward(higher,true),specimen(depth<5?'bead':'venom'),card('heal'),exit()];
+   else if(visit.type==='crucible')ring=[specimen(depth<7?'hound':'brute'),reward(higher,true),specimen('latch'),card('heal'),specimen(depth<7?'vessel':'furnace'),specimen(depth<7?'triad':'mantle'),reward(tier,true),exit()];
+   else ring=[card('hazard','grave'),specimen(depth<6?'husk':'triad'),reward(higher,true),card('hazard','grave'),specimen(depth<6?'hound':'venom'),card('heal'),card('hazard','grave'),exit()];
+  }else ring=shuffle([...populate(pool,visit.type==='curse'?4:5),reward(higher,true),reward(tier),card('heal'),altar(),exit(),...(visit.type==='curse'?[card('hazard','grave'),card('hazard','grave'),card('hazard','grave')]:[])]);
  }else switch(visit.type){
   case 'core':
    if(depth===depthCount(s)-1&&!(s.rules>=17&&s.config?.mode==='daily')){ring=s.rules>=17?[exit('dawn'),...Array.from({length:4},()=>({...card('shrine','pillar'),countdown:3})),card('heal'),exit('dusk')]:[exit('dawn'),card('heal'),exit('dusk')];break}
@@ -164,8 +202,8 @@ export function generateCampaign(s:State){
   case 'altar':ring=[altar('compromise'),card('heal'),exit()];break;
   case 'curse':ring=s.rules>=17?[card('hazard','grave'),foe('mire'),card('hazard','grave'),card('hazard','grave'),reward('rare',true),exit()]:[card('curse'),reward('rare',true),card('curse'),exit()];break;
   case 'ambush':ring=[foe('grave-hound'),foe('twin-fang'),reward('epic',true),card('heal'),exit()];break;
-  case 'hoard':ring=[reward('rare',true),reward('epic',true),exit()];break;
-  case 'forge':ring=[altar('specialist'),reward('epic',true),exit()];break;
+  case 'hoard':ring=s.rules>=26&&gradual?[reward(higher,true),reward(tier),exit()]:[reward('rare',true),reward('epic',true),exit()];break;
+  case 'forge':ring=[altar('specialist'),reward(s.rules>=26&&gradual?higher:'epic',true),exit()];break;
   case 'dawn':
   if(s.rules>=17){
    const stage=s.campaign!.finaleStage??0;

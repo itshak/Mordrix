@@ -439,11 +439,30 @@ test('rules 25 visible directional risk guides a real safe escape from the openi
  s=transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-4')!).state;
  const expected=transition(s,legal(s).find(c=>c.action==='pass'&&c.id==='v0-12')!).state;
  await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v25',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:true}))},JSON.stringify(s));
- await page.goto('/?renderDiagnostics=1');
+ await page.goto('/?rules=25&renderDiagnostics=1');
  const left=page.getByRole('button',{name:'Move left',exact:true}),right=page.getByRole('button',{name:'Move right',exact:true});
  await expect(left.locator('[data-risk=safe]')).toBeVisible();await expect(right.locator('[data-risk=harm]')).toHaveText('−5');
  await expect(right).toHaveAccessibleDescription('Possible HP loss: 5');
  await left.click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v25')!))).toEqual(JSON.parse(JSON.stringify(expected)));
  expect(expected.hp).toBe(s.hp);expect(expected.ring.find(c=>c.id===husk.id)?.hp).toBe(4);expect(expected.ring.some(c=>c.id===moth.id)).toBeFalsy();
+});
+
+
+test('rules 26 optional gate explains its real reward and enters the advertised room',async({page})=>{
+ let state=start(1,26);for(let i=0;i<93;i++)state=transition(state,dungeonPolicy(state,true)).state;
+ const cmd=legal(state).find(c=>c.action==='exit'&&c.id==='v7-16')!;
+ expect(cmd).toBeDefined();expect(state.ring.find(c=>c.id===cmd.id)?.ref).toBe('curse');
+ const expected=transition(state,cmd).state;
+ expect(expected.campaign?.visit.type).toBe('curse');
+ await page.addInitScript(raw=>{localStorage.setItem('mordrix-save-v26',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced:true}))},JSON.stringify(state));
+ await page.goto('/');
+ await expect(page.getByText('ROUTE RULES 26',{exact:true})).toBeVisible();
+ await page.locator('.ringlist button').nth(state.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.getByRole('button',{name:'Inspect card',exact:true}).click();
+ await expect(page.locator('.inspect-scene')).toContainText('Buried offerings and hostiles');
+ await expect(page.locator('.inspect-scene')).toContainText('Free cache; optional risky offerings');
+ await page.keyboard.press('Escape');
+ await page.locator('.detail button').filter({hasText:/^exit/i}).first().click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v26')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });

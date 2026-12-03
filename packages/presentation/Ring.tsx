@@ -1,3 +1,4 @@
+import {routeOffer} from '../engine/campaign.ts';
 import {extraGlyphs} from './effect-glyphs.ts';
 import {arenaTheme,arenaPalette,backdropTint,type ArenaTheme} from './scene-design.ts';
 import {burstStyle,particleOffsets,burstFrame,defeatFrame,actorDuration,actorFrame,unwrapCardAngle,type ActorCue,type BurstKind} from './motion-design.ts';
@@ -62,6 +63,16 @@ function illustratedArt(card:Card,intent:string,state:State,illustration?:HTMLIm
  }else if(!card.obscured&&card.kind==='gear'){badge('souls',rewardInfo(state,card).opening,22,24,120)}
  else if(!card.obscured&&card.kind==='heal'){badge('health','+'+potionFor(state,card),376,24,120)}
  if(special){x.fillStyle='#0b111be8';x.strokeStyle=special.tone;x.lineWidth=4;x.beginPath();x.arc(72,72,42,0,Math.PI*2);x.fill();x.stroke();x.font='bold 48px system-ui';x.textAlign='center';x.fillStyle=special.tone;x.fillText(special.mark,72,88);}
+ if(!card.obscured&&card.kind==='exit'){
+  const route=routeOffer(state,card.ref);
+  if(route&&(route.free>0||route.locked)){
+   x.fillStyle='#101823';x.strokeStyle=route.kind==='combat'?'#dca581':'#9ac7b7';x.lineWidth=3;
+   x.beginPath();x.roundRect(358,28,127,58,10);x.fill();x.stroke();
+   x.save();x.translate(369,38);x.scale(36/24,36/24);x.fillStyle='#e9d1a2';x.fill(new Path2D(extraGlyphs.relic!),'evenodd');x.restore();
+   x.font='bold 32px Georgia';x.fillStyle='#fff3df';x.textAlign='center';x.fillText(String(route.free),434,69);
+   if(route.locked){x.save();x.translate(411,101);x.scale(36/24,36/24);x.fillStyle='#ffbd96';x.fill(new Path2D(extraGlyphs.lock!),'evenodd');x.restore();}
+  }
+ }
  const ribbon=x.createLinearGradient(20,0,492,0);ribbon.addColorStop(0,'#896039');ribbon.addColorStop(.16,'#eed19b');ribbon.addColorStop(.84,'#dfb985');ribbon.addColorStop(1,'#896039');
  x.fillStyle=ribbon;x.fillRect(12,537,488,67);x.fillStyle='#241a12';x.font='bold 35px Georgia';x.textAlign='center';x.fillText(card.obscured?'Veiled encounter':label(card),256,582,455);
  x.fillStyle='#0a111a';x.fillRect(20,607,472,77);x.fillStyle='#ebd4ae';x.font='bold 27px Georgia';

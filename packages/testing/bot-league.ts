@@ -1,3 +1,4 @@
+import {routeOffer,type RouteOffer} from '../engine/campaign.ts';
 /** Research-only player models. Not imported by the application or engine. */
 import {legal,artifactActions,stats,creatureStats,rewardInfo,potionFor,preview,equipmentHealth,type State,type Command,type Preview} from '../engine/index.ts';
 import {nextEnemyIntent,isNeutral,phaseShielded,enemyDefense} from '../engine/encounters.ts';
@@ -8,7 +9,7 @@ import {items,type Stats} from '../content/index.ts';
 
 export const botNames=['berserker','collector','survivor','tactician','strategist'] as const;
 export type BotName=typeof botNames[number];
-export type VisibleCard={id:string;kind:State['ring'][number]['kind']|'hidden';distance:number;direction:'left'|'right';ref?:string;hp?:number;attack?:number;armor?:number;speed?:number;blast?:number;poison?:number;piercing?:number;thorns?:number;phase?:boolean;neutral?:boolean;boss?:boolean;anchor?:boolean;intent?:string;opening?:number;available?:boolean;healing?:number;statChoice?:boolean;mark?:number};
+export type VisibleCard={id:string;kind:State['ring'][number]['kind']|'hidden';distance:number;direction:'left'|'right';ref?:string;hp?:number;attack?:number;armor?:number;speed?:number;blast?:number;poison?:number;piercing?:number;thorns?:number;phase?:boolean;neutral?:boolean;boss?:boolean;anchor?:boolean;intent?:string;opening?:number;available?:boolean;healing?:number;statChoice?:boolean;mark?:number;route?:RouteOffer};
 type Candidate={command:Command;card?:VisibleCard;upgrade?:number;statHealthDelta?:number;healthAfter?:number;effect?:string;forecast?:Pick<Preview,'incoming'|'outgoing'|'projectedHp'|'lethalRisk'>};
 export type Observation={hp:number;maxHp:number;souls:number;poison:number;shield:number;stats:Stats;depth:number;visit:number;visitType:string;cards:VisibleCard[];left:string;right:string;pending:boolean;ending:'dawn'|'dusk';candidates:Candidate[]};
 export type BotMemory={visit:number;actions:number;passes:number;lastPass?:'left'|'right';opened:Set<string>;seen:Map<string,number>};
@@ -27,6 +28,7 @@ export function observe(s:State,ending:'dawn'|'dusk',forecasts=false):Observatio
   if(c.kind==='enemy'){const e=creatureStats(s,c);Object.assign(visible,{hp:c.hp,attack:e.attack,armor:enemyDefense(s,c),speed:e.speed,blast:e.blast,poison:e.poison,piercing:e.piercing??0,thorns:e.thorns??0,phase:phaseShielded(s,c,s.turn+1),neutral:isNeutral(s,c),boss:!!c.elite||c.ref==='dusk-oracle',anchor:!!c.bossAnchor,intent:nextEnemyIntent(s,c,s.turn+1)?.kind});}
   if(c.kind==='gear'){const info=rewardInfo(s,c);visible.opening=info.opening;visible.available=!s.openedRewards?.some(o=>o.source===c.id)&&info.opening<=s.souls;}
   if(c.kind==='heal')visible.healing=potionFor(s,c);
+  if(c.kind==='exit')visible.route=routeOffer(s,c.ref);
   visible.statChoice=!!c.statChoice;
   visible.mark=s.ring.find(x=>!x.obscured&&x.ref==='dusk-oracle'&&x.bossMarks?.includes(c.id))?.bossCharge;
   return visible;
@@ -70,7 +72,7 @@ function estimatedCost(o:Observation,c:VisibleCard){
  const kill=hit>=(c.hp??Infinity);
  return {hit,cost:Math.max(0,(kill&&o.stats.speed>=(c.speed??0)?0:Math.max(0,(c.attack??0)-o.stats.armor)+(c.piercing??0)+(c.poison??0))+(kill?(c.blast??0):0)+(c.thorns??0)-o.shield)};
 }
-export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2|3=3):Command{
+export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2|3|4=3):Command{
  if(m.visit!==o.visit){m.visit=o.visit;m.actions=0;m.passes=0;m.lastPass=undefined;m.opened.clear();m.seen.clear();}
  const a=o.candidates,find=(action:Command['action'])=>a.find(c=>c.command.action===action),sorted=(arr:Candidate[],score:(c:Candidate)=>number)=>[...arr].sort((x,y)=>score(y)-score(x))[0];
  const primitive=name==='berserker'||name==='collector',strong=name==='tactician'||name==='strategist',strategist=name==='strategist';
@@ -152,6 +154,17 @@ export function chooseBot(name:BotName,o:Observation,m:BotMemory,policyVersion:2
     }
    }
   }
+ }
+ // Route-aware player uses only public adjacent gate information.
+ if(policyVersion>=4&&o.visitType==='core'&&!o.pending&&chosen&&['exit','pass'].includes(chosen.command.action)){
+  const options=a.filter(c=>c.command.action==='exit'&&c.card?.route);
+  const ratio=o.hp/Math.max(1,o.maxHp);
+  const scored=options.map(c=>{const r=c.card!.route!;
+   if(r.kind==='safe')return {c,score:r.free*3+(c.card?.ref==='rest'||c.card?.ref==='pilgrim'?(1-ratio)*7:0)};
+   if(r.kind==='trade')return {c,score:ratio>.65&&r.free?2:0};
+   return {c,score:ratio>.8&&o.poison===0&&o.depth>=3&&o.stats.armor>=3&&o.stats.attack>=7?r.free*2-(r.locked?1:0):0};
+  }).filter(x=>x.score>1).sort((a,b)=>b.score-a.score);
+  if(scored.length)chosen=scored[0].c;
  }
  chosen??=a.find(c=>c.command.action!=='reward-reroll'&&c.command.action!=='reroll')??a[0];
  if(!chosen)throw Error('No legal command');

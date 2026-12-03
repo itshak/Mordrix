@@ -398,3 +398,34 @@ test('rules 25 player can retreat from opening fuse and injure a husk without ta
  assert.equal(blastFootprint(hidden,hidden.ring.find(c=>c.id===moth))?.targets.includes(husk),false);
  assert.equal(blastFootprint(s,{...s.ring.find(c=>c.id===moth)!,frozen:true}),undefined);
 });
+
+
+import {routeOffer,allOptionalTemplates,campaignExitLocked} from '../packages/engine/campaign.ts';
+test('rules 26 public side-room contracts match generated rewards, hostiles and exit locks',()=>{
+ for(const difficulty of ['story','normal','harsh'] as const)for(let seed=0;seed<12;seed++){
+  const initial=start(seed,26,{difficulty,light:'emberlight',mode:'campaign'});
+  for(const depth of [4,8,12])for(const type of allOptionalTemplates){
+   const s={...initial,room:depth,campaign:{...initial.campaign!,visit:{id:1,depth,type}}};generateCampaign(s);
+   const offer=routeOffer(s,type)!;
+   assert.equal(s.ring.filter(c=>c.kind==='gear'&&c.freeReward).length,offer.free,type);
+   assert.equal(campaignExitLocked(s),offer.locked,type);
+   if(offer.kind!=='combat')assert.ok(s.ring.every(c=>c.kind!=='enemy'||c.ref==='pale-pilgrim'),type);
+   assert.equal(new Set(s.ring.map(c=>c.id)).size,s.ring.length);
+   assert.ok(s.ring.some(c=>c.kind==='exit'&&!c.ref),type);
+  }
+ }
+});
+test('rules 26 two optional gates contrast calm and dangerous routes; opening and daily preserved',()=>{
+ let paired=0;
+ for(let seed=0;seed<100;seed++){
+  const s=start(seed,26);assert.deepEqual(s.ring,start(seed,25).ring);
+  for(const depth of [2,3,4,8,12,14]){
+   const q={...s,room:depth,campaign:{...s.campaign!,visit:{id:1,depth,type:'core' as const}}};generateCampaign(q);
+   const paths=q.ring.filter(c=>c.kind==='exit'&&c.ref);
+   if(paths.length===2){paired++;assert.equal(paths.filter(c=>routeOffer(q,c.ref)?.kind==='combat').length,1);}
+  }
+  assert.deepEqual(restore(JSON.stringify(s)),s);
+ }
+ assert.ok(paired>100);
+ const date='2026-12-02',seed=dailySeed(date);assert.deepEqual(start(seed,26,dailyConfig(date,26)).ring,start(seed,25,dailyConfig(date,25)).ring);
+});
