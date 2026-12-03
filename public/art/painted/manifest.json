@@ -1,0 +1,3213 @@
+{
+  "batches": {
+    "bestiary-01": {
+      "provenance": "Original AI-generated Mordrix creature artwork; no reference assets supplied. Generated in ChatGPT, 2026-11-29.",
+      "source": {
+        "height": 1247,
+        "path": "assets/painted-source/bestiary-01.png",
+        "sha256": "0606778f622fddeb12537b9b8781f495ca31d5c7f9fc48d185e91606eef726c2",
+        "width": 1261
+      }
+    },
+    "bestiary-02": {
+      "provenance": "Original AI-generated Mordrix creature atlas, generated in ChatGPT on November 29, 2026. No copied game artwork.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/bestiary-02.png",
+        "sha256": "31aa70e68f11056fecc61a420b3a60b02ff03f282a47018585eafc47509dc778",
+        "width": 1254
+      }
+    },
+    "bestiary-03": {
+      "provenance": "Original AI-generated Mordrix creature atlas, generated in ChatGPT November 29, 2026.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/bestiary-03.png",
+        "sha256": "302a3607af66eac7e4e6973c71e95fbaf1b5497ccdae7ac660b477f2049cc6ae",
+        "width": 1254
+      }
+    },
+    "breeds-01": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1024,
+        "path": "assets/painted-source/breeds-01.png",
+        "sha256": "a93a8341669005324d1549b8331722a1c8653373f089c04cfd1e011a3ecf833c",
+        "width": 1536
+      }
+    },
+    "breeds-02": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/breeds-02.png",
+        "sha256": "ed02fedb79f4a319b444b51920625b6b09cc074b9dcf835244460596b8a51fff",
+        "width": 1254
+      }
+    },
+    "breeds-03": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/breeds-03.png",
+        "sha256": "c7c8a12eb36d5f85f3250d4bd57dc65d68ea4dfa11e38766ec81dff2ca3296c4",
+        "width": 1254
+      }
+    },
+    "breeds-04": {
+      "provenance": "Original AI-generated Mordrix creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/breeds-04.png",
+        "sha256": "9b69f4fbb111cded41dbc8e62e28b73878e74baeadb74f7f2cc5729d65e08992",
+        "width": 1254
+      }
+    },
+    "encounters-01": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/encounters-01.png",
+        "sha256": "113bf8482f6f300f9bfc53900e30dceff1eb142a325167cba819668d0bef1ff7",
+        "width": 1254
+      }
+    },
+    "gates-01": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/gates-01.png",
+        "sha256": "eba8a7a7feb3f1f1653f8b0b4fc345b196b84318c405cce2318b0eb92c1d97e9",
+        "width": 1254
+      }
+    },
+    "gates-02": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/gates-02.png",
+        "sha256": "7e255fb62e321f9519394ad738c894e043d5035353e13b63a5f9d517079dfa55",
+        "width": 1254
+      }
+    },
+    "gates-03": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/gates-03.png",
+        "sha256": "14af5f240d47cb8cc8ff16f0309a341e167dba773fc85ec455546a2b9c4d9d72",
+        "width": 1254
+      }
+    },
+    "relics-01": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-01.png",
+        "sha256": "3d6377f53c58a152310e72dfb8b1b4acee8a86cc87fc64a0fb4e2bb3c2f3820a",
+        "width": 1254
+      }
+    },
+    "relics-02": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-02.png",
+        "sha256": "a2d42879c75ddd2cd15a0015528072c7872f53769b3bd56af3259eab700e6631",
+        "width": 1254
+      }
+    },
+    "relics-03": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-03.png",
+        "sha256": "edfa2fe8d04a856865c428cc601393a24372ecb7e14e9eff93de8dc44df5cfce",
+        "width": 1254
+      }
+    },
+    "relics-04": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-04.png",
+        "sha256": "3096368bcd023bb44093a98cdd1a5997b5d6ca45e3c9e7ce002628ce3869c958",
+        "width": 1254
+      }
+    },
+    "relics-05": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-05.png",
+        "sha256": "6a37996a119960d65b3ebcd0ae9b77f9f2ca6bf10003113260b8abddac5587eb",
+        "width": 1254
+      }
+    },
+    "relics-06-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-06-select.png",
+        "sha256": "d099a64c027f1b61bceec7238f574fe32d4a191f68181e4c1630f36244c812d5",
+        "width": 1254
+      }
+    },
+    "relics-07": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-07.png",
+        "sha256": "900b17ca6fee896d8cb3f3e0f698d1e74504d38b63657b60f84fe7aab93470c9",
+        "width": 1254
+      }
+    },
+    "relics-08": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-08.png",
+        "sha256": "7dfcf979695fbfd04732dfa653a768aaa1309978ab5f02ff4278a1d20640e843",
+        "width": 1254
+      }
+    },
+    "relics-09-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-09-select.png",
+        "sha256": "edd0ac491ea0770ec4d96a8f0aacc0484da95205a9d389af3f4d1746dfb60a0b",
+        "width": 1254
+      }
+    },
+    "relics-10": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-10.png",
+        "sha256": "24654a330fc33c50fac46634f7a88086dfb22cd63d33103fe77a5031c27222d0",
+        "width": 1254
+      }
+    },
+    "relics-11-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-11-select.png",
+        "sha256": "3c49f11aec83bbbbd728f97949464f48f77048f343802f8cf783b47666f7d8f7",
+        "width": 1254
+      }
+    },
+    "relics-12": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-12.png",
+        "sha256": "33eee68e0ce88e9ddc21fdc6145053d5d0d2b9330b17595ab8da2a4928a89394",
+        "width": 1254
+      }
+    },
+    "relics-13": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-13.png",
+        "sha256": "3ea0a7eceb04a1d94f487a4f6259c0be25c8f157e91f720fc56bbc7ea7407f64",
+        "width": 1254
+      }
+    },
+    "relics-14-select": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-14-select.png",
+        "sha256": "efffd355ce3b00576e0575c5f50f34671bbbe79eab7271157005888ba60fda9d",
+        "width": 1254
+      }
+    },
+    "relics-15": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-15.png",
+        "sha256": "4ad8589e1c4775d05f37f3a0e153893d2f3e12e4c1378093e0e82533594d9959",
+        "width": 1254
+      }
+    },
+    "relics-16-pearl": {
+      "provenance": "Original AI-generated Mordrix equipment illustration atlas, 2026-11-29. Explicit row-major mapping; no copied game assets.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/relics-16-pearl.png",
+        "sha256": "f1cd6d3811a4ae19771da3f3d9ee4cd0b87c184f76b3190cc7320018741859dc",
+        "width": 1254
+      }
+    },
+    "specials-01": {
+      "provenance": "Original AI-generated Mordrix encounter or creature portraits, 2026-11-30. Explicit selected source rectangles.",
+      "source": {
+        "height": 1254,
+        "path": "assets/painted-source/specials-01.png",
+        "sha256": "013675ae80a15261367410e9ee7fc1d859ce5ddb8bdbd99a4bbe7cbfc8470fd6",
+        "width": 1254
+      }
+    }
+  },
+  "entries": {
+    "breed:archer": {
+      "batch": "breeds-02",
+      "bytes": 33642,
+      "height": 384,
+      "path": "art/painted/breeds/archer.webp",
+      "sha256": "177ab3f209e287e1f742586199ee65dfecad2a62f9f09f2cf9e08e826cea3a4c",
+      "sourceCrop": [
+        420,
+        420,
+        829,
+        827
+      ],
+      "width": 384
+    },
+    "breed:bastion": {
+      "batch": "breeds-03",
+      "bytes": 27948,
+      "height": 384,
+      "path": "art/painted/breeds/bastion.webp",
+      "sha256": "80d161e571cdbef6cc316d9dac5fe2fdbe43620f6d6be6b380b57b3037a1245b",
+      "sourceCrop": [
+        835,
+        802,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:bead": {
+      "batch": "breeds-02",
+      "bytes": 29068,
+      "height": 384,
+      "path": "art/painted/breeds/bead.webp",
+      "sha256": "cc7f26168bfc82630eec91287b10166b0880b8687d5dc2c2b4c06b3d181ba262",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        414
+      ],
+      "width": 384
+    },
+    "breed:brute": {
+      "batch": "breeds-02",
+      "bytes": 27480,
+      "height": 384,
+      "path": "art/painted/breeds/brute.webp",
+      "sha256": "c7693551ecdb3e6374d8f37497c0cae9c34b0662df34623d2de029714d455245",
+      "sourceCrop": [
+        835,
+        420,
+        1245,
+        827
+      ],
+      "width": 384
+    },
+    "breed:caller": {
+      "batch": "breeds-04",
+      "bytes": 35318,
+      "height": 384,
+      "path": "art/painted/breeds/caller.webp",
+      "sha256": "7d7b8fdc4c68ac702d337b5a2a8d6eabc9c8007313474f0232300c17668438ce",
+      "sourceCrop": [
+        3,
+        415,
+        414,
+        823
+      ],
+      "width": 384
+    },
+    "breed:colossal": {
+      "batch": "breeds-03",
+      "bytes": 33020,
+      "height": 384,
+      "path": "art/painted/breeds/colossal.webp",
+      "sha256": "394b239412a8f8114645419387aa335ab589aee61193cacd16f75838cc0cd000",
+      "sourceCrop": [
+        420,
+        414,
+        829,
+        794
+      ],
+      "width": 384
+    },
+    "breed:furnace": {
+      "batch": "breeds-03",
+      "bytes": 29376,
+      "height": 384,
+      "path": "art/painted/breeds/furnace.webp",
+      "sha256": "15f525c4efc65b60255a81e16350915f6c9bf7a3933cd6b73678a98a19d7b9f4",
+      "sourceCrop": [
+        835,
+        414,
+        1251,
+        794
+      ],
+      "width": 384
+    },
+    "breed:glacier": {
+      "batch": "breeds-01",
+      "bytes": 28232,
+      "height": 384,
+      "path": "art/painted/breeds/glacier.webp",
+      "sha256": "3711e24abe894d93f5a8406a05b02056ee4c1644afa6b8cbd04d954088eb1832",
+      "sourceCrop": [
+        621,
+        343,
+        920,
+        671
+      ],
+      "width": 384
+    },
+    "breed:hive": {
+      "batch": "breeds-02",
+      "bytes": 27546,
+      "height": 384,
+      "path": "art/painted/breeds/hive.webp",
+      "sha256": "d3bbe373f64ff42c382a2485465d0d51a4f76bb52e025e99a1dc466c5083486f",
+      "sourceCrop": [
+        835,
+        834,
+        1245,
+        1245
+      ],
+      "width": 384
+    },
+    "breed:hound": {
+      "batch": "breeds-01",
+      "bytes": 19808,
+      "height": 384,
+      "path": "art/painted/breeds/hound.webp",
+      "sha256": "02e8cb11d3c7f8a9e99372a0b0449dda2da595ad2c5b2b8a51ac660ec29529da",
+      "sourceCrop": [
+        5,
+        5,
+        306,
+        331
+      ],
+      "width": 384
+    },
+    "breed:hunter": {
+      "batch": "breeds-03",
+      "bytes": 24960,
+      "height": 384,
+      "path": "art/painted/breeds/hunter.webp",
+      "sha256": "bc283cd274f13efc2e08734782b1a6c27a213bdccba763574ce5543a4db08d3d",
+      "sourceCrop": [
+        420,
+        802,
+        829,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:husk": {
+      "batch": "breeds-01",
+      "bytes": 20556,
+      "height": 384,
+      "path": "art/painted/breeds/husk.webp",
+      "sha256": "3fc7050b2a2eb3f0eaeb72154768296953c216a2a190f7930085b2b01933ecda",
+      "sourceCrop": [
+        1235,
+        5,
+        1531,
+        331
+      ],
+      "width": 384
+    },
+    "breed:lancer": {
+      "batch": "breeds-03",
+      "bytes": 27792,
+      "height": 384,
+      "path": "art/painted/breeds/lancer.webp",
+      "sha256": "af5924d6717bc68f151bd861f2c7703f85cf0867ad6b1d893f82734f2eaad86e",
+      "sourceCrop": [
+        3,
+        414,
+        414,
+        794
+      ],
+      "width": 384
+    },
+    "breed:latch": {
+      "batch": "breeds-02",
+      "bytes": 33824,
+      "height": 384,
+      "path": "art/painted/breeds/latch.webp",
+      "sha256": "1c963dd96fe6f95ca873237fd757d5b2371c62e2b95c803a7c4dae31e5712511",
+      "sourceCrop": [
+        3,
+        834,
+        414,
+        1245
+      ],
+      "width": 384
+    },
+    "breed:leech": {
+      "batch": "breeds-03",
+      "bytes": 27568,
+      "height": 384,
+      "path": "art/painted/breeds/leech.webp",
+      "sha256": "edf385421e21964c43be2f6f4a7b9d7fa1c3f597a5e76e6b2d14e6a741a47579",
+      "sourceCrop": [
+        420,
+        3,
+        829,
+        407
+      ],
+      "width": 384
+    },
+    "breed:mantle": {
+      "batch": "breeds-03",
+      "bytes": 24538,
+      "height": 384,
+      "path": "art/painted/breeds/mantle.webp",
+      "sha256": "129ebfdae53cbf0e6ee012eb442024f59c1743af5974066423a92d8dfeaeeb64",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        407
+      ],
+      "width": 384
+    },
+    "breed:phaser": {
+      "batch": "breeds-01",
+      "bytes": 20658,
+      "height": 384,
+      "path": "art/painted/breeds/phaser.webp",
+      "sha256": "8542c52941cee65b0c99c12abbdc31573d018f42c53bb0090c677cb1668d7ede",
+      "sourceCrop": [
+        5,
+        343,
+        306,
+        671
+      ],
+      "width": 384
+    },
+    "breed:plague": {
+      "batch": "breeds-03",
+      "bytes": 29774,
+      "height": 384,
+      "path": "art/painted/breeds/plague.webp",
+      "sha256": "485f8f665565234fe30388dd3fa313eee85cb5b3c7d091abf7081a28c64f8e04",
+      "sourceCrop": [
+        3,
+        802,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:pulse": {
+      "batch": "breeds-04",
+      "bytes": 35648,
+      "height": 384,
+      "path": "art/painted/breeds/pulse.webp",
+      "sha256": "8a126296b153930d6f24fc54d696867a2940f5e6e5707a7ab831f7de1c8af604",
+      "sourceCrop": [
+        3,
+        830,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:rage": {
+      "batch": "breeds-04",
+      "bytes": 34894,
+      "height": 384,
+      "path": "art/painted/breeds/rage.webp",
+      "sha256": "e9b527572beb64f97f2cfbd0610a27ed074a32b468b9f083484ff322ebba73d7",
+      "sourceCrop": [
+        420,
+        830,
+        829,
+        1251
+      ],
+      "width": 384
+    },
+    "breed:scavenger": {
+      "batch": "breeds-02",
+      "bytes": 31614,
+      "height": 384,
+      "path": "art/painted/breeds/scavenger.webp",
+      "sha256": "1a9175f0493893c0936c2cbbac37df157b3acc6e2e63792a57cc553ffb8ed591",
+      "sourceCrop": [
+        835,
+        3,
+        1245,
+        414
+      ],
+      "width": 384
+    },
+    "breed:shell": {
+      "batch": "breeds-03",
+      "bytes": 33396,
+      "height": 384,
+      "path": "art/painted/breeds/shell.webp",
+      "sha256": "793e6d2e88394de01b61cb3f85e82e381dcaf8093e9eb531b4d0d69dae58b0e6",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        407
+      ],
+      "width": 384
+    },
+    "breed:sleeper": {
+      "batch": "breeds-04",
+      "bytes": 36110,
+      "height": 384,
+      "path": "art/painted/breeds/sleeper.webp",
+      "sha256": "15e0b34915d3987a78fcae54b370676d9b164ee76f91ba857d5e3d72654f7bc4",
+      "sourceCrop": [
+        835,
+        415,
+        1251,
+        823
+      ],
+      "width": 384
+    },
+    "breed:snare": {
+      "batch": "breeds-04",
+      "bytes": 31868,
+      "height": 384,
+      "path": "art/painted/breeds/snare.webp",
+      "sha256": "f087e05522fcb29ad63f0756d6ad0e2584ea11669c996d9bf7bd64814917d62f",
+      "sourceCrop": [
+        420,
+        3,
+        829,
+        408
+      ],
+      "width": 384
+    },
+    "breed:sniper": {
+      "batch": "breeds-04",
+      "bytes": 29372,
+      "height": 384,
+      "path": "art/painted/breeds/sniper.webp",
+      "sha256": "8861ee4338fbac7a01b82ffd57fd7d087c32914c5ea2b50a37125734968b5ec6",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        408
+      ],
+      "width": 384
+    },
+    "breed:spined": {
+      "batch": "breeds-04",
+      "bytes": 34666,
+      "height": 384,
+      "path": "art/painted/breeds/spined.webp",
+      "sha256": "7bace3dc2c4a59545dc2f1555739a31d0e1ba512702e5dec7787d67c674d3b8e",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        408
+      ],
+      "width": 384
+    },
+    "breed:spore": {
+      "batch": "breeds-02",
+      "bytes": 34130,
+      "height": 384,
+      "path": "art/painted/breeds/spore.webp",
+      "sha256": "d086da09e077c49d672c6ce50d7a63316532b8113a1dcdb0362d54e24fa885ae",
+      "sourceCrop": [
+        420,
+        834,
+        829,
+        1245
+      ],
+      "width": 384
+    },
+    "breed:thorn": {
+      "batch": "breeds-01",
+      "bytes": 24956,
+      "height": 384,
+      "path": "art/painted/breeds/thorn.webp",
+      "sha256": "2e7332b5d3c64993bc77cafc16b03e73603dfc4f127fd353febd96dd4ea2f242",
+      "sourceCrop": [
+        1235,
+        682,
+        1531,
+        1018
+      ],
+      "width": 384
+    },
+    "breed:triad": {
+      "batch": "breeds-02",
+      "bytes": 25050,
+      "height": 384,
+      "path": "art/painted/breeds/triad.webp",
+      "sha256": "034be618cfab44157e0d2672fd33369d286c2b3a2951f758dad6472a77f24183",
+      "sourceCrop": [
+        3,
+        420,
+        414,
+        827
+      ],
+      "width": 384
+    },
+    "breed:twin": {
+      "batch": "breeds-04",
+      "bytes": 31354,
+      "height": 384,
+      "path": "art/painted/breeds/twin.webp",
+      "sha256": "5da1b0229cab8e70a6781f18ccd6b0d50b5e715539d3023e0fc48c5077fe9b63",
+      "sourceCrop": [
+        420,
+        415,
+        829,
+        823
+      ],
+      "width": 384
+    },
+    "breed:venom": {
+      "batch": "breeds-01",
+      "bytes": 17136,
+      "height": 384,
+      "path": "art/painted/breeds/venom.webp",
+      "sha256": "92c81dbc281bca5cfad47c73938342f7726c9b09b2c5deb0aa6c0306a5a71015",
+      "sourceCrop": [
+        621,
+        5,
+        920,
+        331
+      ],
+      "width": 384
+    },
+    "breed:vessel": {
+      "batch": "breeds-02",
+      "bytes": 29222,
+      "height": 384,
+      "path": "art/painted/breeds/vessel.webp",
+      "sha256": "ac3de1b7523a1b27a7e27d6d78bb672642bb6bc13e5b01a30343a7a348c1e642",
+      "sourceCrop": [
+        420,
+        3,
+        829,
+        414
+      ],
+      "width": 384
+    },
+    "breed:wisp": {
+      "batch": "breeds-01",
+      "bytes": 18330,
+      "height": 384,
+      "path": "art/painted/breeds/wisp.webp",
+      "sha256": "54c8e80b5be6a518168417424e828163639b56f44208b137120e908409772b2f",
+      "sourceCrop": [
+        5,
+        682,
+        306,
+        1018
+      ],
+      "width": 384
+    },
+    "encounter:cache": {
+      "batch": "encounters-01",
+      "bytes": 23462,
+      "height": 384,
+      "path": "art/painted/encounters/cache.webp",
+      "sha256": "043ddd13951dbbc5499795aba3498482a255aaafdf42f01900ef525da32ead96",
+      "sourceCrop": [
+        3,
+        3,
+        415,
+        403
+      ],
+      "width": 384
+    },
+    "encounter:curse": {
+      "batch": "encounters-01",
+      "bytes": 14846,
+      "height": 384,
+      "path": "art/painted/encounters/curse.webp",
+      "sha256": "1f09e3c120a6fd1d90f72548e01199d003e3e447264617fea0b6e2fbfa27c262",
+      "sourceCrop": [
+        3,
+        410,
+        415,
+        797
+      ],
+      "width": 384
+    },
+    "encounter:dawn": {
+      "batch": "encounters-01",
+      "bytes": 22118,
+      "height": 384,
+      "path": "art/painted/encounters/dawn.webp",
+      "sha256": "538dab221751606bba64dc7c1339f55d059ef88206e3be6a2e1553a58a8b2f9a",
+      "sourceCrop": [
+        421,
+        804,
+        829,
+        1251
+      ],
+      "width": 384
+    },
+    "encounter:dusk": {
+      "batch": "encounters-01",
+      "bytes": 19128,
+      "height": 384,
+      "path": "art/painted/encounters/dusk.webp",
+      "sha256": "c4caa1725f5d2eb6f6afe61ffec4546ce8da255e19988c3bbcb81d8ef8e42b1e",
+      "sourceCrop": [
+        835,
+        804,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "encounter:exit": {
+      "batch": "encounters-01",
+      "bytes": 20708,
+      "height": 384,
+      "path": "art/painted/encounters/exit.webp",
+      "sha256": "66915c23c0027578f0c04ff0f2038124980ab214c56ea6542b3bd2e5334c1269",
+      "sourceCrop": [
+        3,
+        804,
+        415,
+        1251
+      ],
+      "width": 384
+    },
+    "encounter:hazard": {
+      "batch": "encounters-01",
+      "bytes": 15766,
+      "height": 384,
+      "path": "art/painted/encounters/hazard.webp",
+      "sha256": "7a99cd8a907ab4baac8333f11b6362541eb1af05ad3af518a608c809a5911c14",
+      "sourceCrop": [
+        835,
+        410,
+        1251,
+        797
+      ],
+      "width": 384
+    },
+    "encounter:heal": {
+      "batch": "encounters-01",
+      "bytes": 18264,
+      "height": 384,
+      "path": "art/painted/encounters/heal.webp",
+      "sha256": "6145d715fa5e9c7aee286dc87c810730a2c3c7f7cdbe317add6a391292122855",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        403
+      ],
+      "width": 384
+    },
+    "encounter:merchant": {
+      "batch": "encounters-01",
+      "bytes": 27970,
+      "height": 384,
+      "path": "art/painted/encounters/merchant.webp",
+      "sha256": "4198ef9aaf7737a3df6b217e4003a7ce4afa621c4549bc71840276304900d8ee",
+      "sourceCrop": [
+        421,
+        3,
+        829,
+        403
+      ],
+      "width": 384
+    },
+    "encounter:shrine": {
+      "batch": "encounters-01",
+      "bytes": 22804,
+      "height": 384,
+      "path": "art/painted/encounters/shrine.webp",
+      "sha256": "6c19254511c76abb4881d7fc9b613fb290d5a5b9ff9f00de92d3b20491c28990",
+      "sourceCrop": [
+        421,
+        410,
+        829,
+        797
+      ],
+      "width": 384
+    },
+    "enemy:cinder": {
+      "batch": "bestiary-01",
+      "bytes": 30594,
+      "height": 384,
+      "path": "art/painted/enemies/cinder.webp",
+      "sha256": "95a7311db9a1ab78d4aba067c816228ae2920c8c50cea99ae365e35df3df40c0",
+      "sourceCrop": [
+        422,
+        401,
+        839,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:coin-wraith": {
+      "batch": "bestiary-02",
+      "bytes": 34590,
+      "height": 384,
+      "path": "art/painted/enemies/coin-wraith.webp",
+      "sha256": "17cbae23301e2c93ba1abceaf743444df382855cdf0c59c9c7236dc8637df518",
+      "sourceCrop": [
+        421,
+        421,
+        833,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:dawn-regent": {
+      "batch": "bestiary-03",
+      "bytes": 53236,
+      "height": 384,
+      "path": "art/painted/enemies/dawn-regent.webp",
+      "sha256": "8baf8db9c7267218888959ca3489874825ca3c625c1bc16f3bee4eacdcf011fa",
+      "sourceCrop": [
+        4,
+        631,
+        623,
+        1250
+      ],
+      "width": 384
+    },
+    "enemy:dusk-archer": {
+      "batch": "bestiary-02",
+      "bytes": 35500,
+      "height": 384,
+      "path": "art/painted/enemies/dusk-archer.webp",
+      "sha256": "01775b834a94f16eabb0d3d79e8c1df04330f209148cd679146350e4dacdcfdf",
+      "sourceCrop": [
+        839,
+        3,
+        1251,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:dusk-oracle": {
+      "batch": "bestiary-03",
+      "bytes": 43994,
+      "height": 384,
+      "path": "art/painted/enemies/dusk-oracle.webp",
+      "sha256": "5d9bd1cd24f80720d1e17eeddec15dbe65f199e921c2de1108fe6f715bc8e9ae",
+      "sourceCrop": [
+        631,
+        631,
+        1250,
+        1250
+      ],
+      "width": 384
+    },
+    "enemy:fractured-shell": {
+      "batch": "bestiary-02",
+      "bytes": 38022,
+      "height": 384,
+      "path": "art/painted/enemies/fractured-shell.webp",
+      "sha256": "b02b0f5b8817d1f4c134d2d57ce23e2b1899a846168d3a3b035d1a18fef6f6e0",
+      "sourceCrop": [
+        3,
+        839,
+        415,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:fuse-moth": {
+      "batch": "bestiary-02",
+      "bytes": 37496,
+      "height": 384,
+      "path": "art/painted/enemies/fuse-moth.webp",
+      "sha256": "edeea151a44ef757c5e1dca4da333064982d8ca3f731565efe40ae11a5208b96",
+      "sourceCrop": [
+        421,
+        3,
+        833,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:grave-hound": {
+      "batch": "bestiary-02",
+      "bytes": 33206,
+      "height": 384,
+      "path": "art/painted/enemies/grave-hound.webp",
+      "sha256": "983307914316b756395d5cdfcb4ea95b47602fe0bf47e38d7b31a885fcd35830",
+      "sourceCrop": [
+        3,
+        3,
+        415,
+        415
+      ],
+      "width": 384
+    },
+    "enemy:hollow-caller": {
+      "batch": "bestiary-02",
+      "bytes": 41324,
+      "height": 384,
+      "path": "art/painted/enemies/hollow-caller.webp",
+      "sha256": "1826db8f01d56d2710af0db9534f7545f8e1e78f8d01f0e1546badf39718c8d3",
+      "sourceCrop": [
+        839,
+        839,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:husk": {
+      "batch": "bestiary-01",
+      "bytes": 27864,
+      "height": 384,
+      "path": "art/painted/enemies/husk.webp",
+      "sha256": "e07e0e81a593ea2266d4c6c4275fd07431109d06723b1bc34e559db80a16ab36",
+      "sourceCrop": [
+        2,
+        2,
+        418,
+        397
+      ],
+      "width": 384
+    },
+    "enemy:lancer": {
+      "batch": "bestiary-01",
+      "bytes": 28158,
+      "height": 384,
+      "path": "art/painted/enemies/lancer.webp",
+      "sha256": "48e748beadfe2a577b92622e8dc9bf821b127060581bd6025693fc75f83db12b",
+      "sourceCrop": [
+        843,
+        805,
+        1259,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:leech": {
+      "batch": "bestiary-01",
+      "bytes": 25746,
+      "height": 384,
+      "path": "art/painted/enemies/leech.webp",
+      "sha256": "bbaddcb7e7f2f64702ed336964fd00dffeba250aedbc23cb57da0fee02f3428a",
+      "sourceCrop": [
+        422,
+        805,
+        839,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:mire": {
+      "batch": "bestiary-01",
+      "bytes": 27686,
+      "height": 384,
+      "path": "art/painted/enemies/mire.webp",
+      "sha256": "26efb5d58a3fba5596257b49ca4736b8f885b0f3fd92c8f8e7ab4c57d5c51b55",
+      "sourceCrop": [
+        2,
+        401,
+        418,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:mirror-mantle": {
+      "batch": "bestiary-02",
+      "bytes": 39244,
+      "height": 384,
+      "path": "art/painted/enemies/mirror-mantle.webp",
+      "sha256": "7b4859b0cb4dba6ef13a04f8adc6c14c57480149d96874412523973aee57895f",
+      "sourceCrop": [
+        839,
+        421,
+        1251,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:pale-pilgrim": {
+      "batch": "bestiary-03",
+      "bytes": 45222,
+      "height": 384,
+      "path": "art/painted/enemies/pale-pilgrim.webp",
+      "sha256": "6d2faa1eb75c607d6091e172db125f7838dff51735a95b3d5ed3aabb0ea6dc27",
+      "sourceCrop": [
+        4,
+        4,
+        623,
+        623
+      ],
+      "width": 384
+    },
+    "enemy:sentinel": {
+      "batch": "bestiary-01",
+      "bytes": 30602,
+      "height": 384,
+      "path": "art/painted/enemies/sentinel.webp",
+      "sha256": "d3d68db90918741a3990d02f480144a5c1a2d09894440cdf763fb3261f183969",
+      "sourceCrop": [
+        843,
+        2,
+        1259,
+        397
+      ],
+      "width": 384
+    },
+    "enemy:stone-latch": {
+      "batch": "bestiary-02",
+      "bytes": 43416,
+      "height": 384,
+      "path": "art/painted/enemies/stone-latch.webp",
+      "sha256": "90250c880f1729a7f8731521c82d7f4f6ebfb58d4be8681ec732d36d79499a2c",
+      "sourceCrop": [
+        3,
+        421,
+        415,
+        833
+      ],
+      "width": 384
+    },
+    "enemy:thorn": {
+      "batch": "bestiary-01",
+      "bytes": 26256,
+      "height": 384,
+      "path": "art/painted/enemies/thorn.webp",
+      "sha256": "ffc24c9cae510c6cda47904634dbf0683a5b8f30de28ee85714776a9a22dcbe2",
+      "sourceCrop": [
+        2,
+        805,
+        418,
+        1245
+      ],
+      "width": 384
+    },
+    "enemy:twin-fang": {
+      "batch": "bestiary-03",
+      "bytes": 40140,
+      "height": 384,
+      "path": "art/painted/enemies/twin-fang.webp",
+      "sha256": "3f728d657c42a3e89f2b2fa6e4aead99c69aba4a9dcc63ec42c1e465029fd32e",
+      "sourceCrop": [
+        631,
+        4,
+        1250,
+        623
+      ],
+      "width": 384
+    },
+    "enemy:veil-stepper": {
+      "batch": "bestiary-02",
+      "bytes": 31798,
+      "height": 384,
+      "path": "art/painted/enemies/veil-stepper.webp",
+      "sha256": "def5e59a3c42472e1066d924aaf85c9c989572947fd654c3f4cb4e75753f6957",
+      "sourceCrop": [
+        421,
+        839,
+        833,
+        1251
+      ],
+      "width": 384
+    },
+    "enemy:warden": {
+      "batch": "bestiary-01",
+      "bytes": 31684,
+      "height": 384,
+      "path": "art/painted/enemies/warden.webp",
+      "sha256": "61fcfe91f06b9da4b83df81776903ff0b65c4e8da3b32076880afcf5e3106605",
+      "sourceCrop": [
+        843,
+        401,
+        1259,
+        801
+      ],
+      "width": 384
+    },
+    "enemy:wisp": {
+      "batch": "bestiary-01",
+      "bytes": 18534,
+      "height": 384,
+      "path": "art/painted/enemies/wisp.webp",
+      "sha256": "7717085639c9dc840444a581bd38ef74a1a73bc846e7af3b10bc2f353d835fb7",
+      "sourceCrop": [
+        422,
+        2,
+        839,
+        397
+      ],
+      "width": 384
+    },
+    "relic:ash-jar": {
+      "batch": "relics-07",
+      "bytes": 29238,
+      "height": 384,
+      "path": "art/painted/relics/ash-jar.webp",
+      "sha256": "56dfc03ced47d77c92bbaefdb6fc91017b250d8e09d1825755ce2f110aac5618",
+      "sourceCrop": [
+        2,
+        801,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:ashen-sun": {
+      "batch": "relics-12",
+      "bytes": 36506,
+      "height": 384,
+      "path": "art/painted/relics/ashen-sun.webp",
+      "sha256": "0afb1f0be6551b390cc7bec83ace1fd4d85c710a5fc8388f0a55717895d081f4",
+      "sourceCrop": [
+        420,
+        395,
+        834,
+        785
+      ],
+      "width": 384
+    },
+    "relic:axe": {
+      "batch": "relics-01",
+      "bytes": 22106,
+      "height": 384,
+      "path": "art/painted/relics/axe.webp",
+      "sha256": "777ca7a8361ff9f648849937491f752c9e531215dd92efde58385ec75310b54a",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        416
+      ],
+      "width": 384
+    },
+    "relic:basalt-fists": {
+      "batch": "relics-05",
+      "bytes": 43352,
+      "height": 384,
+      "path": "art/painted/relics/basalt-fists.webp",
+      "sha256": "9f39eeef65e669480bd86119f639ebb96e361d56e5ca7d742a5cb575462c74a2",
+      "sourceCrop": [
+        838,
+        421,
+        1252,
+        800
+      ],
+      "width": 384
+    },
+    "relic:bell-gloves": {
+      "batch": "relics-12",
+      "bytes": 40214,
+      "height": 384,
+      "path": "art/painted/relics/bell-gloves.webp",
+      "sha256": "f9d6cbf9dcf2eb8ad3f120758698a803875ddfefedad17f049926b380a8c3cdf",
+      "sourceCrop": [
+        838,
+        789,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:bell-hammer": {
+      "batch": "relics-09-select",
+      "bytes": 29552,
+      "height": 384,
+      "path": "art/painted/relics/bell-hammer.webp",
+      "sha256": "1fd7ddd5f8ce06d95dc64d140236b0ef43e3614ff4e4e26b0978b17897f1c2d8",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        402
+      ],
+      "width": 384
+    },
+    "relic:blood-prism": {
+      "batch": "relics-08",
+      "bytes": 27746,
+      "height": 384,
+      "path": "art/painted/relics/blood-prism.webp",
+      "sha256": "518be3203a8ad16f133b87087f41c88209fb77aeb45c65b08c4cdaa04e2ff8fc",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        386
+      ],
+      "width": 384
+    },
+    "relic:bloodsteel": {
+      "batch": "relics-03",
+      "bytes": 21452,
+      "height": 384,
+      "path": "art/painted/relics/bloodsteel.webp",
+      "sha256": "f8514559b3f62833d61eae84fe1b277243cd64f864aed7ecd6e605cdc8ceb331",
+      "sourceCrop": [
+        2,
+        400,
+        416,
+        805
+      ],
+      "width": 384
+    },
+    "relic:bloodstep": {
+      "batch": "relics-06-select",
+      "bytes": 40266,
+      "height": 384,
+      "path": "art/painted/relics/bloodstep.webp",
+      "sha256": "e0ffbedc55571a846c8337f3de2765f34e143e7be2f70a2b212d39cb098ebb99",
+      "sourceCrop": [
+        2,
+        832,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:bone": {
+      "batch": "relics-01",
+      "bytes": 22610,
+      "height": 384,
+      "path": "art/painted/relics/bone.webp",
+      "sha256": "d1a755e9cb4b425080406373171cd9550813327ab360f92bc06ee99eab00f18f",
+      "sourceCrop": [
+        420,
+        838,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:bone-carapace": {
+      "batch": "relics-10",
+      "bytes": 51192,
+      "height": 384,
+      "path": "art/painted/relics/bone-carapace.webp",
+      "sha256": "61a5ebc61f0a25275ac3a2a15f1351d58554360924e23272350693de904841a7",
+      "sourceCrop": [
+        420,
+        779,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:bramble-cowl": {
+      "batch": "relics-05",
+      "bytes": 35016,
+      "height": 384,
+      "path": "art/painted/relics/bramble-cowl.webp",
+      "sha256": "40fbb743d968b99deb7bab5baa63d2623fa9b8a22e8b9d83a84440836aab30a2",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        417
+      ],
+      "width": 384
+    },
+    "relic:brass-plates": {
+      "batch": "relics-13",
+      "bytes": 30638,
+      "height": 384,
+      "path": "art/painted/relics/brass-plates.webp",
+      "sha256": "af32749ac8cb7ea0f50a08208af523da0f9bed51cdc527a61d2d7013c228422c",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        414
+      ],
+      "width": 384
+    },
+    "relic:brine-flask": {
+      "batch": "relics-15",
+      "bytes": 28984,
+      "height": 384,
+      "path": "art/painted/relics/brine-flask.webp",
+      "sha256": "760c4639e7e05ec7f6918a8f327fba9001a5bf067cd0e9b4ded4aface12271fc",
+      "sourceCrop": [
+        420,
+        826,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:buckler": {
+      "batch": "relics-02",
+      "bytes": 26914,
+      "height": 384,
+      "path": "art/painted/relics/buckler.webp",
+      "sha256": "39c9db0ddea91321ea34b21b3e91f62251a82f04ee0564d4fddd3a5f852f0586",
+      "sourceCrop": [
+        420,
+        792,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:cinder-greaves": {
+      "batch": "relics-05",
+      "bytes": 32958,
+      "height": 384,
+      "path": "art/painted/relics/cinder-greaves.webp",
+      "sha256": "7b89457cda76c30d52541df9815d91a58c84ce1f2d640c02c04b7eb76d614646",
+      "sourceCrop": [
+        2,
+        804,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:copper-link": {
+      "batch": "relics-15",
+      "bytes": 19318,
+      "height": 384,
+      "path": "art/painted/relics/copper-link.webp",
+      "sha256": "8e682c8b925534ec037baf92d348241c16387bb4677927c3fcf132dd36c676c2",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        413
+      ],
+      "width": 384
+    },
+    "relic:crown-of-cinders": {
+      "batch": "relics-09-select",
+      "bytes": 36702,
+      "height": 384,
+      "path": "art/painted/relics/crown-of-cinders.webp",
+      "sha256": "4b3961e99ed51170c739b897697043c2aa691adf54add23f853e6dbec2bcd2eb",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        402
+      ],
+      "width": 384
+    },
+    "relic:daybreak-thread": {
+      "batch": "relics-08",
+      "bytes": 24684,
+      "height": 384,
+      "path": "art/painted/relics/daybreak-thread.webp",
+      "sha256": "2508eec489dfb681ed3913152920041bae62d1729d68340b25a9d317446d2c10",
+      "sourceCrop": [
+        838,
+        784,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:deep-vessel": {
+      "batch": "relics-07",
+      "bytes": 32632,
+      "height": 384,
+      "path": "art/painted/relics/deep-vessel.webp",
+      "sha256": "8b615f3a48e09c81b69026a44b5fb94c1a2f81d712e0533c0b672ef4eb285b2f",
+      "sourceCrop": [
+        420,
+        801,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:duskbrand": {
+      "batch": "relics-04",
+      "bytes": 18870,
+      "height": 384,
+      "path": "art/painted/relics/duskbrand.webp",
+      "sha256": "b0c35ac918ee307585abebf6ec578bf01618d8f968058d47458f4e1642819697",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        416
+      ],
+      "width": 384
+    },
+    "relic:echo-vessel": {
+      "batch": "relics-11-select",
+      "bytes": 37100,
+      "height": 384,
+      "path": "art/painted/relics/echo-vessel.webp",
+      "sha256": "179f12334eb3789d0408718c0ce5cb5a36d764f14e8289b2fc2a7824a6e910c4",
+      "sourceCrop": [
+        2,
+        800,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:eclipse-lamp": {
+      "batch": "relics-05",
+      "bytes": 28866,
+      "height": 384,
+      "path": "art/painted/relics/eclipse-lamp.webp",
+      "sha256": "ee65ae30fe57ddd5c3dc33cbe530ad41e893ca05a15c68542653dae596efa91e",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        417
+      ],
+      "width": 384
+    },
+    "relic:ember-shell": {
+      "batch": "relics-10",
+      "bytes": 47972,
+      "height": 384,
+      "path": "art/painted/relics/ember-shell.webp",
+      "sha256": "767502a17b6f3316962d1bf263feea2c43f10acaf446919f746dc72e8eeaffe3",
+      "sourceCrop": [
+        838,
+        779,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:ember-token": {
+      "batch": "relics-15",
+      "bytes": 20662,
+      "height": 384,
+      "path": "art/painted/relics/ember-token.webp",
+      "sha256": "fdc83a5c00b3f29ac8b53bc603aaa76aa3e37210602fc47fb9da467f87d6ebec",
+      "sourceCrop": [
+        2,
+        826,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:emberguard": {
+      "batch": "relics-03",
+      "bytes": 29332,
+      "height": 384,
+      "path": "art/painted/relics/emberguard.webp",
+      "sha256": "0c679db9412f5b3951c1c6a6a052ac6f09d91a5c07569a071c4d7c4da7f12094",
+      "sourceCrop": [
+        420,
+        809,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:emberlight": {
+      "batch": "relics-02",
+      "bytes": 26302,
+      "height": 384,
+      "path": "art/painted/relics/emberlight.webp",
+      "sha256": "e666ef700b37731ff19682515f0b1e899954affa5782706f7fa34633434145ac",
+      "sourceCrop": [
+        2,
+        392,
+        416,
+        788
+      ],
+      "width": 384
+    },
+    "relic:eye": {
+      "batch": "relics-01",
+      "bytes": 20486,
+      "height": 384,
+      "path": "art/painted/relics/eye.webp",
+      "sha256": "3f0e23b2ffb1c80c2ef9b43449c9b74d6726bf0fe04e41a2e67a93b3ad3d426f",
+      "sourceCrop": [
+        2,
+        838,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:fang": {
+      "batch": "relics-01",
+      "bytes": 13802,
+      "height": 384,
+      "path": "art/painted/relics/fang.webp",
+      "sha256": "894d3000f8fb6811a53f01cc84610dc1780489af9b3e6ac952472af7364451f5",
+      "sourceCrop": [
+        838,
+        838,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:frost-soles": {
+      "batch": "relics-05",
+      "bytes": 39882,
+      "height": 384,
+      "path": "art/painted/relics/frost-soles.webp",
+      "sha256": "1330c3a683210a92790fadf0a790147a49874f03de11c7396b00266c20817bbb",
+      "sourceCrop": [
+        838,
+        804,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:gauntlets": {
+      "batch": "relics-02",
+      "bytes": 44956,
+      "height": 384,
+      "path": "art/painted/relics/gauntlets.webp",
+      "sha256": "9511f327a82d42b52434c5a69022a9755abd08715990f990a613841b369d54c1",
+      "sourceCrop": [
+        838,
+        392,
+        1252,
+        788
+      ],
+      "width": 384
+    },
+    "relic:glass-needle": {
+      "batch": "relics-04",
+      "bytes": 18922,
+      "height": 384,
+      "path": "art/painted/relics/glass-needle.webp",
+      "sha256": "c6b23ea97cf53ef3a082336f031914603d558afa623cc0ffd09912d5e7700026",
+      "sourceCrop": [
+        2,
+        420,
+        416,
+        834
+      ],
+      "width": 384
+    },
+    "relic:grave-mitts": {
+      "batch": "relics-12",
+      "bytes": 37376,
+      "height": 384,
+      "path": "art/painted/relics/grave-mitts.webp",
+      "sha256": "96bcf518d54db0de56d028eff46cc7fe21733c151c7f68e0deb104fa472564ac",
+      "sourceCrop": [
+        420,
+        789,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:grave-scythe": {
+      "batch": "relics-12",
+      "bytes": 21104,
+      "height": 384,
+      "path": "art/painted/relics/grave-scythe.webp",
+      "sha256": "9f5680f02db2ddeaf40f653a06930f25cf5e837d34cee508bc4333c2e854a58b",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        391
+      ],
+      "width": 384
+    },
+    "relic:grave-striders": {
+      "batch": "relics-13",
+      "bytes": 41710,
+      "height": 384,
+      "path": "art/painted/relics/grave-striders.webp",
+      "sha256": "0a34627ba0e351f3467f85f9576a556bdca49d60ded4cb595f3ee74a1d99eff8",
+      "sourceCrop": [
+        420,
+        418,
+        834,
+        798
+      ],
+      "width": 384
+    },
+    "relic:greaves": {
+      "batch": "relics-02",
+      "bytes": 42098,
+      "height": 384,
+      "path": "art/painted/relics/greaves.webp",
+      "sha256": "7dff17675e5139c03ff45be8a983354863abf9b2472e4c10e8c423348e875d5d",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        388
+      ],
+      "width": 384
+    },
+    "relic:hide": {
+      "batch": "relics-01",
+      "bytes": 40798,
+      "height": 384,
+      "path": "art/painted/relics/hide.webp",
+      "sha256": "434631d8c5a29cab81adf45e354ce11ffd5007ea618253134b9439935e2e158c",
+      "sourceCrop": [
+        2,
+        420,
+        416,
+        834
+      ],
+      "width": 384
+    },
+    "relic:hollow-helm": {
+      "batch": "relics-09-select",
+      "bytes": 56116,
+      "height": 384,
+      "path": "art/painted/relics/hollow-helm.webp",
+      "sha256": "028fc2f8b816e49b449b1b10309f77a31332b077b0d0e7066f02bd9d65a9d958",
+      "sourceCrop": [
+        838,
+        406,
+        1252,
+        791
+      ],
+      "width": 384
+    },
+    "relic:hollowheart": {
+      "batch": "relics-03",
+      "bytes": 28484,
+      "height": 384,
+      "path": "art/painted/relics/hollowheart.webp",
+      "sha256": "1f8aa997907227481a5a39e8f00f74bcd525a11949af24fb0bd5cd4853ab84e2",
+      "sourceCrop": [
+        838,
+        809,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:hood": {
+      "batch": "relics-02",
+      "bytes": 27764,
+      "height": 384,
+      "path": "art/painted/relics/hood.webp",
+      "sha256": "1cd2266e850021d31989605fca58c6fbd5c511776c5185801fb0a29b816b64f8",
+      "sourceCrop": [
+        420,
+        392,
+        834,
+        788
+      ],
+      "width": 384
+    },
+    "relic:hourglass-bone": {
+      "batch": "relics-08",
+      "bytes": 28572,
+      "height": 384,
+      "path": "art/painted/relics/hourglass-bone.webp",
+      "sha256": "d230967c0fd391b29660b1cdeba9eda9d3654d0e5591e5fa96ddb30ee1c5d61c",
+      "sourceCrop": [
+        420,
+        784,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:iron-vow": {
+      "batch": "relics-04",
+      "bytes": 39958,
+      "height": 384,
+      "path": "art/painted/relics/iron-vow.webp",
+      "sha256": "92b7b111119133d1b4d32ff2a7cc920bc7681ba4e7c20abe94bd7d1a70709c7b",
+      "sourceCrop": [
+        2,
+        838,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:ivory-visage": {
+      "batch": "relics-06-select",
+      "bytes": 42284,
+      "height": 384,
+      "path": "art/painted/relics/ivory-visage.webp",
+      "sha256": "fab56e1eb5a02afe8c166db44849346ce0a59e3077c5d3246d404f39595c732b",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        416
+      ],
+      "width": 384
+    },
+    "relic:knife": {
+      "batch": "relics-01",
+      "bytes": 17906,
+      "height": 384,
+      "path": "art/painted/relics/knife.webp",
+      "sha256": "8d088b5a964c363145f66e84aaf7b61448c0872fdbac5f9fc7789af4808dd76a",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        416
+      ],
+      "width": 384
+    },
+    "relic:lantern-of-reeds": {
+      "batch": "relics-12",
+      "bytes": 32058,
+      "height": 384,
+      "path": "art/painted/relics/lantern-of-reeds.webp",
+      "sha256": "775804320093cd3988a8000d7dc2f44123cbef7600ac4a3a419555bedc775691",
+      "sourceCrop": [
+        2,
+        395,
+        416,
+        785
+      ],
+      "width": 384
+    },
+    "relic:last-oath": {
+      "batch": "relics-04",
+      "bytes": 15592,
+      "height": 384,
+      "path": "art/painted/relics/last-oath.webp",
+      "sha256": "dcd2b6107776e29f16c5dbd005443a429c01d6e06ef6c767e04950fc980731f1",
+      "sourceCrop": [
+        420,
+        420,
+        834,
+        834
+      ],
+      "width": 384
+    },
+    "relic:leech-chain": {
+      "batch": "relics-15",
+      "bytes": 15030,
+      "height": 384,
+      "path": "art/painted/relics/leech-chain.webp",
+      "sha256": "4f9e95811ce503aa79fe26a323f24b3cb43450ba676dfb421de63b9461c4e203",
+      "sourceCrop": [
+        2,
+        417,
+        416,
+        822
+      ],
+      "width": 384
+    },
+    "relic:leggings": {
+      "batch": "relics-02",
+      "bytes": 35656,
+      "height": 384,
+      "path": "art/painted/relics/leggings.webp",
+      "sha256": "ce220a1235a6d0f9d36237a5b66b464c68ab1442c903509ccc92d83a92893858",
+      "sourceCrop": [
+        2,
+        792,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:lunar-splinter": {
+      "batch": "relics-08",
+      "bytes": 29062,
+      "height": 384,
+      "path": "art/painted/relics/lunar-splinter.webp",
+      "sha256": "3addae16b787cd02c7195d5a0b561718ebeec80698697b3050635bdd8959b40c",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        386
+      ],
+      "width": 384
+    },
+    "relic:mail": {
+      "batch": "relics-01",
+      "bytes": 47680,
+      "height": 384,
+      "path": "art/painted/relics/mail.webp",
+      "sha256": "1d0c86b2b3f252ed571254f6294da5ae4a5958488fb3f859dffb259b5f8856ec",
+      "sourceCrop": [
+        838,
+        420,
+        1252,
+        834
+      ],
+      "width": 384
+    },
+    "relic:mending-pages": {
+      "batch": "relics-10",
+      "bytes": 42002,
+      "height": 384,
+      "path": "art/painted/relics/mending-pages.webp",
+      "sha256": "3cf0e054495a83f71404cf47d60ec661e38fd58710dffd8ff392d40bf5653f5a",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        411
+      ],
+      "width": 384
+    },
+    "relic:mercy-script": {
+      "batch": "relics-10",
+      "bytes": 28896,
+      "height": 384,
+      "path": "art/painted/relics/mercy-script.webp",
+      "sha256": "baadc312c2f817077220ae8e48d67059a8806392fece4ed8a8e29cbac2614094",
+      "sourceCrop": [
+        2,
+        415,
+        416,
+        775
+      ],
+      "width": 384
+    },
+    "relic:mire-chain": {
+      "batch": "relics-07",
+      "bytes": 30722,
+      "height": 384,
+      "path": "art/painted/relics/mire-chain.webp",
+      "sha256": "3308d8909c2ea547ea7e5c1bc0f000b704e50d249a2c3f576c2e6044e1c2b2b8",
+      "sourceCrop": [
+        2,
+        412,
+        416,
+        797
+      ],
+      "width": 384
+    },
+    "relic:mirror-buckler": {
+      "batch": "relics-07",
+      "bytes": 26946,
+      "height": 384,
+      "path": "art/painted/relics/mirror-buckler.webp",
+      "sha256": "dd2641c32a15178c6c75f10cc2f4b4eaabe42fa8954a4dc76227ec4e6279e6a3",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        408
+      ],
+      "width": 384
+    },
+    "relic:mist-cloth": {
+      "batch": "relics-05",
+      "bytes": 30984,
+      "height": 384,
+      "path": "art/painted/relics/mist-cloth.webp",
+      "sha256": "e9c489599023c8d89df3c23fe8c534b540c7796e23d0cb3afd7445f26d709282",
+      "sourceCrop": [
+        420,
+        804,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:moonward": {
+      "batch": "relics-03",
+      "bytes": 55760,
+      "height": 384,
+      "path": "art/painted/relics/moonward.webp",
+      "sha256": "01f1475ce8cb09ac8ad3882bdbe477266dab4bc4b766972b4230b15100b4bf67",
+      "sourceCrop": [
+        420,
+        400,
+        834,
+        805
+      ],
+      "width": 384
+    },
+    "relic:moss-token": {
+      "batch": "relics-15",
+      "bytes": 31386,
+      "height": 384,
+      "path": "art/painted/relics/moss-token.webp",
+      "sha256": "225745ccb9767d03932edc03317c2522e018c5e0e97cbcd8e4399507790450ba",
+      "sourceCrop": [
+        838,
+        417,
+        1252,
+        822
+      ],
+      "width": 384
+    },
+    "relic:moth-lantern": {
+      "batch": "relics-04",
+      "bytes": 27014,
+      "height": 384,
+      "path": "art/painted/relics/moth-lantern.webp",
+      "sha256": "352b8f269d5f408f277d999ef2cce175f3b634961918ef8770b465d2f59c04f5",
+      "sourceCrop": [
+        838,
+        838,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:moth-mask": {
+      "batch": "relics-07",
+      "bytes": 34538,
+      "height": 384,
+      "path": "art/painted/relics/moth-mask.webp",
+      "sha256": "a5b3eaf1fed54a92826d69a4eff299f02b3bb3626398b4ffcfcfa4c1e69bc5e1",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        408
+      ],
+      "width": 384
+    },
+    "relic:moth-wraps": {
+      "batch": "relics-05",
+      "bytes": 39968,
+      "height": 384,
+      "path": "art/painted/relics/moth-wraps.webp",
+      "sha256": "f7f1f0ab88d2fe690d04a405f8d031440d995daa8173485b40f214294aedb1aa",
+      "sourceCrop": [
+        420,
+        421,
+        834,
+        800
+      ],
+      "width": 384
+    },
+    "relic:needle-visor": {
+      "batch": "relics-15",
+      "bytes": 35502,
+      "height": 384,
+      "path": "art/painted/relics/needle-visor.webp",
+      "sha256": "eb6f4c1cc34eac3a6fb2635a62779fcfbc10e816582e8ec3a7aea612a75b930a",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        413
+      ],
+      "width": 384
+    },
+    "relic:nightglove": {
+      "batch": "relics-04",
+      "bytes": 42292,
+      "height": 384,
+      "path": "art/painted/relics/nightglove.webp",
+      "sha256": "84153805ba6a8a580f12aa5c3ade64093ef267f4590e12f838804c566028cc4d",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        416
+      ],
+      "width": 384
+    },
+    "relic:oath-thread": {
+      "batch": "relics-07",
+      "bytes": 28518,
+      "height": 384,
+      "path": "art/painted/relics/oath-thread.webp",
+      "sha256": "b261ec6f789ec4c3c3e7003e66ab74ef52b08bec4d665c374073a8d00153244d",
+      "sourceCrop": [
+        420,
+        412,
+        834,
+        797
+      ],
+      "width": 384
+    },
+    "relic:oracle-crown": {
+      "batch": "relics-05",
+      "bytes": 26694,
+      "height": 384,
+      "path": "art/painted/relics/oracle-crown.webp",
+      "sha256": "2d1b0e10fdbd4de0ebfc041d2eef7d1454d944d85934d96650d3026ef639c2c3",
+      "sourceCrop": [
+        2,
+        421,
+        416,
+        800
+      ],
+      "width": 384
+    },
+    "relic:oracle-shard": {
+      "batch": "relics-06-select",
+      "bytes": 28726,
+      "height": 384,
+      "path": "art/painted/relics/oracle-shard.webp",
+      "sha256": "77348e2739ed44f372486a04e8424cb326dda716d20cb68334fde4dd6f3c8a8a",
+      "sourceCrop": [
+        420,
+        832,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:pale-beacon": {
+      "batch": "relics-05",
+      "bytes": 24572,
+      "height": 384,
+      "path": "art/painted/relics/pale-beacon.webp",
+      "sha256": "3ba73b1bd2f0a19b11b541d401d39cfc8724786e544315a04c60ccc558efc944",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        417
+      ],
+      "width": 384
+    },
+    "relic:patched-shroud": {
+      "batch": "relics-13",
+      "bytes": 43884,
+      "height": 384,
+      "path": "art/painted/relics/patched-shroud.webp",
+      "sha256": "05b3e02fdcfedc7b2c320ac8d21e4516e7f88925a7aa310f6d6b05e35d7dacd7",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        414
+      ],
+      "width": 384
+    },
+    "relic:pendant": {
+      "batch": "relics-03",
+      "bytes": 27258,
+      "height": 384,
+      "path": "art/painted/relics/pendant.webp",
+      "sha256": "89d89befa360eb861dfc27188c6776b5b2c11d44e1f97dc682f8750b4847712b",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        396
+      ],
+      "width": 384
+    },
+    "relic:pilgrim-shoes": {
+      "batch": "relics-07",
+      "bytes": 42922,
+      "height": 384,
+      "path": "art/painted/relics/pilgrim-shoes.webp",
+      "sha256": "67c492a4c5b2f72583ea8ddac89b66f7e8f84c84512282343c597fb9e0fede26",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        408
+      ],
+      "width": 384
+    },
+    "relic:plate": {
+      "batch": "relics-01",
+      "bytes": 50882,
+      "height": 384,
+      "path": "art/painted/relics/plate.webp",
+      "sha256": "c34a6efc7f1241d4e0401fd302420f3dd322c67db5c174bc5a948bf539c2bf71",
+      "sourceCrop": [
+        420,
+        420,
+        834,
+        834
+      ],
+      "width": 384
+    },
+    "relic:quickstep": {
+      "batch": "relics-03",
+      "bytes": 40940,
+      "height": 384,
+      "path": "art/painted/relics/quickstep.webp",
+      "sha256": "fb6d094fc35f244a8dbb2ba72f7552cbcc8daa8e4855b446c6369776ee610e0a",
+      "sourceCrop": [
+        838,
+        400,
+        1252,
+        805
+      ],
+      "width": 384
+    },
+    "relic:quiet-bell": {
+      "batch": "relics-14-select",
+      "bytes": 28894,
+      "height": 384,
+      "path": "art/painted/relics/quiet-bell.webp",
+      "sha256": "2cbf2f1a19a83954a381e7fe90c31595c75c4797d6dd8262da0702488f5ab750",
+      "sourceCrop": [
+        838,
+        799,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:quiet-idol": {
+      "batch": "relics-06-select",
+      "bytes": 31304,
+      "height": 384,
+      "path": "art/painted/relics/quiet-idol.webp",
+      "sha256": "53f2beb4d49265fc3efdbe4dd73f1b1899de436b0b0a749f825381a925d18c10",
+      "sourceCrop": [
+        420,
+        420,
+        834,
+        828
+      ],
+      "width": 384
+    },
+    "relic:rapier": {
+      "batch": "relics-01",
+      "bytes": 14818,
+      "height": 384,
+      "path": "art/painted/relics/rapier.webp",
+      "sha256": "018b5fa3b819549852ef4264c6cf8451b52edeef7387b656ec035df59b06c7e3",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        416
+      ],
+      "width": 384
+    },
+    "relic:reed-agate": {
+      "batch": "relics-15",
+      "bytes": 21670,
+      "height": 384,
+      "path": "art/painted/relics/reed-agate.webp",
+      "sha256": "c60ea68a10741ab44a0cd2bd98fe57c528f1fba8b2e7b7f9dcb7d38bcb3a685e",
+      "sourceCrop": [
+        838,
+        826,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:reed-cap": {
+      "batch": "relics-12",
+      "bytes": 33144,
+      "height": 384,
+      "path": "art/painted/relics/reed-cap.webp",
+      "sha256": "2731c4bd8cd29faa6afee5babde122e9c37780623bcd922d04dd3f18efdfa4c1",
+      "sourceCrop": [
+        838,
+        395,
+        1252,
+        785
+      ],
+      "width": 384
+    },
+    "relic:reed-coat": {
+      "batch": "relics-10",
+      "bytes": 48970,
+      "height": 384,
+      "path": "art/painted/relics/reed-coat.webp",
+      "sha256": "c9a4cfd88c49e04bef039030a8774d219a4e2cf2b4bb2eb4ef18b520927086a7",
+      "sourceCrop": [
+        2,
+        779,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:reed-sandals": {
+      "batch": "relics-13",
+      "bytes": 35064,
+      "height": 384,
+      "path": "art/painted/relics/reed-sandals.webp",
+      "sha256": "08fa5ab31bea5afcb488363e3508636b4d83d004612e32a0e600e3fb3b737f74",
+      "sourceCrop": [
+        2,
+        418,
+        416,
+        798
+      ],
+      "width": 384
+    },
+    "relic:regent-ashes": {
+      "batch": "relics-08",
+      "bytes": 31622,
+      "height": 384,
+      "path": "art/painted/relics/regent-ashes.webp",
+      "sha256": "4c2b68688e19fd57b0929c6973715fa691456b9ff3c3412c493a63fc8f51572c",
+      "sourceCrop": [
+        838,
+        390,
+        1252,
+        780
+      ],
+      "width": 384
+    },
+    "relic:rust-hook": {
+      "batch": "relics-12",
+      "bytes": 24830,
+      "height": 384,
+      "path": "art/painted/relics/rust-hook.webp",
+      "sha256": "bfdd369b84950e2e00bab4f6938089a6cac7879771ddce0921dae7ab4ba90103",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        391
+      ],
+      "width": 384
+    },
+    "relic:salt-jar": {
+      "batch": "relics-07",
+      "bytes": 23302,
+      "height": 384,
+      "path": "art/painted/relics/salt-jar.webp",
+      "sha256": "a6d2b12ea2699db96d154872253827dc2d0391a39ba3fa19d50b2aa12fed7c47",
+      "sourceCrop": [
+        838,
+        412,
+        1252,
+        797
+      ],
+      "width": 384
+    },
+    "relic:scarlet-opal": {
+      "batch": "relics-06-select",
+      "bytes": 26868,
+      "height": 384,
+      "path": "art/painted/relics/scarlet-opal.webp",
+      "sha256": "d26c58b746859b1cb58c3b9944f0a5f5262935d6e971beda60d7d8f2da4ac055",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        416
+      ],
+      "width": 384
+    },
+    "relic:sealed-night": {
+      "batch": "relics-07",
+      "bytes": 33246,
+      "height": 384,
+      "path": "art/painted/relics/sealed-night.webp",
+      "sha256": "e8533030d558e3b6574d4fea1f053bc254ca1109c9859118172d914ddc735888",
+      "sourceCrop": [
+        838,
+        801,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:shatter-script": {
+      "batch": "relics-10",
+      "bytes": 30434,
+      "height": 384,
+      "path": "art/painted/relics/shatter-script.webp",
+      "sha256": "d9a4620ebed7375a2f0c0591287fe4f8ed784d91f2490c73414719b2b0aaa38f",
+      "sourceCrop": [
+        420,
+        415,
+        834,
+        775
+      ],
+      "width": 384
+    },
+    "relic:sigil": {
+      "batch": "relics-03",
+      "bytes": 34000,
+      "height": 384,
+      "path": "art/painted/relics/sigil.webp",
+      "sha256": "df2e89048ed13c0b04556e1f91c3ecb1b44cf7d2207f2b74a7396e14684b974f",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        396
+      ],
+      "width": 384
+    },
+    "relic:silverthread": {
+      "batch": "relics-04",
+      "bytes": 24636,
+      "height": 384,
+      "path": "art/painted/relics/silverthread.webp",
+      "sha256": "7c87ead9c6506370fb74058038b94531b31157cebf47857cd4e35f42f1c5d920",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        416
+      ],
+      "width": 384
+    },
+    "relic:smoke-quartz": {
+      "batch": "relics-08",
+      "bytes": 30874,
+      "height": 384,
+      "path": "art/painted/relics/smoke-quartz.webp",
+      "sha256": "55ebc64bae153befbe45cc9168f3fe873427c457def27f2fef957aec47109c6f",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        386
+      ],
+      "width": 384
+    },
+    "relic:soul-chime": {
+      "batch": "relics-15",
+      "bytes": 20280,
+      "height": 384,
+      "path": "art/painted/relics/soul-chime.webp",
+      "sha256": "c4d08e60a2a4ecc423bdb2cccedcd55ea10af192a6d77e4b7696185954d0175b",
+      "sourceCrop": [
+        420,
+        417,
+        834,
+        822
+      ],
+      "width": 384
+    },
+    "relic:spore-weave": {
+      "batch": "relics-13",
+      "bytes": 38448,
+      "height": 384,
+      "path": "art/painted/relics/spore-weave.webp",
+      "sha256": "9a62effe4882a974fc41886c0b0951aa924db275766a73db5a308b621593328f",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        414
+      ],
+      "width": 384
+    },
+    "relic:spurs": {
+      "batch": "relics-02",
+      "bytes": 42564,
+      "height": 384,
+      "path": "art/painted/relics/spurs.webp",
+      "sha256": "3db9823bc30447745a44923b133f6a4c2a443a0d16b70ee36eefe10a039a54cf",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        388
+      ],
+      "width": 384
+    },
+    "relic:starless": {
+      "batch": "relics-03",
+      "bytes": 29112,
+      "height": 384,
+      "path": "art/painted/relics/starless.webp",
+      "sha256": "5aac7eaf3584934b3d0eef0376a04a8aafc6f170c6b653781668c501a40208dd",
+      "sourceCrop": [
+        2,
+        809,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:starless-diamond": {
+      "batch": "relics-08",
+      "bytes": 22764,
+      "height": 384,
+      "path": "art/painted/relics/starless-diamond.webp",
+      "sha256": "f5b78c4fbdcd2d5cdf7e378e5f2474d2f51b396469001748304cd23c010393ec",
+      "sourceCrop": [
+        2,
+        390,
+        416,
+        780
+      ],
+      "width": 384
+    },
+    "relic:sun-disc": {
+      "batch": "relics-13",
+      "bytes": 33962,
+      "height": 384,
+      "path": "art/painted/relics/sun-disc.webp",
+      "sha256": "db3b9eeb4e42488ef771fcb80433be33f36fef11ddd223468bcacbf0fb1013bc",
+      "sourceCrop": [
+        420,
+        802,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:sundown-mail": {
+      "batch": "relics-04",
+      "bytes": 36572,
+      "height": 384,
+      "path": "art/painted/relics/sundown-mail.webp",
+      "sha256": "9ed8f4711997b4ade2d4d837dcc3aa3b1335fd471d5b2257c424e12826c3e64b",
+      "sourceCrop": [
+        420,
+        838,
+        834,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:sunken-standard": {
+      "batch": "relics-08",
+      "bytes": 37474,
+      "height": 384,
+      "path": "art/painted/relics/sunken-standard.webp",
+      "sha256": "2c19de02ccaa842b658effbf42af3c5069c061eef06beb937b09792f2b41d563",
+      "sourceCrop": [
+        420,
+        390,
+        834,
+        780
+      ],
+      "width": 384
+    },
+    "relic:tome": {
+      "batch": "relics-03",
+      "bytes": 44288,
+      "height": 384,
+      "path": "art/painted/relics/tome.webp",
+      "sha256": "c3752eaaca16aa597ed1dceac8526799f3faa632e3a4f95e6fb277df03175fca",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        396
+      ],
+      "width": 384
+    },
+    "relic:treads": {
+      "batch": "relics-02",
+      "bytes": 39686,
+      "height": 384,
+      "path": "art/painted/relics/treads.webp",
+      "sha256": "0dd9ac8518a1b663ee2edc9250b97b100fb11d245e86b76466d9dbd5f4cbf016",
+      "sourceCrop": [
+        2,
+        2,
+        416,
+        388
+      ],
+      "width": 384
+    },
+    "relic:veil": {
+      "batch": "relics-02",
+      "bytes": 28102,
+      "height": 384,
+      "path": "art/painted/relics/veil.webp",
+      "sha256": "ba500a2f0eae29a46d98f9c1fc0c0a61a5714749049b91ca2edd743126dd4232",
+      "sourceCrop": [
+        838,
+        792,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:veil-of-stars": {
+      "batch": "relics-15",
+      "bytes": 51692,
+      "height": 384,
+      "path": "art/painted/relics/veil-of-stars.webp",
+      "sha256": "de7bd602d14adeff9719a2c18d06fe67ed0df5d3d2cfe2fae367913b8b7da967",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        413
+      ],
+      "width": 384
+    },
+    "relic:veil-script": {
+      "batch": "relics-10",
+      "bytes": 31784,
+      "height": 384,
+      "path": "art/painted/relics/veil-script.webp",
+      "sha256": "763711c85906df4286453ffa43423577755315f2165ccccf82e51c493e031abf",
+      "sourceCrop": [
+        838,
+        415,
+        1252,
+        775
+      ],
+      "width": 384
+    },
+    "relic:veil-stitch": {
+      "batch": "relics-08",
+      "bytes": 36780,
+      "height": 384,
+      "path": "art/painted/relics/veil-stitch.webp",
+      "sha256": "4bf77a5c0a329d46690e905638deba4d3b94361d876a648e666ea05e73d5fb8e",
+      "sourceCrop": [
+        2,
+        784,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:venom-aegis": {
+      "batch": "relics-13",
+      "bytes": 26010,
+      "height": 384,
+      "path": "art/painted/relics/venom-aegis.webp",
+      "sha256": "b81111231602a6ee23f31556dde191e1b19dcfaa5b57a4343d87c1c7118db5cd",
+      "sourceCrop": [
+        2,
+        802,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:venom-pages": {
+      "batch": "relics-10",
+      "bytes": 46050,
+      "height": 384,
+      "path": "art/painted/relics/venom-pages.webp",
+      "sha256": "40954468241b7b1a55d2900c0800701d6ad32e2442f7c938f38d91803ed74a3f",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        411
+      ],
+      "width": 384
+    },
+    "relic:venom-urn": {
+      "batch": "relics-09-select",
+      "bytes": 39496,
+      "height": 384,
+      "path": "art/painted/relics/venom-urn.webp",
+      "sha256": "89649430512c61629d37c20fd17fa8a97593ec27e6c38c65c9bb48fbb0d58501",
+      "sourceCrop": [
+        2,
+        795,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:viper-grips": {
+      "batch": "relics-12",
+      "bytes": 41308,
+      "height": 384,
+      "path": "art/painted/relics/viper-grips.webp",
+      "sha256": "4641e0b1dfcad296ff00206d41cca657e9a1c4bb583cb730f6c45ded38f79afb",
+      "sourceCrop": [
+        2,
+        789,
+        416,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:void-pearl": {
+      "batch": "relics-16-pearl",
+      "bytes": 22664,
+      "height": 384,
+      "path": "art/painted/relics/void-pearl.webp",
+      "sha256": "77fa175c9231294119103430e7d5ff8119919061d8e1a6c02aa7d1747ff95f66",
+      "sourceCrop": [
+        1010,
+        970,
+        1254,
+        1218
+      ],
+      "sourceMask": [
+        1015,
+        1058,
+        1040,
+        1012,
+        1085,
+        976,
+        1153,
+        974,
+        1203,
+        989,
+        1236,
+        1034,
+        1248,
+        1094,
+        1248,
+        1163,
+        1210,
+        1205,
+        1108,
+        1209,
+        1053,
+        1192,
+        1021,
+        1151,
+        1012,
+        1108
+      ],
+      "width": 384
+    },
+    "relic:wax-coat": {
+      "batch": "relics-04",
+      "bytes": 25410,
+      "height": 384,
+      "path": "art/painted/relics/wax-coat.webp",
+      "sha256": "4a6cfed030254595ef9c884e2930e144681ff71476dff8bebcb65965f5fbba2c",
+      "sourceCrop": [
+        838,
+        420,
+        1252,
+        834
+      ],
+      "width": 384
+    },
+    "relic:wax-mask": {
+      "batch": "relics-13",
+      "bytes": 22556,
+      "height": 384,
+      "path": "art/painted/relics/wax-mask.webp",
+      "sha256": "439c79ec62f80084e3203848c32a1a972574065e861d873db5e592b53e355e24",
+      "sourceCrop": [
+        838,
+        802,
+        1252,
+        1252
+      ],
+      "width": 384
+    },
+    "relic:wick-stone": {
+      "batch": "relics-12",
+      "bytes": 28126,
+      "height": 384,
+      "path": "art/painted/relics/wick-stone.webp",
+      "sha256": "864f5d45a3e3094ea3e0ac86f0d6473abc909ef543aba94e7ec2633f4ff7561e",
+      "sourceCrop": [
+        838,
+        2,
+        1252,
+        391
+      ],
+      "width": 384
+    },
+    "relic:winter-pages": {
+      "batch": "relics-10",
+      "bytes": 44946,
+      "height": 384,
+      "path": "art/painted/relics/winter-pages.webp",
+      "sha256": "f26ff8279854da5b93bf9dc2cad45c4f85ce25ad41c349b5d7c931bd4343ddd8",
+      "sourceCrop": [
+        420,
+        2,
+        834,
+        411
+      ],
+      "width": 384
+    },
+    "relic:wooden-aegis": {
+      "batch": "relics-13",
+      "bytes": 33146,
+      "height": 384,
+      "path": "art/painted/relics/wooden-aegis.webp",
+      "sha256": "d00b3949ee2920c0a45bb872e74492127b642387343c5b33a945cd1734b45703",
+      "sourceCrop": [
+        838,
+        418,
+        1252,
+        798
+      ],
+      "width": 384
+    },
+    "special:bloodwell": {
+      "batch": "specials-01",
+      "bytes": 39240,
+      "height": 384,
+      "path": "art/painted/specials/bloodwell.webp",
+      "sha256": "6e3667861bbafb38859b878625c2f8c77acb2a5d723ef48a99f4e52f360cf302",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        414
+      ],
+      "width": 384
+    },
+    "special:compromise": {
+      "batch": "specials-01",
+      "bytes": 35206,
+      "height": 384,
+      "path": "art/painted/specials/compromise.webp",
+      "sha256": "eb8ac0ea012885e4aac836f64fa510db40e9146a3468a8d025ea6aad74c0e819",
+      "sourceCrop": [
+        421,
+        835,
+        829,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-aggression": {
+      "batch": "gates-02",
+      "bytes": 50596,
+      "height": 384,
+      "path": "art/painted/specials/gate-aggression.webp",
+      "sha256": "e37722df8e31860e152560c775f8b6775086df9c0588e8d860259b5f3d944c59",
+      "sourceCrop": [
+        420,
+        420,
+        831,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-altar": {
+      "batch": "gates-01",
+      "bytes": 40408,
+      "height": 384,
+      "path": "art/painted/specials/gate-altar.webp",
+      "sha256": "4630183d892959f8b5a6fda57cd55fa21ff0d1016fc302fe690ba63314d64b1e",
+      "sourceCrop": [
+        3,
+        417,
+        414,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-ambush": {
+      "batch": "gates-01",
+      "bytes": 38854,
+      "height": 384,
+      "path": "art/painted/specials/gate-ambush.webp",
+      "sha256": "3622cf5273cc14a4b80c57ca71d6ab4e422f21d319deb8ee7ad456e2a35e3aac",
+      "sourceCrop": [
+        837,
+        417,
+        1251,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-chaos": {
+      "batch": "gates-03",
+      "bytes": 44944,
+      "height": 384,
+      "path": "art/painted/specials/gate-chaos.webp",
+      "sha256": "7d2005127f76a759e5c54bb6f96ca28ed6c6bbe64f6446b5582586ce91e58cbb",
+      "sourceCrop": [
+        3,
+        837,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-chills": {
+      "batch": "gates-02",
+      "bytes": 52620,
+      "height": 384,
+      "path": "art/painted/specials/gate-chills.webp",
+      "sha256": "7188c1b4e732e705f9bf97ed1640190f9b59fed1f49a4776cb4186f6aa980bce",
+      "sourceCrop": [
+        3,
+        837,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-crossroads": {
+      "batch": "gates-02",
+      "bytes": 43910,
+      "height": 384,
+      "path": "art/painted/specials/gate-crossroads.webp",
+      "sha256": "2387e0f6bbe72a0b3976a2ab4a63111bc66ec92a2044f8299030b86ef80e86ec",
+      "sourceCrop": [
+        837,
+        837,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-crucible": {
+      "batch": "gates-01",
+      "bytes": 39306,
+      "height": 384,
+      "path": "art/painted/specials/gate-crucible.webp",
+      "sha256": "64351d72bf8e21def66bc609e75f42f7fe508826a1fdcb4d617f7d19c3b562f3",
+      "sourceCrop": [
+        420,
+        3,
+        831,
+        410
+      ],
+      "width": 384
+    },
+    "special:gate-curse": {
+      "batch": "gates-01",
+      "bytes": 35324,
+      "height": 384,
+      "path": "art/painted/specials/gate-curse.webp",
+      "sha256": "c202d21fc573cc685a51f27cd821b02a517b249491d7cfd2d9da0f6913e65fa5",
+      "sourceCrop": [
+        420,
+        417,
+        831,
+        830
+      ],
+      "width": 384
+    },
+    "special:gate-forge": {
+      "batch": "gates-01",
+      "bytes": 41380,
+      "height": 384,
+      "path": "art/painted/specials/gate-forge.webp",
+      "sha256": "99584097f93d8fa2992e42e21008e6c3fe2b33903d76eb9d9bfb3fc36b7343a3",
+      "sourceCrop": [
+        420,
+        837,
+        831,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-fountain": {
+      "batch": "gates-03",
+      "bytes": 43044,
+      "height": 384,
+      "path": "art/painted/specials/gate-fountain.webp",
+      "sha256": "6170fe0815ebd883979f56196be2324b41ec8ac8b7ac8a270a120edce30e33fa",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        414
+      ],
+      "width": 384
+    },
+    "special:gate-hoard": {
+      "batch": "gates-01",
+      "bytes": 42204,
+      "height": 384,
+      "path": "art/painted/specials/gate-hoard.webp",
+      "sha256": "759cf69bd623d500e75d8a83056f6702c9e780790e07d9fa46b8544e0ca793a0",
+      "sourceCrop": [
+        3,
+        837,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-instability": {
+      "batch": "gates-02",
+      "bytes": 46110,
+      "height": 384,
+      "path": "art/painted/specials/gate-instability.webp",
+      "sha256": "215c7cdf4fbfa7d76b12f099ef3a92beaba6149f679e646ebc0ac101bdfb8888",
+      "sourceCrop": [
+        420,
+        837,
+        831,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-maneuver": {
+      "batch": "gates-02",
+      "bytes": 47770,
+      "height": 384,
+      "path": "art/painted/specials/gate-maneuver.webp",
+      "sha256": "023e03e54e71f080eb1705e40dc6ad4ff10015e722a9a76031e0128f27d39d81",
+      "sourceCrop": [
+        3,
+        420,
+        414,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-neglect": {
+      "batch": "gates-03",
+      "bytes": 38912,
+      "height": 384,
+      "path": "art/painted/specials/gate-neglect.webp",
+      "sha256": "3f2d93cced56c73158ed8b3c539220473067b888e6f784ebfa783ae4f35a98b8",
+      "sourceCrop": [
+        420,
+        3,
+        831,
+        414
+      ],
+      "width": 384
+    },
+    "special:gate-overwhelm": {
+      "batch": "gates-02",
+      "bytes": 48166,
+      "height": 384,
+      "path": "art/painted/specials/gate-overwhelm.webp",
+      "sha256": "bd8b5bdd48f796f28295a069697a9988f7959e9805a7418e961a749c39c26a0b",
+      "sourceCrop": [
+        420,
+        3,
+        831,
+        414
+      ],
+      "width": 384
+    },
+    "special:gate-patience": {
+      "batch": "gates-02",
+      "bytes": 46062,
+      "height": 384,
+      "path": "art/painted/specials/gate-patience.webp",
+      "sha256": "e37e5f2b727a741c1d55caf411219bd01e6786080afd810ec86ff6ad19fecbdd",
+      "sourceCrop": [
+        837,
+        420,
+        1251,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-pilgrim": {
+      "batch": "gates-01",
+      "bytes": 38710,
+      "height": 384,
+      "path": "art/painted/specials/gate-pilgrim.webp",
+      "sha256": "d981dad2c05282a1837d994ec556cd0883fa2db50e4df21e5d2cc7b2c470e839",
+      "sourceCrop": [
+        837,
+        3,
+        1251,
+        410
+      ],
+      "width": 384
+    },
+    "special:gate-positioned": {
+      "batch": "gates-03",
+      "bytes": 51428,
+      "height": 384,
+      "path": "art/painted/specials/gate-positioned.webp",
+      "sha256": "f9b33877ca3c57b0d9f6a991a794ee1ad0fa967181d3da51506ab0651ad984e3",
+      "sourceCrop": [
+        837,
+        420,
+        1251,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-quick": {
+      "batch": "gates-03",
+      "bytes": 46776,
+      "height": 384,
+      "path": "art/painted/specials/gate-quick.webp",
+      "sha256": "d5647a9c0b8aa82897faa1fd2552bbc5ff45102e7fdc781589a9f96179a11bcc",
+      "sourceCrop": [
+        420,
+        420,
+        831,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-ravaged": {
+      "batch": "gates-03",
+      "bytes": 45758,
+      "height": 384,
+      "path": "art/painted/specials/gate-ravaged.webp",
+      "sha256": "f87e3e116e7e40785bd0d4315853936a13ef967810538563d410793167887dbd",
+      "sourceCrop": [
+        420,
+        837,
+        831,
+        1251
+      ],
+      "width": 384
+    },
+    "special:gate-reckless": {
+      "batch": "gates-02",
+      "bytes": 47666,
+      "height": 384,
+      "path": "art/painted/specials/gate-reckless.webp",
+      "sha256": "f6348359f308bb88af88bc4bcec7a89523f7d62e3371451cbe4897c0a5a6eafa",
+      "sourceCrop": [
+        837,
+        3,
+        1251,
+        414
+      ],
+      "width": 384
+    },
+    "special:gate-rest": {
+      "batch": "gates-01",
+      "bytes": 44998,
+      "height": 384,
+      "path": "art/painted/specials/gate-rest.webp",
+      "sha256": "cfdcfa6fc27b00ecabeb7853b3df5d3fc92ab4cd9178b19143dee1cee6666187",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        410
+      ],
+      "width": 384
+    },
+    "special:gate-separation": {
+      "batch": "gates-03",
+      "bytes": 49894,
+      "height": 384,
+      "path": "art/painted/specials/gate-separation.webp",
+      "sha256": "135477f56919f073e7cf973a1f6174e2867ef7d02a2923e41214328e80d52d6a",
+      "sourceCrop": [
+        3,
+        420,
+        414,
+        831
+      ],
+      "width": 384
+    },
+    "special:gate-volatile": {
+      "batch": "gates-02",
+      "bytes": 46976,
+      "height": 384,
+      "path": "art/painted/specials/gate-volatile.webp",
+      "sha256": "1d9017d957415f9255af3fb3c1abcc1cf4229202a1bc1e1d4ca4f219eb8d8f28",
+      "sourceCrop": [
+        3,
+        3,
+        414,
+        414
+      ],
+      "width": 384
+    },
+    "special:gate-wishful": {
+      "batch": "gates-03",
+      "bytes": 44710,
+      "height": 384,
+      "path": "art/painted/specials/gate-wishful.webp",
+      "sha256": "373a0e9f41d90ab37f84cafe3ef9196e71882afa363431220f2cdd135cb13d37",
+      "sourceCrop": [
+        837,
+        3,
+        1251,
+        414
+      ],
+      "width": 384
+    },
+    "special:grave": {
+      "batch": "specials-01",
+      "bytes": 44256,
+      "height": 384,
+      "path": "art/painted/specials/grave.webp",
+      "sha256": "4fd7b1eddaf2009359abf311a9292979f40336bff3b4565eacb89465aef8d2ff",
+      "sourceCrop": [
+        421,
+        421,
+        829,
+        829
+      ],
+      "width": 384
+    },
+    "special:large-heal": {
+      "batch": "specials-01",
+      "bytes": 32980,
+      "height": 384,
+      "path": "art/painted/specials/large-heal.webp",
+      "sha256": "60104294b54492c3746e446c1dd6213a3f55fad281a92365062764480616f803",
+      "sourceCrop": [
+        3,
+        835,
+        414,
+        1251
+      ],
+      "width": 384
+    },
+    "special:pillar": {
+      "batch": "specials-01",
+      "bytes": 32302,
+      "height": 384,
+      "path": "art/painted/specials/pillar.webp",
+      "sha256": "7c390337f5bcb22f75781b1eace216efb5ffa416dbe7d64e0d019155e64ae619",
+      "sourceCrop": [
+        835,
+        421,
+        1251,
+        829
+      ],
+      "width": 384
+    },
+    "special:sacrifice": {
+      "batch": "specials-01",
+      "bytes": 27020,
+      "height": 384,
+      "path": "art/painted/specials/sacrifice.webp",
+      "sha256": "36dc6451b0a0c64cfda422f556e83098791907a9046e05910627794e1dd2a57f",
+      "sourceCrop": [
+        835,
+        3,
+        1251,
+        414
+      ],
+      "width": 384
+    },
+    "special:shuffle": {
+      "batch": "specials-01",
+      "bytes": 32720,
+      "height": 384,
+      "path": "art/painted/specials/shuffle.webp",
+      "sha256": "aa8730e299d26f5c3ac2fd46165922767cf2f85eb661bdf6d10afb4756bb9d97",
+      "sourceCrop": [
+        3,
+        421,
+        414,
+        829
+      ],
+      "width": 384
+    },
+    "special:specialist": {
+      "batch": "specials-01",
+      "bytes": 41530,
+      "height": 384,
+      "path": "art/painted/specials/specialist.webp",
+      "sha256": "d364cfb7aae6add0111cf928c2c310d06f99cfd8efdba85e8c6218a1dc25b998",
+      "sourceCrop": [
+        835,
+        835,
+        1251,
+        1251
+      ],
+      "width": 384
+    },
+    "special:wish": {
+      "batch": "specials-01",
+      "bytes": 41162,
+      "height": 384,
+      "path": "art/painted/specials/wish.webp",
+      "sha256": "c69b078c6a3082a1cef79222351e1a86349c26b8b8af7c3f84cba9b6c9b07c66",
+      "sourceCrop": [
+        421,
+        3,
+        829,
+        414
+      ],
+      "width": 384
+    }
+  },
+  "version": 2
+}

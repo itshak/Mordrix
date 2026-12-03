@@ -1,0 +1,3214 @@
+[
+  {
+    "rules": 28,
+    "policyVersion": 4,
+    "cohort": "holdout",
+    "count": 20,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.15,
+        "meanActions": 81.55,
+        "meanKills": 18.4,
+        "meanPasses": 5.35,
+        "meanAcquisitions": 13.4,
+        "meanDamage": 65.85,
+        "meanHealing": 45,
+        "meanKillSouls": 120.9,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "husk": 3,
+          "grave-hound": 2,
+          "fuse-moth": 3,
+          "stone-latch": 1,
+          "cinder": 7,
+          "equipment": 1,
+          "mire": 2,
+          "v8-2": 1
+        },
+        "deathDepth": {
+          "1": 1,
+          "2": 3,
+          "3": 6,
+          "4": 3,
+          "5": 2,
+          "6": 4,
+          "12": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 146,
+          "earlyOneShotAttacks": 7,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 71,
+          "midOneShotAttacks": 6,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 1,
+            "exited": 0,
+            "deaths": 1
+          },
+          "maneuver": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.5,
+        "meanActions": 81.55,
+        "meanKills": 17.2,
+        "meanPasses": 4.55,
+        "meanAcquisitions": 14.2,
+        "meanDamage": 64.35,
+        "meanHealing": 44.25,
+        "meanKillSouls": 104.8,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "fuse-moth": 1,
+          "cinder": 5,
+          "dusk-archer": 4,
+          "grave-hound": 2,
+          "husk": 2,
+          "v7-3": 1,
+          "mirror-mantle": 2,
+          "mire": 2,
+          "v9-1": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 7,
+          "4": 2,
+          "5": 5,
+          "6": 1,
+          "7": 4
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 157,
+          "earlyOneShotAttacks": 10,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 48,
+          "midOneShotAttacks": 1,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 3,
+            "exited": 0,
+            "deaths": 3
+          },
+          "rest": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 4,
+        "losses": 16,
+        "stalls": 0,
+        "winRate": 0.2,
+        "meanDepth": 10.7,
+        "meanActions": 292.1,
+        "meanKills": 26.05,
+        "meanPasses": 135.4,
+        "meanAcquisitions": 25.05,
+        "meanDamage": 114.75,
+        "meanHealing": 94.35,
+        "meanKillSouls": 246.55,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "cinder": 3,
+          "stone-latch": 1,
+          "mirror-mantle": 1,
+          "fuse-moth": 3,
+          "dusk-archer": 1,
+          "mire": 3,
+          "grave-hound": 1,
+          "v10-2": 1,
+          "v27-4": 1,
+          "v18-3": 1
+        },
+        "deathDepth": {
+          "3": 2,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 3,
+          "13": 1,
+          "14": 2,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 135,
+          "earlyOneShotAttacks": 8,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 166,
+          "midOneShotAttacks": 44,
+          "bossFullHealthAttacks": 2,
+          "bossOneShotAttacks": 1,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 11,
+            "exited": 9,
+            "deaths": 2
+          },
+          "crucible": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 12,
+            "exited": 12,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 11,
+            "exited": 11,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 1,
+            "exited": 0,
+            "deaths": 1
+          }
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 7,
+        "losses": 13,
+        "stalls": 0,
+        "winRate": 0.35,
+        "meanDepth": 10.3,
+        "meanActions": 266.6,
+        "meanKills": 42.85,
+        "meanPasses": 65.45,
+        "meanAcquisitions": 26.4,
+        "meanDamage": 124.3,
+        "meanHealing": 108.15,
+        "meanKillSouls": 384.45,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 4
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "fuse-moth": 3,
+          "v6-5": 1,
+          "dusk-archer": 3,
+          "cinder": 1,
+          "mire": 1,
+          "hollow-caller": 2,
+          "v19-4": 1,
+          "mirror-mantle": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 3,
+          "5": 2,
+          "7": 1,
+          "9": 2,
+          "10": 1,
+          "11": 2,
+          "12": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 161,
+          "earlyOneShotAttacks": 13,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 269,
+          "midOneShotAttacks": 47,
+          "bossFullHealthAttacks": 13,
+          "bossOneShotAttacks": 3,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 10,
+            "exited": 7,
+            "deaths": 3
+          },
+          "crucible": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 11,
+            "exited": 11,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 4,
+            "exited": 3,
+            "deaths": 1
+          },
+          "rest": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 13,
+        "losses": 7,
+        "stalls": 0,
+        "winRate": 0.65,
+        "meanDepth": 14.15,
+        "meanActions": 378.9,
+        "meanKills": 65.1,
+        "meanPasses": 100.2,
+        "meanAcquisitions": 34.3,
+        "meanDamage": 146.1,
+        "meanHealing": 138.25,
+        "meanKillSouls": 603.5,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 8
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 5
+          }
+        },
+        "causes": {
+          "fuse-moth": 3,
+          "dusk-archer": 3,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 1,
+          "11": 1,
+          "13": 1,
+          "14": 2,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 180,
+          "earlyOneShotAttacks": 14,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 332,
+          "midOneShotAttacks": 57,
+          "bossFullHealthAttacks": 32,
+          "bossOneShotAttacks": 4,
+          "oracleDefeats": 5,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "neglect": {
+            "entered": 12,
+            "exited": 12,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 13,
+            "exited": 13,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 13,
+            "exited": 11,
+            "deaths": 2
+          },
+          "forge": {
+            "entered": 13,
+            "exited": 13,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      }
+    ],
+    "finaleEntry": {
+      "count": 24,
+      "mean": {
+        "attack": 29.208333333333332,
+        "armor": 39.958333333333336,
+        "permanentAttack": 12.083333333333334,
+        "permanentArmor": 28.708333333333332
+      }
+    }
+  },
+  {
+    "rules": 29,
+    "policyVersion": 4,
+    "cohort": "holdout",
+    "count": 20,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.15,
+        "meanActions": 81.55,
+        "meanKills": 18.4,
+        "meanPasses": 5.35,
+        "meanAcquisitions": 13.4,
+        "meanDamage": 65.85,
+        "meanHealing": 45,
+        "meanKillSouls": 120.9,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "husk": 3,
+          "grave-hound": 2,
+          "fuse-moth": 3,
+          "stone-latch": 1,
+          "cinder": 7,
+          "equipment": 1,
+          "mire": 2,
+          "v8-2": 1
+        },
+        "deathDepth": {
+          "1": 1,
+          "2": 3,
+          "3": 6,
+          "4": 3,
+          "5": 2,
+          "6": 4,
+          "12": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 146,
+          "earlyOneShotAttacks": 7,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 71,
+          "midOneShotAttacks": 6,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 1,
+            "exited": 0,
+            "deaths": 1
+          },
+          "maneuver": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 0,
+        "losses": 20,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.5,
+        "meanActions": 81.55,
+        "meanKills": 17.2,
+        "meanPasses": 4.55,
+        "meanAcquisitions": 14.2,
+        "meanDamage": 64.35,
+        "meanHealing": 44.25,
+        "meanKillSouls": 104.8,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "fuse-moth": 1,
+          "cinder": 5,
+          "dusk-archer": 4,
+          "grave-hound": 2,
+          "husk": 2,
+          "v7-3": 1,
+          "mirror-mantle": 2,
+          "mire": 2,
+          "v9-1": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 7,
+          "4": 2,
+          "5": 5,
+          "6": 1,
+          "7": 4
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 157,
+          "earlyOneShotAttacks": 10,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 5,
+          "midFullHealthAttacks": 48,
+          "midOneShotAttacks": 1,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 3,
+            "exited": 0,
+            "deaths": 3
+          },
+          "rest": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 6,
+        "losses": 14,
+        "stalls": 0,
+        "winRate": 0.3,
+        "meanDepth": 10.95,
+        "meanActions": 308.1,
+        "meanKills": 29.45,
+        "meanPasses": 142.2,
+        "meanAcquisitions": 25.75,
+        "meanDamage": 120.35,
+        "meanHealing": 103,
+        "meanKillSouls": 273.9,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 3
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "cinder": 3,
+          "stone-latch": 2,
+          "fuse-moth": 3,
+          "grave-hound": 2,
+          "mire": 2,
+          "v10-2": 1,
+          "v18-3": 1
+        },
+        "deathDepth": {
+          "3": 2,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 2,
+          "13": 2,
+          "15": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 135,
+          "earlyOneShotAttacks": 8,
+          "earlyCriticalAttacks": 4,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 165,
+          "midOneShotAttacks": 41,
+          "bossFullHealthAttacks": 9,
+          "bossOneShotAttacks": 2,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 10,
+            "exited": 8,
+            "deaths": 2
+          },
+          "crucible": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 12,
+            "exited": 12,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 11,
+            "exited": 11,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 6,
+        "losses": 14,
+        "stalls": 0,
+        "winRate": 0.3,
+        "meanDepth": 10.65,
+        "meanActions": 269.65,
+        "meanKills": 44.2,
+        "meanPasses": 69.5,
+        "meanAcquisitions": 27.05,
+        "meanDamage": 128.15,
+        "meanHealing": 112.2,
+        "meanKillSouls": 412.15,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 2
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 4
+          }
+        },
+        "causes": {
+          "v6-5": 1,
+          "dusk-archer": 4,
+          "cinder": 3,
+          "fuse-moth": 3,
+          "mire": 1,
+          "lancer": 1,
+          "hollow-caller": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 3,
+          "5": 2,
+          "7": 1,
+          "9": 1,
+          "11": 2,
+          "12": 2,
+          "15": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 161,
+          "earlyOneShotAttacks": 13,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 274,
+          "midOneShotAttacks": 59,
+          "bossFullHealthAttacks": 6,
+          "bossOneShotAttacks": 1,
+          "oracleDefeats": 4,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "volatile": {
+            "entered": 12,
+            "exited": 8,
+            "deaths": 4
+          },
+          "crucible": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 20,
+        "wins": 14,
+        "losses": 6,
+        "stalls": 0,
+        "winRate": 0.7,
+        "meanDepth": 14.55,
+        "meanActions": 392.6,
+        "meanKills": 66.3,
+        "meanPasses": 105.45,
+        "meanAcquisitions": 34.75,
+        "meanDamage": 159.8,
+        "meanHealing": 151.35,
+        "meanKillSouls": 639.85,
+        "endings": {
+          "dawn": {
+            "runs": 10,
+            "wins": 9
+          },
+          "dusk": {
+            "runs": 10,
+            "wins": 5
+          }
+        },
+        "causes": {
+          "fuse-moth": 2,
+          "stone-latch": 1,
+          "dusk-archer": 2,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 1,
+          "14": 2,
+          "15": 1,
+          "16": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 180,
+          "earlyOneShotAttacks": 14,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 334,
+          "midOneShotAttacks": 59,
+          "bossFullHealthAttacks": 34,
+          "bossOneShotAttacks": 2,
+          "oracleDefeats": 5,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "neglect": {
+            "entered": 12,
+            "exited": 12,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 17,
+            "exited": 17,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 12,
+            "exited": 10,
+            "deaths": 2
+          },
+          "forge": {
+            "entered": 12,
+            "exited": 12,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          }
+        }
+      }
+    ],
+    "finaleEntry": {
+      "count": 27,
+      "mean": {
+        "attack": 27.40740740740741,
+        "armor": 24.59259259259259,
+        "permanentAttack": 10.74074074074074,
+        "permanentArmor": 13.555555555555555
+      }
+    }
+  },
+  {
+    "rules": 29,
+    "policyVersion": 4,
+    "cohort": "validation",
+    "count": 10,
+    "cap": 1200,
+    "rows": [
+      {
+        "bot": "berserker",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 1,
+        "losses": 9,
+        "stalls": 0,
+        "winRate": 0.1,
+        "meanDepth": 7.5,
+        "meanActions": 170.3,
+        "meanKills": 39.9,
+        "meanPasses": 9.3,
+        "meanAcquisitions": 26.7,
+        "meanDamage": 98.5,
+        "meanHealing": 79.2,
+        "meanKillSouls": 327.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "veil-stepper": 2,
+          "mire": 2,
+          "fuse-moth": 2,
+          "thorn": 1,
+          "husk": 1,
+          "hollow-caller": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 2,
+          "6": 2,
+          "8": 1,
+          "9": 2,
+          "10": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 90,
+          "earlyOneShotAttacks": 16,
+          "earlyCriticalAttacks": 0,
+          "earlyCriticalOneShots": 0,
+          "midFullHealthAttacks": 137,
+          "midOneShotAttacks": 31,
+          "bossFullHealthAttacks": 4,
+          "bossOneShotAttacks": 2,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 5.6,
+        "meanActions": 104.1,
+        "meanKills": 22,
+        "meanPasses": 5.7,
+        "meanAcquisitions": 18.1,
+        "meanDamage": 77.8,
+        "meanHealing": 56,
+        "meanKillSouls": 140.9,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "equipment": 1,
+          "dusk-archer": 1,
+          "husk": 1,
+          "stone-latch": 2,
+          "fuse-moth": 1,
+          "veil-stepper": 1,
+          "mirror-mantle": 1,
+          "v9-3": 1,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 1,
+          "5": 4,
+          "6": 2,
+          "7": 1,
+          "10": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 72,
+          "earlyOneShotAttacks": 6,
+          "earlyCriticalAttacks": 1,
+          "earlyCriticalOneShots": 1,
+          "midFullHealthAttacks": 46,
+          "midOneShotAttacks": 10,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 5,
+        "losses": 5,
+        "stalls": 0,
+        "winRate": 0.5,
+        "meanDepth": 12.8,
+        "meanActions": 361.9,
+        "meanKills": 37.6,
+        "meanPasses": 160.6,
+        "meanAcquisitions": 28.6,
+        "meanDamage": 119.9,
+        "meanHealing": 109.6,
+        "meanKillSouls": 384.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 2
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "mire": 2,
+          "grave-hound": 1,
+          "hollow-caller": 1,
+          "fuse-moth": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "9": 1,
+          "12": 2,
+          "13": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 65,
+          "earlyOneShotAttacks": 8,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 101,
+          "midOneShotAttacks": 35,
+          "bossFullHealthAttacks": 8,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "hoard": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 7,
+            "exited": 6,
+            "deaths": 1
+          },
+          "rest": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 9,
+        "losses": 1,
+        "stalls": 0,
+        "winRate": 0.9,
+        "meanDepth": 15.6,
+        "meanActions": 431.2,
+        "meanKills": 80.1,
+        "meanPasses": 119.3,
+        "meanAcquisitions": 39.7,
+        "meanDamage": 152.8,
+        "meanHealing": 149.2,
+        "meanKillSouls": 815.7,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 4
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 5
+          }
+        },
+        "causes": {
+          "mire": 1
+        },
+        "deathDepth": {
+          "12": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 85,
+          "earlyOneShotAttacks": 13,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 214,
+          "midOneShotAttacks": 69,
+          "bossFullHealthAttacks": 16,
+          "bossOneShotAttacks": 1,
+          "oracleDefeats": 5,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "chaos": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "story",
+        "runs": 10,
+        "wins": 10,
+        "losses": 0,
+        "stalls": 0,
+        "winRate": 1,
+        "meanDepth": 16,
+        "meanActions": 408.2,
+        "meanKills": 81.5,
+        "meanPasses": 100.2,
+        "meanAcquisitions": 39.7,
+        "meanDamage": 105.3,
+        "meanHealing": 105.1,
+        "meanKillSouls": 804.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 5
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 5
+          }
+        },
+        "causes": {},
+        "deathDepth": {},
+        "combat": {
+          "earlyFullHealthAttacks": 83,
+          "earlyOneShotAttacks": 14,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 179,
+          "midOneShotAttacks": 66,
+          "bossFullHealthAttacks": 17,
+          "bossOneShotAttacks": 3,
+          "oracleDefeats": 5,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "forge": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "berserker",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.8,
+        "meanActions": 90.9,
+        "meanKills": 18.3,
+        "meanPasses": 7.2,
+        "meanAcquisitions": 13.7,
+        "meanDamage": 76.5,
+        "meanHealing": 53.2,
+        "meanKillSouls": 100,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "stone-latch": 1,
+          "cinder": 1,
+          "fuse-moth": 2,
+          "mire": 3,
+          "husk": 1,
+          "dusk-archer": 1,
+          "v6-5": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "4": 3,
+          "5": 3,
+          "6": 3
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 96,
+          "earlyOneShotAttacks": 4,
+          "earlyCriticalAttacks": 5,
+          "earlyCriticalOneShots": 4,
+          "midFullHealthAttacks": 19,
+          "midOneShotAttacks": 3,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 8,
+            "exited": 8,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.3,
+        "meanActions": 75.9,
+        "meanKills": 14.5,
+        "meanPasses": 5.3,
+        "meanAcquisitions": 12.1,
+        "meanDamage": 62.4,
+        "meanHealing": 40.7,
+        "meanKillSouls": 84.1,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "stone-latch": 2,
+          "dusk-archer": 1,
+          "cinder": 2,
+          "fuse-moth": 1,
+          "husk": 2,
+          "v6-5": 1,
+          "grave-hound": 1
+        },
+        "deathDepth": {
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 1,
+          "6": 4
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 73,
+          "earlyOneShotAttacks": 3,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 20,
+          "midOneShotAttacks": 1,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 2,
+        "losses": 8,
+        "stalls": 0,
+        "winRate": 0.2,
+        "meanDepth": 9,
+        "meanActions": 248.1,
+        "meanKills": 22,
+        "meanPasses": 112.1,
+        "meanAcquisitions": 20.7,
+        "meanDamage": 99,
+        "meanHealing": 80.5,
+        "meanKillSouls": 210.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "hollow-caller": 1,
+          "grave-hound": 2,
+          "husk": 1,
+          "mire": 3,
+          "dusk-archer": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "5": 2,
+          "6": 1,
+          "8": 1,
+          "9": 1,
+          "11": 1,
+          "12": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 58,
+          "earlyOneShotAttacks": 0,
+          "earlyCriticalAttacks": 0,
+          "earlyCriticalOneShots": 0,
+          "midFullHealthAttacks": 70,
+          "midOneShotAttacks": 17,
+          "bossFullHealthAttacks": 5,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 1,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "neglect": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 2,
+            "exited": 1,
+            "deaths": 1
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 2,
+        "losses": 8,
+        "stalls": 0,
+        "winRate": 0.2,
+        "meanDepth": 12.2,
+        "meanActions": 320.4,
+        "meanKills": 51.9,
+        "meanPasses": 77.1,
+        "meanAcquisitions": 31.8,
+        "meanDamage": 149.7,
+        "meanHealing": 129.8,
+        "meanKillSouls": 508.3,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 1
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 1
+          }
+        },
+        "causes": {
+          "fuse-moth": 3,
+          "cinder": 4,
+          "husk": 1
+        },
+        "deathDepth": {
+          "6": 1,
+          "8": 1,
+          "10": 1,
+          "11": 2,
+          "14": 1,
+          "15": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 86,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 170,
+          "midOneShotAttacks": 29,
+          "bossFullHealthAttacks": 3,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 1,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "crucible": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 7,
+            "exited": 6,
+            "deaths": 1
+          },
+          "aggression": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 7,
+            "exited": 2,
+            "deaths": 5
+          },
+          "reckless": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "normal",
+        "runs": 10,
+        "wins": 6,
+        "losses": 4,
+        "stalls": 0,
+        "winRate": 0.6,
+        "meanDepth": 13.5,
+        "meanActions": 378,
+        "meanKills": 63.5,
+        "meanPasses": 90.7,
+        "meanAcquisitions": 35.7,
+        "meanDamage": 158.4,
+        "meanHealing": 146.2,
+        "meanKillSouls": 625.2,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 3
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "fuse-moth": 2,
+          "cinder": 2
+        },
+        "deathDepth": {
+          "6": 1,
+          "8": 1,
+          "11": 1,
+          "14": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 88,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 3,
+          "earlyCriticalOneShots": 2,
+          "midFullHealthAttacks": 174,
+          "midOneShotAttacks": 32,
+          "bossFullHealthAttacks": 10,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "maneuver": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 5,
+            "exited": 1,
+            "deaths": 4
+          },
+          "overwhelm": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "positioned": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "berserker",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 4.1,
+        "meanActions": 82.7,
+        "meanKills": 16.4,
+        "meanPasses": 5.7,
+        "meanAcquisitions": 12.2,
+        "meanDamage": 69,
+        "meanHealing": 46.1,
+        "meanKillSouls": 89.1,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "stone-latch": 2,
+          "grave-hound": 1,
+          "cinder": 4,
+          "mire": 1,
+          "fuse-moth": 1,
+          "dusk-archer": 1
+        },
+        "deathDepth": {
+          "2": 1,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 88,
+          "earlyOneShotAttacks": 0,
+          "earlyCriticalAttacks": 1,
+          "earlyCriticalOneShots": 0,
+          "midFullHealthAttacks": 13,
+          "midOneShotAttacks": 1,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "hoard": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "collector",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 3.1,
+        "meanActions": 56.1,
+        "meanKills": 10.8,
+        "meanPasses": 3,
+        "meanAcquisitions": 9.2,
+        "meanDamage": 50.7,
+        "meanHealing": 31.1,
+        "meanKillSouls": 62.7,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "dusk-archer": 1,
+          "fuse-moth": 4,
+          "mire": 2,
+          "grave-hound": 1,
+          "cinder": 2
+        },
+        "deathDepth": {
+          "2": 4,
+          "3": 2,
+          "4": 3,
+          "5": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 67,
+          "earlyOneShotAttacks": 3,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 3,
+          "midFullHealthAttacks": 3,
+          "midOneShotAttacks": 1,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "pilgrim": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 1,
+            "exited": 0,
+            "deaths": 1
+          }
+        }
+      },
+      {
+        "bot": "survivor",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 3,
+        "losses": 7,
+        "stalls": 0,
+        "winRate": 0.3,
+        "meanDepth": 11,
+        "meanActions": 340,
+        "meanKills": 28.6,
+        "meanPasses": 164.4,
+        "meanAcquisitions": 23.8,
+        "meanDamage": 127.5,
+        "meanHealing": 111.3,
+        "meanKillSouls": 295.1,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 3
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "grave-hound": 2,
+          "lancer": 1,
+          "cinder": 1,
+          "mire": 1,
+          "fuse-moth": 1,
+          "veil-stepper": 1
+        },
+        "deathDepth": {
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 70,
+          "earlyOneShotAttacks": 1,
+          "earlyCriticalAttacks": 2,
+          "earlyCriticalOneShots": 1,
+          "midFullHealthAttacks": 74,
+          "midOneShotAttacks": 3,
+          "bossFullHealthAttacks": 11,
+          "bossOneShotAttacks": 2,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "pilgrim": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 3,
+            "exited": 2,
+            "deaths": 1
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "forge": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "chaos": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "chills": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "tactician",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 0,
+        "losses": 10,
+        "stalls": 0,
+        "winRate": 0,
+        "meanDepth": 7.9,
+        "meanActions": 195.5,
+        "meanKills": 26.6,
+        "meanPasses": 44.4,
+        "meanAcquisitions": 20.4,
+        "meanDamage": 122,
+        "meanHealing": 97.5,
+        "meanKillSouls": 204.8,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 0
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 0
+          }
+        },
+        "causes": {
+          "husk": 3,
+          "fuse-moth": 3,
+          "environment": 1,
+          "lancer": 1,
+          "v20-5": 1,
+          "cinder": 1
+        },
+        "deathDepth": {
+          "3": 1,
+          "5": 1,
+          "6": 3,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "13": 2
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 91,
+          "earlyOneShotAttacks": 2,
+          "earlyCriticalAttacks": 6,
+          "earlyCriticalOneShots": 1,
+          "midFullHealthAttacks": 88,
+          "midOneShotAttacks": 8,
+          "bossFullHealthAttacks": 0,
+          "bossOneShotAttacks": 0,
+          "oracleDefeats": 0,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "pilgrim": {
+            "entered": 9,
+            "exited": 9,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 3,
+            "exited": 2,
+            "deaths": 1
+          },
+          "forge": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "instability": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "bot": "strategist",
+        "difficulty": "harsh",
+        "runs": 10,
+        "wins": 6,
+        "losses": 4,
+        "stalls": 0,
+        "winRate": 0.6,
+        "meanDepth": 13.7,
+        "meanActions": 371.3,
+        "meanKills": 59,
+        "meanPasses": 96.9,
+        "meanAcquisitions": 30.7,
+        "meanDamage": 157.1,
+        "meanHealing": 147.1,
+        "meanKillSouls": 510.8,
+        "endings": {
+          "dawn": {
+            "runs": 5,
+            "wins": 3
+          },
+          "dusk": {
+            "runs": 5,
+            "wins": 3
+          }
+        },
+        "causes": {
+          "grave-hound": 1,
+          "fuse-moth": 1,
+          "dusk-archer": 1,
+          "mire": 1
+        },
+        "deathDepth": {
+          "6": 1,
+          "8": 1,
+          "11": 1,
+          "16": 1
+        },
+        "combat": {
+          "earlyFullHealthAttacks": 96,
+          "earlyOneShotAttacks": 1,
+          "earlyCriticalAttacks": 7,
+          "earlyCriticalOneShots": 1,
+          "midFullHealthAttacks": 141,
+          "midOneShotAttacks": 18,
+          "bossFullHealthAttacks": 16,
+          "bossOneShotAttacks": 1,
+          "oracleDefeats": 3,
+          "oracleDefeatsBeforePhaseTwo": 0
+        },
+        "routes": {
+          "pilgrim": {
+            "entered": 10,
+            "exited": 10,
+            "deaths": 0
+          },
+          "maneuver": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "volatile": {
+            "entered": 5,
+            "exited": 4,
+            "deaths": 1
+          },
+          "forge": {
+            "entered": 5,
+            "exited": 5,
+            "deaths": 0
+          },
+          "hoard": {
+            "entered": 7,
+            "exited": 7,
+            "deaths": 0
+          },
+          "reckless": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "patience": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          },
+          "ravaged": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "neglect": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "curse": {
+            "entered": 6,
+            "exited": 6,
+            "deaths": 0
+          },
+          "rest": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "crucible": {
+            "entered": 3,
+            "exited": 3,
+            "deaths": 0
+          },
+          "overwhelm": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "aggression": {
+            "entered": 2,
+            "exited": 2,
+            "deaths": 0
+          },
+          "separation": {
+            "entered": 4,
+            "exited": 4,
+            "deaths": 0
+          },
+          "quick": {
+            "entered": 1,
+            "exited": 1,
+            "deaths": 0
+          }
+        }
+      }
+    ],
+    "finaleEntry": {
+      "count": 45,
+      "mean": {
+        "attack": 27.755555555555556,
+        "armor": 24.644444444444446,
+        "permanentAttack": 10.2,
+        "permanentArmor": 13.844444444444445
+      }
+    }
+  }
+]

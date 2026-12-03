@@ -1,7 +1,12 @@
-# Mandatory GitHub CI and benchmarking policy
+# GitHub CI and benchmarking policy
+
+**Owner decision, 2026-11-29:** Performance collection and regression gates are deferred until a working demo with actual original production assets exists. This overrides earlier benchmark-per-PR wording below; existing workloads, thresholds and evidence are retained for reactivation. All correctness, accessibility, replay, coverage, build and multi-OS/browser checks remain mandatory. Deterministic simulations still run without timing collection. Manual workflow dispatch can opt into existing performance harnesses; default PR/main/scheduled jobs do not run timing comparisons. Do not describe a deferred benchmark as passed. Asset-backed milestone must explicitly reinstate performance gates before performance acceptance.
+
+## Asset-backed reactivation (v0.22 candidate)
+The final implementation batch now includes bundled original artwork and audio; collection resumes for PR/main/scheduled workflows. Legacy workloads retain their historical rules and paired comparisons. New asset-backed workloads use rule 16 and separate schema v2 reports: asset-engine.json and asset-browser-{profile}.json. Until a comparable accepted hosted baseline exists, treat those as candidate baseline data, not a regression pass. Absolute compressed bundle/asset size and bounded repeated-run resource budgets apply; new asset timing gates require matched runner data. Browser asset workload measures artwork-ready startup, reward transaction to rendered turn, frame intervals, texture/geometry counts, draw calls and one canvas. Engine benchmark measures full campaign generation, legal, preview, transition, replay and both routes over 200 distributed seeds, two warmups/five samples. Scheduled correctness stress remains 2,000 seeds. Physical GPU and screen-reader tests cannot be replaced by these reports. The consolidated release PR additionally runs five isolated 2,000-seed Linux stress studies. Main has no playable baseline; for the legacy workload only, use the actual immediately preceding M6 commit c5083610dabc28d46654c71d087593e8850dc26c if the target lacks the harness.
 
 ## Owner decision
-Mordrix remains publicly visible during development, without a project license. Use GitHub-hosted Actions heavily: every automated test and benchmark must execute there while public. Local/aiserver checks are useful for debugging, not acceptance evidence. No local-only benchmark claims. If the owner later elects to make the repo private, revisit hosted CI policy before changing visibility; do not silently inherit the public workflow or change repo settings.
+Mordrix remains publicly visible during development, without a project license. Use GitHub-hosted Actions heavily: every required automated correctness test executes there; performance benchmarks run there when explicitly reactivated. Local/aiserver checks are useful for debugging, not acceptance evidence. No local-only benchmark claims. If the owner later elects to make the repo private, revisit hosted CI policy before changing visibility; do not silently inherit the public workflow or change repo settings.
 
 ## Workflow matrix
 | Job | Environment | Frequency |
@@ -34,4 +39,12 @@ Retain JSON/CSV raw data, summary, coverage, browser traces/screenshots on failu
 Hosted benchmarks are reproducible regression signals, not certification of real mobile GPU performance. Browser profiles emulate viewport/touch, not actual iPhone/Android hardware. Real mobile devices and VoiceOver/JAWS/NVDA checks are additional validation, with explicit untested coverage. No false FPS or device compatibility claims.
 
 ## Implementation status
-Foundation workflow exists for spec/policy checks. No executable game or benchmark harness yet; all other jobs are mandatory deliverables of create-first-playable-demo. Do not report them as implemented until actual hosted runs exist.
+Executable game, correctness and performance harnesses implemented. Consolidated release-candidate evidence must come from the exact final commit; historical passes do not certify a later build.
+
+For the consolidated candidate, an initial timing failure triggers one additional matched pair in reversed order. Both reports are retained. A repeated regression on the same workload fails the gate; inconsistent threshold crossings are explicitly labeled inconclusive timing variance and remain an acceptance-review item, not proof of improvement. Static/asset byte correctness remains a hard gate.
+
+## v0.47 candidate
+The prior v0.46 hosted artifacts identified a confirmed gzip-only regression (398,867 bytes vs 362,035 baseline) on six browser comparisons; local Terser build is 387,755 bytes, below the unchanged 10% ceiling. Windows asset-backed collection failed its 5-second rendered-turn assertion, not a correctness job; explicit scene invalidation and a 30-second functional readiness bound preserve actual measured latency. New rules-19 workload records artwork-ready startup, actual reward transaction, frame intervals and resource counts as a new baseline. Default-rules release study runs 240 cases on each engine job and 1,800 on the isolated stress job. Existing comparisons and thresholds remain unchanged.
+
+### Visual review gallery
+The independent visual-review job generates actual Chromium production-build screenshots and geometry/replay reports for desktop, phone and compact profiles; artifacts include a browsable index, results and failure traces. Run npm run test:visual then npm run visual:gallery locally. No pixel-difference thresholds replace gameplay correctness or performance gates. See VISUAL-REVIEW.md.

@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+import {start,policy,legal,transition} from '../../packages/engine/index.ts';
+test('legacy challenge campaign preserves legacy save and display preferences',async({page})=>{
+ const legacy=start(17,6);
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v6'))localStorage.setItem('mordrix-save-v6',raw)},JSON.stringify(legacy));
+ await page.goto('/?rules=16');
+ await expect(page.getByText('V0.20 CHALLENGES',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByLabel('Disable 3D').check();
+ await page.getByLabel('Large text').check();
+ await page.getByLabel('Reduced motion').check();
+ await page.getByText('How to play',{exact:true}).click();
+ await expect(page.getByText(/Choose one of the two nearest encounters/)).toBeVisible();
+ await page.getByRole('button',{name:'Close settings'}).click();
+ const initial=start(42,16),open=policy(initial),opened=transition(initial,open).state;
+ await page.getByRole('button',{name:/^Open reward/}).click();
+ const choose=legal(opened).find(c=>c.action==='reward-choose')!;
+ await page.getByRole('dialog',{name:'Stray Relic'}).locator('[data-offer]').click();
+ await page.reload();
+ await expect(page.locator('main')).toHaveClass(/large.*reduced-motion.*flat-mode/);
+ await expect(page.locator('.ringlabel')).toHaveText('THE RING · TURN 1');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v16')!))).toEqual(JSON.parse(JSON.stringify(transition(opened,choose).state)));
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v6')!))).toEqual(JSON.parse(JSON.stringify(legacy)));
+ await page.getByRole('button',{name:/Settings/}).first().click();
+ await page.getByText('Previous versions and saved runs',{exact:true}).click();
+ await page.getByRole('link',{name:'Four-room combat demo'}).click();
+ await expect(page.getByText('V0.10',{exact:true})).toBeVisible();
+});

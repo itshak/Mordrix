@@ -1,0 +1,32 @@
+- [x] Define verified painted-pack schema and fallback contract.
+- [x] Implement safe multi-pack import and reproducible manifest/index generation.
+- [x] Integrate actual creature, relic and encounter illustrations. Complete mixed-media library: 22 painted portraits, 66 textured relics, nine textured encounters, four floors and four regional backdrop crops. Independent painted relics were replaced by authored textured raster designs; no mockup UI displayed.
+- [ ] Verify actual assets, offline decoding and fallback, then integrated correctness/performance. (Local tests/build and ten targeted desktop/mobile browser checks pass; exact-commit hosted matrix pending.)
+- [ ] Record final visual/playtest/device acceptance and deployment separately.
+
+- [x] v0.32: import nine original painted early-game relics, preserve source and explicit crop mapping, verify real offer/equipped art and layered fallback, retain 6 MB budget.
+- [x] v0.33: nine more painted equipment entries; default lantern, boots, hood, hands, legs, shield and mask. Preserve explicit grid provenance and verify crop/alpha conversion.
+- [x] v0.34: nine additional painted relics, including tome, sigil, Bloodsteel Edge and Moonward Shell; exact remaining registry ledger.
+- [x] v0.35: nine additional equipment paintings and reproducible registry-based art ledger.
+- [x] v0.36: fourteen additional painted relics and validated selective atlas import.
+- [x] v0.37: nine painted relics, retire redundant textured raster copies without changing painted quality, preserve vector fallback and enforce unchanged 6 MB budget in unit tests.
+- [x] v0.38: thirteen additional painted relics and corresponding redundant-raster retirement; local verification passed.
+- [x] v0.39: complete spellbook and scroll paintings; ten additional relics, redundant raster retirement, local and prior hosted verification.
+- [x] v0.40: nine additional paintings, including remaining weapons, lights, headgear and hands; local checks passed.
+- [x] v0.41: ten more painted relics; all leg, footwear and offhand art complete; local checks passed.
+- [x] v0.42: all 111 equipment paintings installed; custom crop/mask support and full catalogue regression gate, compact ambience preserves duration and waveform.
+- [x] v0.43: breed-specific manifest, importer validation and rendering with base-family fallback; seven distinct portraits and browser acceptance.
+- [x] v0.44: nine additional distinct breed portraits; explosive/poison family identity tests and compact ambient waveform, eight browser checks.
+- [x] v0.45: nine advanced breed portraits, exact procedural audio synthesis with all twelve previous WAV hashes preserved and offline playback verified; unchanged runtime asset budget.
+- [x] v0.46: complete all 33 distinct breed portraits, enforce full registry coverage, validate real 3D and inspection artwork.
+- [x] v0.47: nine primary encounter paintings, 142 pixel-identical compacted SVG fallbacks, semantic route/special interaction cues and local offline/cache acceptance.
+- [ ] Independent special interaction/path paintings, environment/animation polish, final hosted performance and physical-device/human acceptance.
+- [x] v0.51: nine individual special interaction paintings, registry validation, real ring/inspection/fallback and offline decode; explicit core and supplemental artwork budgets.
+- [ ] Independent side-route gate paintings and remaining special artwork, hosted timing and owner visual/device acceptance.
+- [x] v0.52: eight side-route paintings; all 25 identities derived from authoritative registry, exact missing-art ledger, real ring/inspection/fallback/offline checks.
+- [ ] Remaining 17 side-route paintings and final environmental acceptance.
+- [x] v0.53: nine additional route portraits; all 17 completed side gates mapped by canonical route identity.
+- [ ] Remaining eight route portraits, corrected cross-platform stationary-render test, hosted acceptance and owner visual/device review.
+
+- [x] v0.54: final eight side-route paintings; all 25/25 route entrances now have unique original art.
+- [ ] Final hosted Windows renderer-wake and full matrix acceptance; owner visual/device review.

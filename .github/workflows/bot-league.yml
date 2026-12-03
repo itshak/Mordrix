@@ -1,0 +1,53 @@
+name: Bot difficulty league
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '15 4 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: bot-league-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        difficulty: [story, normal, harsh]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - name: Observation and deterministic action tests
+        run: node --experimental-strip-types --test tests/bot-league.test.ts
+      - name: Matched calibration cohort
+        run: node --experimental-strip-types scripts/bot-league.ts
+        env:
+          BOT_DIFFICULTY: ${{ matrix.difficulty }}
+          BOT_SEEDS: ${{ github.event_name == 'schedule' && '100' || '40' }}
+      - name: Independent v2 validation cohort
+        run: node --experimental-strip-types scripts/bot-league.ts
+        env:
+          BOT_DIFFICULTY: ${{ matrix.difficulty }}
+          BOT_COHORT: validation
+          BOT_SEEDS: ${{ github.event_name == 'schedule' && '100' || '20' }}
+      - name: Publish study summary
+        if: always()
+        run: |
+          for report in reports/bot-league-*/summary.md; do
+            if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bot-league-${{ matrix.difficulty }}
+          path: reports/bot-league-*/
+          retention-days: 30

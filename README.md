@@ -3,7 +3,7 @@
 
 An original dark-fantasy circular card dungeon roguelike for desktop and mobile browsers. Fight or evade creatures, gather equipment, and descend through a living ring of encounters. Inspired by Ring of Pain's spatial tactics, with independent content and visual identity.
 
-Status: foundation and planning only; no playable build yet. First demo: [OpenSpec proposal](openspec/changes/create-first-playable-demo/proposal.md).
+Status: integrated asset-backed beta candidate (v0.23), pending final hosted verification. Run with Node 24: `npm ci && npm run dev`. The root route launches the 16-depth campaign; `?rules=6` opens the original four-room demo. Rule profiles 6–16 retain independent saves. See [release candidate](openspec/changes/finish-playable-campaign/proposal.md).
 
 [Documentation index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 

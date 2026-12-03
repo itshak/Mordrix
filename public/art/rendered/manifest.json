@@ -1,0 +1,110 @@
+{
+  "entries": {
+    "floor:ashen": {
+      "bytes": 22886,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/ashen.webp",
+      "sha256": "345eac56b95cbb0aad6cb3bbb10bdcaf20cf069e80ba79652d5632156a9c2db5",
+      "source": "public/art/floors/ashen.svg",
+      "sourceSha256": "a11b80608ff3769191022c575fb2b036386e05e884be3c36396437322cc18678",
+      "width": 384
+    },
+    "floor:silence": {
+      "bytes": 20300,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/silence.webp",
+      "sha256": "8f0e5ad3e7823c7f5376b7d953943ed2a06f48da3a0d56537bbc5ba9d4331d63",
+      "source": "public/art/floors/silence.svg",
+      "sourceSha256": "715cd12a747ee3ef7f13a9a874fbcd7768e33ad3df4a04913d5d44b2a6248ce3",
+      "width": 384
+    },
+    "floor:silted": {
+      "bytes": 21586,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/silted.webp",
+      "sha256": "9381c1d3de9bc03a30bbb5e2d677b88c742b3107159a8093b43cec9579ed2ffd",
+      "source": "public/art/floors/silted.svg",
+      "sourceSha256": "969a4839154b0fbe2d1456af2fe77ba056eadafc091cc23f9f8c0cbb168d45dc",
+      "width": 384
+    },
+    "floor:veiled": {
+      "bytes": 20610,
+      "height": 384,
+      "method": "original textured stone engraving",
+      "path": "art/rendered/floors/veiled.webp",
+      "sha256": "3cd53c4e15a2084eb9ca0215dddf20bbdeaa6cf3ec3e76439c488be6bb1704b1",
+      "source": "public/art/floors/veiled.svg",
+      "sourceSha256": "1f00ad4db66993fc2f275f0e3a4db28706b0a9a87d414c328993f4f8e35716dc",
+      "width": 384
+    },
+    "scene:ashen": {
+      "bytes": 23182,
+      "crop": [
+        27,
+        818,
+        254,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/ashen.webp",
+      "sha256": "6496b769f8d0366a1de253f5d84a7cdc349bfe95338145b548165fd7d6abde62",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:silence": {
+      "bytes": 20724,
+      "crop": [
+        744,
+        818,
+        969,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/silence.webp",
+      "sha256": "9a91c15630f25d2b468e8fb92253bba3e24686b649171fb66c199b58370e22d4",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:silted": {
+      "bytes": 24200,
+      "crop": [
+        266,
+        818,
+        493,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/silted.webp",
+      "sha256": "50c0e935ce80f283a0f6db8fd0f2c94b8eb83da2292663b15d99124cdaf40229",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    },
+    "scene:veiled": {
+      "bytes": 22804,
+      "crop": [
+        505,
+        818,
+        730,
+        939
+      ],
+      "height": 432,
+      "method": "original AI-generated environment concept crop, subdued background",
+      "path": "art/rendered/scenes/veiled.webp",
+      "sha256": "76e5e97a01b85e85c93051d6231936f72f2eebfdb18dc95ebef334a6f805765b",
+      "source": "assets/painted-source/environment-concepts.png",
+      "sourceSha256": "d379d2803a81471eb605e22b0487075f62429b13b6e063d765ed5b3849eee6f2",
+      "width": 768
+    }
+  },
+  "provenance": "Original Mordrix mixed-media art: textured engraved objects, stone floors and environment concept crops",
+  "version": 1
+}

@@ -1,0 +1,9 @@
+- [x] Deep source research and explicit gap analysis.
+- [x] Authored 33 breed variants, density and resource budgets for core floors.
+- [x] Extend optional rooms from 8 to 25, with distinctive risks and depth gates.
+- [x] Integrate breed combat, positioning, fire/poison burst and status behavior.
+- [x] Remove irrelevant equipment health comparisons and enforce encounter kind.
+- [x] Local density/replay regression tests and initial difficulty calibration.
+- [x] Eight targeted desktop/mobile browser checks pass, including dense 3D artwork and health-label regression.
+- [ ] Full hosted CI and deployment acceptance.
+- [ ] Human balance evaluation and reference-exact missing room events/creature catalogue.

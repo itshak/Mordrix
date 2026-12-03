@@ -1,0 +1,232 @@
+name: Playable demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_performance:
+        description: Collect performance on a manually dispatched workflow
+        type: boolean
+        default: true
+  schedule:
+    - cron: '30 3 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run coverage
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - run: npm audit --audit-level=high
+      - run: npm run simulate
+        env:
+          VERIFY_ONLY: '1'
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Economy correctness study
+        run: npm run economy
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Campaign correctness study
+        run: npm run campaign:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Difficulty and daily correctness study
+        run: npm run modes:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Challenge and unlock correctness study
+        run: npm run challenges:study
+        env:
+          STRESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      - name: Default rules release study
+        run: npm run release:study
+        env:
+          STRESS: '0'
+      - name: Legacy engine performance
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        run: npm run simulate
+        env:
+          VERIFY_ONLY: '0'
+          STRESS: '0'
+      - name: Asset-backed engine performance (new baseline)
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        run: npm run bench:assets
+      - name: Compare comparable base
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        shell: bash
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if ! git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null && git merge-base --is-ancestor c5083610dabc28d46654c71d087593e8850dc26c HEAD; then
+            BASE=c5083610dabc28d46654c71d087593e8850dc26c
+          fi
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/bench.ts" 2>/dev/null; then
+            git worktree add --detach ../mordrix-base "$BASE"
+            (cd ../mordrix-base && npm ci && GITHUB_SHA="$BASE" npm run simulate)
+            cp ../mordrix-base/reports/engine.json reports/base-engine.json
+            if ! node scripts/compare.mjs reports/base-engine.json reports/engine.json; then
+              test -f reports/comparison.json
+              cp reports/comparison.json reports/comparison-first.json
+              # Repeat the pair in opposite order to reduce warmup/order bias.
+              (cd ../mordrix-base && GITHUB_SHA="$BASE" npm run simulate)
+              cp ../mordrix-base/reports/engine.json reports/base-engine.json
+              npm run simulate
+              node scripts/compare.mjs reports/base-engine.json reports/engine.json reports/comparison-first.json
+            fi
+          else
+            echo "Initial benchmark baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+        env:
+          STRESS: '0'
+      - name: Publish playable build
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mordrix-playable-demo
+          path: dist
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-${{ matrix.os }}
+          path: reports/
+          retention-days: 30
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, profile: chromium, browser: chromium}
+          - {os: ubuntu-24.04, profile: firefox, browser: firefox}
+          - {os: ubuntu-24.04, profile: webkit, browser: webkit}
+          - {os: ubuntu-24.04, profile: mobile, browser: chromium}
+          - {os: ubuntu-24.04, profile: mobile-webkit, browser: webkit}
+          - {os: windows-latest, profile: chromium, browser: chromium}
+          - {os: macos-latest, profile: webkit, browser: webkit}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser correctness
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep-invert "production measurements|static dungeon draw-call budget"
+      - name: Browser performance collection
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        run: npm run test:e2e -- --project=${{ matrix.profile }} --grep "production measurements|static dungeon draw-call budget"
+      - name: Compare comparable base
+        if: github.event_name != 'workflow_dispatch' || inputs.run_performance == true
+        shell: bash
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if ! git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null && git merge-base --is-ancestor c5083610dabc28d46654c71d087593e8850dc26c HEAD; then
+            BASE=c5083610dabc28d46654c71d087593e8850dc26c
+          fi
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:tests/e2e/performance.spec.ts" 2>/dev/null; then
+            git worktree add --detach ../mordrix-base "$BASE"
+            # Run the exact same measurement harness (including timeout and
+            # raw phase diagnostics) against both production builds.
+            cp tests/e2e/performance.spec.ts ../mordrix-base/tests/e2e/performance.spec.ts
+            (cd ../mordrix-base && npm ci && npm run build && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
+            cp ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/base-browser-${{ matrix.profile }}.json
+            if ! node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json; then
+              test -f reports/comparison.json
+              cp reports/comparison.json reports/comparison-first.json
+              (cd ../mordrix-base && GITHUB_SHA="$BASE" npx playwright test --project=${{ matrix.profile }} --grep 'production measurements')
+              cp ../mordrix-base/reports/browser-${{ matrix.profile }}.json reports/base-browser-${{ matrix.profile }}.json
+              npx playwright test --project=${{ matrix.profile }} tests/e2e/performance.spec.ts --grep 'production measurements'
+              node scripts/compare.mjs reports/base-browser-${{ matrix.profile }}.json reports/browser-${{ matrix.profile }}.json reports/comparison-first.json
+            fi
+          else
+            echo "Initial browser baseline (no comparable predecessor)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.os }}-${{ matrix.profile }}
+          path: |
+            reports/
+            test-results/
+          retention-days: 30
+
+  visual-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Deterministic visual review gallery
+        run: npm run test:visual
+      - name: Assemble review index
+        if: always()
+        run: node scripts/visual-gallery.mjs
+      - name: Publish screenshots and geometry reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mordrix-visual-review
+          path: |
+            reports/visual/
+            reports/visual-results.json
+            reports/visual-test-results/
+          retention-days: 30
+
+  final-stress:
+    if: github.event_name == 'pull_request' && github.head_ref == 'openspec/finish-playable-campaign'
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [simulate, economy, 'campaign:study', 'modes:study', 'challenges:study', 'release:study']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.study }}
+        env:
+          STRESS: '1'
+          VERIFY_ONLY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-stress-${{ strategy.job-index }}
+          path: reports/
+          retention-days: 30

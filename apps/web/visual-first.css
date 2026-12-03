@@ -1,0 +1,155 @@
+
+/* Visual-first rules 20. Full semantic names and descriptions remain in
+   the DOM, with explicit inspection for touch and keyboard users. */
+.visual-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+.visual-glyph{display:inline-flex;align-items:center;gap:.2em;vertical-align:middle;white-space:nowrap;font:600 1em/1.1 Georgia;color:#f0e2c8}
+.visual-glyph svg{width:1.2em;height:1.2em;flex:none;filter:drop-shadow(0 1px 2px #000)}
+.visual-glyph b{font:inherit;font-variant-numeric:tabular-nums}
+.visual-first .game-brand .eyebrow{display:none}
+.visual-first .arena-hint .room-glyphs,.status-glyphs{display:flex;align-items:center;gap:9px;font-size:1rem}
+.visual-first .arena-hint .room-glyphs{padding:4px 0}
+.visual-first .hud .stat-token small{display:none}
+.visual-first .hud .stat-token strong{font-size:clamp(1.1rem,3vh,1.85rem)}
+.visual-first .hud .stat-token .stat-emblem{width:1.4em;height:1.4em}
+.visual-first .hud .status-stat{opacity:1;pointer-events:auto}
+.visual-first .hud .status-glyphs{background:#0a111ad9;padding:3px 6px;border:1px solid #495663;border-radius:4px}
+.visual-first .arena-feedback:empty{display:none}
+.visual-first .impact-number small .visual-glyph{font-size:1.35rem}
+.visual-first .dice-feedback .roll-glyph{border:0;background:none;padding:0;display:inline-flex;gap:4px;align-items:center}
+.visual-first .arena-preview .compact-outcomes .visual-glyph{font-size:1.13rem}
+.visual-first .arena-preview .tactical-intent{font-size:1.12rem;min-width:25px;justify-content:center}
+.visual-first .arena-preview .compact-outcomes{gap:7px}
+.visual-first .inventory-bar .artifact-slot:not(.active-slot)>small{display:none}
+.offer-shell{position:relative;display:flex;min-width:0}
+.legacy-shell{display:contents}
+.visual-first-reward .offer-shell{width:clamp(185px,21vw,310px);align-self:stretch;flex:none}
+.visual-first-reward .offer-shell>.offer-card{width:100%;height:100%}
+.visual-first-reward .offer-info{position:absolute;left:8px;top:8px;width:44px;height:44px;z-index:6;display:grid;place-items:center;padding:0;background:#101c2bed;border:1px solid #9caba9;border-radius:50%;color:#eed6a8;font-size:1.2rem}
+.visual-first-reward .offer-info:focus-visible{outline:2px solid #ffe1a0;outline-offset:3px}
+.visual-first-reward .offer-effects{min-height:40px;padding:6px}
+.effect-glyphs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-width:0}
+.effect-chain{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #637784;background:#0d1520;border-radius:5px;padding:5px 7px;font-size:1.07rem}
+.effect-chain .visual-glyph+.visual-glyph::before{content:'›';color:#8b9eaa;margin-right:2px}
+.visual-first-reward .offer-rarity-name,.visual-first-reward .current-caption{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.visual-first-reward .selected-note:empty{display:none}
+.visual-first-reward .offer-health{font-size:.96rem}
+.visual-first-reward .offer-illustration{height:clamp(150px,min(25vw,38dvh),350px)}
+.relic-info-dialog{width:min(440px,92vw);max-height:90dvh;overflow:auto;background:radial-gradient(#253b49,#0b131d 75%);color:#f3e4ca;border:1px solid #b3a382;border-radius:12px;padding:22px;text-align:center}
+.relic-info-dialog::backdrop{background:#02050cbb}
+.relic-info-dialog>.scene-close{position:absolute;right:8px;top:8px}
+.relic-info-dialog>.artifact-art{width:130px;height:145px;object-fit:contain}
+.relic-info-dialog h2{font:700 1.65rem Georgia;margin:4px 0}
+.relic-info-dialog p{font:400 1rem/1.5 system-ui;margin:10px 0}
+.relic-info-values{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:12px 0}
+.visual-first-summary .summary-equipment{grid-template-columns:repeat(5,minmax(0,1fr))}
+.visual-first-summary .summary-slot{position:relative;flex-direction:column;align-items:center;text-align:center;min-height:0;padding:10px;gap:3px}
+.visual-first-summary .summary-slot>.artifact-art{width:100%;height:clamp(68px,12vh,115px)}
+.visual-first-summary .summary-slot>div{width:100%;min-width:0}
+.visual-first-summary .summary-slot small{font-size:.72rem}
+.visual-first-summary .summary-slot .effect-chain{padding:2px 4px;font-size:.82rem}
+.visual-first-summary .summary-slot strong{font-size:.96rem}
+.visual-first-summary .summary-relic-info{border:0;background:none;padding:2px}
+.visual-first-summary .summary-relic-info summary{list-style:none;cursor:pointer;min-height:32px;display:grid;place-items:center}
+.visual-first-summary .summary-relic-info summary::-webkit-details-marker{display:none}
+.summary-more>summary{color:#e8d1a6;padding:7px 0}
+.summary-more[open]>.summary-columns{margin-top:12px}
+.legacy-summary-more{display:contents}
+.legacy-summary-more>summary{display:none}
+.summary-route-strip{display:flex;flex-wrap:wrap;gap:5px;padding:9px;border:1px solid #455461;border-radius:6px;background:#111923}
+.summary-route-strip .visual-glyph{font-size:.92rem;background:#192633;border:1px solid #526775;border-radius:4px;padding:5px}
+@media(max-width:900px){.visual-first-reward .offer-shell{width:clamp(166px,24vw,225px)}}
+@media(max-width:760px){
+ .visual-first .hud .stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .visual-first .hud .stat-token{min-height:30px;gap:7px}
+ .visual-first .hud .stat-token strong{font-size:1.28rem}
+ .visual-first .hud .status-glyphs{font-size:.92rem}
+ .visual-first-summary .summary-equipment{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .visual-first-reward .offer-shell{grid-row:1;grid-column:1;width:100%;min-width:0}
+ .visual-first-reward .offer-info{width:38px;height:38px;font-size:1rem;top:6px;left:6px}
+ .visual-first-reward .offer-illustration{height:clamp(125px,28dvh,235px)}
+ .visual-first-reward .effect-chain{font-size:.9rem;padding:4px 5px}
+ .visual-first-reward .offer-effects{min-height:38px}
+ .visual-first-summary .summary-slot{padding:6px}
+ .visual-first-summary .summary-slot>.artifact-art{height:80px}
+}
+@media(max-width:380px) and (max-height:700px){.visual-first-reward .offer-illustration{height:clamp(95px,20dvh,128px)}.visual-first-reward .offer-effects{min-height:32px;padding:3px}.visual-first-reward .offer-info{width:34px;height:34px}.visual-first-reward .effect-chain{font-size:.82rem;padding:3px}.visual-first-summary .summary-equipment{gap:4px}}
+
+/* Keep the status rail horizontal even under older HUD flex rules. */
+.visual-mode.tactical-ui.visual-first .hud .stat-token small{display:none}
+.visual-mode.tactical-ui.visual-first .hud .status-stat{width:auto;min-width:0;flex:0 0 auto}
+.visual-mode.tactical-ui.visual-first .hud .status-glyphs{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:24px;padding:3px 7px}
+.visual-mode.tactical-ui.visual-first .status-glyphs .visual-glyph{display:inline-flex;flex-direction:row;gap:4px;font-size:1rem}
+.visual-first .arena-preview .visual-glyph b,.visual-first .arena-hint .visual-glyph b{display:inline;font:inherit}
+.visual-first .arena-preview .compact-outcomes .tactical-intent span{font-size:inherit}
+.visual-first .arena-hint .room-glyphs{display:flex}
+.visual-first .hud .status-glyphs .visual-glyph svg{width:1.15em;height:1.15em}
+.visual-first-reward .offer-info .visual-glyph{font-size:1.25em}
+.visual-first-reward .offer-accept .unaffordable{color:#ffb4a4}
+@media(max-width:760px){.visual-mode.tactical-ui.visual-first .hud .status-stat{align-self:flex-start;padding:0 4px}.visual-mode.tactical-ui.visual-first .hud .status-glyphs{padding:2px 5px}.visual-mode.tactical-ui.visual-first .hud .stat-token strong{font-size:1.28rem}}
+
+.relic-stat-glyphs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 8px;font-size:.85rem;margin:5px 0}
+.visual-first-summary .summary-slot .relic-stat-glyphs .visual-glyph{font-size:1em}
+
+.visual-first-inspection .forecast-explanation{margin-top:6px;font-size:.82rem}
+.visual-first-inspection .forecast-explanation summary{cursor:pointer;color:#d6c09b}
+.visual-first-inspection .forecast-explanation small{display:block;font:400 .83rem/1.45 system-ui;color:#e2d7c5;margin-top:5px}
+.visual-first-inspection .forecast-order{font-size:.85rem;color:#f1d9ad}
+
+.visual-first-reward .offer-name .rarity-pips{display:flex;gap:3px;line-height:1;font-size:.5em;color:#4e321b;margin:3px 0 0}
+
+/* Keep inaccessible encounters legible without implying every distant card is locked. */
+.visual-first .encounter-unavailable{display:inline-flex;align-items:center;min-height:24px;color:#e5d1ac}
+.visual-first .encounter-unavailable .visual-glyph svg{width:1.35em;height:1.35em}
+
+/* Resolved-hit feedback is peripheral, short and never shakes controls. */
+.visual-mode .canvas-stage>.player-hit-vignette{position:absolute!important;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,#8c142b80 100%);animation:player-hit-fade .48s ease-out both}
+.visual-mode .canvas-stage>.player-hit-vignette.heavy{background:radial-gradient(ellipse at center,transparent 35%,#a82a478c 72%,#8b112ac7 100%);animation-duration:.72s}
+@keyframes player-hit-fade{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+.visual-mode .hud .health-stat.critical-health{border-color:#e48b9b;background:linear-gradient(#48202f,#24131e 45%,#120b13)}
+.health-stat.critical-health progress::-webkit-progress-value{background:linear-gradient(#f6a9b5,#c74060)}
+.health-stat.critical-health progress::-moz-progress-bar{background:linear-gradient(#f6a9b5,#c74060)}
+@media(prefers-reduced-motion:reduce){.visual-mode .canvas-stage>.player-hit-vignette{display:none}}
+
+.relic-synergy{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #79a89a;border-radius:5px;padding:4px 7px;background:#152f2b;color:#b9e7d2}
+.relic-synergy .visual-glyph{font-size:1rem}.synergy-detail{border-top:1px solid #52786c;padding-top:8px;color:#b9e7d2}
+
+.visual-mode .move .tactical-move-risk{font:800 clamp(.82rem,2.35cqh,1.18rem) system-ui;line-height:1;white-space:nowrap;color:#ffd1b1;text-shadow:0 1px 3px #000}
+.visual-mode .move .tactical-move-risk.safe{color:#b3e7c7}
+.visual-mode .move .tactical-move-risk.lethal{color:#ff8f9c}
+.blast-footprint{display:inline-flex;gap:3px;align-items:center;color:#ffc393;border:1px solid #b17a4a;border-radius:4px;padding:2px 4px}
+
+.route-offer{display:inline-flex;gap:5px;align-items:center;border:1px solid #647c70;background:#101d20;border-radius:4px;padding:3px 6px;color:#c2ecd0}
+.route-offer.combat{border-color:#ae7759;color:#ffbf93;background:#291c20}.route-offer.trade{border-color:#9c86b4;background:#201b30;color:#ded0f3}
+
+/* Keep the controls toggle reachable above its own action panel. */
+.visual-mode:has(.action-overlay) .game-toolbar{z-index:24}
+.visual-mode:has(.action-overlay) .game-toolbar .toolbar-actions{pointer-events:auto}
+
+.visual-mode .artifact-slot.artifact-ready{background:linear-gradient(135deg,#e9c784,#667f9f 38%,#cfac62 75%,#344b68)}
+.visual-mode .artifact-slot .spell-charge-meter{position:absolute;top:5px;left:12%;right:12%;display:flex;gap:3px;justify-content:center;pointer-events:none}
+.spell-charge-meter i{height:4px;flex:1;border:1px solid #98a9bb;border-radius:2px;background:#121820}
+.spell-charge-meter i[data-filled=true]{background:#f9d89a;border-color:#ffe3af;box-shadow:0 0 4px #cda15a}
+
+.build-choices .artifact-projection{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;border-top:1px solid #536271;padding-top:8px}
+.artifact-projection .loss .visual-glyph{color:#ff9a9a}
+
+.spell-target-dialog .build-choices .action{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:10px;background:radial-gradient(ellipse at top,#344052,#141820 72%);text-align:center}
+.spell-target-portrait{position:relative;height:clamp(110px,24vh,230px);display:grid;place-items:center;border:1px solid #746a59;background:radial-gradient(ellipse,#334555,#11141d 75%);border-radius:5px;overflow:hidden}
+.spell-target-portrait>img{width:100%;height:100%;object-fit:contain}
+.spell-target-portrait .spell-target-hp{position:absolute;top:6px;right:6px;background:#111621d9;padding:4px;border:1px solid #a28083;border-radius:4px}
+.spell-target-dialog .artifact-projection .visual-glyph{font-size:1.2rem}
+.spell-target-dialog .build-choices .action:focus-visible{outline:3px solid #fbd69c}
+@media(max-width:580px){.spell-target-dialog .spell-target-portrait{height:clamp(95px,22vh,180px)}}
+
+.effect-chain.legendary-effect{border-color:#b8955a;background:linear-gradient(135deg,#302c22,#1a212b);color:#ffe0a0}
+.effect-chain.legendary-effect .visual-glyph{color:#ffe0a0}
+.visual-first-reward .offer-card.rarity-legendary .rarity-pips{color:#ffd490}
+
+.artifact-slot .equip-pulse{position:absolute;inset:0;pointer-events:none;border:2px solid #ffe0a0;border-radius:inherit;background:radial-gradient(ellipse,#f1c97a55,transparent 75%);box-shadow:inset 0 0 12px #f4c879;animation:equip-pulse .68s ease-out both}
+@keyframes equip-pulse{0%{opacity:0;transform:scale(.9)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+.reduced-motion .equip-pulse{display:none}
+@media(prefers-reduced-motion:reduce){.equip-pulse{display:none}}
+
+.arena-loading{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#26323e,#10131e 72%);color:#dfcba7;font:600 1rem Georgia;pointer-events:none}

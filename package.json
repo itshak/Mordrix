@@ -1,0 +1,52 @@
+{
+  "name": "mordrix",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/check-foundation.mjs && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts tests/modes.test.ts tests/assets.test.ts tests/reference.test.ts tests/dungeon-design.test.ts tests/arsenal.test.ts tests/tactics.test.ts tests/bot-league.test.ts",
+    "coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/engine.test.ts tests/rewards.test.ts tests/encounters.test.ts tests/campaign.test.ts tests/modes.test.ts tests/assets.test.ts tests/reference.test.ts tests/dungeon-design.test.ts tests/arsenal.test.ts tests/tactics.test.ts tests/bot-league.test.ts",
+    "simulate": "node --experimental-strip-types scripts/bench.ts",
+    "test:e2e": "playwright test",
+    "test:visual": "playwright test --config=playwright.visual.config.ts",
+    "visual:gallery": "node scripts/visual-gallery.mjs",
+    "economy": "node --experimental-strip-types scripts/economy.ts",
+    "campaign:study": "node --experimental-strip-types scripts/campaign-study.ts",
+    "modes:study": "node --experimental-strip-types scripts/mode-study.ts",
+    "challenges:study": "node --experimental-strip-types scripts/challenge-study.ts",
+    "assets:generate": "node --experimental-strip-types scripts/generate-assets.ts",
+    "bench:assets": "node --experimental-strip-types scripts/asset-performance.ts",
+    "assets:ledger": "node --experimental-strip-types scripts/art-production-ledger.ts",
+    "assets:ledger:check": "node --experimental-strip-types scripts/art-production-ledger.ts --check",
+    "release:study": "node --experimental-strip-types scripts/release-study.ts"
+  },
+  "dependencies": {
+    "@react-spring/three": "10.1.2",
+    "@react-three/fiber": "9.4.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.181.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/three": "0.181.0",
+    "terser": "5.44.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,0 +1,100 @@
+.summary-main{height:auto;min-height:100dvh;max-width:1320px;margin:0 auto;padding:clamp(12px,3vw,36px);overflow:visible}
+body:has(.summary-main),html:has(.summary-main){overflow:auto;height:auto}
+.run-summary{display:grid;gap:22px;color:#f5ead7;font-size:1rem;line-height:1.5}
+.run-summary.summary-large{font-size:1.22rem}
+.summary-header{border-bottom:1px solid #9c8064;padding-bottom:18px;align-items:flex-start}
+.summary-header h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:.09em;color:#ffb7a5;margin:6px 0}
+.summary-won .summary-header h1{color:#e9d08e}
+.summary-header h1:focus{outline:none}.summary-meta{text-transform:capitalize;color:#d6c5ae}
+.summary-actions{display:flex;flex-wrap:wrap;gap:10px}.summary-new{background:#62462a;border-color:#f2c789;font-weight:700}.summary-actions button{min-height:46px}
+.summary-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0}
+.summary-metric{background:#191b24;border:1px solid #665c51;border-radius:6px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.summary-metric dt{color:#d8cbb8;font-size:.91em;text-transform:capitalize}.summary-metric dd{font-size:1.25em;font-weight:700;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.summary-overview dd{font-size:1.65em;color:#f6d69e}.summary-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.run-summary section{min-width:0}.run-summary h2{font-size:1.5em;color:#f2d5a8;margin-bottom:10px}
+.summary-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin:0}
+.summary-equipment,.summary-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px}
+.summary-slot{display:flex;gap:10px;align-items:center;background:#191b24;border:1px solid #665c51;border-radius:6px;padding:9px;min-width:0}
+.summary-slot .artifact-art{width:65px;height:65px;flex:none;object-fit:contain}
+.summary-slot strong,.summary-slot small{display:block;overflow-wrap:anywhere}.summary-slot small{color:#d8cbb8;font-size:.85em}
+.run-summary .health-stat{display:flex;align-items:center;gap:12px;margin:0 0 10px;background:#1d2430;border:1px solid #827769;border-radius:6px;padding:8px}
+.run-summary .health-stat strong{white-space:nowrap;font-size:1.15em}.run-summary details{padding:12px;border:1px solid #665c51;border-radius:6px;background:#191b24}.run-summary summary{cursor:pointer;font-weight:700}
+@media(max-width:760px){.summary-columns{grid-template-columns:1fr}.summary-equipment,.summary-collection{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.summary-slot .artifact-art{width:50px;height:50px}.summary-overview{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+
+/* An illustrated ending, then the build, then the complete numerical record. */
+.cinematic-summary{--ending:#e5c17d;gap:18px}
+.cinematic-summary.summary-dusk{--ending:#c0a0f0}
+.cinematic-summary.summary-lost{--ending:#ee9992}
+.cinematic-summary .summary-header{position:relative;isolation:isolate;overflow:hidden;min-height:210px;border:1px solid color-mix(in srgb,var(--ending) 60%,#26313d);border-radius:12px;padding:clamp(18px,3vw,32px);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.cinematic-summary .summary-header::before{content:'';position:absolute;inset:5px;border:1px solid #e6d6ae25;border-radius:8px;pointer-events:none}
+.cinematic-summary .summary-title-block{position:relative;z-index:1;max-width:72%}
+.cinematic-summary .summary-portrait{position:absolute;right:5%;top:0;width:42%;height:100%;object-fit:contain;opacity:.72;mask-image:linear-gradient(90deg,transparent,#000 32%);pointer-events:none;filter:drop-shadow(0 0 22px #080b13)}
+.cinematic-summary .summary-header h1{color:var(--ending);font:700 clamp(2rem,5vw,4rem)/1.03 Georgia;text-shadow:0 3px 16px #000;margin:7px 0}
+.cinematic-summary .summary-header p{margin:4px 0;text-shadow:0 2px 5px #000}
+.cinematic-summary .summary-location{font-size:.83rem;color:#cebfaa}
+.cinematic-summary .summary-header .summary-actions{z-index:1;justify-content:flex-end;max-width:220px}
+.cinematic-summary .summary-new{background:linear-gradient(#9e7741,#614228);color:#fff5da;border-color:var(--ending)}
+.cinematic-summary .summary-overview{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cinematic-summary .summary-metric{background:linear-gradient(145deg,#1e2934,#111721);border-color:#3f4d5a;border-radius:6px}
+.cinematic-summary .summary-overview .summary-metric:first-child{border-color:var(--ending)}
+.cinematic-summary .summary-overview dd{font:700 clamp(1.3rem,2.6vw,2rem)/1.2 Georgia;white-space:nowrap;color:var(--ending)}
+.cinematic-summary .summary-metric dt{font-size:.82em;line-height:1.2}
+.cinematic-summary .summary-equipment{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.cinematic-summary .summary-slot{background:linear-gradient(135deg,#23303d,#101620);border-color:#52616a}
+.cinematic-summary .summary-slot.rarity-rare{border-color:#6d9dbd}.cinematic-summary .summary-slot.rarity-epic{border-color:#a789d0}.cinematic-summary .summary-slot.rarity-legendary{border-color:#c5a15c}
+.cinematic-summary .summary-slot.summary-empty{opacity:.72}
+.cinematic-summary .summary-slot .artifact-art{width:56px;height:64px}
+.cinematic-summary .summary-header .summary-portrait{animation:ending-reveal .85s ease-out both}
+@keyframes ending-reveal{from{opacity:0;translate:8px 0;scale:.98}to{opacity:.72;translate:0 0;scale:1}}
+.reduced-motion .cinematic-summary .summary-portrait{animation:none}
+@media(prefers-reduced-motion:reduce){.cinematic-summary .summary-portrait{animation:none!important}}
+@media(max-width:760px){
+ .cinematic-summary .summary-header{align-items:flex-start;flex-direction:column;min-height:210px;padding:17px}
+ .cinematic-summary .summary-title-block{max-width:100%}
+ .cinematic-summary .summary-portrait{width:49%;right:-3%;opacity:.35}
+ .cinematic-summary .summary-header .summary-actions{max-width:none;justify-content:flex-start}
+ .cinematic-summary .summary-overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cinematic-summary .summary-overview .summary-metric{padding:9px 7px}
+ .cinematic-summary .summary-overview dd{font-size:clamp(1.13rem,5vw,1.65rem)}
+ .cinematic-summary .summary-equipment{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cinematic-summary .summary-slot{gap:6px;padding:7px}
+ .cinematic-summary .summary-slot .artifact-art{width:43px;height:52px}
+}
+
+.cinematic-summary .summary-equipment{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cinematic-summary .summary-slot{align-items:flex-start;min-height:105px}
+.cinematic-summary .summary-slot .artifact-art{width:68px;height:76px}
+.cinematic-summary .summary-slot strong{font-size:1.02em;color:#f8e4c2;line-height:1.2;margin:3px 0}
+@media(max-width:1100px){.cinematic-summary .summary-equipment{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cinematic-summary .summary-equipment{grid-template-columns:repeat(2,minmax(0,1fr))}.cinematic-summary .summary-slot .artifact-art{width:48px;height:58px}.cinematic-summary .summary-portrait{mask-image:linear-gradient(90deg,transparent,#0007 45%,#000 100%)}}
+
+/* A finite, nonblocking defeat ceremony. The terminal save is already committed. */
+.defeat-moment{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100dvh;min-height:0;overflow:auto;background-size:cover;background-position:center;color:#f3d9d0;text-align:center}
+.defeat-rift{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,#b843432d 0%,#510f26a0 66%,#080810 100%);animation:defeat-rift 1.25s ease-out both}
+.defeat-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;max-width:95vw;animation:defeat-reveal .85s ease-out both}
+.defeat-portrait{display:grid;place-items:center;width:clamp(130px,46vmin,340px);height:clamp(110px,38dvh,320px);filter:drop-shadow(0 0 30px #9b384a88)}
+.defeat-portrait img{width:100%;height:100%;object-fit:contain}.defeat-portrait .visual-glyph{font-size:5rem;color:#d28b88}
+.defeat-mark{display:flex;gap:18px;font-size:1.3rem;color:#e6a3a1}
+.defeat-content h1{font:700 clamp(2.4rem,8vw,5rem)/1 Georgia;letter-spacing:.1em;color:#f3b8ad;margin:0;text-shadow:0 3px 18px #2b070b}
+.defeat-content h1:focus{outline:none}.defeat-content p{font-size:1.1rem;margin:4px 0 14px;color:#e9c6ba}
+.defeat-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.defeat-actions button{min-height:48px;padding:12px 20px;background:#241b29;border:1px solid #b68c83;border-radius:6px;font-weight:700;color:#f7e4ce}
+.defeat-actions button:first-child{background:#51313a;border-color:#e9af9b}
+.defeat-actions button:focus-visible{outline:3px solid #ffe3b3}
+@keyframes defeat-reveal{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes defeat-rift{0%{opacity:0}100%{opacity:1}}
+.defeat-moment.reduced-motion .defeat-rift,.defeat-moment.reduced-motion .defeat-content{animation:none}
+@media(prefers-reduced-motion:reduce){.defeat-rift,.defeat-content{animation:none}}
+@media(max-height:420px){.defeat-content{gap:4px;padding:8px}.defeat-portrait{height:25dvh}.defeat-content h1{font-size:2.2rem}.defeat-content p{margin:0 0 4px}}
+
+.defeat-portrait img{mask-image:radial-gradient(ellipse at center,#000 48%,#000e 65%,transparent 98%)}
+
+/* Victory has its own palette and a finite reveal, without delaying controls. */
+.victory-moment .defeat-rift{background:radial-gradient(ellipse at 50% 35%,#f1be5244, #30261366 64%,#080810 100%)}
+.victory-moment .defeat-portrait{filter:drop-shadow(0 0 35px #ebc77a88)}
+.victory-moment .defeat-mark,.victory-moment .defeat-content h1{color:#f8dba0}
+.victory-moment .defeat-content h1{text-shadow:0 3px 18px #3c280a}
+.victory-moment .defeat-actions button:first-child{background:#504027;border-color:#f2d39a}
+.victory-moment.victory-dusk .defeat-rift{background:radial-gradient(ellipse at 50% 35%,#af83ea55,#22133e88 64%,#080810 100%)}
+.victory-moment.victory-dusk .defeat-mark,.victory-moment.victory-dusk h1{color:#dcc5ff}
+.victory-moment.victory-dusk .defeat-portrait{filter:drop-shadow(0 0 35px #aa75e688)}
+.victory-moment.victory-dusk .defeat-actions button:first-child{background:#38264d;border-color:#d8b9ff}

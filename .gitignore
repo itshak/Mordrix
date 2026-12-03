@@ -10,3 +10,8 @@ test-results/
 !.env.example
 .DS_Store
 *.log
+
+reports/
+
+__pycache__/
+.pw-local/
