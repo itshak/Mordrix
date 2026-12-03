@@ -109,3 +109,8 @@
 - [x] Rules 30 situational legendary effects and matching explicit visual recipes, without increasing item stats.
 - [x] Verify four effects, old/daily compatibility, real legendary reward UI and 300 matched campaigns.
 - [ ] Human playtest legendary tradeoffs; broader independent calibration and visual regression across all gameplay screens.
+
+- [x] Correct stale release gate, 240 current-version release campaigns and 20 visual cases.
+- [x] Cinematic defeat and victory scenes, exact killer identity, nonblocking room titles and legendary discovery accents.
+- [x] Verify 163 unit tests and 12 targeted desktop/mobile browser tests; inspect both victory screenshots.
+- [ ] Full historical cross-browser regression, production deployment and human playtest.

@@ -50,3 +50,24 @@ for(const reduced of [false,true])test('current defeat ceremony saves immediatel
  if(reduced){await ceremony.getByRole('button',{name:'Retry seed'}).click();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!).turn)).toBe(0)}
  else{await ceremony.getByRole('button',{name:'View statistics'}).click();await expect(page.locator('.run-summary')).toBeVisible();await expect(page.locator('.summary-header')).toContainText('Colossal Fuse Moth');await page.reload();await expect(page.locator('.run-summary')).toBeVisible();await expect(page.locator('.defeat-moment')).toHaveCount(0)}
 });
+
+for(const ending of ['dawn','dusk'] as const)test('current '+ending+' victory ceremony preserves terminal save and statistics',async({page},info)=>{
+ const reduced=ending==='dawn';
+ let s=start(3,30);
+ for(let i=0;i<800;i++){const r=transition(s,dungeonPolicy(s,false,ending));if(r.state.status==='won')break;s=r.state;}
+ const cmd=dungeonPolicy(s,false,ending),expected=transition(s,cmd).state;
+ expect(expected.status).toBe('won');expect(expected.campaign?.ending).toBe(ending);
+ await page.addInitScript(({raw,reduced})=>{if(!localStorage.getItem('mordrix-save-v30'))localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:true,large:false,reduced}))},{raw:JSON.stringify(s),reduced});
+ await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});
+ await page.goto('/');
+ await page.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^exit/i}).first().click();
+ const scene=page.locator('.victory-moment');
+ await expect(scene.getByRole('heading',{name:ending.toUpperCase()+' VICTORY'})).toBeFocused();
+ await expect(scene.getByRole('button',{name:'View statistics'})).toBeEnabled();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+ if(reduced)expect(await scene.locator('.defeat-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ await page.screenshot({path:info.outputPath(ending+'-victory-ceremony.png'),animations:'disabled'});
+ await scene.getByRole('button',{name:'View statistics'}).click();
+ await expect(page.locator('.run-summary')).toBeVisible();await page.reload();await expect(page.locator('.run-summary')).toBeVisible();
+});

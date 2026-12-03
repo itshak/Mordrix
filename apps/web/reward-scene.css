@@ -281,3 +281,17 @@
  .rarity-discovery .scene-inventory{gap:2px}
  .rarity-discovery .scene-slot{height:29px}
 }
+
+/* Room titles and discovery accents are decorative and never intercept input. */
+.tactical-ui .room-arrival-current{background:radial-gradient(ellipse at 50% 52%,transparent 35%,#05070eaa 100%);animation:room-title-reveal 1.15s ease-out both}
+.tactical-ui .room-arrival-current.arrival-dawn{--arrival-accent:#f3d29b;background:radial-gradient(ellipse at 50% 48%,#b8843929,transparent 52%,#15100ec9 100%)}
+.tactical-ui .room-arrival-current.arrival-dusk{--arrival-accent:#dbbdff;background:radial-gradient(ellipse at 50% 48%,#8454ac38,transparent 52%,#100b20d9 100%)}
+.arrival-title{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(78%,560px);display:flex;align-items:center;justify-content:center;gap:12px;color:var(--arrival-accent,#e9d4b3);text-shadow:0 2px 6px #000,0 0 12px #000;background:linear-gradient(90deg,transparent,#080b12d9 24%,#080b12d9 76%,transparent);padding:8px 10px;text-align:center}
+.arrival-title strong{font:700 clamp(.95rem,2.5vw,1.55rem)/1.25 Georgia;letter-spacing:.035em}
+.arrival-line{height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor)}
+.arrival-line:last-child{transform:scaleX(-1)}
+@keyframes room-title-reveal{0%{opacity:0}14%{opacity:1}54%{opacity:1}100%{opacity:0}}
+.legendary-reveal::after{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 25deg at 50% 44%,transparent 0deg,#d9b15d20 14deg,transparent 32deg,transparent 90deg,#d9b15d20 104deg,transparent 122deg,transparent 180deg,#d9b15d20 194deg,transparent 212deg,transparent 270deg,#d9b15d20 284deg,transparent 302deg);mask-image:radial-gradient(ellipse,transparent 12%,#000 36%,transparent 72%);animation:legendary-rays 1.1s ease-out both}
+@keyframes legendary-rays{0%{opacity:0;transform:scale(.9)}25%{opacity:.9}100%{opacity:0;transform:scale(1.08)}}
+.reduced-motion .legendary-reveal::after{display:none}
+@media(prefers-reduced-motion:reduce){.legendary-reveal::after{display:none}}

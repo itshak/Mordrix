@@ -87,3 +87,14 @@ body:has(.summary-main),html:has(.summary-main){overflow:auto;height:auto}
 @media(max-height:420px){.defeat-content{gap:4px;padding:8px}.defeat-portrait{height:25dvh}.defeat-content h1{font-size:2.2rem}.defeat-content p{margin:0 0 4px}}
 
 .defeat-portrait img{mask-image:radial-gradient(ellipse at center,#000 48%,#000e 65%,transparent 98%)}
+
+/* Victory has its own palette and a finite reveal, without delaying controls. */
+.victory-moment .defeat-rift{background:radial-gradient(ellipse at 50% 35%,#f1be5244, #30261366 64%,#080810 100%)}
+.victory-moment .defeat-portrait{filter:drop-shadow(0 0 35px #ebc77a88)}
+.victory-moment .defeat-mark,.victory-moment .defeat-content h1{color:#f8dba0}
+.victory-moment .defeat-content h1{text-shadow:0 3px 18px #3c280a}
+.victory-moment .defeat-actions button:first-child{background:#504027;border-color:#f2d39a}
+.victory-moment.victory-dusk .defeat-rift{background:radial-gradient(ellipse at 50% 35%,#af83ea55,#22133e88 64%,#080810 100%)}
+.victory-moment.victory-dusk .defeat-mark,.victory-moment.victory-dusk h1{color:#dcc5ff}
+.victory-moment.victory-dusk .defeat-portrait{filter:drop-shadow(0 0 35px #aa75e688)}
+.victory-moment.victory-dusk .defeat-actions button:first-child{background:#38264d;border-color:#d8b9ff}

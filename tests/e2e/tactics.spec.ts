@@ -466,3 +466,23 @@ test('rules 26 optional gate explains its real reward and enters the advertised 
  await page.locator('.detail button').filter({hasText:/^exit/i}).first().click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v26')!))).toEqual(JSON.parse(JSON.stringify(expected)));
 });
+
+test('current boss entrance is decorative and never blocks the next action',async({page},info)=>{
+ test.skip(!['chromium','mobile'].includes(info.project.name),'WebGL diagnostic workload');
+ let s=start(1,30);for(let i=0;i<381;i++)s=transition(s,dungeonPolicy(s,false,'dusk')).state;
+ const cmd=dungeonPolicy(s,false,'dusk'),expected=transition(s,cmd).state;
+ expect(expected.campaign?.visit.type).toBe('dusk');
+ await page.addInitScript(raw=>{if(!localStorage.getItem('mordrix-save-v30'))localStorage.setItem('mordrix-save-v30',raw);localStorage.setItem('mordrix-display-v1',JSON.stringify({flat:false,large:false,reduced:false}))},JSON.stringify(s));
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
+ await page.getByRole('button',{name:'Show detailed action controls'}).click();
+ const list=page.locator('.encounter-list');if(await list.getAttribute('open')===null)await list.locator('summary').click();
+ await list.locator('.ringlist button').nth(s.ring.findIndex(c=>c.id===cmd.id)).click();
+ await page.locator('.detail button').filter({hasText:/^exit/i}).first().click();
+ const overlay=page.locator('.room-arrival-current.arrival-dusk');
+ await expect(overlay).toBeAttached();await expect(overlay).toHaveAttribute('aria-hidden','true');
+ expect(await overlay.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('mordrix-save-v30')!))).toEqual(JSON.parse(JSON.stringify(expected)));
+ await page.getByRole('button',{name:'Hide detailed action controls'}).click();
+ await expect(page.getByRole('button',{name:'Move left',exact:true})).toBeEnabled();
+ await expect.poll(async()=>overlay.evaluate(el=>getComputedStyle(el).opacity)).toBe('0');
+});
